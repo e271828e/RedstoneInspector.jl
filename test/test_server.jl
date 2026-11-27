@@ -68,6 +68,19 @@ function with_stub_preferences(f)
     end
 end
 
+# Run `f` with one empty depot on the depot path, which holds no installed
+# bundle whether or not `Artifacts.toml` names one.
+function with_empty_depot(f)
+    depots = copy(DEPOT_PATH)
+    empty!(DEPOT_PATH)
+    push!(DEPOT_PATH, mktempdir())
+    try
+        f()
+    finally
+        append!(empty!(DEPOT_PATH), depots)
+    end
+end
+
 # Kill the server's serving task and wait until it is done.
 function kill_serving(session)
     schedule(session.server.serve_task, InterruptException(); error = true)
@@ -138,8 +151,10 @@ end
         close(vite_socket)
         stop!()
 
+        # Without the preference the bundle is the installed artifact, so a release's
+        # `Artifacts.toml` and a depot holding its bundle would start a server.
         for bundle_dir in (joinpath(STUB_BUNDLE, "missing"), nothing)
-            err = thrown(() -> start!(; port = 0, open_browser = false, bundle_dir))
+            err = thrown(() -> with_empty_depot(() -> start!(; port = 0, open_browser = false, bundle_dir)))
             @test err isa ErrorException
             @test err isa ErrorException && occursin("bundle_dir", err.msg)
         end
