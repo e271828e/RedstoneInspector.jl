@@ -101,3 +101,163 @@ jobs:
         with:
           name: dist
           path: frontend/dist
+  live:
+    # The real-server check (increment 11 ruling 3): the page from `frontend` served by `inspect`'s own server.
+    name: Live session
+    needs: frontend
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:  # lets julia-actions/cache delete the old caches it created
+      actions: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: '1.13'
+      - uses: julia-actions/cache@v3
+      - name: Instantiate the workspace
+        run: julia --project=. -e 'using Pkg; Pkg.instantiate()'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: frontend/dist
+      - run: npx playwright install --with-deps chromium firefox
+        working-directory: frontend
+      - name: The live session, Chromium and Firefox
+        run: npm run live
+        working-directory: frontend
+  release:
+    # The release (build_release.md answers 1 and 6, increment 11 rulings 2 and 7, C1): when `v<version>` is
+    # untagged and this run's commit is master's tip, pack the tested `dist`, draft the GitHub Release with the
+    # tarball, push the commit binding it to master, `release` and the tag at once, then publish the draft.
+    # A re-run after that push finds the tag on a child of its own commit and resumes at the publish.
+    name: Release
+    needs: [julia, fixtures, frontend, live]
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:  # the push, the tag and the GitHub Release
+      contents: write
+    outputs:
+      released: ${{ steps.publish.outputs.released }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # the push moves `release` forward from its last tagged commit
+      - name: The rule
+        id: rule
+        run: |
+          version=$(sed -nE 's/^version[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' Project.toml)
+          tag="v$version"
+          tip=$(git ls-remote origin refs/heads/master | cut -f1)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if [ -z "$(git ls-remote origin "refs/tags/$tag")" ]; then
+            if [ "$tip" = "$GITHUB_SHA" ]; then
+              echo "step=release" >> "$GITHUB_OUTPUT"
+            else
+              echo "::notice title=Nothing released::$tag is untagged, but this run's commit $GITHUB_SHA is not master's tip $tip; the tip's run releases it."
+              echo "step=none" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            git fetch --quiet origin "+refs/tags/$tag:refs/tags/$tag"
+            if [ "$(git rev-parse "$tag^")" = "$GITHUB_SHA" ]; then
+              echo "step=resume" >> "$GITHUB_OUTPUT"
+            else
+              echo "$tag is tagged; nothing to release."
+              echo "step=none" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+      - uses: actions/download-artifact@v8
+        if: steps.rule.outputs.step != 'none'
+        with:
+          name: dist
+          path: frontend/dist
+      - uses: julia-actions/setup-julia@v3
+        if: steps.rule.outputs.step != 'none'
+        with:
+          version: '1.13'
+      - name: Pack the bundle
+        if: steps.rule.outputs.step == 'release'
+        # The pack's tree goes to a throwaway depot, so the last step installs the bundle from the release.
+        env:
+          JULIA_DEPOT_PATH: "${{ runner.temp }}/pack-depot:"
+        run: julia --startup-file=no scripts/release.jl frontend/dist "${{ steps.rule.outputs.version }}" "$GITHUB_REPOSITORY"
+      - name: Draft the GitHub Release with the tarball
+        if: steps.rule.outputs.step == 'release'
+        env:
+          TAG: ${{ steps.rule.outputs.tag }}
+        run: |
+          # A draft an earlier attempt left before its push was never public, and no pushed commit names its tarball.
+          while [ "$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null)" = "true" ]; do
+            gh release delete "$TAG" --yes
+          done
+          gh release create "$TAG" bundle.tar.gz --draft --title "$TAG" --generate-notes
+      - name: Push master, release and the tag at once
+        if: steps.rule.outputs.step == 'release'
+        env:
+          TAG: ${{ steps.rule.outputs.tag }}
+        run: |
+          git add Artifacts.toml
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit --quiet -m "Bind the bundle of $TAG in Artifacts.toml"
+          git tag "$TAG"
+          git push --atomic origin HEAD:refs/heads/master HEAD:refs/heads/release "refs/tags/$TAG"
+      - name: Publish the draft
+        id: publish
+        if: steps.rule.outputs.step != 'none'
+        env:
+          TAG: ${{ steps.rule.outputs.tag }}
+        run: |
+          if [ "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = "true" ]; then
+            gh release edit "$TAG" --draft=false
+          fi
+          echo "released=true" >> "$GITHUB_OUTPUT"
+      - name: Install the release in an empty environment and compare its page with dist's
+        # After the release is public, so it gates nothing: the bundle comes from the published tarball.
+        if: steps.rule.outputs.step != 'none'
+        env:
+          TAG: ${{ steps.rule.outputs.tag }}
+        run: |
+          julia --startup-file=no -e '
+            using Pkg
+            Pkg.activate(; temp = true)
+            Pkg.add(url = "https://github.com/" * ENV["GITHUB_REPOSITORY"], rev = ENV["TAG"])
+            using RedstoneInspector, Downloads
+            session = RedstoneInspector.start!(; port = 0, open_browser = false)
+            served = take!(Downloads.download("http://127.0.0.1:$(session.port)/", IOBuffer()))
+            served == read("frontend/dist/index.html") || error("the installed bundle serves another index.html than dist")
+            println("the installed bundle serves dist/index.html")'
+  pages:
+    # The hosted copy, deployed from the release only (build_release.md answer 1), even when the last check failed.
+    name: Pages
+    needs: release
+    if: ${{ !cancelled() && needs.release.outputs.released == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:  # the Pages deployment
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: site
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5
