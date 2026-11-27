@@ -2,7 +2,9 @@
 // while loading, dropping closed_loop, opening sensing and showing the help page
 // has the page's origin; the page makes exactly one WebSocket attempt, to its own
 // host at `/ws`, which the preview server refuses. The favicon, the loop icon,
-// loads relatively with no failed request (the polish batch).
+// loads relatively with no failed request (the polish batch). Under a base path,
+// as GitHub Pages serves the hosted copy, every file loads relatively and the page
+// draws (build_release.md answer 7).
 import { test } from "@playwright/test";
 import { drop, expect, readyLevel, shot } from "./fixtures";
 
@@ -37,4 +39,24 @@ test("the favicon: a relative link to the loop icon, which the server serves as 
   // a blue block and an amber block, the palette's continuous and discrete fills
   expect(icon).toEqual({ status: 200, type: expect.stringContaining("image/svg+xml"), fills: ["#d6e6fb", "#fde7c8"] });
   expect(failed).toEqual([]);
+});
+
+test("under a base path, as the hosted copy is served, every file loads relatively and a drop draws", async ({ page, baseURL }) => {
+  // The preview server serves dist/ at its root, so a route maps `/hosted/` onto it and refuses every other
+  // path, as Pages does outside the repository's folder; the socket is not routed and is refused as before.
+  const origin = new URL(baseURL!).origin;
+  const outside: string[] = [];
+  await page.route(`${origin}/**`, async (route) => {
+    const url = new URL(route.request().url());
+    if (!url.pathname.startsWith("/hosted/")) {
+      outside.push(url.pathname);
+      return route.abort();
+    }
+    url.pathname = url.pathname.slice("/hosted".length);
+    await route.fulfill({ response: await route.fetch({ url: url.href }) });
+  });
+  await drop(page, "closed_loop", undefined, "/hosted/");
+  await expect(page.locator('head link[rel="icon"]')).toHaveAttribute("href", "icon.svg");
+  expect(await page.evaluate(() => getComputedStyle(document.body).margin)).toBe("0px");
+  expect(outside).toEqual([]);
 });

@@ -10,6 +10,9 @@ const major = JSON.parse(read("./schema/descriptor.json")).definitions.FormatVer
 
 export default defineConfig(({ isPreview }) => ({
   plugins: [svelte()],
+  // The built page refers to its files relatively, so one build serves the live server's root and the hosted
+  // copy's base path (build_release.md answer 7).
+  base: "./",
   define: { __INSPECTOR_VERSION__: JSON.stringify(version), __FORMAT_MAJOR__: JSON.stringify(major) },
   // One stylesheet: the spike's build did not load the lazy Svelte Flow chunk's CSS.
   build: { cssCodeSplit: false },
