@@ -918,6 +918,7 @@ the user away): both stood open in the core's `pending.md`.*
     | `library_deployment`, `Δt_frame = 1//100` | 13 rows on 4 distinct `(D₀, Φ₀)`, `(2, 1)` among them and `(2, 0)` from two triples; a grid report with two pool entries; a base tick finer than the coarsest admissible `1//50`; events |
     | `rates_deployment`, `Δt_frame = 1//100`, `Δt_base = 1//200` | rate scopes on anchors alone: 3 rows, 3 scope rows and a hyperperiod of 40; a frame of two base ticks, so the frame tops are drawn |
     | `approach_deployment`, `Δt_frame = 1//200` | the tutorial's model on the base grid alone, 17 rows on three periods under three rate scopes, and the examples' one event, `gear`'s `touchdown`, which 10b draws |
+    | `autopilot_deployment`, `Δt_frame = 1//400`, `Δt_base = 1//200` | chapter 5's loop, the README's pictures: 14 rows on three periods under three rate scopes, three rates at `cascade`; two frames in one base tick |
 
     A case no model shows is served in one of two ways. An inline copy,
     a committed deployment edited in the test, serves where the edit
@@ -967,7 +968,8 @@ the user away): both stood open in the core's `pending.md`.*
     `(D, Φ)`, `mₛ`, `cₛ` and `Φₖ` (the core's D-478). Amended 2026-11-28
     (the pin bump to the core's `08c38aa`, the user away):
     `approach_deployment` showed 11 rows on 11 anchors, two clocks, before
-    the tutorial's increment 1b gave the example `Relative` rates.*
+    the tutorial's increment 1b gave the example `Relative` rates.
+    `autopilot_deployment` joined the table by increment 11's C4.*
     *Why:* `descent` has three primitives and about twenty test files
     read it, where `approach` has 19 under a child `vehicle`, so the move
     would rewrite every assertion on a path or a count for nothing. Each

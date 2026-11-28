@@ -7,7 +7,7 @@ const OUT = joinpath(@__DIR__, "show")
 
 using Redstone, RedstoneExamples
 import Redstone: Simulation, Deployment, build, trim!, linearize, set
-import RedstoneExamples: aircraft, level_flight, longitudinal_taps, lqr_gains, closed_loop, approach
+import RedstoneExamples: aircraft, level_flight, longitudinal_taps, lqr_gains, closed_loop, approach, autopilot
 include(joinpath(REPO, "scripts", "synthetic.jl"))
 
 descent() = Redstone.Group((; plant = RedstoneExamples.Longitudinal(), gear = RedstoneExamples.GroundContact(),
@@ -31,6 +31,7 @@ deployments = Dict{String,Any}(
     "library_deployment" => Deployment(builds["library"]; Δt_frame = 1//100),
     "rates_deployment" => Deployment(builds["rates"]; Δt_frame = 1//100, Δt_base = 1//200),
     "approach_deployment" => Deployment(build(approach(report.solution)); Δt_frame = 1//200),
+    "autopilot_deployment" => Deployment(build(autopilot(report.solution)); Δt_frame = 1//400, Δt_base = 1//200),
     "events_deployment" => Deployment(build(Synthetic.events()); Δt_frame = 1//100, firing_budget = 2,
                                       localization_tol = 2.5e-5, localization_budget = 16))
 

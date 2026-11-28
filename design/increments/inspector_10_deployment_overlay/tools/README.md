@@ -6,19 +6,19 @@ to the core's `fcd3660`, whose notation they now read
 the pin to the core's `318859d`, with `events_deployment` added to
 `crosscheck.jl`, and on 2026-11-28 at the pin to the core's `08c38aa`,
 where `oracle.py`'s figure for `approach_deployment` follows the
-example's rework.
+example's rework, with `autopilot_deployment` added to `crosscheck.jl`.
 
 - **The oracle**, `oracle.py`, derives every timing fact of the fixtures by
   the record's definitions as of the build, so the look's amendments are
   not in it. `crosscheck.jl` writes the core's own text for it to compare
   with, under `show/`. Both write beside themselves, so copy them out of
   the tree first, then run `crosscheck.jl` and `oracle.py` as their heads
-  say. 621 checks, none failed, 25 of them on the heads of `show`'s
+  say. 701 checks, none failed, 28 of them on the heads of `show`'s
   tables.
 - **The look's reading**, `look_reading.py`, derives what the page shows
   since the look. `look_modules.test.ts` dumps what the modules give, run
   through `vitest.config.mjs`, and `look_compare.py` compares the two.
-  2151 facts over the 22 fixtures, none disagreeing.
+  2296 facts over the 23 fixtures, none disagreeing.
 
 The before and after comparison of the page is
 `../../20261123_pin_7ea3600/tools/`.

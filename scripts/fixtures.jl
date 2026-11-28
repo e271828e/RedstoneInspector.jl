@@ -22,7 +22,7 @@ end
 
 using Redstone, RedstoneExamples, RedstoneInspector
 import Redstone: Simulation, Deployment, DiagnosticError, build, trim!, linearize, set
-import RedstoneExamples: aircraft, level_flight, longitudinal_taps, lqr_gains, closed_loop, approach
+import RedstoneExamples: aircraft, level_flight, longitudinal_taps, lqr_gains, closed_loop, approach, autopilot
 import RedstoneInspector: write_descriptor
 include("synthetic.jl")
 
@@ -84,6 +84,9 @@ write_fixture("approach_deployment", Deployment(build(approach(report.solution))
 # Increment 10b's notes, C1: the events' cases, the event parameters set off their defaults.
 write_fixture("events_deployment", Deployment(build(Synthetic.events()); Δt_frame = 1//100, firing_budget = 2,
                                               localization_tol = 2.5e-5, localization_budget = 16))
+# Increment 11's notes, C4: chapter 5's loop states no seconds, so the deployment gives the tick, the
+# tutorial's `loop_deployment` (the core's examples/test/test_longitudinal.jl).
+write_fixture("autopilot_deployment", Deployment(build(autopilot(report.solution)); Δt_frame = 1//400, Δt_base = 1//200))
 for base_name in ("failure_cycle", "failure_structure", "failure_nested", "failure_dead", "failure_probe")
     write_failure_fixture(base_name, getfield(Synthetic, Symbol(base_name))())
 end

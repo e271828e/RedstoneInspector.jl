@@ -208,3 +208,28 @@ test("nothing yields: failure_nested's ctl shows its clock pill with its loop pi
   expect(await page.evaluate(() => [...document.querySelectorAll("svg.canvas > :is(g.blocks, g.overlay, g.order-badges, g.route-pills)")].map((g) => ["blocks", "overlay", "order-badges", "route-pills"].find((c) => g.classList.contains(c)))))
     .toEqual(["blocks", "overlay", "order-badges", "route-pills"]);
 });
+
+// The core's show(::Deployment) at the pin: q_ctl at D₀ 1, θ_ctl at 4, h_ctl and V_ctl at 20, all on A₀ at a base tick of
+// 1/200 s; free a continuous Constant. The README's second picture (increment 11's ruling 4).
+test("autopilot_deployment at cascade: rate mode draws three rates, q_ctl at the base tick, θ_ctl at four ticks, h_ctl and V_ctl at twenty, free continuous", async ({ page }) => {
+  await drop(page, "autopilot_deployment");
+  await openPath(page, "cascade");
+  await press(page, "c");
+  await expect(svg(page)).toHaveAttribute("data-mode", "rate");
+  const steps = { "cascade/q_ctl": "0", "cascade/θ_ctl": "1", "cascade/h_ctl": "2", "cascade/V_ctl": "2" };
+  const fills = new Set<string | null>();
+  for (const [id, step] of Object.entries(steps)) {
+    await expect(shape(page, id), id).toHaveAttribute("data-step", step);
+    fills.add(await shape(page, id).getAttribute("fill"));
+  }
+  expect(fills.size).toBe(3);
+  await expect(shape(page, "cascade/free")).not.toHaveAttribute("data-step");
+  await expect(legendLines(page)).toHaveCount(4);
+  await expect(legendLines(page).first().locator(".word")).toHaveText("continuous");
+  for (const [i, [period, dt]] of [["D₀ 1", "1/200 s"], ["D₀ 4", "1/50 s"], ["D₀ 20", "1/10 s"]].entries()) {
+    const line = legendLines(page).nth(i + 1);
+    await expect(line).toHaveAttribute("data-step", String(i));
+    await expect(line.locator(".period, .dt, .anchor")).toHaveText([period, dt, "A₀"]);
+  }
+  await shot(page, "autopilot_deployment", "cascade", "colors");
+});

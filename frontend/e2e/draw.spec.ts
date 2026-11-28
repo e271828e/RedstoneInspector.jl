@@ -62,6 +62,15 @@ const TABLE: Record<string, Record<string, Pins>> = {
     "vehicle/sensing/ins": row(4, 3, 1, 1, 0, 1, 0),
     "vehicle/sensing/air_data": row(8, 6, 2, 2, 0, 2, 0),
   },
+  autopilot_deployment: {
+    "": row(7, 15, 2, 0, 3, 7, 3),
+    actuators: row(8, 6, 2, 2, 0, 2, 0),
+    cascade: row(14, 18, 7, 2, 0, 5, 1),
+    sensing: row(11, 8, 4, 4, 3, 0, 0),
+    "sensing/imu": row(4, 3, 1, 1, 0, 1, 0),
+    "sensing/ins": row(4, 3, 1, 1, 0, 1, 0),
+    "sensing/air_data": row(8, 6, 2, 2, 0, 2, 0),
+  },
   events_deployment: {
     "": row(11, 7, 1, 6, 3, 2, 0),
     "pods/a": row(3, 2, 0, 1, 0, 1, 0),
