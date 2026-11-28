@@ -175,8 +175,15 @@ session.
   delete, and one after it leaves the right tarball one command from
   public.
 - **C2. The capture.** 1200 by 750 at double pixel density, the detail
-  pane folded, the focus moved off the canvas first. *Why:* GitHub shows a
-  README about 900 px wide, and a double-click leaves a focus ring.
+  pane folded before the fixture is dropped, then the focus and the
+  pointer moved off the canvas. *Amended 2026-11-28 (the second bump's
+  cold review): the pane was folded and the focus moved, in no order and
+  the pointer left where it was.* *Why:* GitHub shows a README about
+  900 px wide, and a double-click leaves a focus ring. A pointer left
+  where a level was opened draws the hover's casings on the wire beneath
+  it, as the checks' own screenshots of `cascade` show, and a root fitted
+  before the pane folds draws at half the canvas, too small for its port
+  names.
 - **C3. The third picture** is `failure_cycle`'s root with the diagnostics
   tab open, unless the user objects at the captures.
 - **C4. One new fixture, `autopilot_deployment`.** The fixture script
