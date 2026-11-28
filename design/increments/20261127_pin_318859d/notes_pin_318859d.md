@@ -11,7 +11,9 @@ unit: one high-tier agent built it in the worktree
 `~/.julia/dev/RedstoneInspector.jl-worktrees/pin_318859d`, branch
 `pin-318859d`, from `3afd3ed`, and an independent one reviewed it. The
 prototype is the implementation, so this file is the record and there is
-no brief. The bump is the commit `209f642`.
+no brief. The bump is the commit `209f642`. The user reviewed the record
+and pushed it on 2026-11-28. The worktrees and the scratch folders were
+local to one machine and were deleted that day after the push.
 
 ## Rulings
 

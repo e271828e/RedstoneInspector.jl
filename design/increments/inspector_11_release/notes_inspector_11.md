@@ -295,9 +295,30 @@ user's review.
   included. The README's release lines say so at the landing.
   *Rejected:* sparing a draft the bot did not write, which leaves two
   drafts at one tag and a publish that may take the wrong one.
-- **C23. A lowered version is not guarded.** A version lowered to one
-  that has no tag is released as any other, and `release` moves to it.
-  A guard would be a condition the user has not ruled. Left to the user.
+- **C23. A version lower than the latest tag is refused.** The run
+  fails red at the rule with an error naming both versions, on any ref;
+  with no tag yet, the guard passes. *Amended 2026-11-28 (the user's
+  ruling): the coordinator had left a lowered version unguarded, as a
+  condition ruling 2 does not name.* *Why:* only master's tip releases,
+  so a lowered version there can only be a typo, and it would move
+  `release`, and every install that follows it, to a lower number in
+  public. A red run is right for a mistake; ruling 2 keeps runs green
+  only for a harmless double push.
+
+The user reviewed C1 to C23 on 2026-11-28 and kept them all, C23 turned
+as its note says.
+
+- **C24. The second bump's target is the core's `08c38aa1`**, the tip
+  of its GitHub master on 2026-11-28. It lands the tutorial's increment
+  1b, which changes `examples/` alone since `318859d`, and one line of
+  the schema's prose, the five kinds that write `function`, which the
+  core corrected at this session's request. One builder makes the bump
+  and the fixture `autopilot_deployment` as two commits, in the worktree
+  `pin_c4907c6` on the branch `pin-c4907c6`, from `1eb9c39`. Its folder
+  will be `increments/20261128_pin_08c38aa/`. *Amended 2026-11-28 (the
+  core's reply): the target was `c4907c6d`, two commits earlier.* *Why:*
+  one line of prose keeps the last diff the example's rework, and it
+  spares a third bump for the copy.
 
 ## The order of the work
 
@@ -583,15 +604,10 @@ Kept current by the coordinator, for the user and for a successor. All
 paths are on one machine.
 
 - **Launched 2026-11-27 from `3afd3ed`.** Nothing is pushed.
-- **The first pin bump is merged on the local master**, as `209f642`,
-  its record `d67a540` and its review's fixes `f2a835d`, the launch's
-  commit placed after them. The Julia gate and the drift check are green
-  on the merged tree, with the manifest of the new pin. Its record is
-  `../20261127_pin_318859d/notes_pin_318859d.md`: the page needed no
-  change, and the review found nothing to fix outside the records. It
-  waits for the user's review and push. Until that push its worktrees
-  stay, `pin_318859d` and `pin_318859d_review`, with their scratch
-  folders.
+- **The first pin bump is pushed**, by the user on 2026-11-28, with the
+  records up to `1eb9c39`. Its record is
+  `../20261127_pin_318859d/notes_pin_318859d.md`. Its worktrees, branch
+  and scratch were removed after the push.
 - **At that pin the facts above read differently in two places.** The
   core is 89 commits past `fcd3660`, 33 of them in `src/`, and the
   schema's top-level `description` changed with D-483.
@@ -600,22 +616,25 @@ paths are on one machine.
   fixes, rehearsed in their turn and their delta checked clean. The
   branch is unmerged and exists on this machine alone, since nothing of
   it may reach `RedstoneInspector.jl` before the landing push. Step 1 of
-  the order of the work is done. Steps 2 to 6 wait for the core's
-  increment 1b and for the user.
+  the order of the work is done, and step 2, the core's increment 1b.
 - **Owed at the close**, before the scratch is cleared: the builder's
   and the reviewer's probes, the local rehearsal's script and the
   mutant runners go to `probes/` beside this file with their paths as
   arguments; the traps go to `rules.md`; and the records listed below
   take their amendments, six jobs where they say four or five.
-- **For the user**: the push of the pin bump; C8 to C23 to review, C23
-  to rule; the relay to the core on `pending.md`'s bullet; and the
-  rehearsal repo to look at and delete.
+- **The user's word of 2026-11-28.** C1 to C23 kept, C23 turned. The
+  relay on the core's schema text sent to the core's session `core-1b`
+  that day, which pushed the fix as `08c38aa1`. The flaky check of
+  `pending.md` goes to a session of its own. The core's increment 1b has
+  landed, so step 3 of the order is launched (C24). The mechanics'
+  builder is adding C23's guard as a seventh commit.
+- **For the user**: the rehearsal repo to look at and delete.
 - **The rehearsal repo** exists, `e271828e/RedstoneInspector-rehearsal`,
   public, created empty that day with its Pages source set to "GitHub
   Actions".
 - **The worktrees**, under `~/.julia/dev/RedstoneInspector.jl-worktrees/`:
-  `pin_318859d`, `pin_318859d_review`, `release_mechanics` and
-  `release_mechanics_review`. Beside
+  `pin_c4907c6`, `release_mechanics` and `release_mechanics_review`.
+  Beside
   them, each agent's scratch with its `notes.txt`, the folder's name
   ending in `_scratch`, the mechanics' holding the rehearsal's clone; and
   `context_watch.py`, the coordinator's watch on the agents' context.

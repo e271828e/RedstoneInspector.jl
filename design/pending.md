@@ -12,25 +12,17 @@ keyboard by family and the look pass have landed (`roadmap.md`).
 
 - **Increment 11, the release** (`roadmap.md`). Stage reached: designed
   on 2026-11-27, and step 1's two units launched that day with the user
-  away. The first pin bump, to the core's `318859d`, is reviewed and
-  merged on the local master, and waits for the user's review and push
-  (`increments/20261127_pin_318859d/notes_pin_318859d.md`). The
-  mechanics are built on the branch `release-mechanics`, rehearsed on
-  disk and in `e271828e/RedstoneInspector-rehearsal`, and reviewed, the
-  review's fixes landed on the branch and their delta checked; they
-  stay off master, on one machine, until the landing push. Step 1 of
-  the notes' order is done, and what follows waits for the core's
-  increment 1b and for the user. The rulings,
-  the order of the work, the prototype's answers and the state of the
-  run are `increments/inspector_11_release/notes_inspector_11.md`. The
-  README's pictures wait for a second pin bump to the core once the
-  tutorial's increment 1b has landed there
-  (`Redstone.jl/design/pending.md`), since they show its reworked
-  `autopilot`. To relay to the core, by the user: its schema's text on
-  `Diagnostic` lists four kinds that write `function`, and its writer
-  serves a fifth, `BundleFieldError`, since its `dc884b9`. If the core
-  corrects the text before the second bump, that bump brings the one
-  schema line beside the example's changes. No image of `closed_loop`'s
+  away. The first pin bump, to the core's `318859d`, is pushed
+  (`increments/20261127_pin_318859d/notes_pin_318859d.md`), and the
+  second, to `08c38aa1` with the fixture `autopilot_deployment`, is
+  building. The mechanics are built on the branch `release-mechanics`,
+  rehearsed on disk and in `e271828e/RedstoneInspector-rehearsal`, and
+  reviewed, the review's fixes landed and their delta checked; they stay
+  off master, on one machine, until the landing push. The rulings, the
+  order of the work, the prototype's answers and the state of the run
+  are `increments/inspector_11_release/notes_inspector_11.md`. The
+  README's pictures follow the second bump, since they show the core's
+  reworked `autopilot`. No image of `closed_loop`'s
   root: its tangle is the model's feedback loops (`rules.md`, ELK's
   pass), and with the drag gone it cannot be tidied by hand.
 - **After the core's first release.** The bundle's docs constant flips
