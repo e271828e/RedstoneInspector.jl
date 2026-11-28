@@ -10,6 +10,26 @@ makes. `roadmap.md` holds the staging and each landed increment's facts.
 In working order, the first one next. Increments 1 to 10, 8b and 10b, the
 keyboard by family and the look pass have landed (`roadmap.md`).
 
+- **The page's reading of a deployment with no base tick**, for
+  increment 11's third bump, to be ruled in a session of its own. Under
+  the core's D-484 (its §9.2 and §13.9) `dt_base` is absent when the
+  keyword was absent and the structure has no anchor; `schedule.anchors`
+  and `rows` are then empty, and a scope row's counts have no seconds.
+  The page reads the base tick in one place, `boundOf`
+  (`frontend/src/lib/timing.ts:77`), which throws on such a file: the
+  timing tab stays shut, a scope's assembly cannot be selected, and
+  `npm run check` fails once `dt_base` is optional. A draft of
+  2026-11-28 proposes two keys, an empty `rows` for "no grid to draw"
+  and a present `dt_base` for "a count has seconds"; the tables as `show`
+  prints them (D-484's last bullet), with a dash for a scope's seconds
+  and the head list's `Δt_base` omitted; the help page's two notation
+  rows amended; a fixture `continuous_deployment`, `descent` under a
+  `Relative(2, 1)` key; and an explicit `Δt_base` on the four fixtures
+  D-484 would refuse or move. Its summary is in
+  `increments/inspector_11_release/notes_inspector_11.md`, "The state of
+  the run", and its probes in
+  `~/.julia/dev/RedstoneInspector.jl-worktrees/no_base_tick_scratch/`,
+  on one machine.
 - **Increment 11, the release** (`roadmap.md`). Stage reached: designed
   on 2026-11-27, and step 1's two units launched that day with the user
   away. The first pin bump, to the core's `318859d`, is pushed
