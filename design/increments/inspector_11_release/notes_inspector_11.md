@@ -140,13 +140,21 @@ point by point.
    the core's first release, as D-467 had it; major 0 until then with the
    minor counting breaks, which needs a second matching rule in the three
    checks that read the major and is dead at 1.0.
-6. **The pin moves twice.** A first bump goes to the core's tip at once,
-   before the tutorial's increment 1b, and takes in what the core changed
-   since `fcd3660`. A second follows once 1b has landed and brings the
-   example's changes alone. Each is one commit by `build_release.md`
-   answer 2, and the new fixture follows the second as a commit of its
-   own. All are pushed before the landing push, while master's workflow
-   has no `release` job. *Why two:* the last diff before the release is
+6. **The pin moves three times.** A first bump goes to the core's tip at
+   once, before the tutorial's increment 1b, and takes in what the core
+   changed since `fcd3660`. A second follows once 1b has landed and
+   brings the example's changes alone. A third takes the core's change
+   to how a deployment binds `Δt_base` (its §9.2): an unanchored model
+   must pass it, an anchored one derives it from its pool, one with
+   neither binds none, and `dt_base` leaves the schema's required list.
+   Each is one commit by `build_release.md` answer 2, and the new fixture
+   follows the second as a commit of its own. All are pushed before the
+   landing push, while master's workflow has no `release` job, and the
+   captures follow the third. *Amended 2026-11-28 (the user's ruling, at
+   the core's question): the pin moved twice.* *Why the third:* the
+   change breaks a reader of the format, which §13.9 (D-483) allows
+   freely only until the inspector's first release, and after it would
+   cost the format's major. *Why two:* the last diff before the release is
    then small and reads as the example's rework, and the first bump waits
    for nothing. *Rejected:* one bump after 1b, which mixes the reworded
    diagnostics with the example's changes. The README says in two
@@ -337,7 +345,9 @@ as its note says.
    when green and pushed by the user.
 2. The core's increment 1b, in parallel.
 3. The second pin bump, then the `autopilot_deployment` fixture, both
-   pushed. The mechanics' branch rebases onto them.
+   pushed. Then the third, once the core's change to `Δt_base` is on its
+   master, with the page's reading of a deployment that binds no base
+   tick. The mechanics' branch rebases onto each.
 4. The captures and the user's choice of pictures.
 5. Pages' source set to "GitHub Actions", once, by hand or by the
    coordinator at the user's word.
@@ -664,6 +674,11 @@ paths are on one machine.
   fixture `762f45c` and their record `1b156bf`, in
   `../20261128_pin_08c38aa/`. Its cold review runs in the worktree
   `pin_c4907c6_review`.
+- **A third bump, ruled by the user on 2026-11-28** (ruling 6), at the
+  core's session `redstone-jl-2c`'s question. That session sends the
+  hash once the change is on the core's GitHub master, and the passage
+  of its spec that says what a deployment with no base tick means. The
+  page's reading of that case is a ruling to put to the user then.
 - **For the user**: the rehearsal repo to look at and delete.
 - **The rehearsal repo** exists, `e271828e/RedstoneInspector-rehearsal`,
   public, created empty that day with its Pages source set to "GitHub

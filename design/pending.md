@@ -15,7 +15,9 @@ keyboard by family and the look pass have landed (`roadmap.md`).
   away. The first pin bump, to the core's `318859d`, is pushed
   (`increments/20261127_pin_318859d/notes_pin_318859d.md`), and the
   second, to `08c38aa1` with the fixture `autopilot_deployment`, is
-  building. The mechanics are built on the branch `release-mechanics`,
+  building. A third bump, ruled on 2026-11-28, takes the core's change
+  to how a deployment binds `Δt_base` before the release. The mechanics
+  are built on the branch `release-mechanics`,
   rehearsed on disk and in `e271828e/RedstoneInspector-rehearsal`, and
   reviewed, the review's fixes landed and their delta checked; they stay
   off master, on one machine, until the landing push. The rulings, the
