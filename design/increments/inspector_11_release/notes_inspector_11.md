@@ -690,9 +690,9 @@ paths are on one machine.
   commits, with this file's commits placed after them. The Julia gate
   and the drift check are green on the merged tree, with the manifest of
   the new pin. Its record is
-  `../20261128_pin_08c38aa/notes_pin_08c38aa.md`. It waits for the
-  core's CI and Coverage at `08c38aa` to go green, then for the user's
-  push. Its worktrees `pin_c4907c6` and `pin_c4907c6_review` stay until
+  `../20261128_pin_08c38aa/notes_pin_08c38aa.md`. The core's four
+  workflows at `08c38aa` are green. It waits for the user's push. Its
+  worktrees `pin_c4907c6` and `pin_c4907c6_review` stay until
   then.
 - **A third bump, ruled by the user on 2026-11-28** (ruling 6), at the
   core's session `redstone-jl-2c`'s question. That session sends the

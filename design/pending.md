@@ -15,8 +15,9 @@ keyboard by family and the look pass have landed (`roadmap.md`).
   away. The first pin bump, to the core's `318859d`, is pushed
   (`increments/20261127_pin_318859d/notes_pin_318859d.md`). The second,
   to `08c38aa` with the fixture `autopilot_deployment`, is reviewed and
-  on the local master, and waits for the core's CI at that commit and
-  the user's push (`increments/20261128_pin_08c38aa/notes_pin_08c38aa.md`).
+  on the local master, the core's workflows green at that commit, and
+  waits for the user's push
+  (`increments/20261128_pin_08c38aa/notes_pin_08c38aa.md`).
   A third, ruled on 2026-11-28, takes the core's D-484 on how a
   deployment binds `Δt_base` before the release, once its code is on
   the core's master. The mechanics are built on the branch
