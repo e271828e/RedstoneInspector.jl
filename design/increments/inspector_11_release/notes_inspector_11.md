@@ -686,8 +686,11 @@ paths are on one machine.
   of its spec that says what a deployment with no base tick means. The
   page's reading of that case is a ruling to put to the user then.
 - **What the core's session reported of the change, 2026-11-28**, as the
-  user confirmed it there, nothing yet committed. The places will be its
-  §9.2, §13.9, Appendix B and a log entry, D-484 if the number holds.
+  user confirmed it there. The ruling is the core's D-484, committed in
+  its docs as `3c61361e`, local and unpushed, with the code not begun:
+  §9.2's binding and its three-case table, §9.2's "Rendering", §13.9's
+  deployment body, Appendix B's `Δt_base` row and Appendix C's
+  `DeploymentInvalid` reasons, where `:no_constraint` goes.
   - `dt_base` is absent exactly when the keyword was absent and the
     structure has no anchor; an absent keyword with an unanchored
     discrete component is refused. So an absent `dt_base` means no
@@ -705,10 +708,10 @@ paths are on one machine.
     children. Every continuous-only deployment is that case today. The
     core's session advises keying "no grid to draw" on an empty `rows`,
     not on a missing `dt_base`.
-  - Open in the core: how `show(::Deployment)` prints a scope row with
-    no base tick. The proposal is `Δt_base` symbolic on `A₀`'s row and a
-    dash under a scope row's `Δt` and `τ`. The page follows the printed
-    form (D-467) once the user rules it.
+  - `show(::Deployment)` with no base tick, D-484's last bullet: `A₀`'s
+    row prints `Δt_base` symbolic, a scope row prints its counts with a
+    dash under `Δt` and `τ`, and the parameter line omits `Δt_base`. The
+    page follows the printed form (D-467).
 - **For the user**: the rehearsal repo to look at and delete.
 - **The rehearsal repo** exists, `e271828e/RedstoneInspector-rehearsal`,
   public, created empty that day with its Pages source set to "GitHub
