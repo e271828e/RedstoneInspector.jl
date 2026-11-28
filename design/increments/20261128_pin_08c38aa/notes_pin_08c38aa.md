@@ -64,8 +64,8 @@ coordinator's own. All are for the user's review.
 
 - `Project.toml`, `scripts/Project.toml`: both revisions. The manifest
   differs from the old in the two Redstone entries alone.
-- `frontend/fixtures/`: 18 of the 22 regenerated, 1,409,625 bytes
-  becoming 1,425,734. `containers`, `failure_structure`, `primitive` and
+- `frontend/fixtures/`: 18 of the 22 regenerated. The 22 held 1,409,625
+  bytes and hold 1,425,734. `containers`, `failure_structure`, `primitive` and
   `warning` are unchanged.
 - `frontend/schema/descriptor.json`: the core's one line.
 - `frontend/src/lib/rates.test.ts`: ruling 3, and `vehicle`'s clocks.
@@ -197,11 +197,12 @@ Each mutant ran alone on a scratch copy and was restored from a copy.
   built without `Δt_base`: the cascade check red in both browsers, on
   the period's text. `θ_ctl` at `D` 20 in a copy of the fixture: red on
   its step. `cascade`'s wires pinned at 17: red.
-- **Survivors.** The fixture's entry removed from the drawing table
-  turns nothing red, since no check ties the table to the roster: a
-  missing test (finding 2). The fixture's frame at `1//200` alone draws
-  the same legend at `cascade`, an acceptable survivor: the oracle's
-  answer 16 figure and the drift check catch it.
+- **Survivors, both closed by the review.** The fixture's entry removed
+  from the drawing table turned nothing red, since no check tied the
+  table to the fixtures (finding 2). The fixture built at `Δt_frame =
+  1//200` alone passed the whole gate: it differs in `dt_frame` and
+  `h_max` alone, the drift check sees only a committed file that
+  disagrees with the script, and the oracle is not part of the gate.
 
 ## Findings
 
@@ -211,11 +212,13 @@ Each mutant ran alone on a scratch copy and was restored from a copy.
 2. **No check ties the drawing table to the fixtures.** A fixture with a
    structure can lack a row in `draw.spec.ts` with nothing red.
 3. **The frame's two-in-one-tick case has a real fixture now.** Only an
-   inline copy showed it before (`timing.test.ts:286`). No test was
-   added.
-4. **Answer 16's text** still says `approach` has 19 components under
-   `vehicle`, and rejects committing `autopilot` with 8 rows on two
-   clocks. Both predate the rework and C4.
+   inline copy showed it before (`timing.test.ts:286`), and no test
+   read it on the fixture, which is the one fact the fixture shows that
+   no other does.
+4. **Answer 16's *Why* and *Rejected*** still say `approach` has 19
+   components under `vehicle` and reject committing `autopilot`. They
+   stay whole by `rules.md`, and the answer's dated note says what
+   changed.
 
 ## Bookkeeping
 
@@ -240,3 +243,44 @@ of its own, checks every changed pin against a source of its own, reads
 `autopilot_deployment` against the core's `autopilot` and the
 tutorial's deployment, looks for text the rework left stale, and tries
 mutants. An empty review is acceptable.
+
+## The review's record
+
+One high-tier agent reviewed `ec69b98`, `762f45c` and this record at
+`1b156bf`, in a worktree of its own. Its gate was green at this file's
+counts, and at `ec69b98` alone `npm test` passed 793. It confirmed all
+eight changed pins from sources of its own: the core's `show` at the
+pin in a scratch environment, its own count of each level over the
+fixtures, and `write_descriptor` at the pin. It walked the fixtures as
+values with a reading of its own and found the same 433 paths and the
+one change in structure, every figure of it right. `autopilot_deployment`
+is the core's `autopilot` at `loop_deployment` byte for byte, the
+depot's path aside, as the core's own test builds it. It disputed no
+ruling; on ruling 2 it confirmed that the tutorial's deployment would
+change `approach_deployment` in `dt_frame` and `h_max` alone. Nothing
+was a must-fix. The findings, as the coordinator adjudicated them:
+
+- **1, the fixture's one unique fact went untested**, and this file
+  claimed the drift check caught its mutant. Taken: `timing.test.ts`
+  checks `autopilot_deployment`'s two frames in one base tick, red on
+  the mutant, and the survivors' text is corrected.
+- **2, no check tied the drawing table to the fixtures**, this file's
+  own finding. Taken: a check in `draw.spec.ts` that needs no browser
+  compares each fixture's assembly paths with its rows, red with the
+  new fixture's row removed and with one level of `large` removed.
+- **3, answer 16's lead counted three deployments**, and its table
+  lacked `events_deployment`, a gap from increment 10b. Taken: the lead
+  states the table as it stands, with a row for `events_deployment`.
+  This file's finding 4 is closed as the rules keep that text.
+- **4, the checks' screenshots of `cascade` draw a hover's casing**,
+  the pointer left where the level was opened, and a root fitted before
+  the pane folds draws at half the canvas. Taken into increment 11's
+  C2, for the captures.
+- **5, the new note said the user was away.** Fixed.
+- **6, the byte figure** read as the changed files'. Fixed.
+- **7, the tools' README** left out `oracle.py`'s new figure. Fixed.
+- **8, the `approach_deployment` call** said nothing of its missing
+  `Δt_base`. A comment added.
+
+The code's fixes are one commit, `b76e846`, with 804 unit tests and 776
+browser checks passing and the drift line empty.
