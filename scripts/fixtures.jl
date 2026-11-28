@@ -80,6 +80,7 @@ end
 write_fixture("timing_deployment", Deployment(build(Synthetic.timing()); Δt_frame = 1//100, Δt_base = :derive))
 write_fixture("library_deployment", Deployment(build(Synthetic.library()); Δt_frame = 1//100))
 write_fixture("rates_deployment", Deployment(build(Synthetic.rates()); Δt_frame = 1//100, Δt_base = 1//200))
+# No Δt_base: at this frame the base tick is the tutorial's 1//200 either way (the core's B1).
 write_fixture("approach_deployment", Deployment(build(approach(report.solution)); Δt_frame = 1//200))
 # Increment 10b's notes, C1: the events' cases, the event parameters set off their defaults.
 write_fixture("events_deployment", Deployment(build(Synthetic.events()); Δt_frame = 1//100, firing_budget = 2,

@@ -905,12 +905,12 @@ the user away): both stood open in the core's `pending.md`.*
     built:* that the 121 bare links all name exported bindings, and that
     the docs build's check covers `Redstone.Library`.
 
-16. **The fixtures: four more deployments, `descent` rebuilt, and one
+16. **The fixtures: six more deployments, `descent` rebuilt, and one
     model for the cases that need the writer.** Since the pin bump the
     script builds `descent` itself, the plant with a `GroundContact` and
     a `StopRequest`, the core's examples having dropped it, and the tests
-    that read `descent.json` stay as they are. Three deployments of
-    models in hand join `closed_loop_deployment`:
+    that read `descent.json` stay as they are. Five deployments join
+    `closed_loop_deployment`:
 
     | fixture | what it shows |
     |---|---|
@@ -918,6 +918,7 @@ the user away): both stood open in the core's `pending.md`.*
     | `library_deployment`, `Δt_frame = 1//100` | 13 rows on 4 distinct `(D₀, Φ₀)`, `(2, 1)` among them and `(2, 0)` from two triples; a grid report with two pool entries; a base tick finer than the coarsest admissible `1//50`; events |
     | `rates_deployment`, `Δt_frame = 1//100`, `Δt_base = 1//200` | rate scopes on anchors alone: 3 rows, 3 scope rows and a hyperperiod of 40; a frame of two base ticks, so the frame tops are drawn |
     | `approach_deployment`, `Δt_frame = 1//200` | the tutorial's model on the base grid alone, 17 rows on three periods under three rate scopes, and the examples' one event, `gear`'s `touchdown`, which 10b draws |
+    | `events_deployment`, `Δt_frame = 1//100`, `firing_budget = 2`, `localization_tol = 2.5e-5`, `localization_budget = 16` | the events' cases: 7 events over 5 primitives, localized and not, two keyed members and one nested two deep, a primitive with three; the event parameters off their defaults |
     | `autopilot_deployment`, `Δt_frame = 1//400`, `Δt_base = 1//200` | chapter 5's loop, the README's pictures: 14 rows on three periods under three rate scopes, three rates at `cascade`; two frames in one base tick |
 
     A case no model shows is served in one of two ways. An inline copy,
@@ -966,10 +967,12 @@ the user away): both stood open in the core's `pending.md`.*
     below estimates about 300 kB beside 870. Amended 2026-11-24 (the pin
     bump to the core's `fcd3660`, the user away): the counts were written
     `(D, Φ)`, `mₛ`, `cₛ` and `Φₖ` (the core's D-478). Amended 2026-11-28
-    (the pin bump to the core's `08c38aa`, the user away):
-    `approach_deployment` showed 11 rows on 11 anchors, two clocks, before
-    the tutorial's increment 1b gave the example `Relative` rates.
-    `autopilot_deployment` joined the table by increment 11's C4.*
+    (the pin bump to the core's `08c38aa`): `approach_deployment` showed
+    11 rows on 11 anchors, two clocks, before the tutorial's increment 1b
+    gave the example `Relative` rates. `autopilot_deployment` joined the
+    table by increment 11's C4, and `events_deployment`, added by
+    increment 10b, joined it then; the lead counted four deployments and
+    three joining `closed_loop_deployment`.*
     *Why:* `descent` has three primitives and about twenty test files
     read it, where `approach` has 19 under a child `vehicle`, so the move
     would rewrite every assertion on a path or a count for nothing. Each

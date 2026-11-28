@@ -1,8 +1,9 @@
 // Every fixture draws each level with the oracle's counts (visual_grammar.md
 // answers 1 to 4, build_release.md answer 5); a primitive root's block labelled
 // with the model's label (the polish batch).
+import { readdirSync } from "node:fs";
 import { test } from "@playwright/test";
-import { counts, drop, expect, openPath, readyLevel, shot } from "./fixtures";
+import { counts, drop, expect, fixtureText, openPath, readyLevel, shot } from "./fixtures";
 
 interface Pins { blocks: number; wires: number; inPins: number; outPins: number; closed: number; stage1: number; pinned: number }
 const row = (blocks: number, wires: number, inPins: number, outPins: number, closed: number, stage1: number, pinned: number): Pins =>
@@ -83,6 +84,17 @@ const TABLE: Record<string, Record<string, Pins>> = {
   failure_probe: { "": row(3, 1, 1, 0, 1, 0, 0), s: row(4, 3, 1, 1, 0, 0, 0) },
   warning: { "": row(4, 3, 1, 1, 0, 0, 0) },
 };
+
+test("the table holds every fixture with a structure, failure_structure aside, a row per assembly's level, the root's alone for a primitive root", () => {
+  const names = readdirSync(new URL("../fixtures/", import.meta.url)).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5));
+  for (const name of names.filter((n) => n !== "failure_structure").sort()) {
+    const d = JSON.parse(fixtureText(name));
+    const s = (d.kind === "deployment" ? d.deployment.build : d[d.kind]).structure as { nodes: { path: string; class: string }[] } | undefined;
+    if (!s) continue;
+    const levels = s.nodes.filter((n) => n.class === "assembly").map((n) => n.path);
+    expect(Object.keys(TABLE[name] ?? {}).sort(), name).toEqual((levels.length ? levels : [""]).sort());
+  }
+});
 
 for (const [fixture, levels] of Object.entries(TABLE)) {
   for (const [level, pins] of Object.entries(levels)) {

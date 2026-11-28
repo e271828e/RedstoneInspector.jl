@@ -6,7 +6,8 @@ to the core's `fcd3660`, whose notation they now read
 the pin to the core's `318859d`, with `events_deployment` added to
 `crosscheck.jl`, and on 2026-11-28 at the pin to the core's `08c38aa`,
 where `oracle.py`'s figure for `approach_deployment` follows the
-example's rework, with `autopilot_deployment` added to `crosscheck.jl`.
+example's rework, with `autopilot_deployment` added to `crosscheck.jl`
+and its figure to `oracle.py`.
 
 - **The oracle**, `oracle.py`, derives every timing fact of the fixtures by
   the record's definitions as of the build, so the look's amendments are

@@ -279,6 +279,7 @@ describe("the frame lines and the chart's rows (answer 11)", () => {
     expect(frameLines(fixtureModel("rates_deployment"))).toEqual({ drawn: true });
     expect(frameLines(timingDep)).toEqual({ drawn: true });
     expect(frameLines(libDep)).toEqual({ drawn: false, framesPerTick: 1n, caption: "every base tick is a frame top: 1 frame in one base tick" });
+    expect(frameLines(fixtureModel("autopilot_deployment"))).toEqual({ drawn: false, framesPerTick: 2n, caption: "every base tick is a frame top: 2 frames in one base tick" });
     const fine = edited("library_deployment", (d) => {
       d.deployment.dt_frame = { num: 1, den: 200 };
       d.deployment.h_max = { num: 1, den: 200 };
