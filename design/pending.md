@@ -13,20 +13,23 @@ keyboard by family and the look pass have landed (`roadmap.md`).
 - **Increment 11, the release** (`roadmap.md`). Stage reached: designed
   on 2026-11-27, and step 1's two units launched that day with the user
   away. The first pin bump, to the core's `318859d`, is pushed
-  (`increments/20261127_pin_318859d/notes_pin_318859d.md`), and the
-  second, to `08c38aa1` with the fixture `autopilot_deployment`, is
-  building. A third bump, ruled on 2026-11-28, takes the core's change
-  to how a deployment binds `Δt_base` before the release. The mechanics
-  are built on the branch `release-mechanics`,
-  rehearsed on disk and in `e271828e/RedstoneInspector-rehearsal`, and
-  reviewed, the review's fixes landed and their delta checked; they stay
-  off master, on one machine, until the landing push. The rulings, the
-  order of the work, the prototype's answers and the state of the run
-  are `increments/inspector_11_release/notes_inspector_11.md`. The
-  README's pictures follow the second bump, since they show the core's
-  reworked `autopilot`. No image of `closed_loop`'s
-  root: its tangle is the model's feedback loops (`rules.md`, ELK's
-  pass), and with the drag gone it cannot be tidied by hand.
+  (`increments/20261127_pin_318859d/notes_pin_318859d.md`). The second,
+  to `08c38aa` with the fixture `autopilot_deployment`, is reviewed and
+  on the local master, and waits for the core's CI at that commit and
+  the user's push (`increments/20261128_pin_08c38aa/notes_pin_08c38aa.md`).
+  A third, ruled on 2026-11-28, takes the core's D-484 on how a
+  deployment binds `Δt_base` before the release, once its code is on
+  the core's master. The mechanics are built on the branch
+  `release-mechanics`, rehearsed on disk and in
+  `e271828e/RedstoneInspector-rehearsal`, and reviewed; they stay off
+  master, on one machine, until the landing push, and rebase onto each
+  bump. The rulings, the order of the work, the prototype's answers and
+  the state of the run are
+  `increments/inspector_11_release/notes_inspector_11.md`. The README's
+  pictures follow the third bump and show the core's reworked
+  `autopilot`. No image of `closed_loop`'s root: its tangle is the
+  model's feedback loops (`rules.md`, ELK's pass), and with the drag
+  gone it cannot be tidied by hand.
 - **After the core's first release.** The bundle's docs constant flips
   from `dev/` to `stable/` (`build_release.md` answer 7). The first pin
   bump to the registered core turns the root's `[sources]` revision into a

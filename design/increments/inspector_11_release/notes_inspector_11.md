@@ -505,7 +505,9 @@ For `rules.md` at the landing.
 - The version is baked into the page, so each release's bundle has its
   own tree hash.
 - `e2e/landing.spec.ts:106`, Meta+o from the search field, failed once
-  in nine runs on the runner in Chromium (`pending.md`).
+  in nine runs on the runner in Chromium. A key press could beat the
+  file chooser's interception; fixed in `632f135` by another session,
+  with its trap in `rules.md`.
 
 ## The mechanics' cold review
 
