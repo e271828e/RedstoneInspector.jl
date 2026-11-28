@@ -726,6 +726,25 @@ paths are on one machine.
     row prints `Δt_base` symbolic, a scope row prints its counts with a
     dash under `Δt` and `τ`, and the parameter line omits `Δt_base`. The
     page follows the printed form (D-467).
+- **A second ruling reaches the third bump, the core's D-485**, committed
+  in its docs as `cb47c437`, local and unpushed, its code being
+  prototyped. It retires the `GridUtilization` advisory whole: no
+  deployment carries a warning after it, and a deployment's `warnings`
+  array stays in the format, empty. `timing_deployment` carries that
+  warning today, so its checks lose their subject, and every record and
+  module that names the kind follows. It is written in the core's
+  `log.md` D-485, §9.2 "Grid diagnostics" and "Warnings", §13.2 and
+  Appendix C. The same increment makes a schedule row's `Δt` the float
+  nearest its period, which the descriptor does not carry.
+- **The page's reading of a deployment with no base tick** is drafted
+  and put to the user on 2026-11-28, not yet ruled: two keys, an empty
+  `rows` for "no grid to draw" and a present `dt_base` for "a count has
+  seconds"; reading A, as `show` prints, with dashes for a scope's
+  seconds and the head list's `Δt_base` omitted; the help page's two
+  notation rows amended; a fixture `continuous_deployment`, `descent`
+  under a `Relative(2, 1)` key; and an explicit `Δt_base` on the four
+  fixtures D-484 would refuse or move. The draft's probes are in
+  `../RedstoneInspector.jl-worktrees/no_base_tick_scratch/`.
 - **For the user**: the rehearsal repo to look at and delete.
 - **The rehearsal repo** exists, `e271828e/RedstoneInspector-rehearsal`,
   public, created empty that day with its Pages source set to "GitHub
