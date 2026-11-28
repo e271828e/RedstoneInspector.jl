@@ -596,6 +596,18 @@ tag, no draft, no deployment; and in run 46134404501, version 0.1.8,
 released with Pages deployed. The rehearsal repo then held nine public
 releases, `v0.1.0` to `v0.1.8`, and no draft.
 
+The reviewer checked the guard's delta and found it right as ruled, the
+two runs confirmed and no path of its table reopened; a resume never
+meets the guard. One nit, taken as C25.
+
+- **C25. The guard compares plain versions alone.** It keeps the tags of
+  the form `vX.Y.Z` before it sorts. *Why:* `sort -V` ranks a
+  prerelease tag such as `v0.2.0-rc1` above `v0.2.0`, and a tag such as
+  `vendor` above every version, so either would refuse every later
+  release. The filter is a `sed` and not a `grep`, which under
+  `pipefail` would stop the first release, when no tag matches. It lands
+  with the branch's rebase onto the second bump.
+
 **What a person does by hand**, for the README and `AGENTS.md` at the
 landing:
 
@@ -639,8 +651,8 @@ paths are on one machine.
   that day, which pushed the fix as `08c38aa1`. The flaky check of
   `pending.md` goes to a session of its own. The core's increment 1b has
   landed, so step 3 of the order is launched (C24).
-- **The guard is built**, `a7869f6`, the branch's seventh commit, and
-  rehearsed; its delta is under the reviewer's check.
+- **The guard is built**, `a7869f6`, the branch's seventh commit,
+  rehearsed and its delta checked. C25 waits for the rebase.
 - **The second bump is built** on `pin-c4907c6`: the bump `ec69b98`, the
   fixture `762f45c` and their record `1b156bf`, in
   `../20261128_pin_08c38aa/`. Its cold review runs in the worktree
