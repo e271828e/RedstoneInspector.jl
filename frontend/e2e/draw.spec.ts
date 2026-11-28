@@ -53,11 +53,14 @@ const TABLE: Record<string, Record<string, Pins>> = {
   timing_deployment: TIMING,
   approach_deployment: {
     "": row(8, 7, 5, 0, 1, 1, 2),
-    vehicle: row(11, 20, 5, 1, 4, 6, 0),
+    vehicle: row(11, 23, 5, 1, 4, 6, 0),
     "vehicle/actuators": row(8, 6, 2, 2, 0, 2, 0),
     "vehicle/cascade": row(16, 22, 9, 2, 0, 5, 1),
     "vehicle/selection": row(15, 14, 5, 5, 0, 3, 0),
-    "vehicle/sensing": row(4, 3, 1, 1, 0, 1, 0),
+    "vehicle/sensing": row(11, 8, 4, 4, 3, 0, 0),
+    "vehicle/sensing/imu": row(4, 3, 1, 1, 0, 1, 0),
+    "vehicle/sensing/ins": row(4, 3, 1, 1, 0, 1, 0),
+    "vehicle/sensing/air_data": row(8, 6, 2, 2, 0, 2, 0),
   },
   events_deployment: {
     "": row(11, 7, 1, 6, 3, 2, 0),

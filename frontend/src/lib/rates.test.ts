@@ -202,13 +202,12 @@ describe("wireTriple", () => {
 });
 
 describe("ratePill", () => {
-  it("rates: an assembly's clock count, one clock or multi-rate; a continuous primitive none; approach_deployment: an extra's legend number past the eight colors", () => {
+  it("rates: an assembly's clock count, one clock or multi-rate; a continuous primitive none; closed_loop: an extra's legend number past the eight colors; approach_deployment: vehicle's three clocks", () => {
     const r = fixtureModel("rates");
     expect(ratePill(r, "fast")).toEqual({ text: "2 clocks", title: "Multi-rate: the discrete primitives inside tick on 2 clocks; open it to see which." });
     expect(ratePill(r, "slow")).toEqual({ text: "1 clock", title: "Every discrete primitive inside ticks on this one clock." });
     expect(ratePill(r, "src")).toBeUndefined();
-    const a = fixtureModel("approach_deployment");
-    expect(ratePill(a, "vehicle/cascade/h_ctl")).toEqual({ text: "#9", title: "Rate 9 of the legend, past the palette's 8 colors." });
-    expect(ratePill(a, "vehicle")?.text).toBe("11 clocks");
+    expect(ratePill(cl, "actuators/δe_limiter")).toEqual({ text: "#9", title: "Rate 9 of the legend, past the palette's 8 colors." });
+    expect(ratePill(fixtureModel("approach_deployment"), "vehicle")?.text).toBe("3 clocks");
   });
 });

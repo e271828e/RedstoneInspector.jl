@@ -465,7 +465,7 @@ def main():
     H = lcm(*[x["D"] for x in r["schedule"]["rows"]])
     check(len(r["schedule"]["rows"]) == 3 and len(r["schedule"]["scopes"]) == 3 and H == 40 and fr(r["dt_frame"]) / fr(r["dt_base"]) == 2, "a16 rates_deployment: 3 rows, 3 scopes, hyperperiod 40, frame of two base ticks")
     a = fixtures["approach_deployment"]["deployment"]; s = st("approach_deployment")
-    check(len(a["schedule"]["rows"]) == 11 and len(s["anchors"]) == 11, "a16 approach_deployment: 11 rows on 11 anchors")
+    check(len(a["schedule"]["rows"]) == 17 and not s["anchors"] and len(s["scopes"]) == 3 and sorted({r["D"] for r in a["schedule"]["rows"]}) == [1, 4, 20], "a16 approach_deployment: 17 rows on the base grid alone, three periods, three scopes")
     ev = [(e["path"], [x["name"] for x in e["events"]]) for e in a["build"]["events"]["components"] if e["events"]]
     check(ev == [("vehicle/gear", ["touchdown"])] or [x[1] for x in ev] == [["touchdown"]], f"a16 approach_deployment: one event, {ev}")
     t = fixtures["timing_deployment"]["deployment"]; s = st("timing_deployment")

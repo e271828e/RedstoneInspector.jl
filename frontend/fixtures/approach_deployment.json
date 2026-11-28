@@ -14,7 +14,7 @@
             "path": "",
             "class": "assembly",
             "type": "Redstone.Group",
-            "signature": "Redstone.Group{@NamedTuple{vehicle::Redstone.Group{@NamedTuple{plant::RedstoneExamples.Longitudinal, sensing::Redstone.Group{@NamedTuple{noise::Redstone.Library.GaussianWhiteNoise{Float64}, altimeter::RedstoneExamples.Altimeter}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{noise::Redstone.Absolute, altimeter::Redstone.Absolute}}, cascade::Redstone.Group{@NamedTuple{h_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, θ_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, q_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, V_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, free::Redstone.Library.Constant{Int8}}, NTuple{6, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}, Pair{String, Tuple{String, String}}, Pair{String, Tuple{String, String}}, Pair{String, String}, Pair{String, String}, Pair{String, NTuple{4, String}}, Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{h_ctl::Redstone.Absolute, θ_ctl::Redstone.Absolute, q_ctl::Redstone.Absolute, V_ctl::Redstone.Absolute}}, selection::Redstone.Group{@NamedTuple{latch::Redstone.Library.UnitDelay{Bool}, select_δe::Redstone.Library.Switch{Float64}, select_δt::Redstone.Library.Switch{Float64}, command_δe::Redstone.Library.UnitDelay{Float64}, command_δt::Redstone.Library.UnitDelay{Float64}}, NTuple{4, Pair{String, String}}, NTuple{5, Pair{String, String}}, NTuple{5, Pair{String, String}}, @NamedTuple{latch::Redstone.Absolute, command_δe::Redstone.Absolute, command_δt::Redstone.Absolute}}, actuators::Redstone.Group{@NamedTuple{δe_limiter::Redstone.Library.RateLimiter{Float64}, δe_lag::Redstone.Library.FirstOrderLag{Float64}, δt_limiter::Redstone.Library.RateLimiter{Float64}, δt_lag::Redstone.Library.FirstOrderLag{Float64}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{δe_limiter::Redstone.Absolute, δt_limiter::Redstone.Absolute}}}, NTuple{14, Pair{String, String}}, NTuple{5, Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, gear::RedstoneExamples.GroundContact, stop::Redstone.Library.StopRequest}, Tuple{Pair{String, String}, Pair{String, String}}, RedstoneExamples.var\"#20#21\", Tuple{}, @NamedTuple{}}",
+            "signature": "Redstone.Group{@NamedTuple{vehicle::Redstone.Group{@NamedTuple{plant::RedstoneExamples.Longitudinal, sensing::Redstone.Group{@NamedTuple{imu::Redstone.Group{@NamedTuple{q_noise::Redstone.Library.GaussianWhiteNoise{Float64}, q_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, ins::Redstone.Group{@NamedTuple{θ_noise::Redstone.Library.GaussianWhiteNoise{Float64}, θ_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, air_data::Redstone.Group{@NamedTuple{h_noise::Redstone.Library.GaussianWhiteNoise{Float64}, h_meas::RedstoneExamples.Measurement, V_noise::Redstone.Library.GaussianWhiteNoise{Float64}, V_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{}}}, Tuple{}, NTuple{4, Pair{String, String}}, NTuple{4, Pair{String, String}}, @NamedTuple{imu::Redstone.Relative, ins::Redstone.Relative, air_data::Redstone.Relative}}, cascade::Redstone.Group{@NamedTuple{h_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, θ_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, q_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, V_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, free::Redstone.Library.Constant{Int8}}, NTuple{6, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}, Pair{String, Tuple{String, String}}, Pair{String, Tuple{String, String}}, Pair{String, String}, Pair{String, String}, Pair{String, NTuple{4, String}}, Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{h_ctl::Redstone.Relative, θ_ctl::Redstone.Relative, q_ctl::Redstone.Relative, V_ctl::Redstone.Relative}}, selection::Redstone.Group{@NamedTuple{latch::Redstone.Library.UnitDelay{Bool}, select_δe::Redstone.Library.Switch{Float64}, select_δt::Redstone.Library.Switch{Float64}, command_δe::Redstone.Library.UnitDelay{Float64}, command_δt::Redstone.Library.UnitDelay{Float64}}, NTuple{4, Pair{String, String}}, NTuple{5, Pair{String, String}}, NTuple{5, Pair{String, String}}, @NamedTuple{latch::Redstone.Relative}}, actuators::Redstone.Group{@NamedTuple{δe_limiter::Redstone.Library.RateLimiter{Float64}, δe_lag::Redstone.Library.FirstOrderLag{Float64}, δt_limiter::Redstone.Library.RateLimiter{Float64}, δt_lag::Redstone.Library.FirstOrderLag{Float64}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{}}}, NTuple{17, Pair{String, String}}, NTuple{5, Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, gear::RedstoneExamples.GroundContact, stop::Redstone.Library.StopRequest}, Tuple{Pair{String, String}, Pair{String, String}}, RedstoneExamples.var\"#20#21\", Tuple{}, @NamedTuple{}}",
             "inputs": [
               {
                 "name": "h_ref"
@@ -130,7 +130,7 @@
             "key": "vehicle",
             "class": "assembly",
             "type": "Redstone.Group",
-            "signature": "Redstone.Group{@NamedTuple{plant::RedstoneExamples.Longitudinal, sensing::Redstone.Group{@NamedTuple{noise::Redstone.Library.GaussianWhiteNoise{Float64}, altimeter::RedstoneExamples.Altimeter}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{noise::Redstone.Absolute, altimeter::Redstone.Absolute}}, cascade::Redstone.Group{@NamedTuple{h_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, θ_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, q_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, V_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, free::Redstone.Library.Constant{Int8}}, NTuple{6, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}, Pair{String, Tuple{String, String}}, Pair{String, Tuple{String, String}}, Pair{String, String}, Pair{String, String}, Pair{String, NTuple{4, String}}, Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{h_ctl::Redstone.Absolute, θ_ctl::Redstone.Absolute, q_ctl::Redstone.Absolute, V_ctl::Redstone.Absolute}}, selection::Redstone.Group{@NamedTuple{latch::Redstone.Library.UnitDelay{Bool}, select_δe::Redstone.Library.Switch{Float64}, select_δt::Redstone.Library.Switch{Float64}, command_δe::Redstone.Library.UnitDelay{Float64}, command_δt::Redstone.Library.UnitDelay{Float64}}, NTuple{4, Pair{String, String}}, NTuple{5, Pair{String, String}}, NTuple{5, Pair{String, String}}, @NamedTuple{latch::Redstone.Absolute, command_δe::Redstone.Absolute, command_δt::Redstone.Absolute}}, actuators::Redstone.Group{@NamedTuple{δe_limiter::Redstone.Library.RateLimiter{Float64}, δe_lag::Redstone.Library.FirstOrderLag{Float64}, δt_limiter::Redstone.Library.RateLimiter{Float64}, δt_lag::Redstone.Library.FirstOrderLag{Float64}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{δe_limiter::Redstone.Absolute, δt_limiter::Redstone.Absolute}}}, NTuple{14, Pair{String, String}}, NTuple{5, Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}",
+            "signature": "Redstone.Group{@NamedTuple{plant::RedstoneExamples.Longitudinal, sensing::Redstone.Group{@NamedTuple{imu::Redstone.Group{@NamedTuple{q_noise::Redstone.Library.GaussianWhiteNoise{Float64}, q_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, ins::Redstone.Group{@NamedTuple{θ_noise::Redstone.Library.GaussianWhiteNoise{Float64}, θ_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, air_data::Redstone.Group{@NamedTuple{h_noise::Redstone.Library.GaussianWhiteNoise{Float64}, h_meas::RedstoneExamples.Measurement, V_noise::Redstone.Library.GaussianWhiteNoise{Float64}, V_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{}}}, Tuple{}, NTuple{4, Pair{String, String}}, NTuple{4, Pair{String, String}}, @NamedTuple{imu::Redstone.Relative, ins::Redstone.Relative, air_data::Redstone.Relative}}, cascade::Redstone.Group{@NamedTuple{h_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, θ_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, q_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, V_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, free::Redstone.Library.Constant{Int8}}, NTuple{6, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}, Pair{String, Tuple{String, String}}, Pair{String, Tuple{String, String}}, Pair{String, String}, Pair{String, String}, Pair{String, NTuple{4, String}}, Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{h_ctl::Redstone.Relative, θ_ctl::Redstone.Relative, q_ctl::Redstone.Relative, V_ctl::Redstone.Relative}}, selection::Redstone.Group{@NamedTuple{latch::Redstone.Library.UnitDelay{Bool}, select_δe::Redstone.Library.Switch{Float64}, select_δt::Redstone.Library.Switch{Float64}, command_δe::Redstone.Library.UnitDelay{Float64}, command_δt::Redstone.Library.UnitDelay{Float64}}, NTuple{4, Pair{String, String}}, NTuple{5, Pair{String, String}}, NTuple{5, Pair{String, String}}, @NamedTuple{latch::Redstone.Relative}}, actuators::Redstone.Group{@NamedTuple{δe_limiter::Redstone.Library.RateLimiter{Float64}, δe_lag::Redstone.Library.FirstOrderLag{Float64}, δt_limiter::Redstone.Library.RateLimiter{Float64}, δt_lag::Redstone.Library.FirstOrderLag{Float64}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{}}}, NTuple{17, Pair{String, String}}, NTuple{5, Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}",
             "inputs": [
               {
                 "name": "h_ref"
@@ -157,11 +157,61 @@
               {
                 "from": {
                   "path": "vehicle/plant",
+                  "port": "q"
+                },
+                "to": {
+                  "path": "vehicle/sensing",
+                  "port": "q"
+                }
+              },
+              {
+                "from": {
+                  "path": "vehicle/plant",
+                  "port": "θ"
+                },
+                "to": {
+                  "path": "vehicle/sensing",
+                  "port": "θ"
+                }
+              },
+              {
+                "from": {
+                  "path": "vehicle/plant",
                   "port": "h"
                 },
                 "to": {
                   "path": "vehicle/sensing",
                   "port": "h"
+                }
+              },
+              {
+                "from": {
+                  "path": "vehicle/plant",
+                  "port": "V"
+                },
+                "to": {
+                  "path": "vehicle/sensing",
+                  "port": "V"
+                }
+              },
+              {
+                "from": {
+                  "path": "vehicle/sensing",
+                  "port": "q_meas"
+                },
+                "to": {
+                  "path": "vehicle/cascade",
+                  "port": "q_meas"
+                }
+              },
+              {
+                "from": {
+                  "path": "vehicle/sensing",
+                  "port": "θ_meas"
+                },
+                "to": {
+                  "path": "vehicle/cascade",
+                  "port": "θ_meas"
                 }
               },
               {
@@ -176,32 +226,12 @@
               },
               {
                 "from": {
-                  "path": "vehicle/plant",
-                  "port": "θ"
+                  "path": "vehicle/sensing",
+                  "port": "V_meas"
                 },
                 "to": {
                   "path": "vehicle/cascade",
-                  "port": "θ"
-                }
-              },
-              {
-                "from": {
-                  "path": "vehicle/plant",
-                  "port": "q"
-                },
-                "to": {
-                  "path": "vehicle/cascade",
-                  "port": "q"
-                }
-              },
-              {
-                "from": {
-                  "path": "vehicle/plant",
-                  "port": "V"
-                },
-                "to": {
-                  "path": "vehicle/cascade",
-                  "port": "V"
+                  "port": "V_meas"
                 }
               },
               {
@@ -358,7 +388,7 @@
             "parameters": [
               {
                 "name": "local_wires",
-                "value": "(\"plant/h\"=>\"sensing/h\", \"sensing/h_meas\"=>\"cascade/h_meas\", \"plant/θ\"=>\"cascade…"
+                "value": "(\"plant/q\"=>\"sensing/q\", \"plant/θ\"=>\"sensing/θ\", \"plant/h\"=>\"sensing/h\", \"plant/…"
               },
               {
                 "name": "input_wires",
@@ -521,26 +551,54 @@
             "key": "sensing",
             "class": "assembly",
             "type": "Redstone.Group",
-            "signature": "Redstone.Group{@NamedTuple{noise::Redstone.Library.GaussianWhiteNoise{Float64}, altimeter::RedstoneExamples.Altimeter}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{noise::Redstone.Absolute, altimeter::Redstone.Absolute}}",
+            "signature": "Redstone.Group{@NamedTuple{imu::Redstone.Group{@NamedTuple{q_noise::Redstone.Library.GaussianWhiteNoise{Float64}, q_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, ins::Redstone.Group{@NamedTuple{θ_noise::Redstone.Library.GaussianWhiteNoise{Float64}, θ_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, air_data::Redstone.Group{@NamedTuple{h_noise::Redstone.Library.GaussianWhiteNoise{Float64}, h_meas::RedstoneExamples.Measurement, V_noise::Redstone.Library.GaussianWhiteNoise{Float64}, V_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{}}}, Tuple{}, NTuple{4, Pair{String, String}}, NTuple{4, Pair{String, String}}, @NamedTuple{imu::Redstone.Relative, ins::Redstone.Relative, air_data::Redstone.Relative}}",
             "inputs": [
               {
+                "name": "q"
+              },
+              {
+                "name": "θ"
+              },
+              {
                 "name": "h"
+              },
+              {
+                "name": "V"
               }
             ],
             "outputs": [
               {
+                "name": "q_meas"
+              },
+              {
+                "name": "θ_meas"
+              },
+              {
                 "name": "h_meas"
+              },
+              {
+                "name": "V_meas"
               }
             ],
             "wires": [
               {
                 "from": {
-                  "path": "vehicle/sensing/noise",
-                  "port": "y"
+                  "path": "vehicle/sensing",
+                  "port": "q"
                 },
                 "to": {
-                  "path": "vehicle/sensing/altimeter",
-                  "port": "noise"
+                  "path": "vehicle/sensing/imu",
+                  "port": "q"
+                }
+              },
+              {
+                "from": {
+                  "path": "vehicle/sensing",
+                  "port": "θ"
+                },
+                "to": {
+                  "path": "vehicle/sensing/ins",
+                  "port": "θ"
                 }
               },
               {
@@ -549,67 +607,549 @@
                   "port": "h"
                 },
                 "to": {
-                  "path": "vehicle/sensing/altimeter",
+                  "path": "vehicle/sensing/air_data",
                   "port": "h"
                 }
               },
               {
                 "from": {
-                  "path": "vehicle/sensing/altimeter",
-                  "port": "y"
+                  "path": "vehicle/sensing",
+                  "port": "V"
+                },
+                "to": {
+                  "path": "vehicle/sensing/air_data",
+                  "port": "V"
+                }
+              },
+              {
+                "from": {
+                  "path": "vehicle/sensing/imu",
+                  "port": "q_meas"
+                },
+                "to": {
+                  "path": "vehicle/sensing",
+                  "port": "q_meas"
+                }
+              },
+              {
+                "from": {
+                  "path": "vehicle/sensing/ins",
+                  "port": "θ_meas"
+                },
+                "to": {
+                  "path": "vehicle/sensing",
+                  "port": "θ_meas"
+                }
+              },
+              {
+                "from": {
+                  "path": "vehicle/sensing/air_data",
+                  "port": "h_meas"
                 },
                 "to": {
                   "path": "vehicle/sensing",
                   "port": "h_meas"
+                }
+              },
+              {
+                "from": {
+                  "path": "vehicle/sensing/air_data",
+                  "port": "V_meas"
+                },
+                "to": {
+                  "path": "vehicle/sensing",
+                  "port": "V_meas"
                 }
               }
             ],
             "parameters": [
               {
                 "name": "local_wires",
-                "value": "(\"noise/y\"=>\"altimeter/noise\",)"
+                "value": "()"
               },
               {
                 "name": "input_wires",
-                "value": "(\"h\"=>\"altimeter/h\",)"
+                "value": "(\"q\"=>\"imu/q\", \"θ\"=>\"ins/θ\", \"h\"=>\"air_data/h\", \"V\"=>\"air_data/V\")"
               },
               {
                 "name": "output_wires",
-                "value": "(\"altimeter/y\"=>\"h_meas\",)"
+                "value": "(\"imu/q_meas\"=>\"q_meas\", \"ins/θ_meas\"=>\"θ_meas\", \"air_data/h_meas\"=>\"h_meas\", \"a…"
               },
               {
-                "name": "sample_times.noise",
-                "value": "Absolute(1//10, 0//1)"
+                "name": "sample_times.imu",
+                "value": "Relative(1, 0)"
               },
               {
-                "name": "sample_times.altimeter",
-                "value": "Absolute(1//10, 0//1)"
+                "name": "sample_times.ins",
+                "value": "Relative(4, 0)"
+              },
+              {
+                "name": "sample_times.air_data",
+                "value": "Relative(20, 0)"
               }
             ]
           },
           {
-            "path": "vehicle/sensing/noise",
+            "path": "vehicle/sensing/imu",
             "field": "children",
-            "key": "noise",
+            "key": "imu",
+            "class": "assembly",
+            "type": "Redstone.Group",
+            "signature": "Redstone.Group{@NamedTuple{q_noise::Redstone.Library.GaussianWhiteNoise{Float64}, q_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}",
+            "inputs": [
+              {
+                "name": "q"
+              }
+            ],
+            "outputs": [
+              {
+                "name": "q_meas"
+              }
+            ],
+            "wires": [
+              {
+                "from": {
+                  "path": "vehicle/sensing/imu/q_noise",
+                  "port": "y"
+                },
+                "to": {
+                  "path": "vehicle/sensing/imu/q_meas",
+                  "port": "noise"
+                }
+              },
+              {
+                "from": {
+                  "path": "vehicle/sensing/imu",
+                  "port": "q"
+                },
+                "to": {
+                  "path": "vehicle/sensing/imu/q_meas",
+                  "port": "signal"
+                }
+              },
+              {
+                "from": {
+                  "path": "vehicle/sensing/imu/q_meas",
+                  "port": "y"
+                },
+                "to": {
+                  "path": "vehicle/sensing/imu",
+                  "port": "q_meas"
+                }
+              }
+            ],
+            "parameters": [
+              {
+                "name": "local_wires",
+                "value": "(\"q_noise/y\"=>\"q_meas/noise\",)"
+              },
+              {
+                "name": "input_wires",
+                "value": "(\"q\"=>\"q_meas/signal\",)"
+              },
+              {
+                "name": "output_wires",
+                "value": "(\"q_meas/y\"=>\"q_meas\",)"
+              },
+              {
+                "name": "sample_times",
+                "value": "NamedTuple()"
+              }
+            ]
+          },
+          {
+            "path": "vehicle/sensing/imu/q_noise",
+            "field": "children",
+            "key": "q_noise",
             "class": "primitive",
             "tier": "discrete",
             "timing": {
-              "anchor": 1,
+              "anchor": 0,
               "D": 1,
               "phi": 0
             },
             "rates": [
               {
                 "scope": "vehicle/sensing",
-                "key": "noise",
-                "dt": {
-                  "num": 1,
-                  "den": 10
+                "key": "imu",
+                "D": 1,
+                "phi": 0
+              }
+            ],
+            "type": "Redstone.Library.GaussianWhiteNoise",
+            "signature": "Redstone.Library.GaussianWhiteNoise{Float64}",
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "y",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
                 },
-                "tau": {
-                  "num": 0,
-                  "den": 1
+                "pinned": false
+              }
+            ],
+            "parameters": [
+              {
+                "name": "seed",
+                "value": "0x0000000000000003"
+              },
+              {
+                "name": "μ",
+                "value": "0.0"
+              },
+              {
+                "name": "σ",
+                "value": "0.000141421"
+              },
+              {
+                "name": "density",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "path": "vehicle/sensing/imu/q_meas",
+            "field": "children",
+            "key": "q_meas",
+            "class": "primitive",
+            "tier": "discrete",
+            "timing": {
+              "anchor": 0,
+              "D": 1,
+              "phi": 0
+            },
+            "rates": [
+              {
+                "scope": "vehicle/sensing",
+                "key": "imu",
+                "D": 1,
+                "phi": 0
+              }
+            ],
+            "type": "RedstoneExamples.Measurement",
+            "signature": "RedstoneExamples.Measurement",
+            "inputs": [
+              {
+                "name": "signal",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              },
+              {
+                "name": "noise",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              }
+            ],
+            "outputs": [
+              {
+                "name": "y",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              }
+            ],
+            "parameters": []
+          },
+          {
+            "path": "vehicle/sensing/ins",
+            "field": "children",
+            "key": "ins",
+            "class": "assembly",
+            "type": "Redstone.Group",
+            "signature": "Redstone.Group{@NamedTuple{θ_noise::Redstone.Library.GaussianWhiteNoise{Float64}, θ_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}",
+            "inputs": [
+              {
+                "name": "θ"
+              }
+            ],
+            "outputs": [
+              {
+                "name": "θ_meas"
+              }
+            ],
+            "wires": [
+              {
+                "from": {
+                  "path": "vehicle/sensing/ins/θ_noise",
+                  "port": "y"
+                },
+                "to": {
+                  "path": "vehicle/sensing/ins/θ_meas",
+                  "port": "noise"
                 }
+              },
+              {
+                "from": {
+                  "path": "vehicle/sensing/ins",
+                  "port": "θ"
+                },
+                "to": {
+                  "path": "vehicle/sensing/ins/θ_meas",
+                  "port": "signal"
+                }
+              },
+              {
+                "from": {
+                  "path": "vehicle/sensing/ins/θ_meas",
+                  "port": "y"
+                },
+                "to": {
+                  "path": "vehicle/sensing/ins",
+                  "port": "θ_meas"
+                }
+              }
+            ],
+            "parameters": [
+              {
+                "name": "local_wires",
+                "value": "(\"θ_noise/y\"=>\"θ_meas/noise\",)"
+              },
+              {
+                "name": "input_wires",
+                "value": "(\"θ\"=>\"θ_meas/signal\",)"
+              },
+              {
+                "name": "output_wires",
+                "value": "(\"θ_meas/y\"=>\"θ_meas\",)"
+              },
+              {
+                "name": "sample_times",
+                "value": "NamedTuple()"
+              }
+            ]
+          },
+          {
+            "path": "vehicle/sensing/ins/θ_noise",
+            "field": "children",
+            "key": "θ_noise",
+            "class": "primitive",
+            "tier": "discrete",
+            "timing": {
+              "anchor": 0,
+              "D": 4,
+              "phi": 0
+            },
+            "rates": [
+              {
+                "scope": "vehicle/sensing",
+                "key": "ins",
+                "D": 4,
+                "phi": 0
+              }
+            ],
+            "type": "Redstone.Library.GaussianWhiteNoise",
+            "signature": "Redstone.Library.GaussianWhiteNoise{Float64}",
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "y",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              }
+            ],
+            "parameters": [
+              {
+                "name": "seed",
+                "value": "0x0000000000000005"
+              },
+              {
+                "name": "μ",
+                "value": "0.0"
+              },
+              {
+                "name": "σ",
+                "value": "7.07107e-5"
+              },
+              {
+                "name": "density",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "path": "vehicle/sensing/ins/θ_meas",
+            "field": "children",
+            "key": "θ_meas",
+            "class": "primitive",
+            "tier": "discrete",
+            "timing": {
+              "anchor": 0,
+              "D": 4,
+              "phi": 0
+            },
+            "rates": [
+              {
+                "scope": "vehicle/sensing",
+                "key": "ins",
+                "D": 4,
+                "phi": 0
+              }
+            ],
+            "type": "RedstoneExamples.Measurement",
+            "signature": "RedstoneExamples.Measurement",
+            "inputs": [
+              {
+                "name": "signal",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              },
+              {
+                "name": "noise",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              }
+            ],
+            "outputs": [
+              {
+                "name": "y",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              }
+            ],
+            "parameters": []
+          },
+          {
+            "path": "vehicle/sensing/air_data",
+            "field": "children",
+            "key": "air_data",
+            "class": "assembly",
+            "type": "Redstone.Group",
+            "signature": "Redstone.Group{@NamedTuple{h_noise::Redstone.Library.GaussianWhiteNoise{Float64}, h_meas::RedstoneExamples.Measurement, V_noise::Redstone.Library.GaussianWhiteNoise{Float64}, V_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{}}",
+            "inputs": [
+              {
+                "name": "h"
+              },
+              {
+                "name": "V"
+              }
+            ],
+            "outputs": [
+              {
+                "name": "h_meas"
+              },
+              {
+                "name": "V_meas"
+              }
+            ],
+            "wires": [
+              {
+                "from": {
+                  "path": "vehicle/sensing/air_data/h_noise",
+                  "port": "y"
+                },
+                "to": {
+                  "path": "vehicle/sensing/air_data/h_meas",
+                  "port": "noise"
+                }
+              },
+              {
+                "from": {
+                  "path": "vehicle/sensing/air_data/V_noise",
+                  "port": "y"
+                },
+                "to": {
+                  "path": "vehicle/sensing/air_data/V_meas",
+                  "port": "noise"
+                }
+              },
+              {
+                "from": {
+                  "path": "vehicle/sensing/air_data",
+                  "port": "h"
+                },
+                "to": {
+                  "path": "vehicle/sensing/air_data/h_meas",
+                  "port": "signal"
+                }
+              },
+              {
+                "from": {
+                  "path": "vehicle/sensing/air_data",
+                  "port": "V"
+                },
+                "to": {
+                  "path": "vehicle/sensing/air_data/V_meas",
+                  "port": "signal"
+                }
+              },
+              {
+                "from": {
+                  "path": "vehicle/sensing/air_data/h_meas",
+                  "port": "y"
+                },
+                "to": {
+                  "path": "vehicle/sensing/air_data",
+                  "port": "h_meas"
+                }
+              },
+              {
+                "from": {
+                  "path": "vehicle/sensing/air_data/V_meas",
+                  "port": "y"
+                },
+                "to": {
+                  "path": "vehicle/sensing/air_data",
+                  "port": "V_meas"
+                }
+              }
+            ],
+            "parameters": [
+              {
+                "name": "local_wires",
+                "value": "(\"h_noise/y\"=>\"h_meas/noise\", \"V_noise/y\"=>\"V_meas/noise\")"
+              },
+              {
+                "name": "input_wires",
+                "value": "(\"h\"=>\"h_meas/signal\", \"V\"=>\"V_meas/signal\")"
+              },
+              {
+                "name": "output_wires",
+                "value": "(\"h_meas/y\"=>\"h_meas\", \"V_meas/y\"=>\"V_meas\")"
+              },
+              {
+                "name": "sample_times",
+                "value": "NamedTuple()"
+              }
+            ]
+          },
+          {
+            "path": "vehicle/sensing/air_data/h_noise",
+            "field": "children",
+            "key": "h_noise",
+            "class": "primitive",
+            "tier": "discrete",
+            "timing": {
+              "anchor": 0,
+              "D": 20,
+              "phi": 0
+            },
+            "rates": [
+              {
+                "scope": "vehicle/sensing",
+                "key": "air_data",
+                "D": 20,
+                "phi": 0
               }
             ],
             "type": "Redstone.Library.GaussianWhiteNoise",
@@ -645,35 +1185,131 @@
             ]
           },
           {
-            "path": "vehicle/sensing/altimeter",
+            "path": "vehicle/sensing/air_data/h_meas",
             "field": "children",
-            "key": "altimeter",
+            "key": "h_meas",
             "class": "primitive",
             "tier": "discrete",
             "timing": {
-              "anchor": 2,
-              "D": 1,
+              "anchor": 0,
+              "D": 20,
               "phi": 0
             },
             "rates": [
               {
                 "scope": "vehicle/sensing",
-                "key": "altimeter",
-                "dt": {
-                  "num": 1,
-                  "den": 10
-                },
-                "tau": {
-                  "num": 0,
-                  "den": 1
-                }
+                "key": "air_data",
+                "D": 20,
+                "phi": 0
               }
             ],
-            "type": "RedstoneExamples.Altimeter",
-            "signature": "RedstoneExamples.Altimeter",
+            "type": "RedstoneExamples.Measurement",
+            "signature": "RedstoneExamples.Measurement",
             "inputs": [
               {
-                "name": "h",
+                "name": "signal",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              },
+              {
+                "name": "noise",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              }
+            ],
+            "outputs": [
+              {
+                "name": "y",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              }
+            ],
+            "parameters": []
+          },
+          {
+            "path": "vehicle/sensing/air_data/V_noise",
+            "field": "children",
+            "key": "V_noise",
+            "class": "primitive",
+            "tier": "discrete",
+            "timing": {
+              "anchor": 0,
+              "D": 20,
+              "phi": 0
+            },
+            "rates": [
+              {
+                "scope": "vehicle/sensing",
+                "key": "air_data",
+                "D": 20,
+                "phi": 0
+              }
+            ],
+            "type": "Redstone.Library.GaussianWhiteNoise",
+            "signature": "Redstone.Library.GaussianWhiteNoise{Float64}",
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "y",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              }
+            ],
+            "parameters": [
+              {
+                "name": "seed",
+                "value": "0x000000000000000b"
+              },
+              {
+                "name": "μ",
+                "value": "0.0"
+              },
+              {
+                "name": "σ",
+                "value": "0.00632456"
+              },
+              {
+                "name": "density",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "path": "vehicle/sensing/air_data/V_meas",
+            "field": "children",
+            "key": "V_meas",
+            "class": "primitive",
+            "tier": "discrete",
+            "timing": {
+              "anchor": 0,
+              "D": 20,
+              "phi": 0
+            },
+            "rates": [
+              {
+                "scope": "vehicle/sensing",
+                "key": "air_data",
+                "D": 20,
+                "phi": 0
+              }
+            ],
+            "type": "RedstoneExamples.Measurement",
+            "signature": "RedstoneExamples.Measurement",
+            "inputs": [
+              {
+                "name": "signal",
                 "type": "Float64",
                 "kind": {
                   "kind": "float"
@@ -707,7 +1343,7 @@
             "key": "cascade",
             "class": "assembly",
             "type": "Redstone.Group",
-            "signature": "Redstone.Group{@NamedTuple{h_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, θ_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, q_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, V_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, free::Redstone.Library.Constant{Int8}}, NTuple{6, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}, Pair{String, Tuple{String, String}}, Pair{String, Tuple{String, String}}, Pair{String, String}, Pair{String, String}, Pair{String, NTuple{4, String}}, Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{h_ctl::Redstone.Absolute, θ_ctl::Redstone.Absolute, q_ctl::Redstone.Absolute, V_ctl::Redstone.Absolute}}",
+            "signature": "Redstone.Group{@NamedTuple{h_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, θ_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, q_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, V_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, free::Redstone.Library.Constant{Int8}}, NTuple{6, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}, Pair{String, Tuple{String, String}}, Pair{String, Tuple{String, String}}, Pair{String, String}, Pair{String, String}, Pair{String, NTuple{4, String}}, Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{h_ctl::Redstone.Relative, θ_ctl::Redstone.Relative, q_ctl::Redstone.Relative, V_ctl::Redstone.Relative}}",
             "inputs": [
               {
                 "name": "h_ref"
@@ -716,16 +1352,16 @@
                 "name": "h_meas"
               },
               {
-                "name": "θ"
+                "name": "θ_meas"
               },
               {
-                "name": "q"
+                "name": "q_meas"
               },
               {
                 "name": "V_ref"
               },
               {
-                "name": "V"
+                "name": "V_meas"
               },
               {
                 "name": "engaged"
@@ -829,7 +1465,7 @@
               {
                 "from": {
                   "path": "vehicle/cascade",
-                  "port": "θ"
+                  "port": "θ_meas"
                 },
                 "to": {
                   "path": "vehicle/cascade/θ_ctl",
@@ -839,7 +1475,7 @@
               {
                 "from": {
                   "path": "vehicle/cascade",
-                  "port": "θ"
+                  "port": "θ_meas"
                 },
                 "to": {
                   "path": "vehicle/cascade/h_ctl",
@@ -849,7 +1485,7 @@
               {
                 "from": {
                   "path": "vehicle/cascade",
-                  "port": "q"
+                  "port": "q_meas"
                 },
                 "to": {
                   "path": "vehicle/cascade/q_ctl",
@@ -859,7 +1495,7 @@
               {
                 "from": {
                   "path": "vehicle/cascade",
-                  "port": "q"
+                  "port": "q_meas"
                 },
                 "to": {
                   "path": "vehicle/cascade/θ_ctl",
@@ -879,7 +1515,7 @@
               {
                 "from": {
                   "path": "vehicle/cascade",
-                  "port": "V"
+                  "port": "V_meas"
                 },
                 "to": {
                   "path": "vehicle/cascade/V_ctl",
@@ -974,7 +1610,7 @@
               },
               {
                 "name": "input_wires",
-                "value": "(\"h_ref\"=>\"h_ctl/r\", \"h_meas\"=>\"h_ctl/y\", \"θ\"=>(\"θ_ctl/y\", \"h_ctl/v\"), \"q\"=>(\"q_…"
+                "value": "(\"h_ref\"=>\"h_ctl/r\", \"h_meas\"=>\"h_ctl/y\", \"θ_meas\"=>(\"θ_ctl/y\", \"h_ctl/v\"), \"q_m…"
               },
               {
                 "name": "output_wires",
@@ -982,19 +1618,19 @@
               },
               {
                 "name": "sample_times.h_ctl",
-                "value": "Absolute(1//10, 0//1)"
+                "value": "Relative(20, 0)"
               },
               {
                 "name": "sample_times.θ_ctl",
-                "value": "Absolute(1//50, 0//1)"
+                "value": "Relative(4, 0)"
               },
               {
                 "name": "sample_times.q_ctl",
-                "value": "Absolute(1//50, 0//1)"
+                "value": "Relative(1, 0)"
               },
               {
                 "name": "sample_times.V_ctl",
-                "value": "Absolute(1//10, 0//1)"
+                "value": "Relative(20, 0)"
               }
             ]
           },
@@ -1005,22 +1641,16 @@
             "class": "primitive",
             "tier": "discrete",
             "timing": {
-              "anchor": 3,
-              "D": 1,
+              "anchor": 0,
+              "D": 20,
               "phi": 0
             },
             "rates": [
               {
                 "scope": "vehicle/cascade",
                 "key": "h_ctl",
-                "dt": {
-                  "num": 1,
-                  "den": 10
-                },
-                "tau": {
-                  "num": 0,
-                  "den": 1
-                }
+                "D": 20,
+                "phi": 0
               }
             ],
             "type": "Redstone.Library.DiscretePID",
@@ -1139,22 +1769,16 @@
             "class": "primitive",
             "tier": "discrete",
             "timing": {
-              "anchor": 4,
-              "D": 1,
+              "anchor": 0,
+              "D": 4,
               "phi": 0
             },
             "rates": [
               {
                 "scope": "vehicle/cascade",
                 "key": "θ_ctl",
-                "dt": {
-                  "num": 1,
-                  "den": 50
-                },
-                "tau": {
-                  "num": 0,
-                  "den": 1
-                }
+                "D": 4,
+                "phi": 0
               }
             ],
             "type": "Redstone.Library.DiscretePID",
@@ -1273,7 +1897,7 @@
             "class": "primitive",
             "tier": "discrete",
             "timing": {
-              "anchor": 5,
+              "anchor": 0,
               "D": 1,
               "phi": 0
             },
@@ -1281,14 +1905,8 @@
               {
                 "scope": "vehicle/cascade",
                 "key": "q_ctl",
-                "dt": {
-                  "num": 1,
-                  "den": 50
-                },
-                "tau": {
-                  "num": 0,
-                  "den": 1
-                }
+                "D": 1,
+                "phi": 0
               }
             ],
             "type": "Redstone.Library.DiscretePID",
@@ -1407,22 +2025,16 @@
             "class": "primitive",
             "tier": "discrete",
             "timing": {
-              "anchor": 6,
-              "D": 1,
+              "anchor": 0,
+              "D": 20,
               "phi": 0
             },
             "rates": [
               {
                 "scope": "vehicle/cascade",
                 "key": "V_ctl",
-                "dt": {
-                  "num": 1,
-                  "den": 10
-                },
-                "tau": {
-                  "num": 0,
-                  "den": 1
-                }
+                "D": 20,
+                "phi": 0
               }
             ],
             "type": "Redstone.Library.DiscretePID",
@@ -1572,7 +2184,7 @@
             "key": "selection",
             "class": "assembly",
             "type": "Redstone.Group",
-            "signature": "Redstone.Group{@NamedTuple{latch::Redstone.Library.UnitDelay{Bool}, select_δe::Redstone.Library.Switch{Float64}, select_δt::Redstone.Library.Switch{Float64}, command_δe::Redstone.Library.UnitDelay{Float64}, command_δt::Redstone.Library.UnitDelay{Float64}}, NTuple{4, Pair{String, String}}, NTuple{5, Pair{String, String}}, NTuple{5, Pair{String, String}}, @NamedTuple{latch::Redstone.Absolute, command_δe::Redstone.Absolute, command_δt::Redstone.Absolute}}",
+            "signature": "Redstone.Group{@NamedTuple{latch::Redstone.Library.UnitDelay{Bool}, select_δe::Redstone.Library.Switch{Float64}, select_δt::Redstone.Library.Switch{Float64}, command_δe::Redstone.Library.UnitDelay{Float64}, command_δt::Redstone.Library.UnitDelay{Float64}}, NTuple{4, Pair{String, String}}, NTuple{5, Pair{String, String}}, NTuple{5, Pair{String, String}}, @NamedTuple{latch::Redstone.Relative}}",
             "inputs": [
               {
                 "name": "δe_auto"
@@ -1764,15 +2376,7 @@
               },
               {
                 "name": "sample_times.latch",
-                "value": "Absolute(1//10, 0//1)"
-              },
-              {
-                "name": "sample_times.command_δe",
-                "value": "Absolute(1//50, 0//1)"
-              },
-              {
-                "name": "sample_times.command_δt",
-                "value": "Absolute(1//50, 0//1)"
+                "value": "Relative(20, 0)"
               }
             ]
           },
@@ -1783,22 +2387,16 @@
             "class": "primitive",
             "tier": "discrete",
             "timing": {
-              "anchor": 7,
-              "D": 1,
+              "anchor": 0,
+              "D": 20,
               "phi": 0
             },
             "rates": [
               {
                 "scope": "vehicle/selection",
                 "key": "latch",
-                "dt": {
-                  "num": 1,
-                  "den": 10
-                },
-                "tau": {
-                  "num": 0,
-                  "den": 1
-                }
+                "D": 20,
+                "phi": 0
               }
             ],
             "type": "Redstone.Library.UnitDelay",
@@ -1941,24 +2539,11 @@
             "class": "primitive",
             "tier": "discrete",
             "timing": {
-              "anchor": 8,
+              "anchor": 0,
               "D": 1,
               "phi": 0
             },
-            "rates": [
-              {
-                "scope": "vehicle/selection",
-                "key": "command_δe",
-                "dt": {
-                  "num": 1,
-                  "den": 50
-                },
-                "tau": {
-                  "num": 0,
-                  "den": 1
-                }
-              }
-            ],
+            "rates": [],
             "type": "Redstone.Library.UnitDelay",
             "signature": "Redstone.Library.UnitDelay{Float64}",
             "inputs": [
@@ -1995,24 +2580,11 @@
             "class": "primitive",
             "tier": "discrete",
             "timing": {
-              "anchor": 9,
+              "anchor": 0,
               "D": 1,
               "phi": 0
             },
-            "rates": [
-              {
-                "scope": "vehicle/selection",
-                "key": "command_δt",
-                "dt": {
-                  "num": 1,
-                  "den": 50
-                },
-                "tau": {
-                  "num": 0,
-                  "den": 1
-                }
-              }
-            ],
+            "rates": [],
             "type": "Redstone.Library.UnitDelay",
             "signature": "Redstone.Library.UnitDelay{Float64}",
             "inputs": [
@@ -2048,7 +2620,7 @@
             "key": "actuators",
             "class": "assembly",
             "type": "Redstone.Group",
-            "signature": "Redstone.Group{@NamedTuple{δe_limiter::Redstone.Library.RateLimiter{Float64}, δe_lag::Redstone.Library.FirstOrderLag{Float64}, δt_limiter::Redstone.Library.RateLimiter{Float64}, δt_lag::Redstone.Library.FirstOrderLag{Float64}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{δe_limiter::Redstone.Absolute, δt_limiter::Redstone.Absolute}}",
+            "signature": "Redstone.Group{@NamedTuple{δe_limiter::Redstone.Library.RateLimiter{Float64}, δe_lag::Redstone.Library.FirstOrderLag{Float64}, δt_limiter::Redstone.Library.RateLimiter{Float64}, δt_lag::Redstone.Library.FirstOrderLag{Float64}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{}}",
             "inputs": [
               {
                 "name": "δe_cmd"
@@ -2141,12 +2713,8 @@
                 "value": "(\"δe_lag/y\"=>\"δe\", \"δt_lag/y\"=>\"δt\")"
               },
               {
-                "name": "sample_times.δe_limiter",
-                "value": "Absolute(1//50, 0//1)"
-              },
-              {
-                "name": "sample_times.δt_limiter",
-                "value": "Absolute(1//50, 0//1)"
+                "name": "sample_times",
+                "value": "NamedTuple()"
               }
             ]
           },
@@ -2157,24 +2725,11 @@
             "class": "primitive",
             "tier": "discrete",
             "timing": {
-              "anchor": 10,
+              "anchor": 0,
               "D": 1,
               "phi": 0
             },
-            "rates": [
-              {
-                "scope": "vehicle/actuators",
-                "key": "δe_limiter",
-                "dt": {
-                  "num": 1,
-                  "den": 50
-                },
-                "tau": {
-                  "num": 0,
-                  "den": 1
-                }
-              }
-            ],
+            "rates": [],
             "type": "Redstone.Library.RateLimiter",
             "signature": "Redstone.Library.RateLimiter{Float64}",
             "inputs": [
@@ -2264,24 +2819,11 @@
             "class": "primitive",
             "tier": "discrete",
             "timing": {
-              "anchor": 11,
+              "anchor": 0,
               "D": 1,
               "phi": 0
             },
-            "rates": [
-              {
-                "scope": "vehicle/actuators",
-                "key": "δt_limiter",
-                "dt": {
-                  "num": 1,
-                  "den": 50
-                },
-                "tau": {
-                  "num": 0,
-                  "den": 1
-                }
-              }
-            ],
+            "rates": [],
             "type": "Redstone.Library.RateLimiter",
             "signature": "Redstone.Library.RateLimiter{Float64}",
             "inputs": [
@@ -2508,234 +3050,39 @@
             "pinned_by": []
           }
         ],
-        "anchors": [
+        "anchors": [],
+        "scopes": [
           {
-            "dt": {
-              "num": 1,
-              "den": 10
-            },
-            "tau": {
-              "num": 0,
-              "den": 1
-            },
-            "scope": "vehicle/sensing",
-            "key": "noise"
+            "path": "vehicle/sensing/imu",
+            "key": "imu",
+            "timing": {
+              "anchor": 0,
+              "D": 1,
+              "phi": 0
+            }
           },
           {
-            "dt": {
-              "num": 1,
-              "den": 10
-            },
-            "tau": {
-              "num": 0,
-              "den": 1
-            },
-            "scope": "vehicle/sensing",
-            "key": "altimeter"
+            "path": "vehicle/sensing/ins",
+            "key": "ins",
+            "timing": {
+              "anchor": 0,
+              "D": 4,
+              "phi": 0
+            }
           },
           {
-            "dt": {
-              "num": 1,
-              "den": 10
-            },
-            "tau": {
-              "num": 0,
-              "den": 1
-            },
-            "scope": "vehicle/cascade",
-            "key": "h_ctl"
-          },
-          {
-            "dt": {
-              "num": 1,
-              "den": 50
-            },
-            "tau": {
-              "num": 0,
-              "den": 1
-            },
-            "scope": "vehicle/cascade",
-            "key": "θ_ctl"
-          },
-          {
-            "dt": {
-              "num": 1,
-              "den": 50
-            },
-            "tau": {
-              "num": 0,
-              "den": 1
-            },
-            "scope": "vehicle/cascade",
-            "key": "q_ctl"
-          },
-          {
-            "dt": {
-              "num": 1,
-              "den": 10
-            },
-            "tau": {
-              "num": 0,
-              "den": 1
-            },
-            "scope": "vehicle/cascade",
-            "key": "V_ctl"
-          },
-          {
-            "dt": {
-              "num": 1,
-              "den": 10
-            },
-            "tau": {
-              "num": 0,
-              "den": 1
-            },
-            "scope": "vehicle/selection",
-            "key": "latch"
-          },
-          {
-            "dt": {
-              "num": 1,
-              "den": 50
-            },
-            "tau": {
-              "num": 0,
-              "den": 1
-            },
-            "scope": "vehicle/selection",
-            "key": "command_δe"
-          },
-          {
-            "dt": {
-              "num": 1,
-              "den": 50
-            },
-            "tau": {
-              "num": 0,
-              "den": 1
-            },
-            "scope": "vehicle/selection",
-            "key": "command_δt"
-          },
-          {
-            "dt": {
-              "num": 1,
-              "den": 50
-            },
-            "tau": {
-              "num": 0,
-              "den": 1
-            },
-            "scope": "vehicle/actuators",
-            "key": "δe_limiter"
-          },
-          {
-            "dt": {
-              "num": 1,
-              "den": 50
-            },
-            "tau": {
-              "num": 0,
-              "den": 1
-            },
-            "scope": "vehicle/actuators",
-            "key": "δt_limiter"
+            "path": "vehicle/sensing/air_data",
+            "key": "air_data",
+            "timing": {
+              "anchor": 0,
+              "D": 20,
+              "phi": 0
+            }
           }
         ],
-        "scopes": [],
         "grid": {
-          "admissible": {
-            "num": 1,
-            "den": 50
-          },
-          "pool": [
-            {
-              "anchor": 1,
-              "kind": "period",
-              "factor": 1
-            },
-            {
-              "anchor": 2,
-              "kind": "period",
-              "factor": 1
-            },
-            {
-              "anchor": 3,
-              "kind": "period",
-              "factor": 1
-            },
-            {
-              "anchor": 4,
-              "kind": "period",
-              "factor": 1
-            },
-            {
-              "anchor": 5,
-              "kind": "period",
-              "factor": 1
-            },
-            {
-              "anchor": 6,
-              "kind": "period",
-              "factor": 1
-            },
-            {
-              "anchor": 7,
-              "kind": "period",
-              "factor": 1
-            },
-            {
-              "anchor": 8,
-              "kind": "period",
-              "factor": 1
-            },
-            {
-              "anchor": 9,
-              "kind": "period",
-              "factor": 1
-            },
-            {
-              "anchor": 10,
-              "kind": "period",
-              "factor": 1
-            },
-            {
-              "anchor": 11,
-              "kind": "period",
-              "factor": 1
-            }
-          ],
-          "primes": [
-            {
-              "prime": 2,
-              "power": 1,
-              "suppliers": [
-                1,
-                2,
-                3,
-                4,
-                5,
-                6,
-                7,
-                8,
-                9,
-                10,
-                11
-              ]
-            },
-            {
-              "prime": 5,
-              "power": 2,
-              "suppliers": [
-                4,
-                5,
-                8,
-                9,
-                10,
-                11
-              ]
-            }
-          ]
+          "pool": [],
+          "primes": []
         },
         "types": [
           {
@@ -2744,27 +3091,27 @@
             "locations": [
               {
                 "function": "sample_times",
-                "file": "<depot>/packages/Redstone/A3bhF/src/assembly.jl",
+                "file": "<depot>/packages/Redstone/1q4qn/src/assembly.jl",
                 "line": 990
               },
               {
                 "function": "local_wires",
-                "file": "<depot>/packages/Redstone/A3bhF/src/assembly.jl",
+                "file": "<depot>/packages/Redstone/1q4qn/src/assembly.jl",
                 "line": 987
               },
               {
                 "function": "input_wires",
-                "file": "<depot>/packages/Redstone/A3bhF/src/assembly.jl",
+                "file": "<depot>/packages/Redstone/1q4qn/src/assembly.jl",
                 "line": 988
               },
               {
                 "function": "output_wires",
-                "file": "<depot>/packages/Redstone/A3bhF/src/assembly.jl",
+                "file": "<depot>/packages/Redstone/1q4qn/src/assembly.jl",
                 "line": 989
               },
               {
                 "function": "transparent_container",
-                "file": "<depot>/packages/Redstone/A3bhF/src/assembly.jl",
+                "file": "<depot>/packages/Redstone/1q4qn/src/assembly.jl",
                 "line": 991
               }
             ]
@@ -2775,17 +3122,17 @@
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/RedstoneExamples/4sftk/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/FuE8y/src/longitudinal.jl",
                 "line": 52
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/RedstoneExamples/4sftk/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/FuE8y/src/longitudinal.jl",
                 "line": 53
               },
               {
                 "function": "x_init",
-                "file": "<depot>/packages/RedstoneExamples/4sftk/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/FuE8y/src/longitudinal.jl",
                 "line": 51
               }
             ]
@@ -2796,34 +3143,34 @@
             "locations": [
               {
                 "function": "y_types",
-                "file": "<depot>/packages/Redstone/A3bhF/src/library.jl",
+                "file": "<depot>/packages/Redstone/1q4qn/src/library.jl",
                 "line": 858
               },
               {
                 "function": "s_init",
-                "file": "<depot>/packages/Redstone/A3bhF/src/library.jl",
+                "file": "<depot>/packages/Redstone/1q4qn/src/library.jl",
                 "line": 857
               }
             ]
           },
           {
-            "name": "RedstoneExamples.Altimeter",
-            "docstring": "    Altimeter()\n\nThe altimeter's measurement: the altitude `h` plus the sensor's error `noise`,\npublished as the bare output `y`. A stateless discrete leaf, so it computes its\noutput only at its ticks and holds it in between (§3.2): placed at the loop's\nrate, the whole measurement is sampled and held there, as a sensor configured\nto the loop's rate delivers it.\n",
+            "name": "RedstoneExamples.Measurement",
+            "docstring": "    Measurement()\n\nA sensor's measurement: the measured `signal` plus the sensor's error `noise`,\npublished as the bare output `y`. A stateless discrete leaf, so it computes its\noutput only at its ticks and holds it in between (§3.2): beside a noise at the\nsensor's rate, the whole measurement is sampled and held there, as a sensor\ndelivers it.\n",
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/RedstoneExamples/4sftk/src/longitudinal.jl",
-                "line": 174
+                "file": "<depot>/packages/RedstoneExamples/FuE8y/src/longitudinal.jl",
+                "line": 198
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/RedstoneExamples/4sftk/src/longitudinal.jl",
-                "line": 175
+                "file": "<depot>/packages/RedstoneExamples/FuE8y/src/longitudinal.jl",
+                "line": 199
               },
               {
                 "function": "s_init",
-                "file": "<depot>/packages/RedstoneExamples/4sftk/src/longitudinal.jl",
-                "line": 173
+                "file": "<depot>/packages/RedstoneExamples/FuE8y/src/longitudinal.jl",
+                "line": 197
               }
             ]
           },
@@ -2833,17 +3180,17 @@
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/Redstone/A3bhF/src/library.jl",
+                "file": "<depot>/packages/Redstone/1q4qn/src/library.jl",
                 "line": 2381
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/Redstone/A3bhF/src/library.jl",
+                "file": "<depot>/packages/Redstone/1q4qn/src/library.jl",
                 "line": 2694
               },
               {
                 "function": "s_init",
-                "file": "<depot>/packages/Redstone/A3bhF/src/library.jl",
+                "file": "<depot>/packages/Redstone/1q4qn/src/library.jl",
                 "line": 2693
               }
             ]
@@ -2854,12 +3201,12 @@
             "locations": [
               {
                 "function": "y_types",
-                "file": "<depot>/packages/Redstone/A3bhF/src/library.jl",
+                "file": "<depot>/packages/Redstone/1q4qn/src/library.jl",
                 "line": 350
               },
               {
                 "function": "x_init",
-                "file": "<depot>/packages/Redstone/A3bhF/src/library.jl",
+                "file": "<depot>/packages/Redstone/1q4qn/src/library.jl",
                 "line": 349
               }
             ]
@@ -2870,17 +3217,17 @@
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/Redstone/A3bhF/src/library.jl",
+                "file": "<depot>/packages/Redstone/1q4qn/src/library.jl",
                 "line": 381
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/Redstone/A3bhF/src/library.jl",
+                "file": "<depot>/packages/Redstone/1q4qn/src/library.jl",
                 "line": 382
               },
               {
                 "function": "s_init",
-                "file": "<depot>/packages/Redstone/A3bhF/src/library.jl",
+                "file": "<depot>/packages/Redstone/1q4qn/src/library.jl",
                 "line": 380
               }
             ]
@@ -2891,17 +3238,17 @@
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/Redstone/A3bhF/src/library.jl",
+                "file": "<depot>/packages/Redstone/1q4qn/src/library.jl",
                 "line": 261
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/Redstone/A3bhF/src/library.jl",
+                "file": "<depot>/packages/Redstone/1q4qn/src/library.jl",
                 "line": 262
               },
               {
                 "function": "x_init",
-                "file": "<depot>/packages/Redstone/A3bhF/src/library.jl",
+                "file": "<depot>/packages/Redstone/1q4qn/src/library.jl",
                 "line": 260
               }
             ]
@@ -2912,17 +3259,17 @@
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/Redstone/A3bhF/src/library.jl",
+                "file": "<depot>/packages/Redstone/1q4qn/src/library.jl",
                 "line": 725
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/Redstone/A3bhF/src/library.jl",
+                "file": "<depot>/packages/Redstone/1q4qn/src/library.jl",
                 "line": 726
               },
               {
                 "function": "s_init",
-                "file": "<depot>/packages/Redstone/A3bhF/src/library.jl",
+                "file": "<depot>/packages/Redstone/1q4qn/src/library.jl",
                 "line": 724
               }
             ]
@@ -2933,17 +3280,17 @@
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/Redstone/A3bhF/src/library.jl",
+                "file": "<depot>/packages/Redstone/1q4qn/src/library.jl",
                 "line": 1011
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/Redstone/A3bhF/src/library.jl",
+                "file": "<depot>/packages/Redstone/1q4qn/src/library.jl",
                 "line": 1012
               },
               {
                 "function": "x_init",
-                "file": "<depot>/packages/Redstone/A3bhF/src/library.jl",
+                "file": "<depot>/packages/Redstone/1q4qn/src/library.jl",
                 "line": 1010
               }
             ]
@@ -2954,27 +3301,27 @@
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/RedstoneExamples/4sftk/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/FuE8y/src/longitudinal.jl",
                 "line": 90
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/RedstoneExamples/4sftk/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/FuE8y/src/longitudinal.jl",
                 "line": 91
               },
               {
                 "function": "x_init",
-                "file": "<depot>/packages/RedstoneExamples/4sftk/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/FuE8y/src/longitudinal.jl",
                 "line": 88
               },
               {
                 "function": "m_init",
-                "file": "<depot>/packages/RedstoneExamples/4sftk/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/FuE8y/src/longitudinal.jl",
                 "line": 89
               },
               {
                 "function": "state_events",
-                "file": "<depot>/packages/RedstoneExamples/4sftk/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/FuE8y/src/longitudinal.jl",
                 "line": 95
               }
             ]
@@ -2985,22 +3332,22 @@
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/Redstone/A3bhF/src/library.jl",
+                "file": "<depot>/packages/Redstone/1q4qn/src/library.jl",
                 "line": 439
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/Redstone/A3bhF/src/library.jl",
+                "file": "<depot>/packages/Redstone/1q4qn/src/library.jl",
                 "line": 440
               },
               {
                 "function": "x_init",
-                "file": "<depot>/packages/Redstone/A3bhF/src/library.jl",
+                "file": "<depot>/packages/Redstone/1q4qn/src/library.jl",
                 "line": 438
               },
               {
                 "function": "stop_reason",
-                "file": "<depot>/packages/Redstone/A3bhF/src/library.jl",
+                "file": "<depot>/packages/Redstone/1q4qn/src/library.jl",
                 "line": 442
               }
             ]
@@ -3010,9 +3357,14 @@
       "outputs": {
         "order": [
           "vehicle/plant",
-          "vehicle/sensing/noise",
-          "vehicle/sensing/altimeter",
-          "vehicle/cascade/V_ctl",
+          "vehicle/sensing/imu/q_noise",
+          "vehicle/sensing/imu/q_meas",
+          "vehicle/sensing/ins/θ_noise",
+          "vehicle/sensing/ins/θ_meas",
+          "vehicle/sensing/air_data/h_noise",
+          "vehicle/sensing/air_data/h_meas",
+          "vehicle/sensing/air_data/V_noise",
+          "vehicle/sensing/air_data/V_meas",
           "vehicle/cascade/free",
           "vehicle/selection/latch",
           "vehicle/selection/command_δe",
@@ -3022,10 +3374,11 @@
           "gear",
           "stop",
           "vehicle/cascade/h_ctl",
-          "vehicle/selection/select_δt",
+          "vehicle/cascade/V_ctl",
           "vehicle/cascade/θ_ctl",
-          "vehicle/actuators/δt_limiter",
+          "vehicle/selection/select_δt",
           "vehicle/cascade/q_ctl",
+          "vehicle/actuators/δt_limiter",
           "vehicle/selection/select_δe",
           "vehicle/actuators/δe_limiter"
         ],
@@ -3043,14 +3396,56 @@
             "stage2": []
           },
           {
-            "path": "vehicle/sensing/noise",
+            "path": "vehicle/sensing/imu/q_noise",
             "stage1": [
               "y"
             ],
             "stage2": []
           },
           {
-            "path": "vehicle/sensing/altimeter",
+            "path": "vehicle/sensing/imu/q_meas",
+            "stage1": [],
+            "stage2": [
+              "y"
+            ]
+          },
+          {
+            "path": "vehicle/sensing/ins/θ_noise",
+            "stage1": [
+              "y"
+            ],
+            "stage2": []
+          },
+          {
+            "path": "vehicle/sensing/ins/θ_meas",
+            "stage1": [],
+            "stage2": [
+              "y"
+            ]
+          },
+          {
+            "path": "vehicle/sensing/air_data/h_noise",
+            "stage1": [
+              "y"
+            ],
+            "stage2": []
+          },
+          {
+            "path": "vehicle/sensing/air_data/h_meas",
+            "stage1": [],
+            "stage2": [
+              "y"
+            ]
+          },
+          {
+            "path": "vehicle/sensing/air_data/V_noise",
+            "stage1": [
+              "y"
+            ],
+            "stage2": []
+          },
+          {
+            "path": "vehicle/sensing/air_data/V_meas",
             "stage1": [],
             "stage2": [
               "y"
@@ -3190,12 +3585,42 @@
             "bundle": []
           },
           {
-            "path": "vehicle/sensing/noise",
+            "path": "vehicle/sensing/imu/q_noise",
             "events": [],
             "bundle": []
           },
           {
-            "path": "vehicle/sensing/altimeter",
+            "path": "vehicle/sensing/imu/q_meas",
+            "events": [],
+            "bundle": []
+          },
+          {
+            "path": "vehicle/sensing/ins/θ_noise",
+            "events": [],
+            "bundle": []
+          },
+          {
+            "path": "vehicle/sensing/ins/θ_meas",
+            "events": [],
+            "bundle": []
+          },
+          {
+            "path": "vehicle/sensing/air_data/h_noise",
+            "events": [],
+            "bundle": []
+          },
+          {
+            "path": "vehicle/sensing/air_data/h_meas",
+            "events": [],
+            "bundle": []
+          },
+          {
+            "path": "vehicle/sensing/air_data/V_noise",
+            "events": [],
+            "bundle": []
+          },
+          {
+            "path": "vehicle/sensing/air_data/V_meas",
             "events": [],
             "bundle": []
           },
@@ -3314,60 +3739,45 @@
     "localization_budget": 8,
     "attempt_budget": 7,
     "schedule": {
-      "anchors": [
-        {
-          "D": 20,
-          "phi": 0
-        },
-        {
-          "D": 20,
-          "phi": 0
-        },
-        {
-          "D": 20,
-          "phi": 0
-        },
-        {
-          "D": 4,
-          "phi": 0
-        },
-        {
-          "D": 4,
-          "phi": 0
-        },
-        {
-          "D": 20,
-          "phi": 0
-        },
-        {
-          "D": 20,
-          "phi": 0
-        },
-        {
-          "D": 4,
-          "phi": 0
-        },
-        {
-          "D": 4,
-          "phi": 0
-        },
-        {
-          "D": 4,
-          "phi": 0
-        },
-        {
-          "D": 4,
-          "phi": 0
-        }
-      ],
+      "anchors": [],
       "rows": [
         {
-          "path": "vehicle/sensing/noise",
+          "path": "vehicle/sensing/imu/q_noise",
+          "D": 1,
+          "phi": 0
+        },
+        {
+          "path": "vehicle/sensing/imu/q_meas",
+          "D": 1,
+          "phi": 0
+        },
+        {
+          "path": "vehicle/sensing/ins/θ_noise",
+          "D": 4,
+          "phi": 0
+        },
+        {
+          "path": "vehicle/sensing/ins/θ_meas",
+          "D": 4,
+          "phi": 0
+        },
+        {
+          "path": "vehicle/sensing/air_data/h_noise",
           "D": 20,
           "phi": 0
         },
         {
-          "path": "vehicle/sensing/altimeter",
+          "path": "vehicle/sensing/air_data/h_meas",
+          "D": 20,
+          "phi": 0
+        },
+        {
+          "path": "vehicle/sensing/air_data/V_noise",
+          "D": 20,
+          "phi": 0
+        },
+        {
+          "path": "vehicle/sensing/air_data/V_meas",
           "D": 20,
           "phi": 0
         },
@@ -3383,7 +3793,7 @@
         },
         {
           "path": "vehicle/cascade/q_ctl",
-          "D": 4,
+          "D": 1,
           "phi": 0
         },
         {
@@ -3398,26 +3808,45 @@
         },
         {
           "path": "vehicle/selection/command_δe",
-          "D": 4,
+          "D": 1,
           "phi": 0
         },
         {
           "path": "vehicle/selection/command_δt",
-          "D": 4,
+          "D": 1,
           "phi": 0
         },
         {
           "path": "vehicle/actuators/δe_limiter",
-          "D": 4,
+          "D": 1,
           "phi": 0
         },
         {
           "path": "vehicle/actuators/δt_limiter",
-          "D": 4,
+          "D": 1,
           "phi": 0
         }
       ],
-      "scopes": []
+      "scopes": [
+        {
+          "path": "vehicle/sensing/imu",
+          "key": "imu",
+          "D": 1,
+          "phi": 0
+        },
+        {
+          "path": "vehicle/sensing/ins",
+          "key": "ins",
+          "D": 4,
+          "phi": 0
+        },
+        {
+          "path": "vehicle/sensing/air_data",
+          "key": "air_data",
+          "D": 20,
+          "phi": 0
+        }
+      ]
     },
     "warnings": []
   }
