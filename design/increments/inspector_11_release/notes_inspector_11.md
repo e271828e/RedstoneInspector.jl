@@ -584,6 +584,18 @@ The `pages` failure of R4 was GitHub's: `deploy-pages` listed the run's
 artifacts 0.3 s after the upload finished, before the listing held it.
 The job's two steps are GitHub's own pattern and cannot cause it.
 
+**The guard of C23** is a seventh commit on the branch, `a7869f6`. When
+the version's own tag is absent, the rule lists the remote's `v*` tags
+on a line of its own and compares them by `sort -V`, before the ref and
+tip checks. Probed under `bash -e -o pipefail` with a fake `git`: no
+tag, a higher version and `0.1.10` against `v0.1.9` release; a lowered
+version is red on any ref; an equal one is "tagged"; a failed listing
+stops the step. Rehearsed in run 46134382818, version 0.0.9, red at the
+rule with "The version 0.0.9 is lower than the latest tag, v0.1.7", no
+tag, no draft, no deployment; and in run 46134404501, version 0.1.8,
+released with Pages deployed. The rehearsal repo then held nine public
+releases, `v0.1.0` to `v0.1.8`, and no draft.
+
 **What a person does by hand**, for the README and `AGENTS.md` at the
 landing:
 
@@ -626,15 +638,20 @@ paths are on one machine.
   relay on the core's schema text sent to the core's session `core-1b`
   that day, which pushed the fix as `08c38aa1`. The flaky check of
   `pending.md` goes to a session of its own. The core's increment 1b has
-  landed, so step 3 of the order is launched (C24). The mechanics'
-  builder is adding C23's guard as a seventh commit.
+  landed, so step 3 of the order is launched (C24).
+- **The guard is built**, `a7869f6`, the branch's seventh commit, and
+  rehearsed; its delta is under the reviewer's check.
+- **The second bump is built** on `pin-c4907c6`: the bump `ec69b98`, the
+  fixture `762f45c` and their record `1b156bf`, in
+  `../20261128_pin_08c38aa/`. Its cold review runs in the worktree
+  `pin_c4907c6_review`.
 - **For the user**: the rehearsal repo to look at and delete.
 - **The rehearsal repo** exists, `e271828e/RedstoneInspector-rehearsal`,
   public, created empty that day with its Pages source set to "GitHub
   Actions".
 - **The worktrees**, under `~/.julia/dev/RedstoneInspector.jl-worktrees/`:
-  `pin_c4907c6`, `release_mechanics` and `release_mechanics_review`.
-  Beside
+  `pin_c4907c6`, `pin_c4907c6_review`, `release_mechanics` and
+  `release_mechanics_review`. Beside
   them, each agent's scratch with its `notes.txt`, the folder's name
   ending in `_scratch`, the mechanics' holding the rehearsal's clone; and
   `context_watch.py`, the coordinator's watch on the agents' context.
