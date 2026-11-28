@@ -670,10 +670,16 @@ paths are on one machine.
   landed, so step 3 of the order is launched (C24).
 - **The guard is built**, `a7869f6`, the branch's seventh commit,
   rehearsed and its delta checked. C25 waits for the rebase.
-- **The second bump is built** on `pin-c4907c6`: the bump `ec69b98`, the
-  fixture `762f45c` and their record `1b156bf`, in
-  `../20261128_pin_08c38aa/`. Its cold review runs in the worktree
-  `pin_c4907c6_review`.
+- **The second bump is on the local master**, reviewed and its delta
+  checked: the bump `ec69b98`, the fixture `762f45c`, the record
+  `1b156bf`, the review's fixes `b76e846` and the record's close in two
+  commits, with this file's commits placed after them. The Julia gate
+  and the drift check are green on the merged tree, with the manifest of
+  the new pin. Its record is
+  `../20261128_pin_08c38aa/notes_pin_08c38aa.md`. It waits for the
+  core's CI and Coverage at `08c38aa` to go green, then for the user's
+  push. Its worktrees `pin_c4907c6` and `pin_c4907c6_review` stay until
+  then.
 - **A third bump, ruled by the user on 2026-11-28** (ruling 6), at the
   core's session `redstone-jl-2c`'s question. That session sends the
   hash once the change is on the core's GitHub master, and the passage

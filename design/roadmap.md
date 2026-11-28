@@ -536,10 +536,13 @@ parameters are read and not shown. The pin then moved to the core's
 with the user away and merged on 2026-11-25 after their review; its notes
 are `increments/20261124_pin_fcd3660/notes_pin_fcd3660.md`. It moved
 again to the core's `318859d` on 2026-11-27, the first of increment 11's
-two bumps, built and reviewed with the user away and pushed on
-2026-11-28 after their review; the page needed no change, and its notes
-are
-`increments/20261127_pin_318859d/notes_pin_318859d.md`. A timing is
+bumps, built and reviewed with the user away and pushed on 2026-11-28
+after their review; the page needed no change, and its notes are
+`increments/20261127_pin_318859d/notes_pin_318859d.md`. The second moved
+it to the core's `08c38aa` the same day, for the tutorial's reworked
+rates and sensing, with the fixture `autopilot_deployment` for the
+README's pictures; its notes are
+`increments/20261128_pin_08c38aa/notes_pin_08c38aa.md`. A timing is
 `{anchor, D, phi}` and a `Relative` link `{D, phi}`, the page prints `Dₛ`,
 `Dₐ`, `D₀` and their phases, a chart row is a `(D₀, Φ₀)`, its base ticks
 are indexed by `n` and its frame tops by `k`, and the loader also refuses a
