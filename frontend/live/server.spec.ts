@@ -22,9 +22,10 @@ const test = base.extend<object, { driver: Driver }>({
         stdio: ["pipe", "pipe", "inherit"],
       });
       const exited = new Promise((resolve) => julia.on("exit", resolve));
+      const failed = new Promise<never>((_, reject) => julia.on("error", reject));
       const lines = createInterface({ input: julia.stdout! })[Symbol.asyncIterator]();
       const next = async () => {
-        const line = await lines.next();
+        const line = await Promise.race([lines.next(), failed]);
         if (line.done) throw new Error("the driver exited");
         return line.value;
       };
@@ -36,8 +37,13 @@ const test = base.extend<object, { driver: Driver }>({
           expect(await next()).toBe("pushed");
         },
       });
+      // A driver that stops answering is killed, so a hung push fails the run and leaves no Julia behind.
       julia.stdin!.end();
-      await exited;
+      const stopped = await Promise.race([exited.then(() => true), new Promise((resolve) => setTimeout(resolve, 10_000, false))]);
+      if (!stopped) {
+        julia.kill("SIGKILL");
+        await exited;
+      }
     },
     { scope: "worker", timeout: 300_000 },
   ],

@@ -138,7 +138,8 @@ jobs:
     # The release (build_release.md answers 1 and 6, increment 11 rulings 2 and 7, C1): when `v<version>` is
     # untagged and this run's commit is master's tip, pack the tested `dist`, draft the GitHub Release with the
     # tarball, push the commit binding it to master, `release` and the tag at once, then publish the draft.
-    # A re-run after that push finds the tag on a child of its own commit and resumes at the publish.
+    # A re-run after that push finds the tag on a child of its own commit and resumes at the publish. Only a run
+    # on master releases.
     name: Release
     needs: [julia, fixtures, frontend, live]
     if: github.event_name != 'pull_request'
@@ -147,7 +148,7 @@ jobs:
     permissions:  # the push, the tag and the GitHub Release
       contents: write
     outputs:
-      released: ${{ steps.publish.outputs.released }}
+      deploy: ${{ steps.publish.outputs.deploy }}
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -156,28 +157,46 @@ jobs:
           fetch-depth: 0  # the push moves `release` forward from its last tagged commit
       - name: The rule
         id: rule
+        # Every remote read sits on a line of its own, so a failed read stops the step instead of reading as empty.
         run: |
+          set -o pipefail
           version=$(sed -nE 's/^version[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' Project.toml)
+          [ -n "$version" ] || { echo "::error::Project.toml states no version."; exit 1; }
           tag="v$version"
-          tip=$(git ls-remote origin refs/heads/master | cut -f1)
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "tag=$tag" >> "$GITHUB_OUTPUT"
-          if [ -z "$(git ls-remote origin "refs/tags/$tag")" ]; then
+          tip=$(git ls-remote --exit-code origin refs/heads/master | cut -f1)
+          tagged=$(git ls-remote origin "refs/tags/$tag" | cut -f1)
+          step=none
+          deploy=false
+          if [ "$GITHUB_REF" != refs/heads/master ]; then
+            echo "::notice title=Nothing released::This run is on $GITHUB_REF; only a run on master releases."
+          elif [ -z "$tagged" ]; then
             if [ "$tip" = "$GITHUB_SHA" ]; then
-              echo "step=release" >> "$GITHUB_OUTPUT"
+              step=release
+              deploy=true
             else
               echo "::notice title=Nothing released::$tag is untagged, but this run's commit $GITHUB_SHA is not master's tip $tip; the tip's run releases it."
-              echo "step=none" >> "$GITHUB_OUTPUT"
             fi
           else
             git fetch --quiet origin "+refs/tags/$tag:refs/tags/$tag"
-            if [ "$(git rev-parse "$tag^")" = "$GITHUB_SHA" ]; then
-              echo "step=resume" >> "$GITHUB_OUTPUT"
+            parent=$(git rev-parse "$tag^")
+            if [ "$parent" = "$GITHUB_SHA" ]; then
+              step=resume
+              # Pages go back to this run's dist only while its tag is still the latest release.
+              latest=$(git ls-remote --exit-code origin refs/heads/release | cut -f1)
+              tagged_commit=$(git rev-parse "$tag^{commit}")
+              if [ "$latest" = "$tagged_commit" ]; then
+                deploy=true
+              else
+                echo "::notice title=Pages left as they are::$tag is not the latest release, which \`release\` holds at $latest."
+              fi
             else
               echo "$tag is tagged; nothing to release."
-              echo "step=none" >> "$GITHUB_OUTPUT"
             fi
           fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "step=$step" >> "$GITHUB_OUTPUT"
+          echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v8
         if: steps.rule.outputs.step != 'none'
         with:
@@ -192,15 +211,19 @@ jobs:
         # The pack's tree goes to a throwaway depot, so the last step installs the bundle from the release.
         env:
           JULIA_DEPOT_PATH: "${{ runner.temp }}/pack-depot:"
-        run: julia --startup-file=no scripts/release.jl frontend/dist "${{ steps.rule.outputs.version }}" "$GITHUB_REPOSITORY"
+          VERSION: ${{ steps.rule.outputs.version }}
+        run: julia --startup-file=no scripts/release.jl frontend/dist "$VERSION" "$GITHUB_REPOSITORY"
       - name: Draft the GitHub Release with the tarball
         if: steps.rule.outputs.step == 'release'
         env:
           TAG: ${{ steps.rule.outputs.tag }}
         run: |
-          # A draft an earlier attempt left before its push was never public, and no pushed commit names its tarball.
-          while [ "$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null)" = "true" ]; do
-            gh release delete "$TAG" --yes
+          set -o pipefail
+          # The job owns the tag's Release: a draft at the untagged tag is an earlier attempt's, never public and
+          # named by no pushed commit, so every one goes.
+          drafts=$(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate --jq '.[] | select(.draft and .tag_name == env.TAG) | .id')
+          for id in $drafts; do
+            gh api --method DELETE "repos/$GITHUB_REPOSITORY/releases/$id"
           done
           gh release create "$TAG" bundle.tar.gz --draft --title "$TAG" --generate-notes
       - name: Push master, release and the tag at once
@@ -218,11 +241,15 @@ jobs:
         if: steps.rule.outputs.step != 'none'
         env:
           TAG: ${{ steps.rule.outputs.tag }}
+          DEPLOY: ${{ steps.rule.outputs.deploy }}
+        # Fails when the tag has no Release; Pages follow only a Release that is public.
         run: |
-          if [ "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = "true" ]; then
+          set -o pipefail
+          draft=$(gh release view "$TAG" --json isDraft --jq .isDraft)
+          if [ "$draft" = "true" ]; then
             gh release edit "$TAG" --draft=false
           fi
-          echo "released=true" >> "$GITHUB_OUTPUT"
+          echo "deploy=$DEPLOY" >> "$GITHUB_OUTPUT"
       - name: Install the release in an empty environment and compare its page with dist's
         # After the release is public, so it gates nothing: the bundle comes from the published tarball.
         if: steps.rule.outputs.step != 'none'
@@ -242,7 +269,7 @@ jobs:
     # The hosted copy, deployed from the release only (build_release.md answer 1), even when the last check failed.
     name: Pages
     needs: release
-    if: ${{ !cancelled() && needs.release.outputs.released == 'true' }}
+    if: ${{ !cancelled() && needs.release.outputs.deploy == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:  # the Pages deployment
