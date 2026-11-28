@@ -679,6 +679,30 @@ paths are on one machine.
   hash once the change is on the core's GitHub master, and the passage
   of its spec that says what a deployment with no base tick means. The
   page's reading of that case is a ruling to put to the user then.
+- **What the core's session reported of the change, 2026-11-28**, as the
+  user confirmed it there, nothing yet committed. The places will be its
+  §9.2, §13.9, Appendix B and a log entry, D-484 if the number holds.
+  - `dt_base` is absent exactly when the keyword was absent and the
+    structure has no anchor; an absent keyword with an unanchored
+    discrete component is refused. So an absent `dt_base` means no
+    discrete component: no anchor in the structure or the schedule, and
+    no schedule row. The run has frames only, with no tick, no due
+    instant and no hyperperiod (§10.5).
+  - `schedule.scopes` can still hold rows: a `Relative` key on an
+    assembly of continuous children alone. Its `D` and `phi` count ticks
+    of `A₀`, which has no period, so the row has counts and no seconds.
+  - With an anchor and nothing unanchored, an absent keyword derives
+    `dt_base = gcd(pool)` and no longer falls to the frame. An explicit
+    value is recorded as given. `:derive` retires.
+  - A case apart: `dt_base` present with no schedule row, from an
+    explicit value or an `Absolute` key on an assembly of continuous
+    children. Every continuous-only deployment is that case today. The
+    core's session advises keying "no grid to draw" on an empty `rows`,
+    not on a missing `dt_base`.
+  - Open in the core: how `show(::Deployment)` prints a scope row with
+    no base tick. The proposal is `Δt_base` symbolic on `A₀`'s row and a
+    dash under a scope row's `Δt` and `τ`. The page follows the printed
+    form (D-467) once the user rules it.
 - **For the user**: the rehearsal repo to look at and delete.
 - **The rehearsal repo** exists, `e271828e/RedstoneInspector-rehearsal`,
   public, created empty that day with its Pages source set to "GitHub
