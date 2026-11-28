@@ -209,12 +209,13 @@ Each mutant ran alone on a scratch copy and was restored from a copy.
 1. **The core's CI and Coverage at `08c38aa`** were still queued when
    the builder reported; Examples and Documenter were green. They must
    be green before the push.
-2. **No check ties the drawing table to the fixtures.** A fixture with a
-   structure can lack a row in `draw.spec.ts` with nothing red.
+2. **No check tied the drawing table to the fixtures.** A fixture with a
+   structure could lack a row in `draw.spec.ts` with nothing red. Closed
+   by the review's finding 2.
 3. **The frame's two-in-one-tick case has a real fixture now.** Only an
    inline copy showed it before (`timing.test.ts:286`), and no test
    read it on the fixture, which is the one fact the fixture shows that
-   no other does.
+   no other does. Closed by the review's finding 1.
 4. **Answer 16's *Why* and *Rejected*** still say `approach` has 19
    components under `vehicle` and reject committing `autopilot`. They
    stay whole by `rules.md`, and the answer's dated note says what
@@ -284,3 +285,9 @@ was a must-fix. The findings, as the coordinator adjudicated them:
 
 The code's fixes are one commit, `b76e846`, with 804 unit tests and 776
 browser checks passing and the drift line empty.
+
+It checked the fixes' delta at `0602336`: each fix against its finding,
+the new table check red with `autopilot_deployment`'s row removed and
+with `failure_nested`'s `ctl` removed, `events_deployment`'s row against
+the script and the fixture, and this section figure by figure. It left
+one nit, the findings above written as open, closed with this file.
