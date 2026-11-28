@@ -670,8 +670,18 @@ paths are on one machine.
   that day, which pushed the fix as `08c38aa1`. The flaky check of
   `pending.md` goes to a session of its own. The core's increment 1b has
   landed, so step 3 of the order is launched (C24).
-- **The guard is built**, `a7869f6`, the branch's seventh commit,
-  rehearsed and its delta checked. C25 waits for the rebase.
+- **The guard is built**, rehearsed and its delta checked.
+- **The branch is rebased onto master's `a859963`**, which holds the
+  second bump, by a fresh agent, the builder's context being spent. No
+  conflict, and `git range-diff` shows the seven patches unchanged. The
+  old hashes map to the new: `98a6657` to `5dd1b81`, `6a4744e` to
+  `eaec92f`, `ca0e57c` to `15af435`, `6b9e6ca` to `13f6fb9`, `5856562`
+  to `1549ea9`, `adcc116` to `3efd798`, `a7869f6` to `f09b514`. C25 is an
+  eighth commit, `bea0987`. On it the gate is green: 131 Julia tests,
+  804 unit tests, 778 browser checks with 4 skipped, `npm run live` 2,
+  the drift line empty. Rehearsal run 46138832821 brought the workflow
+  to the rehearsal repo's master, green, "v0.1.8 is tagged; nothing to
+  release". The reviewer checks C25's delta.
 - **The second bump is on the local master**, reviewed and its delta
   checked: the bump `ec69b98`, the fixture `762f45c`, the record
   `1b156bf`, the review's fixes `b76e846` and the record's close in two
