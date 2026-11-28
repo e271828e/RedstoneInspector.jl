@@ -681,7 +681,9 @@ paths are on one machine.
   804 unit tests, 778 browser checks with 4 skipped, `npm run live` 2,
   the drift line empty. Rehearsal run 46138832821 brought the workflow
   to the rehearsal repo's master, green, "v0.1.8 is tagged; nothing to
-  release". The reviewer checks C25's delta.
+  release". The reviewer found C25's delta clean: the rebased patches
+  unchanged, the line its own, `v0.2.0-rc1` and `vendor` ignored, and
+  the run's workflow the branch's byte for byte.
 - **The second bump is on the local master**, reviewed and its delta
   checked: the bump `ec69b98`, the fixture `762f45c`, the record
   `1b156bf`, the review's fixes `b76e846` and the record's close in two
