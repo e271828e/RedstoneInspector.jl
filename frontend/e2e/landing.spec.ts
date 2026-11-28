@@ -104,9 +104,10 @@ async function chooserFrom(page: Page, key: string) {
 const fileOf = (name: string) => ({ name: `${name}.json`, mimeType: "application/json", buffer: Buffer.from(fixtureText(name)) });
 
 test("Cmd-O and Ctrl-O raise the file chooser on the landing, with a model, from the search field and under the help page, the picked file loading; with Shift or Alt they do not", async ({ page }) => {
+  // One listener for the whole check keeps Playwright's interception of the chooser on: a wait that adds the
+  // first listener turns it on without waiting for the browser, and a key pressed right after can win.
+  page.on("filechooser", () => {});
   await page.goto("/");
-  // a key pressed the moment the page loads raises no chooser in Playwright, whatever the page does
-  await page.locator(".landing").waitFor();
   const pick = async (key: string, name: string, where: string) => {
     const chooser = await chooserFrom(page, key);
     expect(chooser, `${key} ${where}`).toBeDefined();

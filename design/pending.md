@@ -87,10 +87,6 @@ keyboard by family and the look pass have landed (`roadmap.md`).
   the nearest layer and place; whether elkjs 0.12 reads them under the
   declaration-order steering is unprobed. Hand arrangement saved beside
   the code stays refused (`initial_design.md` answer 12).
-- **A flaky browser check.** `e2e/landing.spec.ts:106`, Meta+o from the
-  search field, failed twice in about fourteen runs on the runner in
-  Chromium, during the release's rehearsal on 2026-11-27 and 28. A red
-  `frontend` job holds a release back until a re-run.
 - **Hints** (the keyboard session of 2026-11-25). Vimium's `f`, kept
   free: a label on every clickable thing, typed to press it. Wires, port
   squares and the legend's lines have no keyboard path, and on a build no

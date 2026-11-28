@@ -367,8 +367,13 @@ full text stays.
   region root focused the page's body and cleared the region, so the tree's
   and the detail pane's roots fill the body; a pane's head is still outside
   every region.
-- **A key right after `goto`.** A key pressed the instant `page.goto`
-  resolves raises no file chooser; the check waits for an element first.
+- **The file chooser in Playwright.** Playwright intercepts a chooser only
+  while the page has a `filechooser` listener, and the first listener turns
+  the interception on without waiting for the browser. A key pressed right
+  after `waitForEvent("filechooser")` can win, and headless Chromium then
+  cancels the chooser unseen. A check keeps one listener from its start,
+  `page.on("filechooser", () => {})`. No other event's listener changes
+  the browser.
 - **The view after a resize.** Closing the drawer or a pane resizes the
   canvas, and its `viewBox` follows a frame later; a check comparing views
   polls until the `viewBox`'s aspect matches `.viewport`'s, the svg's own
