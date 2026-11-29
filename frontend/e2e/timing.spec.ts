@@ -1,6 +1,6 @@
 // The timing tab and the hyperperiod chart (deployment_overlay.md answers 3, 8, 9 and 11; workspace.md answers 6
 // and 7): a deployment's head list, the base grid's section with the grid report, a deployment's columns, every head a
-// term of the help page's law, the build's closing sentence; the chart's rows, swatches and marks, the timeline fitted,
+// term of the help page's law, the build's closing sentence, the one sentence where nothing is discrete; the chart's rows, swatches and marks, the timeline fitted,
 // scrolled under the labels or omitted, the frame tops drawn at their exact places. Figures from increment 10's
 // oracle (`oracle/<fixture>.txt`); the geometry is a rule each check recomputes from the DOM.
 import { test, type Page } from "@playwright/test";
@@ -380,6 +380,26 @@ test("no discrete primitive: descent's, failure_probe's and a keyed assembly's o
     await expect(body(page).locator("table, h3, dl.head, p.deployment-note, .chart"), name).toHaveCount(0);
     await shot(page, shotName, "", "timing-tab");
   }
+});
+
+test("continuous_deployment: the head list without Δt_base, its three lines, then the one sentence alone, no table, no chart and no closing sentence", async ({ page }) => {
+  await timingOf(page, "continuous_deployment");
+  expect(await head(page)).toEqual([
+    [["Δt_frame:", "1/100 s"]],
+    [["algorithm:", "RK4()"], ["h_max:", "1/100 s"]],
+    [["steps per frame:", "1"]],
+  ]);
+  await expect(body(page).locator("p.empty")).toHaveText(["No discrete primitives."]);
+  await expect(body(page).locator("table, h3, p.deployment-note, .chart")).toHaveCount(0);
+  await shot(page, "continuous_deployment", "", "timing-tab");
+});
+
+test("a given base tick on a continuous-only deployment (an inline copy of continuous_deployment with dt_base): Δt_base in the head list, still the one sentence and no table", async ({ page }) => {
+  await timingOf(page, "continuous_deployment", edited("continuous_deployment", (d) => (d.deployment.dt_base = { num: 1, den: 100 })));
+  expect((await head(page))[0]).toEqual([["Δt_frame:", "1/100 s"], ["Δt_base:", "1/100 s"]]);
+  await expect(body(page).locator("p.empty")).toHaveText(["No discrete primitives."]);
+  await expect(body(page).locator("table, h3, p.deployment-note, .chart")).toHaveCount(0);
+  await shot(page, "continuous_deployment_dt_base", "", "timing-tab");
 });
 
 test("closed_loop_deployment: one chart row of ten swatches; a swatch toggles the legend's focus, a press in tier mode turning rate mode on, and the second press clears it; the row takes no click", async ({ page }) => {

@@ -3,7 +3,7 @@
 // period and phase columns and no sentence, a build's without the base grid row; the scope row derived against the
 // nearest enclosing rate scope, the root's in base ticks, none for a component with its own anchor, whose name is
 // titled with the declaring key and scope; the chain line under it, none on an empty chain; a keyed assembly's the same
-// section with no chain line, as the open level and as a block; the heading's title, the word alone; the narrowest
+// section with no chain line, as the open level and as a block, none in a model with no discrete primitive; the heading's title, the word alone; the narrowest
 // pane with no sideways scroll. Figures from increment 10's oracle (`oracle/<fixture>.txt`, "frames tables").
 import { test, type Page } from "@playwright/test";
 import { drop, expect, fixtureText, openPath, openSection, readyLevel, section, shot } from "./fixtures";
@@ -170,6 +170,25 @@ test("in a model with no discrete primitive no node's pane has TIMING, a keyed a
   await expect(timing(page)).toHaveCount(0);
   await selectBlock(page, "scale/taps/c");
   await expect(timing(page)).toHaveCount(0);
+});
+
+test("continuous_deployment: no node's pane has TIMING, the root's, plant's, gear's or stop's; selecting each and opening the timing tab logs no error", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  // the hosted copy's socket to `/ws` fails against `vite preview` and the browser logs that, no error of the page's
+  page.on("console", (m) => { if (m.type() === "error" && !m.text().includes("/ws")) errors.push(m.text()); });
+  await drop(page, "continuous_deployment");
+  await expect(pane(page)).toHaveAttribute("data-kind", "level");
+  await expect(pane(page).locator("details.section").first()).toBeVisible();
+  await expect(timing(page)).toHaveCount(0);
+  for (const id of ["plant", "gear", "stop"]) {
+    await selectBlock(page, id);
+    await expect(pane(page).locator("details.section").first()).toBeVisible();
+    await expect(timing(page), id).toHaveCount(0);
+  }
+  await page.locator('section.drawer button.tab[data-tab="timing"]').click();
+  await expect(page.locator("section.drawer .tab-body p.empty")).toHaveText(["No discrete primitives."]);
+  expect(errors).toEqual([]);
 });
 
 test("the narrowest pane, 240 px: staggered, fast/outer and library's d_pid with a build's seconds, every section open and every one collapsed, fit without a sideways scroll", async ({ page }) => {

@@ -63,10 +63,10 @@ describe("the fixtures' events", () => {
     expect(eventCount(m)).toBe(walk(m, "")[0]);
   });
 
-  it("the counts the session read: 1 on approach_deployment and descent, 14 over 6 on library and library_deployment, 7 over 5 on events_deployment, none elsewhere", () => {
+  it("the counts the session read: 1 on approach_deployment, descent and continuous_deployment, 14 over 6 on library and library_deployment, 7 over 5 on events_deployment, none elsewhere", () => {
     const counts = Object.fromEntries(withEvents.map((n) => [n, eventsBeneath(models.get(n)!, "")]).filter(([, b]) => (b as { events: number }).events));
     expect(counts).toEqual({
-      approach_deployment: { events: 1, primitives: 1 }, descent: { events: 1, primitives: 1 }, events_deployment: { events: 7, primitives: 5 },
+      approach_deployment: { events: 1, primitives: 1 }, continuous_deployment: { events: 1, primitives: 1 }, descent: { events: 1, primitives: 1 }, events_deployment: { events: 7, primitives: 5 },
       library: { events: 14, primitives: 6 }, library_deployment: { events: 14, primitives: 6 },
     });
   });

@@ -6,7 +6,7 @@ import { parseDescriptor } from "./loader";
 import { fixtureJson, fixtureModel } from "./fixtures";
 import { loadModel, type Model } from "./model";
 import {
-  anchorTable, anchorTitle, baseMultiple, CHART_PAD, CHART_PITCH, CHART_THRESHOLD, chainLine, chartFit, chartRows, coarsestLine, componentTable, dueTicks,
+  anchorTable, anchorTitle, baseMultiple, boundOf, CHART_PAD, CHART_PITCH, CHART_THRESHOLD, chainLine, chartFit, chartRows, coarsestLine, componentTable, dueTicks,
   frameLines, frameTopX, framesTable, gridReport, hasDiscrete, headList, hyperperiod, hyperperiodLine, jointLine, jointPeriod, julia,
   lcmQ, legendText, q, sampleTimesKeyed, scopeFramesTable, scopeTable, seconds, stepsPerFrame, tickX, type DrawnFit,
 } from "./timing";
@@ -199,6 +199,28 @@ describe("the one key of the tab's tables and the pane's TIMING (answers 9 and 1
     expect(["timing", "timing_deployment", "kinds", "failure_cycle", "descent", "aircraft", "failure_probe", "failure_structure"].map((f) => hasDiscrete(fixtureModel(f))))
       .toEqual([true, true, true, true, false, false, false, false]);
     expect(hasDiscrete(keyedContinuous())).toBe(false);
+  });
+});
+
+describe("a deployment with no base tick: continuous_deployment, descent deployed with no Δt_base (the core's D-484)", () => {
+  const cont = fixtureModel("continuous_deployment");
+  it("reads the file without dt_base: no base tick, the frame and h_max exact, A₀ alone", () => {
+    expect(boundOf(cont)).toEqual({ base: undefined, frame: q(1, 100), hMax: q(1, 100), hMin: undefined, anchors: [{ D: 1, phi: 0 }] });
+  });
+  it("the head list omits Δt_base, one step per frame; no hyperperiod and no chart; the key false", () => {
+    expect(headList(cont)).toEqual([
+      [{ label: "Δt_frame", values: ["1/100 s"] }],
+      [{ label: "algorithm", values: ["RK4()"] }, { label: "h_max", values: ["1/100 s"] }],
+      [{ label: "steps per frame", values: ["1"], prose: true }],
+    ]);
+    expect([hyperperiod(cont), jointPeriod(cont), frameLines(cont), chartRows(cont)]).toEqual([undefined, undefined, undefined, []]);
+    expect(hasDiscrete(cont)).toBe(false);
+  });
+  it("a given base tick on it shows in the head list, and the key stays false (an inline copy with dt_base)", () => {
+    const given = edited("continuous_deployment", (d) => (d.deployment.dt_base = { num: 1, den: 100 }));
+    expect(boundOf(given)!.base).toEqual(q(1, 100));
+    expect(headList(given)![0]).toEqual([{ label: "Δt_frame", values: ["1/100 s"] }, { label: "Δt_base", values: ["1/100 s"] }]);
+    expect(hasDiscrete(given)).toBe(false);
   });
 });
 

@@ -39,6 +39,7 @@ const LARGE_INNER = ["b008", "b023", "b038", "b053", "b068", "b083", "b098", "b1
 const TABLE: Record<string, Record<string, Pins>> = {
   aircraft: { "": row(3, 2, 2, 0, 0, 6, 0) },
   descent: { "": row(5, 4, 2, 0, 0, 7, 0) },
+  continuous_deployment: { "": row(5, 4, 2, 0, 0, 7, 0) },
   closed_loop: CLOSED_LOOP,
   closed_loop_deployment: CLOSED_LOOP,
   containers: { "": row(8, 7, 1, 1, 1, 0, 0), scale: row(3, 2, 1, 1, 0, 0, 0) },

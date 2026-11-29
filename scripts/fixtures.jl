@@ -87,6 +87,8 @@ write_fixture("events_deployment", Deployment(build(Synthetic.events()); Δt_fra
 # Increment 11's notes, C4: chapter 5's loop states no seconds, so the deployment gives the tick, the
 # tutorial's `loop_deployment` (the core's examples/test/test_longitudinal.jl).
 write_fixture("autopilot_deployment", Deployment(build(autopilot(report.solution)); Δt_frame = 1//400, Δt_base = 1//200))
+# The core's D-484: nothing discrete and no keyword, so no base tick.
+write_fixture("continuous_deployment", Deployment(build(descent()); Δt_frame = 1//100))
 for base_name in ("failure_cycle", "failure_structure", "failure_nested", "failure_dead", "failure_probe")
     write_failure_fixture(base_name, getfield(Synthetic, Symbol(base_name))())
 end
