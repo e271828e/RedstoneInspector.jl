@@ -455,6 +455,10 @@ full text stays.
   `block: "nearest"` aligns its bottom on the way up, which hides the
   button in its first row when the group is taller than its scroller. A
   group that does not fit is scrolled to its top. Found 2026-11-27.
+- **A preference before a drop.** The page takes no key before a model
+  loads, so a capture or a check that needs a folded pane or a color mode
+  at the drop writes `redstone-inspector/prefs` before the page loads.
+  Found 2026-11-30.
 
 ## Pin traps
 
