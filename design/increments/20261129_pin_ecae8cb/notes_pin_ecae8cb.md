@@ -208,4 +208,5 @@ are in `probes/` ("The probes"), from `pin_ecae8cb_scratch`,
 `pin_ecae8cb`, `pin_ecae8cb_review` and `pin_ecae8cb_audit` are removed,
 with the branch `pin-ecae8cb`. The screenshots stay in
 `pin_ecae8cb_scratch/screenshots/` until the user's look, and the three
-scratch folders with them.
+scratch folders with them. The user looked at them that day, and the
+folders were removed.

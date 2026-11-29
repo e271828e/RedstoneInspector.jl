@@ -767,6 +767,12 @@ paths are on one machine.
   `007de57`. On it the gate is green with the manifest of the new pin:
   131 Julia tests, 834 unit tests, 796 browser checks with 4 skipped,
   `npm run live` 2, the drift line empty.
+- **The records of the rebase and of the third bump's close are
+  pushed**, by the user on 2026-11-29, master at `7f56b56`, CI green
+  there (run 46307367940, its four jobs). The user
+  looked at the third bump's screenshots, and the scratch folders of the
+  second and third bumps were removed that day. Steps 1 to 3 of the
+  order of the work are done; step 4, the captures, is next.
 - **For the user**: the rehearsal repo to look at and delete.
 - **The rehearsal repo** exists, `e271828e/RedstoneInspector-rehearsal`,
   public, created empty that day with its Pages source set to "GitHub

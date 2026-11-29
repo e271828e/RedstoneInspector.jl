@@ -542,13 +542,22 @@ after their review; the page needed no change, and its notes are
 it to the core's `08c38aa` the same day, for the tutorial's reworked
 rates and sensing, with the fixture `autopilot_deployment` for the
 README's pictures; its notes are
-`increments/20261128_pin_08c38aa/notes_pin_08c38aa.md`. A timing is
+`increments/20261128_pin_08c38aa/notes_pin_08c38aa.md`. The third moved
+it to the core's `ecae8cb` on 2026-11-29, for how a deployment binds
+`Δt_base` (D-484 to D-486), and was pushed with the second that day; its
+notes are `increments/20261129_pin_ecae8cb/notes_pin_ecae8cb.md`. A
+deployment's `dt_base` is optional and its `warnings` stay empty, the
+`GridUtilization` advisory being retired. Where the model has no
+discrete primitive, `hasDiscrete` in `timing.ts` gives the timing tab the
+head list and one sentence and no table (`deployment_overlay.md` answers
+9, 10 and 16). The fixtures `continuous_deployment` and
+`anchored_continuous_deployment` are new. A timing is
 `{anchor, D, phi}` and a `Relative` link `{D, phi}`, the page prints `Dₛ`,
 `Dₐ`, `D₀` and their phases, a chart row is a `(D₀, Φ₀)`, its base ticks
 are indexed by `n` and its frame tops by `k`, and the loader also refuses a
-timing under the old keys. The gate stands at 128 Julia tests, 613 unit
-tests, and 620 browser checks passed and 4 skipped, and the 21 fixtures
-hold 1,379,218 bytes.*
+timing under the old keys. The gate stands at 131 Julia tests, 834 unit
+tests, and 794 browser checks passed and 4 skipped, and the 25 fixtures
+hold 1,561,703 bytes.*
 
 **The keyboard by family and the legend's line.** Added 2026-11-25 by the
 user's rulings of that day, before increment 10b. It takes the keyboard
