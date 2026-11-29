@@ -14,6 +14,63 @@
             "path": "",
             "class": "assembly",
             "type": "Redstone.Group",
+            "signature": "Redstone.Group{@NamedTuple{craft::Redstone.Group{@NamedTuple{plant::RedstoneExamples.Longitudinal, gear::RedstoneExamples.GroundContact, stop::Redstone.Library.StopRequest}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{}, @NamedTuple{}}}, Tuple{}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{}, @NamedTuple{craft::Redstone.Relative}}",
+            "inputs": [
+              {
+                "name": "δe"
+              },
+              {
+                "name": "δt"
+              }
+            ],
+            "outputs": [],
+            "wires": [
+              {
+                "from": {
+                  "path": "",
+                  "port": "δe"
+                },
+                "to": {
+                  "path": "craft",
+                  "port": "δe"
+                }
+              },
+              {
+                "from": {
+                  "path": "",
+                  "port": "δt"
+                },
+                "to": {
+                  "path": "craft",
+                  "port": "δt"
+                }
+              }
+            ],
+            "parameters": [
+              {
+                "name": "local_wires",
+                "value": "()"
+              },
+              {
+                "name": "input_wires",
+                "value": "(\"δe\"=>\"craft/δe\", \"δt\"=>\"craft/δt\")"
+              },
+              {
+                "name": "output_wires",
+                "value": "()"
+              },
+              {
+                "name": "sample_times.craft",
+                "value": "Relative(2, 1)"
+              }
+            ]
+          },
+          {
+            "path": "craft",
+            "field": "children",
+            "key": "craft",
+            "class": "assembly",
+            "type": "Redstone.Group",
             "signature": "Redstone.Group{@NamedTuple{plant::RedstoneExamples.Longitudinal, gear::RedstoneExamples.GroundContact, stop::Redstone.Library.StopRequest}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{}, @NamedTuple{}}",
             "inputs": [
               {
@@ -27,41 +84,41 @@
             "wires": [
               {
                 "from": {
-                  "path": "plant",
+                  "path": "craft/plant",
                   "port": "h"
                 },
                 "to": {
-                  "path": "gear",
+                  "path": "craft/gear",
                   "port": "h"
                 }
               },
               {
                 "from": {
-                  "path": "gear",
+                  "path": "craft/gear",
                   "port": "contact"
                 },
                 "to": {
-                  "path": "stop",
+                  "path": "craft/stop",
                   "port": "u"
                 }
               },
               {
                 "from": {
-                  "path": "",
+                  "path": "craft",
                   "port": "δe"
                 },
                 "to": {
-                  "path": "plant",
+                  "path": "craft/plant",
                   "port": "δe"
                 }
               },
               {
                 "from": {
-                  "path": "",
+                  "path": "craft",
                   "port": "δt"
                 },
                 "to": {
-                  "path": "plant",
+                  "path": "craft/plant",
                   "port": "δt"
                 }
               }
@@ -86,17 +143,24 @@
             ]
           },
           {
-            "path": "plant",
+            "path": "craft/plant",
             "field": "children",
             "key": "plant",
             "class": "primitive",
             "tier": "continuous",
             "timing": {
               "anchor": 0,
-              "D": 1,
-              "phi": 0
+              "D": 2,
+              "phi": 1
             },
-            "rates": [],
+            "rates": [
+              {
+                "scope": "",
+                "key": "craft",
+                "D": 2,
+                "phi": 1
+              }
+            ],
             "type": "RedstoneExamples.Longitudinal",
             "signature": "RedstoneExamples.Longitudinal",
             "inputs": [
@@ -227,17 +291,24 @@
             ]
           },
           {
-            "path": "gear",
+            "path": "craft/gear",
             "field": "children",
             "key": "gear",
             "class": "primitive",
             "tier": "continuous",
             "timing": {
               "anchor": 0,
-              "D": 1,
-              "phi": 0
+              "D": 2,
+              "phi": 1
             },
-            "rates": [],
+            "rates": [
+              {
+                "scope": "",
+                "key": "craft",
+                "D": 2,
+                "phi": 1
+              }
+            ],
             "type": "RedstoneExamples.GroundContact",
             "signature": "RedstoneExamples.GroundContact",
             "inputs": [
@@ -268,17 +339,24 @@
             ]
           },
           {
-            "path": "stop",
+            "path": "craft/stop",
             "field": "children",
             "key": "stop",
             "class": "primitive",
             "tier": "continuous",
             "timing": {
               "anchor": 0,
-              "D": 1,
-              "phi": 0
+              "D": 2,
+              "phi": 1
             },
-            "rates": [],
+            "rates": [
+              {
+                "scope": "",
+                "key": "craft",
+                "D": 2,
+                "phi": 1
+              }
+            ],
             "type": "Redstone.Library.StopRequest",
             "signature": "Redstone.Library.StopRequest",
             "inputs": [
@@ -334,7 +412,17 @@
           }
         ],
         "anchors": [],
-        "scopes": [],
+        "scopes": [
+          {
+            "path": "craft",
+            "key": "craft",
+            "timing": {
+              "anchor": 0,
+              "D": 2,
+              "phi": 1
+            }
+          }
+        ],
         "grid": {
           "pool": [],
           "primes": []
@@ -453,13 +541,13 @@
       },
       "outputs": {
         "order": [
-          "plant",
-          "gear",
-          "stop"
+          "craft/plant",
+          "craft/gear",
+          "craft/stop"
         ],
         "components": [
           {
-            "path": "plant",
+            "path": "craft/plant",
             "stage1": [
               "V",
               "γ",
@@ -471,14 +559,14 @@
             "stage2": []
           },
           {
-            "path": "gear",
+            "path": "craft/gear",
             "stage1": [
               "contact"
             ],
             "stage2": []
           },
           {
-            "path": "stop",
+            "path": "craft/stop",
             "stage1": [],
             "stage2": [
               "y"
@@ -489,12 +577,12 @@
       "events": {
         "components": [
           {
-            "path": "plant",
+            "path": "craft/plant",
             "events": [],
             "bundle": []
           },
           {
-            "path": "gear",
+            "path": "craft/gear",
             "events": [
               {
                 "name": "touchdown",
@@ -509,7 +597,7 @@
             ]
           },
           {
-            "path": "stop",
+            "path": "craft/stop",
             "events": [],
             "bundle": []
           }
@@ -536,7 +624,14 @@
     "schedule": {
       "anchors": [],
       "rows": [],
-      "scopes": []
+      "scopes": [
+        {
+          "path": "craft",
+          "key": "craft",
+          "D": 2,
+          "phi": 1
+        }
+      ]
     },
     "warnings": []
   }

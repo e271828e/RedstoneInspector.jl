@@ -367,22 +367,25 @@ test("a deployment whose schedule has no rows (an inline copy of closed_loop_dep
   await expect(body(page).locator(".chart, p.hyperperiod")).toHaveCount(0);
 });
 
-/** `containers` with its assembly `scale` keyed in `sample_times` at `Relative(2, 1)`: a rate scope over continuous parts alone. */
-const keyedContinuous = () => edited("containers", (d) => (d.build.structure.scopes = [{ path: "scale", key: "scale", timing: { anchor: 0, D: 2, phi: 1 } }]));
+/** The space between the last head list line and the element after it, in px. */
+const underHead = (page: Page) => body(page).locator("dl.head").last().evaluate((h) => h.nextElementSibling!.getBoundingClientRect().top - h.getBoundingClientRect().bottom);
 
-test("no discrete primitive: descent's, failure_probe's and a keyed assembly's over continuous parts (an inline copy of containers) tab holds the one sentence alone, no table, no heading and no closing sentence", async ({ page }) => {
-  for (const [name, text, shotName] of [
-    ["descent", undefined, "descent"], ["failure_probe", undefined, "failure_probe"], ["containers", keyedContinuous(), "containers_scale_keyed"],
-  ] as const) {
-    await timingOf(page, name, text);
+test("no discrete primitive: descent's and failure_probe's tab holds the one sentence alone at the top of the body, no table, no heading and no closing sentence", async ({ page }) => {
+  for (const name of ["descent", "failure_probe"]) {
+    await timingOf(page, name);
     await expect(body(page).locator("p.empty"), name).toHaveText(["No discrete primitives."]);
     expect(await body(page).evaluate((b) => [...b.querySelectorAll("*")].filter((e) => e.closest("p.empty") === null).map((e) => e.tagName)), name).toEqual([]);
     await expect(body(page).locator("table, h3, dl.head, p.deployment-note, .chart"), name).toHaveCount(0);
-    await shot(page, shotName, "", "timing-tab");
+    expect(await body(page).evaluate((b) => b.querySelector("p.empty")!.getBoundingClientRect().top - b.getBoundingClientRect().top - b.clientTop - parseFloat(getComputedStyle(b).paddingTop)), name).toBeCloseTo(0, 1);
+    await shot(page, name, "", "timing-tab");
   }
 });
 
-test("continuous_deployment: the head list without Δt_base, its three lines, then the one sentence alone, no table, no chart and no closing sentence", async ({ page }) => {
+test("continuous_deployment, descent keyed as craft at Relative(2, 1): the head list without Δt_base, its three lines, then the one sentence alone, no table, no chart and no closing sentence; the sentence as far under the head list as timing_deployment's first heading", async ({ page }) => {
+  await timingOf(page, "timing_deployment");
+  await expect(body(page).locator("dl.head").last()).toBeVisible();
+  const headingGap = await underHead(page);
+  expect(headingGap).toBeGreaterThan(4);
   await timingOf(page, "continuous_deployment");
   expect(await head(page)).toEqual([
     [["Δt_frame:", "1/100 s"]],
@@ -390,8 +393,25 @@ test("continuous_deployment: the head list without Δt_base, its three lines, th
     [["steps per frame:", "1"]],
   ]);
   await expect(body(page).locator("p.empty")).toHaveText(["No discrete primitives."]);
-  await expect(body(page).locator("table, h3, p.deployment-note, .chart")).toHaveCount(0);
+  await expect(body(page).locator("table, h3, p.deployment-note, .chart, div.grid-report")).toHaveCount(0);
+  expect(await underHead(page)).toBeCloseTo(headingGap, 1);
   await shot(page, "continuous_deployment", "", "timing-tab");
+});
+
+test("anchored_continuous_deployment, descent keyed as craft at Absolute(1//50): the head list with the derived Δt_base, then the one sentence alone, no anchors table, no Base grid section and no grid report though the file holds an anchor and a grid report", async ({ page }) => {
+  const d = JSON.parse(fixtureText("anchored_continuous_deployment"));
+  expect([d.deployment.schedule.anchors.length, !!d.deployment.build.structure.grid.admissible]).toEqual([1, true]);
+  await timingOf(page, "anchored_continuous_deployment");
+  expect(await head(page)).toEqual([
+    [["Δt_frame:", "1/100 s"], ["Δt_base:", "1/50 s"]],
+    [["algorithm:", "RK4()"], ["h_max:", "1/100 s"]],
+    [["steps per frame:", "1"]],
+  ]);
+  await expect(body(page).locator("p.empty")).toHaveText(["No discrete primitives."]);
+  await expect(body(page).locator("table.anchors, div.grid-report, table, p.deployment-note, .chart")).toHaveCount(0);
+  await expect(body(page).locator("h3", { hasText: "Base grid" })).toHaveCount(0);
+  await expect(body(page).locator("h3")).toHaveCount(0);
+  await shot(page, "anchored_continuous_deployment", "", "timing-tab");
 });
 
 test("a given base tick on a continuous-only deployment (an inline copy of continuous_deployment with dt_base): Δt_base in the head list, still the one sentence and no table", async ({ page }) => {

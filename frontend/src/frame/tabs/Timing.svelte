@@ -176,4 +176,6 @@
   ul.powers { list-style: none; margin: 0; padding: 0 0 0 16px; font-size: 12px; color: var(--text); }
   .deployment-note { margin: 10px 0 0; color: var(--text-light); }
   .empty { margin: 0; color: var(--text-light); }
+  /* Under a deployment's head list the sentence stands where a heading would. */
+  :global(dl.head) + .empty { margin-top: 10px; }
 </style>

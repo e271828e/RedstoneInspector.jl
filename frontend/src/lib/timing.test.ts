@@ -25,8 +25,9 @@ function gridReportLines(m: Model): string[] {
   if (!r) return [];
   return [...r.entries, ...(r.primes ? [r.primes] : []), ...r.attribution.map((a) => `${a.power}: ${a.suppliers.map((x) => x.text).join(", ")}`)];
 }
-/** `containers` with its assembly `scale` keyed in `sample_times` at `Relative(2, 1)`: a rate scope over continuous parts alone. */
-const keyedContinuous = () => edited("containers", (d) => (d.build.structure.scopes = [{ path: "scale", key: "scale", timing: { anchor: 0, D: 2, phi: 1 } }]));
+/** descent keyed as `craft` at `Relative(2, 1)` and at `Absolute(1//50)`: a rate scope over continuous parts alone. */
+const cont = fixtureModel("continuous_deployment");
+const anchoredCont = fixtureModel("anchored_continuous_deployment");
 const timingDep = fixtureModel("timing_deployment");
 const libDep = fixtureModel("library_deployment");
 /** A deployment of `primitive` made discrete (an inline structure): one row at the root path, `D₀ = 1`, at the frame given. */
@@ -195,15 +196,20 @@ describe("the components and scopes tables (answers 3, 5 and 9)", () => {
 });
 
 describe("the one key of the tab's tables and the pane's TIMING (answers 9 and 10)", () => {
-  it("is that the model has a discrete primitive: on a build, a deployment and a failure; not on descent, aircraft, failure_probe, a keyed assembly over continuous parts, or a structureless failure", () => {
+  it("is that the model has a discrete primitive: on a build, a deployment and a failure; not on descent, aircraft, failure_probe or a structureless failure", () => {
     expect(["timing", "timing_deployment", "kinds", "failure_cycle", "descent", "aircraft", "failure_probe", "failure_structure"].map((f) => hasDiscrete(fixtureModel(f))))
       .toEqual([true, true, true, true, false, false, false, false]);
-    expect(hasDiscrete(keyedContinuous())).toBe(false);
+  });
+  it("is false over continuous parts keyed in sample_times, whose primitives carry the key's timing and a rate link: continuous_deployment's relative key, anchored_continuous_deployment's anchor", () => {
+    const primitives = (m: Model) => m.structure!.nodes.filter((n) => n.class === "primitive");
+    expect(primitives(cont).map((n) => [n.timing, n.rates.length])).toEqual(Array(3).fill([{ anchor: 0, D: 2, phi: 1 }, 1]));
+    expect(primitives(anchoredCont).map((n) => [n.timing, n.rates.length])).toEqual(Array(3).fill([{ anchor: 1, D: 1, phi: 0 }, 1]));
+    expect(anchoredCont.structure!.anchors).toHaveLength(1);
+    expect([hasDiscrete(cont), hasDiscrete(anchoredCont)]).toEqual([false, false]);
   });
 });
 
-describe("a deployment with no base tick: continuous_deployment, descent deployed with no Δt_base (the core's D-484)", () => {
-  const cont = fixtureModel("continuous_deployment");
+describe("a deployment with no base tick: continuous_deployment, descent keyed as craft at Relative(2, 1) and deployed with no Δt_base (the core's D-484)", () => {
   it("reads the file without dt_base: no base tick, the frame and h_max exact, A₀ alone", () => {
     expect(boundOf(cont)).toEqual({ base: undefined, frame: q(1, 100), hMax: q(1, 100), hMin: undefined, anchors: [{ D: 1, phi: 0 }] });
   });
@@ -221,6 +227,14 @@ describe("a deployment with no base tick: continuous_deployment, descent deploye
     expect(boundOf(given)!.base).toEqual(q(1, 100));
     expect(headList(given)![0]).toEqual([{ label: "Δt_frame", values: ["1/100 s"] }, { label: "Δt_base", values: ["1/100 s"] }]);
     expect(hasDiscrete(given)).toBe(false);
+  });
+});
+
+describe("a derived base tick over continuous parts: anchored_continuous_deployment, descent keyed as craft at Absolute(1//50) with no Δt_base", () => {
+  it("reads the derived base tick and the anchor; the head list holds Δt_base 1/50 s; no hyperperiod and no chart", () => {
+    expect(boundOf(anchoredCont)).toMatchObject({ base: q(1, 50), frame: q(1, 100), anchors: [{ D: 1, phi: 0 }, { D: 1, phi: 0 }] });
+    expect(headList(anchoredCont)![0]).toEqual([{ label: "Δt_frame", values: ["1/100 s"] }, { label: "Δt_base", values: ["1/50 s"] }]);
+    expect([hyperperiod(anchoredCont), jointPeriod(anchoredCont), frameLines(anchoredCont), chartRows(anchoredCont)]).toEqual([undefined, undefined, undefined, []]);
   });
 });
 
@@ -498,9 +512,11 @@ describe("the pane's frames table and the chain line (answer 10)", () => {
     expect(scopeFramesTable(timingDep, "")).toBeUndefined();
     expect(scopeFramesTable(timingDep, "staggered")).toBeUndefined();
   });
-  it("gives a rate scope no table in a model with no discrete primitive (an inline copy of containers with scale keyed)", () => {
-    expect(keyedContinuous().structure!.scopes.map((x) => x.path)).toEqual(["scale"]);
-    expect(scopeFramesTable(keyedContinuous(), "scale")).toBeUndefined();
+  it("gives a rate scope no table in a model with no discrete primitive: continuous_deployment's and anchored_continuous_deployment's craft", () => {
+    for (const m of [cont, anchoredCont]) {
+      expect(m.structure!.scopes.map((x) => x.path)).toEqual(["craft"]);
+      expect(scopeFramesTable(m, "craft")).toBeUndefined();
+    }
   });
 });
 

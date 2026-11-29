@@ -20,11 +20,11 @@ def run(path):
     out=[]; emit=lambda a,k,v: out.append(f"{name}|{a}|{k}|{v}")
     if not s or "nodes" not in s: emit("structure","-","none"); return out
     A=s["anchors"]; aname=lambda k:"A₀ (base)" if k==0 else f"A{sub(k)} ({A[k-1]['key']})"
-    base=q(dep["dt_base"]) if dep else None; frame=q(dep["dt_frame"]) if dep else None
+    base=q(dep["dt_base"]) if dep and "dt_base" in dep else None; frame=q(dep["dt_frame"]) if dep else None
     R=dep["schedule"]["rows"] if dep else []
     if dep:
         alg=dep["algorithm"]; hm=q(dep["h_max"])
-        emit("head","1",f"Δt_frame: {sec(frame)}   Δt_base: {sec(base)}")
+        emit("head","1",f"Δt_frame: {sec(frame)}"+(f"   Δt_base: {sec(base)}" if base else ""))
         l=f"algorithm: {alg['text']}   h_max: {sec(hm)}"
         if alg["proposes"]:
             if dep.get("h_min"): l+=f"   h_min: {sec(q(dep['h_min']))}"
@@ -62,6 +62,7 @@ def run(path):
                 emit("grid",f"prime{i+1}",f"{pw[i]}: "+", ".join(f"{sym(pool[j-1])} ({A[pool[j-1]['anchor']-1]['key']})" for j in p["suppliers"]))
     else: emit("grid","first","none")
     byp={n["path"]:n for n in s["nodes"]}; sc={x["path"]:x for x in s["scopes"]}
+    discrete=any(n["class"]=="primitive" and n["tier"]=="discrete" for n in s["nodes"])
     assert len(sc)==len(s["scopes"]),"two scope rows on one path"
     rows={r["path"]:r for r in R}; srows={(r["path"],r["key"]):r for r in dep["schedule"]["scopes"]} if dep else {}
     def enc(p):
@@ -89,7 +90,7 @@ def run(path):
                 tm=table(p,n["timing"],rows.get(p))
                 jr=lambda o:f"{o['num']}//{o['den']}"
                 if n["rates"]: ch=" → ".join(f"{l['key']} = "+(f"Relative({l['D']}, {l['phi']})" if "D" in l else f"Absolute({jr(l['dt'])}, {jr(l['tau'])})") for l in n["rates"])
-        elif p in sc: tm=table(p,sc[p]["timing"],srows.get((p,sc[p]["key"])))
+        elif p in sc and discrete: tm=table(p,sc[p]["timing"],srows.get((p,sc[p]["key"])))
         T=types.get(n["type"],{})
         S=[]
         if n["signature"]!=n["type"]: S.append("signature")

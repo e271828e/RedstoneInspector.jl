@@ -257,14 +257,14 @@ def oracle(name, d):
         if dep:
             Dk, Pk = counts[k]
             check(D == Da * Dk and phi == Pk + Pa * Dk and 0 <= phi < D, f"{name}: D₀(i) = Dₐ(i)·D₀(a), Φ₀(i) = Φ₀(a) + Φₐ(i)·D₀(a), 0 ≤ Φ₀ < D₀")
-            return row + f" | D₀ {D} | Φ₀ {phi} | Δt {secs(D * base)} | τ {secs(phi * base)}"
+            return row + f" | D₀ {D} | Φ₀ {phi} | " + (f"Δt {secs(D * base)} | τ {secs(phi * base)}" if base else "Δt — | τ —")
         if k == 0: return row + f" | Δt {base_mult(Da)} | τ {base_mult(Pa)}"
         a = s["anchors"][k - 1]
         return row + f" | Δt {secs(Da * fr(a['dt']))} | τ {secs(fr(a['tau']) + Pa * fr(a['dt']))}"
     # the core's own column heads, the page's (D-478); the rate scopes' table stands only where some scope is keyed,
-    # and show(::Deployment) prints no table for an empty schedule
+    # the components' only where the schedule has rows, and show(::Deployment) prints no table for an empty schedule
     if dep and (sch["rows"] or sch["scopes"]):
-        for heads in ["anchor Δt τ D₀ Φ₀", "path anchor Dₐ Φₐ D₀ Φ₀ Δt τ"] + (["path key anchor Dₐ Φₐ D₀ Φ₀ Δt τ"] if s["scopes"] else []):
+        for heads in ["anchor Δt τ D₀ Φ₀"] + (["path anchor Dₐ Φₐ D₀ Φ₀ Δt τ"] if sch["rows"] else []) + (["path key anchor Dₐ Φₐ D₀ Φ₀ Δt τ"] if s["scopes"] else []):
             check_show(shown, squash(heads) in shown_lines, f"{name}: show(::Deployment) heads a table {heads}")
     elif s["anchors"] or s["scopes"]:
         check_show(shown, squash("anchor Δt τ scope key") in shown_lines, f"{name}: show(::Structure) heads the anchors {'anchor Δt τ scope key'}")
@@ -370,7 +370,7 @@ def oracle(name, d):
             check_show(shown, any(x.endswith(squash(chain)) and x.startswith(squash(n["path"] or "root")) for x in shown_lines), f"{name}: {n['path']}'s chain is show's")
         else:
             w("    chain: none")
-    for x in s["scopes"]:
+    for x in s["scopes"] if discrete else []:  # no rate scope's table where nothing is discrete (answer 10)
         w(f"  scope {x['path']} ({x['key']})")
         for y in frames_table(x["path"], x["timing"], srows.get((x["path"], x["key"]))): w(f"    {y}")
 
@@ -475,8 +475,13 @@ def main():
     t = fixtures["timing_deployment"]["deployment"]; s = st("timing_deployment")
     check(t["schedule"]["anchors"] == [{"D": 30, "phi": 1}, {"D": 6, "phi": 0}] and fr(t["dt_frame"]) / fr(t["dt_base"]) == 3, "a16 timing_deployment: an anchor with Φ₀ = 1, a frame of three base ticks")
     check(t["warnings"] == [], "a16 timing_deployment: no warning of its own (the core's D-485)")
-    c = fixtures["continuous_deployment"]["deployment"]
-    check("dt_base" not in c and c["schedule"] == {"anchors": [], "rows": [], "scopes": []} and c["build"] == fixtures["descent"]["build"], "a16 continuous_deployment: descent with no dt_base and no schedule row (the core's D-484)")
+    c = fixtures["continuous_deployment"]["deployment"]; cs = st("continuous_deployment")
+    check("dt_base" not in c and c["schedule"] == {"anchors": [], "rows": [], "scopes": [{"path": "craft", "key": "craft", "D": 2, "phi": 1}]} and not cs["anchors"]
+          and not any(n.get("tier") == "discrete" for n in cs["nodes"]), "a16 continuous_deployment: descent keyed as craft at Relative(2, 1), no dt_base, no schedule row, one scope row (the core's D-484)")
+    c = fixtures["anchored_continuous_deployment"]["deployment"]; cs = st("anchored_continuous_deployment")
+    check(fr(c["dt_base"]) == Fraction(1, 50) and c["schedule"] == {"anchors": [{"D": 1, "phi": 0}], "rows": [], "scopes": [{"path": "craft", "key": "craft", "D": 1, "phi": 0}]}
+          and fr(cs["grid"]["admissible"]) == Fraction(1, 50) and not any(n.get("tier") == "discrete" for n in cs["nodes"]),
+          "a16 anchored_continuous_deployment: descent keyed as craft at Absolute(1//50), a derived base tick of 1/50, one anchor, the grid report, no schedule row")
     check(any("alternatives" in e and e["factor"] == 6 and [fr(x) for x in e["alternatives"]] == [0, Fraction(1, 50)] for e in s["grid"]["pool"]), "a16 timing: an offset of factor 6 with alternatives 0 and 1/50")
     pins = {x["name"]: [byp2["tier"] for byp2 in [next(n for n in s["nodes"] if n["path"] == e["path"]) for e in x["pinned_by"]]] for x in s["root_inputs"]}
     check(pins == {"u": ["discrete"] * 5, "ref": ["continuous"]}, f"a16 timing: u by tier through five, ref by declaration through one: {pins}")
