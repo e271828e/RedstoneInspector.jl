@@ -20,8 +20,12 @@ describe("the drawer's open rule on load", () => {
     expect(diagnosticCount(m)).toBe(1);
   });
 
-  it("timing_deployment: its own warning alone leaves the drawer closed and counts on the tab (deployment_overlay.md answer 4)", () => {
-    const m = fixtureModel("timing_deployment");
+  it("a deployment's own warning alone leaves the drawer closed and counts on the tab (an inline copy of timing_deployment; deployment_overlay.md answer 4)", () => {
+    const d = fixtureJson("timing_deployment") as any;
+    d.deployment.warnings = [{ kind: "EmptyFaceSelection", severity: "warning", path: "", message: "the deployment's own" }];
+    const loaded = parseDescriptor(JSON.stringify(d), "timing_deployment.json");
+    if (!loaded.ok) throw new Error(loaded.reason);
+    const m = loadModel(loaded);
     load(m);
     expect(session.drawer).toEqual({ open: false, tab: "diagnostics" });
     expect(diagnosticCount(m)).toBe(1);

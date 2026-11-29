@@ -4,8 +4,9 @@ import json, sys
 def st(d):
     if d["kind"] == "deployment": return d["deployment"]["build"]["structure"], d["deployment"]
     if d["kind"] == "build": return d["build"]["structure"], None
-    return d.get("structure"), None
+    return d["failure"].get("structure"), None
 a, da = st(json.load(open(sys.argv[1]))); b, db = st(json.load(open(sys.argv[2])))
+if a is None or b is None: print("structure", a is not None, "->", b is not None); sys.exit()
 na = {n["path"]: n for n in a["nodes"]}; nb = {n["path"]: n for n in b["nodes"]}
 print("nodes", len(na), "->", len(nb))
 print("  removed:", sorted(set(na) - set(nb)))
@@ -27,5 +28,5 @@ if da and db:
     ra = {r["path"]: (r["D"], r["phi"]) for r in da["schedule"]["rows"]}; rb = {r["path"]: (r["D"], r["phi"]) for r in db["schedule"]["rows"]}
     print("rows", len(ra), "->", len(rb))
     for p in sorted(set(ra) | set(rb)): print("  ", p, ra.get(p), "->", rb.get(p))
-    print("dt_base", da["dt_base"], "->", db["dt_base"], "; dt_frame", da["dt_frame"], "->", db["dt_frame"])
+    print("dt_base", da.get("dt_base"), "->", db.get("dt_base"), "; dt_frame", da["dt_frame"], "->", db["dt_frame"])
     print("warnings", [w["kind"] for w in da["warnings"]], "->", [w["kind"] for w in db["warnings"]])

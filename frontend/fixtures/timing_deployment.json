@@ -918,27 +918,27 @@
             "locations": [
               {
                 "function": "sample_times",
-                "file": "<depot>/packages/Redstone/1q4qn/src/assembly.jl",
+                "file": "<depot>/packages/Redstone/U4bOV/src/assembly.jl",
                 "line": 990
               },
               {
                 "function": "local_wires",
-                "file": "<depot>/packages/Redstone/1q4qn/src/assembly.jl",
+                "file": "<depot>/packages/Redstone/U4bOV/src/assembly.jl",
                 "line": 987
               },
               {
                 "function": "input_wires",
-                "file": "<depot>/packages/Redstone/1q4qn/src/assembly.jl",
+                "file": "<depot>/packages/Redstone/U4bOV/src/assembly.jl",
                 "line": 988
               },
               {
                 "function": "output_wires",
-                "file": "<depot>/packages/Redstone/1q4qn/src/assembly.jl",
+                "file": "<depot>/packages/Redstone/U4bOV/src/assembly.jl",
                 "line": 989
               },
               {
                 "function": "transparent_container",
-                "file": "<depot>/packages/Redstone/1q4qn/src/assembly.jl",
+                "file": "<depot>/packages/Redstone/U4bOV/src/assembly.jl",
                 "line": 991
               }
             ]
@@ -1156,13 +1156,6 @@
         }
       ]
     },
-    "warnings": [
-      {
-        "kind": "GridUtilization",
-        "severity": "warning",
-        "path": "",
-        "message": "Δt_base derived as 1//300 s: the grid is 6× finer than the fastest declared work (`fast/inner` at D₀ = 6) (§9.2)\n  admissible: gcd(pool)/Q, coarsest 1//300\n  pool:\n    `sample_times` at the root component, key `staggered`  period 1//10   ×1\n    `sample_times` at the root component, key `fast`       period 1//50   ×1\n    `sample_times` at the root component, key `staggered`  offset 1//300  ×6  declaring 0//1 or 1//50 keeps 1//50\n  primes: 300 = 2²·3·5²\n    2²  staggered offset\n    3   staggered offset\n    5²  fast period, staggered offset"
-      }
-    ]
+    "warnings": []
   }
 }

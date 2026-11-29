@@ -71,20 +71,19 @@ closed = closed_loop(report.solution, gains)
 write_fixture("aircraft", aircraft(); name = nothing)
 write_fixture("descent", descent())
 write_fixture("closed_loop", closed)
-write_fixture("closed_loop_deployment", Deployment(build(closed); Δt_frame = 1//100))
+write_fixture("closed_loop_deployment", Deployment(build(closed); Δt_frame = 1//100, Δt_base = 1//100))
 
 for base_name in ("large", "containers", "primitive", "kinds", "rates", "library", "warning", "timing")
     write_fixture(base_name, getfield(Synthetic, Symbol(base_name))())
 end
 # deployment_overlay.md answer 16: each deployment shows what no other does.
-write_fixture("timing_deployment", Deployment(build(Synthetic.timing()); Δt_frame = 1//100, Δt_base = :derive))
-write_fixture("library_deployment", Deployment(build(Synthetic.library()); Δt_frame = 1//100))
+write_fixture("timing_deployment", Deployment(build(Synthetic.timing()); Δt_frame = 1//100))
+write_fixture("library_deployment", Deployment(build(Synthetic.library()); Δt_frame = 1//100, Δt_base = 1//100))
 write_fixture("rates_deployment", Deployment(build(Synthetic.rates()); Δt_frame = 1//100, Δt_base = 1//200))
-# No Δt_base: at this frame the base tick is the tutorial's 1//200 either way (the core's B1).
-write_fixture("approach_deployment", Deployment(build(approach(report.solution)); Δt_frame = 1//200))
+write_fixture("approach_deployment", Deployment(build(approach(report.solution)); Δt_frame = 1//200, Δt_base = 1//200))
 # Increment 10b's notes, C1: the events' cases, the event parameters set off their defaults.
-write_fixture("events_deployment", Deployment(build(Synthetic.events()); Δt_frame = 1//100, firing_budget = 2,
-                                              localization_tol = 2.5e-5, localization_budget = 16))
+write_fixture("events_deployment", Deployment(build(Synthetic.events()); Δt_frame = 1//100, Δt_base = 1//100,
+                                              firing_budget = 2, localization_tol = 2.5e-5, localization_budget = 16))
 # Increment 11's notes, C4: chapter 5's loop states no seconds, so the deployment gives the tick, the
 # tutorial's `loop_deployment` (the core's examples/test/test_longitudinal.jl).
 write_fixture("autopilot_deployment", Deployment(build(autopilot(report.solution)); Δt_frame = 1//400, Δt_base = 1//200))

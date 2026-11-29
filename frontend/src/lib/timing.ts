@@ -65,9 +65,13 @@ export const anchorTitle = (s: StructureSection, a: number): string =>
 
 // --- the deployment ------------------------------------------------------------
 
-/** What binding fixed: the base tick and the frame, exact, and each anchor's `(D₀, Φ₀)`, `A₀` at `(1, 0)` first. */
+/**
+ * What binding fixed: the base tick and the frame, exact, and each anchor's `(D₀, Φ₀)`, `A₀` at `(1, 0)` first. The base
+ * tick is absent where the file holds none, which the core writes when no keyword gave one and the structure has no
+ * anchor (its D-484); the schedule then has no row.
+ */
 export interface Bound {
-  base: Q;
+  base?: Q;
   frame: Q;
   hMax: Q;
   hMin?: Q;
@@ -79,7 +83,7 @@ export function boundOf(model: Model): Bound | undefined {
   if (d.kind !== "deployment") return undefined;
   const b = d.deployment;
   return {
-    base: fromRational(b.dt_base), frame: fromRational(b.dt_frame), hMax: fromRational(b.h_max),
+    base: b.dt_base && fromRational(b.dt_base), frame: fromRational(b.dt_frame), hMax: fromRational(b.h_max),
     hMin: b.h_min && fromRational(b.h_min), anchors: [{ D: 1, phi: 0 }, ...b.schedule.anchors],
   };
 }
@@ -99,12 +103,12 @@ export function scheduleScopes(model: Model): Map<string, { D: number; phi: numb
 export const scopeRowOf = (model: Model, path: string, key: string) => scheduleScopes(model).get(scopeKey(path, key));
 
 /** Whether a row with these counts splits frames (answer 9): `Δt_frame` fails to divide `D₀·Δt_base` or `Φ₀·Δt_base`. */
-export const splitsFrames = (D: number, phi: number, bound: Bound): boolean =>
-  !isWhole(div(mul(q(D), bound.base), bound.frame)) || !isWhole(div(mul(q(phi), bound.base), bound.frame));
+export const splitsFrames = (D: number, phi: number, base: Q, frame: Q): boolean =>
+  !isWhole(div(mul(q(D), base), frame)) || !isWhole(div(mul(q(phi), base), frame));
 
 /** A timing's seconds pair: a build's on `A₀` symbolic, every other exact. */
 function secondsPair(s: StructureSection, t: Timing, bound?: Bound, counts?: { D: number; phi: number }): { dt: string; tau: string } {
-  if (bound && counts) return { dt: seconds(mul(q(counts.D), bound.base)), tau: seconds(mul(q(counts.phi), bound.base)) };
+  if (bound?.base && counts) return { dt: seconds(mul(q(counts.D), bound.base)), tau: seconds(mul(q(counts.phi), bound.base)) };
   if (t.anchor === 0) return { dt: baseMultiple(t.D), tau: baseMultiple(t.phi) };
   const a = s.anchors[t.anchor - 1], dt = fromRational(a.dt);
   return { dt: seconds(mul(q(t.D), dt)), tau: seconds(add(fromRational(a.tau), mul(q(t.phi), dt))) };
@@ -130,7 +134,7 @@ export function anchorTable(model: Model): AnchorTableRow[] {
   if (!s) return [];
   const bound = boundOf(model);
   return [
-    { index: 0, label: anchorLabel(s, 0), dt: bound ? seconds(bound.base) : "Δt_base", tau: "0", ...(bound && { D: 1, phi: 0 }) },
+    { index: 0, label: anchorLabel(s, 0), dt: bound?.base ? seconds(bound.base) : "Δt_base", tau: "0", ...(bound && { D: 1, phi: 0 }) },
     ...s.anchors.map((a, i): AnchorTableRow => ({
       index: i + 1, label: anchorLabel(s, i + 1), dt: seconds(fromRational(a.dt)), tau: seconds(fromRational(a.tau)),
       ...(bound && bound.anchors[i + 1]), scope: a.scope, key: a.key,
@@ -158,7 +162,7 @@ export interface TimingRow {
 function timingRow(s: StructureSection, path: string, t: Timing, bound?: Bound, counts?: { D: number; phi: number }, key?: string): TimingRow {
   return {
     path, ...(key !== undefined && { key }), triple: [t.anchor, t.D, t.phi], anchor: anchorLabel(s, t.anchor), Da: t.D, phia: t.phi,
-    ...(bound && counts && { D0: counts.D, phi0: counts.phi, splits: splitsFrames(counts.D, counts.phi, bound) }),
+    ...(bound?.base && counts && { D0: counts.D, phi0: counts.phi, splits: splitsFrames(counts.D, counts.phi, bound.base, bound.frame) }),
     ...secondsPair(s, t, bound, counts),
   };
 }
@@ -200,7 +204,7 @@ export function coarsestLine(model: Model): string | undefined {
   const g = model.structure?.grid;
   if (!g?.admissible) return undefined;
   const admissible = seconds(fromRational(g.admissible)), bound = boundOf(model);
-  return bound ? `Δt_base: ${seconds(bound.base)}, coarsest admissible: ${admissible}` : `coarsest admissible Δt_base: ${admissible}`;
+  return bound?.base ? `Δt_base: ${seconds(bound.base)}, coarsest admissible: ${admissible}` : `coarsest admissible Δt_base: ${admissible}`;
 }
 
 /** A pool entry's symbol, its anchor in the argument (the core's D-478): `Δt(A₂)`, `τ(A₁)`. */
@@ -268,7 +272,8 @@ export function stepsPerFrame(model: Model): Steps | undefined {
   const lower = ceilQ(div(bound.frame, bound.hMax));
   const upper = d.deployment.algorithm.proposes && bound.hMin ? floorQ(div(bound.frame, bound.hMin)) : undefined;
   const value = upper === undefined ? `${lower}` : `${lower} to ${upper > lower ? upper : lower}, as proposed`;
-  const splitting = d.deployment.schedule.rows.filter((r) => splitsFrames(r.D, r.phi, bound)).map((r) => r.path || "/");
+  const base = bound.base;
+  const splitting = base ? d.deployment.schedule.rows.filter((r) => splitsFrames(r.D, r.phi, base, bound.frame)).map((r) => r.path || "/") : [];
   return { label: splitting.length ? "steps per unsplit frame" : "steps per frame", value, splitting };
 }
 
@@ -292,7 +297,7 @@ export function headList(model: Model): HeadItem[][] | undefined {
   const { algorithm, attempt_budget } = d.deployment;
   const item = (label: string, value: string): HeadItem => ({ label, values: [value] });
   return [
-    [item("Δt_frame", seconds(bound.frame)), item("Δt_base", seconds(bound.base))],
+    [item("Δt_frame", seconds(bound.frame)), ...(bound.base ? [item("Δt_base", seconds(bound.base))] : [])],
     [
       item("algorithm", algorithm.text), item("h_max", seconds(bound.hMax)),
       ...(algorithm.proposes && bound.hMin ? [item("h_min", seconds(bound.hMin))] : []),
@@ -325,7 +330,7 @@ export interface JointPeriod {
 
 export function jointPeriod(model: Model): JointPeriod | undefined {
   const bound = boundOf(model), H = hyperperiod(model);
-  if (!bound || H === undefined) return undefined;
+  if (!bound?.base || H === undefined) return undefined;
   const hyperSeconds = mul(q(H), bound.base), span = lcmQ(hyperSeconds, bound.frame);
   return { hyperperiod: H, hyperSeconds, seconds: span, baseTicks: div(span, bound.base).n, frames: div(span, bound.frame).n, frameInTicks: div(bound.frame, bound.base) };
 }
@@ -341,7 +346,7 @@ export interface FrameLines {
 
 export function frameLines(model: Model): FrameLines | undefined {
   const bound = boundOf(model);
-  if (!bound || hyperperiod(model) === undefined) return undefined;
+  if (!bound?.base || hyperperiod(model) === undefined) return undefined;
   const k = div(bound.base, bound.frame);
   if (!isWhole(k)) return { drawn: true };
   return { drawn: false, framesPerTick: k.n, caption: `every base tick is a frame top: ${k.n} frame${k.n === 1n ? "" : "s"} in one base tick` };
@@ -371,7 +376,7 @@ export interface ChartRow {
 /** One row per distinct `(D₀, Φ₀)`, fastest first by `D₀` then `Φ₀`; empty for a build or no rows. */
 export function chartRows(model: Model): ChartRow[] {
   const bound = boundOf(model), d = model.descriptor, tree = model.tree;
-  if (!bound || d.kind !== "deployment" || !tree) return [];
+  if (!bound?.base || d.kind !== "deployment" || !tree) return [];
   const steps = stepsOf(model);
   const rows = new Map<string, ChartRow>();
   for (const r of d.deployment.schedule.rows) {
@@ -380,7 +385,7 @@ export function chartRows(model: Model): ChartRow[] {
     const k = `${r.D},${r.phi}`;
     if (!rows.has(k)) {
       const D = BigInt(r.D), phi = BigInt(r.phi);
-      rows.set(k, { D: r.D, phi: r.phi, label: pairText(r).join(" · "), swatches: [], count: 0, countText: "", splits: splitsFrames(r.D, r.phi, bound), due: (n) => n % D === phi });
+      rows.set(k, { D: r.D, phi: r.phi, label: pairText(r).join(" · "), swatches: [], count: 0, countText: "", splits: splitsFrames(r.D, r.phi, bound.base, bound.frame), due: (n) => n % D === phi });
     }
     const row = rows.get(k)!;
     row.count++;
