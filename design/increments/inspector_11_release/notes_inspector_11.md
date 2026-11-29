@@ -757,8 +757,8 @@ paths are on one machine.
   built, reviewed and its delta checked on 2026-11-29: seven commits,
   `1931147` to `437fe5c`, then its record and the audit of the tests'
   inline copies. Its record is
-  `../20261129_pin_ecae8cb/notes_pin_ecae8cb.md`. It waits for the
-  user's push with the second. The mechanics' branch is not yet rebased
+  `../20261129_pin_ecae8cb/notes_pin_ecae8cb.md`. The user pushed it
+  with the second that day, master at `b24035e`. The mechanics' branch is not yet rebased
   onto it. Its worktrees `pin_ecae8cb`, `pin_ecae8cb_review` and
   `pin_ecae8cb_audit` stay until the close.
 - **For the user**: the rehearsal repo to look at and delete.
