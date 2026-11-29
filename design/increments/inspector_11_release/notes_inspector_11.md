@@ -118,8 +118,10 @@ point by point.
    runner, and reconnection. The user agreed and left the mechanics of
    this point to the coordinator.
 4. **The README's pictures show the core's reworked `autopilot`.** The
-   hero is its root. The second picture is its `cascade` level in rate
-   colors. The user chooses from real captures, taken after the pin bump.
+   hero is its root and the second picture its `cascade` level, both in
+   rate colors, chosen by the user from real captures taken after the
+   third pin bump. *Amended 2026-11-30 (the user's choice at the
+   captures): the hero's color mode was open, left to that choice.*
    *Why:* the user asked for `closed_loop` without `lqr_controller` and
    `selection`, and the examples already hold that model. Its five colors
    for two periods then led the user to rework the examples' rates and
@@ -184,16 +186,22 @@ session.
   public.
 - **C2. The capture.** 1200 by 750 at double pixel density, the detail
   pane folded before the fixture is dropped, then the focus and the
-  pointer moved off the canvas. *Amended 2026-11-28 (the second bump's
-  cold review): the pane was folded and the focus moved, in no order and
-  the pointer left where it was.* *Why:* GitHub shows a README about
+  pointer moved off the canvas. The page takes no key before a model, so
+  the fold and the color mode are the stored preferences, written before
+  the page loads. *Amended 2026-11-28 (the second bump's cold review):
+  the pane was folded and the focus moved, in no order and the pointer
+  left where it was. Amended 2026-11-30 (the captures): the fold was a
+  key, which the page ignores before a drop.* *Why:* GitHub shows a README about
   900 px wide, and a double-click leaves a focus ring. A pointer left
   where a level was opened draws the hover's casings on the wire beneath
   it, as the checks' own screenshots of `cascade` show, and a root fitted
   before the pane folds draws at half the canvas, too small for its port
   names.
-- **C3. The third picture** is `failure_cycle`'s root with the diagnostics
-  tab open, unless the user objects at the captures.
+- **C3. The third picture** is `failure_cycle`'s root in tier colors with
+  the diagnostics tab open, the drawer 280 px tall so that its one
+  diagnostic shows whole under CI's wider fonts. *Amended 2026-11-30 (the
+  user's choice at the captures): the color mode and the drawer's height
+  were open, and the user could object.*
 - **C4. One new fixture, `autopilot_deployment`.** The fixture script
   calls the core's `autopilot` and changes nothing in it. The reworked
   model states no seconds, so the deployment gives the tick, with the
