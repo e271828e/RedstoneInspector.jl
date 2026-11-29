@@ -101,6 +101,12 @@ jobs:
         with:
           name: dist
           path: frontend/dist
+      # The README's images, drawn by readme.spec.ts in the Chromium run; pages serves them as img/.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: readme
+          path: frontend/e2e/readme
+          if-no-files-found: error
   live:
     # The real-server check (increment 11 ruling 3): the page from `frontend` served by `inspect`'s own server.
     name: Live session
@@ -293,6 +299,10 @@ jobs:
         with:
           name: dist
           path: site
+      - uses: actions/download-artifact@v8
+        with:
+          name: readme
+          path: site/img
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

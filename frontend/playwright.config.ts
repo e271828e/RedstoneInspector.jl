@@ -5,7 +5,7 @@ import { defineConfig } from "@playwright/test";
 
 // The browser checks run headless against the built bundle, served by `vite preview`
 // over dist/; `npm run build` runs first (build_release.md answer 5). Two projects:
-// Chromium and Firefox, both blocking in CI.
+// Chromium and Firefox, both blocking in CI. The README's images are Chromium's alone.
 const PORT = 4319;
 const CI = !!process.env.CI;
 
@@ -27,7 +27,7 @@ export default defineConfig({
   use: { baseURL: `http://localhost:${PORT}`, viewport: { width: 1600, height: 1000 } },
   projects: [
     { name: "chromium", use: { browserName: "chromium" } },
-    { name: "firefox", use: { browserName: "firefox", launchOptions: firefoxEnv ? { env: firefoxEnv } : {} } },
+    { name: "firefox", testIgnore: "readme.spec.ts", use: { browserName: "firefox", launchOptions: firefoxEnv ? { env: firefoxEnv } : {} } },
   ],
   webServer: {
     command: `npx vite preview --port ${PORT} --strictPort`,

@@ -63,7 +63,7 @@ section. Rules and reasons live in the records, open items in `design/pending.md
 | `src/frame/StatusBar.svelte` | the kind word, the model's totals, the color mode's word, the loader's note, the fallback note, the notice, the standing route with its clear control, the focus note, the pending prefix, each text an ellipsis when long with its whole text the title, the connection's state, the download, the help link at the right end |
 | `src/frame/Landing.svelte` | the privacy statement (`PRIVACY`), the open control, the drop hint, the help link, a refusal |
 | `src/frame/Help.svelte` | the help page, over the shell's `div.under`: the five sections over `help.ts`, the timing notation's table and law, the lead, the legend's sixteen static SVG samples in the canvas's shapes and the palette's colors, the about section's versions from the defines; scrolls on its own, focused on mount |
-| `playwright.config.ts` | the browser checks' runner: two projects, `chromium` and `firefox`, 1600 by 1000, `vite preview` on port 4319 over `dist/` |
+| `playwright.config.ts` | the browser checks' runner: two projects, `chromium` and `firefox`, the second ignoring `readme.spec.ts`, 1600 by 1000, `vite preview` on port 4319 over `dist/` |
 | `live/playwright.config.ts`, `live/server.spec.ts`, `live/driver.jl` | the real-server check: the browser checks' projects and viewport without the preview server; the spec, its worker starting `driver.jl`, `inspect`'s own server over `dist/` on a free port |
 | `e2e/fixtures.ts` | the harness's helper: the drop and the drop over a loaded model, the wait, the counts, the tree's rows and the status bar, the pane's `section` and `openSection`, a wire's clickable point, `effectiveOpacity`, the screenshots, `viewBox`, `blockBoxes`, `hash`, `press`, `pressAll`, `SCROLL_STEP`, `expectScrollKeys`, `widen`, `cursor`, `paneRing`, `overlayPills` and `expectPillRows`, the overlay's pill rows recomputed from the DOM, and `live`, the mock socket; `shot` writes a non-Chromium project's screenshots under its own folder |
 | `e2e/*.spec.ts` | the browser checks, one file per concern |
@@ -670,6 +670,13 @@ stops it.
 and `/` as `__`, `<check>.<fixture>__<level>.png` from the others, `none`
 before a drop, an inline copy named for its edit
 (`timing-tab.rates_deployment_frame_3_400__root.png`); another project's under `e2e/screenshots/<project>/`.
+
+**The README's images** are `readme.spec.ts`'s, Chromium alone, at 1200 by 750
+and double density: `hero.png`, `cascade.png` and `diagnostics.png` in
+`e2e/readme/`, ignored. The page takes no key before a model, so each test
+writes `redstone-inspector/prefs` before the page loads: the detail pane
+folded, the color mode, `diagnostics.png`'s drawer 280 px. CI uploads the
+folder as `readme`, and the `pages` job serves it as `img/`.
 
 ## The generated types and the scripts
 
