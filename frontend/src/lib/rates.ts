@@ -13,7 +13,7 @@ export const tripleKey = (t: Triple): string => t.join(",");
 export const STEPS = 8;
 
 const triple = (t: { anchor: number; D: number; phi: number }): Triple => [t.anchor, t.D, t.phi];
-const isDiscretePrimitive = (n: Node) => n.class === "primitive" && n.tier === "discrete";
+export const isDiscretePrimitive = (n: Node) => n.class === "primitive" && n.tier === "discrete";
 
 /** The timing triples of the discrete primitives beneath an assembly, in walk order, repeats kept. */
 function primitiveTriples(model: Model, path: string): Triple[] {

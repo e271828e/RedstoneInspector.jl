@@ -367,6 +367,21 @@ test("a deployment whose schedule has no rows (an inline copy of closed_loop_dep
   await expect(body(page).locator(".chart, p.hyperperiod")).toHaveCount(0);
 });
 
+/** `containers` with its assembly `scale` keyed in `sample_times` at `Relative(2, 1)`: a rate scope over continuous parts alone. */
+const keyedContinuous = () => edited("containers", (d) => (d.build.structure.scopes = [{ path: "scale", key: "scale", timing: { anchor: 0, D: 2, phi: 1 } }]));
+
+test("no discrete primitive: descent's, failure_probe's and a keyed assembly's over continuous parts (an inline copy of containers) tab holds the one sentence alone, no table, no heading and no closing sentence", async ({ page }) => {
+  for (const [name, text, shotName] of [
+    ["descent", undefined, "descent"], ["failure_probe", undefined, "failure_probe"], ["containers", keyedContinuous(), "containers_scale_keyed"],
+  ] as const) {
+    await timingOf(page, name, text);
+    await expect(body(page).locator("p.empty"), name).toHaveText(["No discrete primitives."]);
+    expect(await body(page).evaluate((b) => [...b.querySelectorAll("*")].filter((e) => e.closest("p.empty") === null).map((e) => e.tagName)), name).toEqual([]);
+    await expect(body(page).locator("table, h3, dl.head, p.deployment-note, .chart"), name).toHaveCount(0);
+    await shot(page, shotName, "", "timing-tab");
+  }
+});
+
 test("closed_loop_deployment: one chart row of ten swatches; a swatch toggles the legend's focus, a press in tier mode turning rate mode on, and the second press clears it; the row takes no click", async ({ page }) => {
   await timingOf(page, "closed_loop_deployment");
   await expect(rows(page)).toHaveCount(1);

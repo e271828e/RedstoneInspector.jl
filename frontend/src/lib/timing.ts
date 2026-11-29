@@ -7,7 +7,7 @@
 import type { Node, RateLink, Rational, StructureSection, Timing } from "./descriptor";
 import { count } from "./detail";
 import type { Model } from "./model";
-import { stepsOf, tripleKey, type Triple } from "./rates";
+import { isDiscretePrimitive, stepsOf, tripleKey, type Triple } from "./rates";
 
 // --- exact fractions ---------------------------------------------------------
 
@@ -192,6 +192,12 @@ export function scopeTable(model: Model): TimingRow[] {
   const bound = boundOf(model), rows = scheduleScopes(model);
   return s.scopes.map((x) => timingRow(s, x.path, x.timing, bound, rows.get(scopeKey(x.path, x.key)), x.key));
 }
+
+/**
+ * Whether the model has a discrete primitive, the one key of the timing tab's tables and the pane's TIMING (answers 9
+ * and 10): without one, nothing ticks, whatever the base tick.
+ */
+export const hasDiscrete = (model: Model): boolean => !!model.structure?.nodes.some(isDiscretePrimitive);
 
 /** Whether `sample_times` keys anything: some primitive's chain holds a link. */
 export const sampleTimesKeyed = (model: Model): boolean =>
@@ -522,8 +528,12 @@ export function framesTable(model: Model, path: string): FramesTable | undefined
   return framesOf(model, path, n.timing, scheduleRows(model).get(path));
 }
 
-/** A rate scope's frames table, by the same derivation, from the assembly's one scope row; undefined for any other node. */
+/**
+ * A rate scope's frames table, by the same derivation, from the assembly's one scope row; undefined for any other node
+ * and in a model with no discrete primitive.
+ */
 export function scopeFramesTable(model: Model, path: string): FramesTable | undefined {
+  if (!hasDiscrete(model)) return undefined;
   const x = model.structure?.scopes.find((y) => y.path === path);
   return x && framesOf(model, path, x.timing, scopeRowOf(model, path, x.key));
 }

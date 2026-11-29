@@ -76,7 +76,7 @@ export const TERMS: Term[] = [
 
 /** The timing notation (deployment_overlay.md answer 3, the core's D-478): each symbol once, `[symbols, meaning]`, in the frames' order. */
 export const NOTATION: [string, string][] = [
-  ["`Δt_base`", "the base tick, the finest step of the discrete schedule. A deployment fixes it; a build writes it as a symbol."],
+  ["`Δt_base`", "the base tick, the finest step of the discrete schedule. A deployment takes it from its keyword or from the anchors, and has none where neither gives one; a build writes it as a symbol."],
   ["`Δt_frame`", "a deployment's frame period, the spacing of the frame tops where the run meets the outside."],
   ["`A₁ (key)`", "an anchor by its number, a clock an `Absolute` entry of `sample_times` declares under that key; its tooltip names the declaring scope. `A₀ (base)` is the base grid."],
   ["`Dₛ`, `Φₛ`", "a component's period and phase in ticks of its enclosing rate scope, as its `Relative(D, Φ)` entry declares them."],

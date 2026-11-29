@@ -5,8 +5,9 @@ import {
   signatureAdds, wireFacts,
   type FaceFacts, type LevelFacts, type NodeFacts,
 } from "./detail";
-import { fixtureModel } from "./fixtures";
-import type { Model } from "./model";
+import { fixtureJson, fixtureModel } from "./fixtures";
+import { parseDescriptor } from "./loader";
+import { loadModel, type Model } from "./model";
 import type { FramesTable } from "./timing";
 import { buildResolution, type Face } from "./resolve";
 import { buildTree } from "./tree";
@@ -272,6 +273,15 @@ describe("other fixtures", () => {
       expect(cells(facts(m, "fast").timing!.table).map((c) => c[0])).toEqual(["anchor", "base grid", "seconds"]);
       expect(facts(m, "").timing).toBeUndefined();
     }
+  });
+
+  it("in a model with no discrete primitive no node has TIMING, a keyed assembly included, open or closed (an inline copy of containers with scale keyed)", () => {
+    const d = fixtureJson("containers") as any;
+    d.build.structure.scopes = [{ path: "scale", key: "scale", timing: { anchor: 0, D: 2, phi: 1 } }];
+    const loaded = parseDescriptor(JSON.stringify(d), "containers.json");
+    if (!loaded.ok) throw new Error(loaded.reason);
+    const m = loadModel(loaded);
+    for (const facts of [levelFacts, nodeFacts]) for (const path of ["", "scale", "scale/taps/c"]) expect(facts(m, path).timing, path).toBeUndefined();
   });
 
   it("an assembly's facts count its own level's wires, open or closed", () => {

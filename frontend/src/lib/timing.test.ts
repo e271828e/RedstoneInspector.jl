@@ -7,7 +7,7 @@ import { fixtureJson, fixtureModel } from "./fixtures";
 import { loadModel, type Model } from "./model";
 import {
   anchorTable, anchorTitle, baseMultiple, CHART_PAD, CHART_PITCH, CHART_THRESHOLD, chainLine, chartFit, chartRows, coarsestLine, componentTable, dueTicks,
-  frameLines, frameTopX, framesTable, gridReport, headList, hyperperiod, hyperperiodLine, jointLine, jointPeriod, julia,
+  frameLines, frameTopX, framesTable, gridReport, hasDiscrete, headList, hyperperiod, hyperperiodLine, jointLine, jointPeriod, julia,
   lcmQ, legendText, q, sampleTimesKeyed, scopeFramesTable, scopeTable, seconds, stepsPerFrame, tickX, type DrawnFit,
 } from "./timing";
 
@@ -25,6 +25,8 @@ function gridReportLines(m: Model): string[] {
   if (!r) return [];
   return [...r.entries, ...(r.primes ? [r.primes] : []), ...r.attribution.map((a) => `${a.power}: ${a.suppliers.map((x) => x.text).join(", ")}`)];
 }
+/** `containers` with its assembly `scale` keyed in `sample_times` at `Relative(2, 1)`: a rate scope over continuous parts alone. */
+const keyedContinuous = () => edited("containers", (d) => (d.build.structure.scopes = [{ path: "scale", key: "scale", timing: { anchor: 0, D: 2, phi: 1 } }]));
 const timingDep = fixtureModel("timing_deployment");
 const libDep = fixtureModel("library_deployment");
 /** A deployment of `primitive` made discrete (an inline structure): one row at the root path, `D₀ = 1`, at the frame given. */
@@ -189,6 +191,14 @@ describe("the components and scopes tables (answers 3, 5 and 9)", () => {
   it("sample_times keys something where a primitive's chain holds a link: closed_loop's primitive keys, rates' scopes; not kinds' bare discrete primitive, aircraft or a structureless failure", () => {
     expect(["closed_loop", "rates", "timing_deployment", "kinds", "aircraft", "failure_structure"].map((f) => sampleTimesKeyed(fixtureModel(f))))
       .toEqual([true, true, true, false, false, false]);
+  });
+});
+
+describe("the one key of the tab's tables and the pane's TIMING (answers 9 and 10)", () => {
+  it("is that the model has a discrete primitive: on a build, a deployment and a failure; not on descent, aircraft, failure_probe, a keyed assembly over continuous parts, or a structureless failure", () => {
+    expect(["timing", "timing_deployment", "kinds", "failure_cycle", "descent", "aircraft", "failure_probe", "failure_structure"].map((f) => hasDiscrete(fixtureModel(f))))
+      .toEqual([true, true, true, true, false, false, false, false]);
+    expect(hasDiscrete(keyedContinuous())).toBe(false);
   });
 });
 
@@ -465,6 +475,10 @@ describe("the pane's frames table and the chain line (answer 10)", () => {
     expect(framesTable(timingDep, "fast")).toBeUndefined();
     expect(scopeFramesTable(timingDep, "")).toBeUndefined();
     expect(scopeFramesTable(timingDep, "staggered")).toBeUndefined();
+  });
+  it("gives a rate scope no table in a model with no discrete primitive (an inline copy of containers with scale keyed)", () => {
+    expect(keyedContinuous().structure!.scopes.map((x) => x.path)).toEqual(["scale"]);
+    expect(scopeFramesTable(keyedContinuous(), "scale")).toBeUndefined();
   });
 });
 

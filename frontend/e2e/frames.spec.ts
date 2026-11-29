@@ -6,7 +6,7 @@
 // section with no chain line, as the open level and as a block; the heading's title, the word alone; the narrowest
 // pane with no sideways scroll. Figures from increment 10's oracle (`oracle/<fixture>.txt`, "frames tables").
 import { test, type Page } from "@playwright/test";
-import { drop, expect, openPath, openSection, readyLevel, section, shot } from "./fixtures";
+import { drop, expect, fixtureText, openPath, openSection, readyLevel, section, shot } from "./fixtures";
 
 const pane = (page: Page) => page.locator("aside.detail");
 const timing = (page: Page) => section(page, "timing");
@@ -152,6 +152,24 @@ test("timing_deployment's keyed assemblies: fast/outer's TIMING selected as a bl
   await openPathFrom(page, "fast");
   expect((await frames(timing(page))).map((r) => r[0])).toEqual(["anchor", "base grid", "seconds"]);
   await expect(timing(page).locator('tr[data-frame="anchor"] .name')).toHaveAttribute("title", "fast at the root");
+});
+
+test("in a model with no discrete primitive no node's pane has TIMING, a keyed assembly included (an inline copy of containers with scale keyed): scale selected as a block and as the open level, its member and the root", async ({ page }) => {
+  const d = JSON.parse(fixtureText("containers"));
+  d.build.structure.scopes = [{ path: "scale", key: "scale", timing: { anchor: 0, D: 2, phi: 1 } }];
+  await drop(page, "containers", JSON.stringify(d));
+  await expect(pane(page)).toHaveAttribute("data-kind", "level");
+  await expect(timing(page)).toHaveCount(0);
+  await selectBlock(page, "scale");
+  await expect(pane(page)).toHaveAttribute("data-kind", "assembly");
+  await expect(pane(page).locator("details.section").first()).toBeVisible();
+  await expect(timing(page)).toHaveCount(0);
+  await shot(page, "containers_scale_keyed", "", "frames");
+  await openPathFrom(page, "scale");
+  await expect(pane(page)).toHaveAttribute("data-kind", "level");
+  await expect(timing(page)).toHaveCount(0);
+  await selectBlock(page, "scale/taps/c");
+  await expect(timing(page)).toHaveCount(0);
 });
 
 test("the narrowest pane, 240 px: staggered, fast/outer and library's d_pid with a build's seconds, every section open and every one collapsed, fit without a sideways scroll", async ({ page }) => {

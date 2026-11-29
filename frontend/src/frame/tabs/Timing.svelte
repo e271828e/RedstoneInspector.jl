@@ -1,7 +1,8 @@
 <script lang="ts">
   // The timing tab (workspace.md answer 6, deployment_overlay.md answers 3, 6, 8, 9 and 11): a deployment's head list and
   // hyperperiod chart; the anchors; the base grid's section, the grid report; the rate scopes and the components in the
-  // same columns, sortable by period, a deployment adding D₀ and Φ₀. A build's tab ends saying what needs a deployment. A row's click selects its scope's
+  // same columns, sortable by period, a deployment adding D₀ and Φ₀. A build's tab ends saying what needs a deployment.
+  // Where the model has no discrete primitive, the head list and one sentence alone (answer 9). A row's click selects its scope's
   // or primitive's node (reading 12); the whole row takes it, its button there for the keyboard (look pass 1.2).
   import { stepPair } from "../../canvas/palette";
   import { rowTarget } from "../../lib/analysis";
@@ -9,7 +10,7 @@
   import type { Model } from "../../lib/model";
   import { stepsOf, tripleKey } from "../../lib/rates";
   import {
-    anchorTable, anchorTitle, coarsestLine, componentTable, gridReport, headList, jointPeriod, sampleTimesKeyed, scopeTable,
+    anchorTable, anchorTitle, coarsestLine, componentTable, gridReport, hasDiscrete, headList, jointPeriod, sampleTimesKeyed, scopeTable,
     type TimingRow,
   } from "../../lib/timing";
   import Chart from "./Chart.svelte";
@@ -28,6 +29,7 @@
   } = $props();
 
   const deployed = $derived(model.descriptor.kind === "deployment");
+  const discrete = $derived(hasDiscrete(model));
   const head = $derived(headList(model));
   const joint = $derived(jointPeriod(model));
   const anchors = $derived(anchorTable(model));
@@ -63,70 +65,72 @@
   <p class="empty">No timing: the descriptor carries no structure.</p>
 {:else}
   {#if head}<HeadList lines={head} />{/if}
-  {#if joint}
-    <h3>Hyperperiod</h3>
-    <Chart {model} {joint} {legendFocus} {onlegend} />
-  {/if}
+  {#if !discrete}
+    <p class="empty">No discrete primitives.</p>
+  {:else}
+    {#if joint}
+      <h3>Hyperperiod</h3>
+      <Chart {model} {joint} {legendFocus} {onlegend} />
+    {/if}
 
-  <h3>Anchors</h3>
-  <table class="anchors">
-    <thead><tr><th>anchor</th><th>Δt</th><th>τ</th>{#if deployed}<th>D₀</th><th>Φ₀</th>{/if}<th>declared in</th></tr></thead>
-    <tbody>
-      {#each anchors as a (a.index)}
-        {@const s = rowTarget(model, { kind: "anchor", scope: a.scope })}
-        <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
-        <tr class="anchor" class:base={a.index === 0} data-index={a.index} onclick={s && rowClick(() => onrow(s))}>
-          <td class="anchor">{@render anchor(a.index, a.label)}</td>
-          <td class="dt">{a.dt}</td>
-          <td class="tau">{a.tau}</td>
-          {#if deployed}<td class="D0">{a.D}</td><td class="phi0">{a.phi}</td>{/if}
-          <td class="scope">{#if a.scope === undefined}—{:else if a.scope === ""}the root{:else}{@render button(s, a.scope, "Select the declaring scope")}{/if}</td>
-        </tr>
-      {/each}
-    </tbody>
-  </table>
-  {#if report}
-    <h3>Base grid</h3>
-    <div class="grid-report">
-      <p class="coarsest">{coarsest}</p>
-      {#each report.entries as line (line)}<p class="entry">{line}</p>{/each}
-      {#if report.primes}
-        <p class="primes">{report.primes}</p>
-        <ul class="powers">
-          {#each report.attribution as p (p.power)}
-            <li class="power" class:unfactored={p.unfactored} data-power={p.power}>{p.power}: {p.suppliers.map((x) => x.text).join(", ")}</li>
-          {/each}
-        </ul>
-      {/if}
-    </div>
-  {/if}
-
-  <h3>Rate scopes</h3>
-  {#if scopes.length}
-    <table class="scopes">
-      <thead><tr><th>path</th><th>key</th>{@render heads()}</tr></thead>
+    <h3>Anchors</h3>
+    <table class="anchors">
+      <thead><tr><th>anchor</th><th>Δt</th><th>τ</th>{#if deployed}<th>D₀</th><th>Φ₀</th>{/if}<th>declared in</th></tr></thead>
       <tbody>
-        {#each scopes as x (x.path + "\u0000" + x.key)}
-          {@const s = rowTarget(model, { kind: "scope", path: x.path })}
+        {#each anchors as a (a.index)}
+          {@const s = rowTarget(model, { kind: "anchor", scope: a.scope })}
           <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
-          <tr class="scope" data-path={x.path} data-key={x.key} onclick={s && rowClick(() => onrow(s))}>
-            <td class="path">{@render button(s, x.path || "/", "Select the scope's assembly")}</td>
-            <td class="key"><code>{x.key}</code></td>
-            {@render cells(x)}
+          <tr class="anchor" class:base={a.index === 0} data-index={a.index} onclick={s && rowClick(() => onrow(s))}>
+            <td class="anchor">{@render anchor(a.index, a.label)}</td>
+            <td class="dt">{a.dt}</td>
+            <td class="tau">{a.tau}</td>
+            {#if deployed}<td class="D0">{a.D}</td><td class="phi0">{a.phi}</td>{/if}
+            <td class="scope">{#if a.scope === undefined}—{:else if a.scope === ""}the root{:else}{@render button(s, a.scope, "Select the declaring scope")}{/if}</td>
           </tr>
         {/each}
       </tbody>
     </table>
-  {:else}
-    {#if sampleTimesKeyed(model)}
-      <p class="empty">No assembly is keyed in <code>sample_times</code>; every key names a primitive.</p>
-    {:else}
-      <p class="empty">Nothing is keyed in <code>sample_times</code>.</p>
+    {#if report}
+      <h3>Base grid</h3>
+      <div class="grid-report">
+        <p class="coarsest">{coarsest}</p>
+        {#each report.entries as line (line)}<p class="entry">{line}</p>{/each}
+        {#if report.primes}
+          <p class="primes">{report.primes}</p>
+          <ul class="powers">
+            {#each report.attribution as p (p.power)}
+              <li class="power" class:unfactored={p.unfactored} data-power={p.power}>{p.power}: {p.suppliers.map((x) => x.text).join(", ")}</li>
+            {/each}
+          </ul>
+        {/if}
+      </div>
     {/if}
-  {/if}
 
-  <h3>Components</h3>
-  {#if components.length}
+    <h3>Rate scopes</h3>
+    {#if scopes.length}
+      <table class="scopes">
+        <thead><tr><th>path</th><th>key</th>{@render heads()}</tr></thead>
+        <tbody>
+          {#each scopes as x (x.path + "\u0000" + x.key)}
+            {@const s = rowTarget(model, { kind: "scope", path: x.path })}
+            <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
+            <tr class="scope" data-path={x.path} data-key={x.key} onclick={s && rowClick(() => onrow(s))}>
+              <td class="path">{@render button(s, x.path || "/", "Select the scope's assembly")}</td>
+              <td class="key"><code>{x.key}</code></td>
+              {@render cells(x)}
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    {:else}
+      {#if sampleTimesKeyed(model)}
+        <p class="empty">No assembly is keyed in <code>sample_times</code>; every key names a primitive.</p>
+      {:else}
+        <p class="empty">Nothing is keyed in <code>sample_times</code>.</p>
+      {/if}
+    {/if}
+
+    <h3>Components</h3>
     <button class="sort-period" aria-pressed={byPeriod} title={deployed ? "Sort the components by Δt" : "Sort the components by Δt, A₀ first"} onclick={() => (byPeriod = !byPeriod)}>by Δt</button>
     <table class="components">
       <thead><tr><th></th><th>path</th>{@render heads()}</tr></thead>
@@ -144,11 +148,9 @@
         {/each}
       </tbody>
     </table>
-  {:else}
-    <p class="empty">No discrete primitives.</p>
-  {/if}
 
-  {#if !deployed}<p class="deployment-note">The columns in base ticks and the hyperperiod chart need a deployment.</p>{/if}
+    {#if !deployed}<p class="deployment-note">The columns in base ticks and the hyperperiod chart need a deployment.</p>{/if}
+  {/if}
 {/if}
 
 <style>
