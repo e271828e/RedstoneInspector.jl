@@ -181,7 +181,7 @@ def oracle(name, d):
     for n in s["nodes"]:
         if n["path"] != "": children.setdefault(parent_of(n["path"]), []).append(n["path"])
     dep = d["deployment"] if d["kind"] == "deployment" else None
-    base = fr(dep["dt_base"]) if dep else None
+    base = fr(dep["dt_base"]) if dep and "dt_base" in dep else None
     frame = fr(dep["dt_frame"]) if dep else None
     sch = dep["schedule"] if dep else None
     counts = [(1, 0)] + [(a["D"], a["phi"]) for a in sch["anchors"]] if dep else None
@@ -193,7 +193,7 @@ def oracle(name, d):
         steps = f"{lower} to {max(lower, floor(frame / hmin))}, as proposed" if dep["algorithm"]["proposes"] else f"{lower}"
         split = [r["path"] for r in sch["rows"] if (r["D"] * base / frame).denominator != 1 or (r["phi"] * base / frame).denominator != 1]
         w("head:")
-        w(f"  Δt_frame {secs(frame)}; Δt_base {secs(base)}; h_max {secs(hmax)}" + (f"; h_min {secs(hmin)}" if hmin else "")
+        w(f"  Δt_frame {secs(frame)}; " + (f"Δt_base {secs(base)}; " if base else "") + f"h_max {secs(hmax)}" + (f"; h_min {secs(hmin)}" if hmin else "")
           + f"; algorithm {dep['algorithm']['text']}; attempt_budget {dep['attempt_budget']}")
         label = "steps per unsplit frame" if split else "steps per frame"
         w(f"  {label}: {steps}" + (f"; rows that split frames: {', '.join(split)}" if split else ""))
@@ -215,7 +215,7 @@ def oracle(name, d):
         else:
             line = f"coarsest admissible Δt_base: {secs(adm)}"
         w(f"  line: {line}")
-    w(f"  A₀ (base) | Δt {secs(base) if dep else 'Δt_base'} | τ 0" + (" | D₀ 1 | Φ₀ 0" if dep else "") + " | declared in —")
+    w(f"  A₀ (base) | Δt {secs(base) if base else 'Δt_base'} | τ 0" + (" | D₀ 1 | Φ₀ 0" if dep else "") + " | declared in —")
     for k, a in enumerate(s["anchors"], 1):
         dt, tau = fr(a["dt"]), fr(a["tau"])
         cells = f"{anchor_label(s, k)} | Δt {secs(dt)} ×{period_factor[k]} | τ {secs(tau)}" + (f" ×{offset_factor[k]}" if k in offset_factor else "")
@@ -261,8 +261,9 @@ def oracle(name, d):
         if k == 0: return row + f" | Δt {base_mult(Da)} | τ {base_mult(Pa)}"
         a = s["anchors"][k - 1]
         return row + f" | Δt {secs(Da * fr(a['dt']))} | τ {secs(fr(a['tau']) + Pa * fr(a['dt']))}"
-    # the core's own column heads, the page's (D-478); the rate scopes' table stands only where some scope is keyed
-    if dep:
+    # the core's own column heads, the page's (D-478); the rate scopes' table stands only where some scope is keyed,
+    # and show(::Deployment) prints no table for an empty schedule
+    if dep and (sch["rows"] or sch["scopes"]):
         for heads in ["anchor Δt τ D₀ Φ₀", "path anchor Dₐ Φₐ D₀ Φ₀ Δt τ"] + (["path key anchor Dₐ Φₐ D₀ Φ₀ Δt τ"] if s["scopes"] else []):
             check_show(shown, squash(heads) in shown_lines, f"{name}: show(::Deployment) heads a table {heads}")
     elif s["anchors"] or s["scopes"]:
@@ -474,6 +475,8 @@ def main():
     t = fixtures["timing_deployment"]["deployment"]; s = st("timing_deployment")
     check(t["schedule"]["anchors"] == [{"D": 30, "phi": 1}, {"D": 6, "phi": 0}] and fr(t["dt_frame"]) / fr(t["dt_base"]) == 3, "a16 timing_deployment: an anchor with Φ₀ = 1, a frame of three base ticks")
     check(t["warnings"] == [], "a16 timing_deployment: no warning of its own (the core's D-485)")
+    c = fixtures["continuous_deployment"]["deployment"]
+    check("dt_base" not in c and c["schedule"] == {"anchors": [], "rows": [], "scopes": []} and c["build"] == fixtures["descent"]["build"], "a16 continuous_deployment: descent with no dt_base and no schedule row (the core's D-484)")
     check(any("alternatives" in e and e["factor"] == 6 and [fr(x) for x in e["alternatives"]] == [0, Fraction(1, 50)] for e in s["grid"]["pool"]), "a16 timing: an offset of factor 6 with alternatives 0 and 1/50")
     pins = {x["name"]: [byp2["tier"] for byp2 in [next(n for n in s["nodes"] if n["path"] == e["path"]) for e in x["pinned_by"]]] for x in s["root_inputs"]}
     check(pins == {"u": ["discrete"] * 5, "ref": ["continuous"]}, f"a16 timing: u by tier through five, ref by declaration through one: {pins}")

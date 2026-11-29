@@ -203,13 +203,17 @@ the user away): both stood open in the core's `pending.md`.*
    }
    ```
 
-   `h_max` is the resolved bound. `h_min` is present only when set. A
+   `h_max` is the resolved bound. `dt_base` is present only where the
+   deployment binds a base tick: the core leaves it out when no keyword
+   gave one and the structure has no anchor, and then nothing is
+   discrete (its D-484). `h_min` is present only when set. A
    proposing method requires one, and a fixed-step method may carry one
    that it does not use. The
    algorithm is the text its `show` prints and one flag, `proposes`, which
    decides whether the steps per frame are a count or a range. `warnings`
    holds the deployment's own, encoded as the build's are, an empty array
-   when there are none. The diagnostics tab lists them after the build's
+   when there are none, as it always is since the core's D-485 retired
+   the one kind that filled it. The diagnostics tab lists them after the build's
    warnings and under the same rules: each is a row, the tab's count
    includes it, the tree and the canvas mark its path, and a warning
    alone does not open the drawer. A message shows whole, however many
@@ -221,7 +225,11 @@ the user away): both stood open in the core's `pending.md`.*
    amends `workspace.md` answer 6. That a proposing method always
    carries `h_min` was unstated (the core's §9.2, D-460). Amended 2026-11-23 (the implementation, the user away):
    how a long message shows was unstated, and `timing_deployment`'s
-   `GridUtilization` has ten lines, the grid report among them.*
+   `GridUtilization` has ten lines, the grid report among them. Amended
+   2026-11-29 (the pin bump to the core's `ecae8cb`): `dt_base` was
+   always present, and `GridUtilization` filled `warnings` on a derived
+   base tick. The checks now show a deployment's own warning on an inline
+   copy of `timing_deployment` (answer 16).*
    *Why:* the two periods are the `Deployment`'s fields, where the
    `Schedule` holds neither. The frame positions the frame tops against
    the schedule, which the chart draws. The algorithm, the step bounds
@@ -249,7 +257,10 @@ the user away): both stood open in the core's `pending.md`.*
    order, and `scopes` follows the order of `structure.scopes`. The page
    joins a row to its node by path, and a scope's row to its
    `structure.scopes` row by path and key, so it relies on neither
-   order. A component's row has no `anchor`, which its node's `timing`
+   order. Where the deployment has no `dt_base`, `anchors` and `rows`
+   are empty, and a scope's row holds counts that have no seconds; the
+   page then shows no table (answer 9). A component's row has no
+   `anchor`, which its node's `timing`
    holds, no chain of `sample_times` links, which its node holds as
    `rates` (answer 10), and no float `Δt`. The page computes `Δt` as `D₀`
    times `dt_base` and `τ` as `Φ₀` times `dt_base`, each as an exact
@@ -273,7 +284,10 @@ the user away): both stood open in the core's `pending.md`.*
    did not say that it amends `descriptor_design.md` answer 4, whose
    note cites it. Amended 2026-11-24 (the pin bump to the core's
    `fcd3660`, the user away): the counts were written `Dₖ`, `Φₖ`, `D` and
-   `Φ` (the core's D-478). The section's keys are unchanged.*
+   `Φ` (the core's D-478). The section's keys are unchanged. Amended
+   2026-11-29 (the pin bump to the core's `ecae8cb`): the section always
+   had a base tick to count in. Under the core's D-484 a deployment with
+   no keyword and no anchor binds none.*
    *Why:* `descriptor_design.md` answer 2 has each section project one
    artifact, and §9.2 calls the `Schedule` the single source of truth for
    `Δt`. Binding is exact rational division, and a JavaScript number is
@@ -950,21 +964,22 @@ the user away): both stood open in the core's `pending.md`.*
     built:* that the 121 bare links all name exported bindings, and that
     the docs build's check covers `Redstone.Library`.
 
-16. **The fixtures: six more deployments, `descent` rebuilt, and one
+16. **The fixtures: seven more deployments, `descent` rebuilt, and one
     model for the cases that need the writer.** Since the pin bump the
     script builds `descent` itself, the plant with a `GroundContact` and
     a `StopRequest`, the core's examples having dropped it, and the tests
-    that read `descent.json` stay as they are. Five deployments join
+    that read `descent.json` stay as they are. Six deployments join
     `closed_loop_deployment`:
 
     | fixture | what it shows |
     |---|---|
-    | `closed_loop_deployment`, kept | ten rows on one `(D₀, Φ₀)`: one chart row with ten swatches; two root inputs pinned by tier |
-    | `library_deployment`, `Δt_frame = 1//100` | 13 rows on 4 distinct `(D₀, Φ₀)`, `(2, 1)` among them and `(2, 0)` from two triples; a grid report with two pool entries; a base tick finer than the coarsest admissible `1//50`; events |
+    | `closed_loop_deployment`, `Δt_frame = 1//100`, `Δt_base = 1//100` | ten rows on one `(D₀, Φ₀)`: one chart row with ten swatches; two root inputs pinned by tier |
+    | `library_deployment`, `Δt_frame = 1//100`, `Δt_base = 1//100` | 13 rows on 4 distinct `(D₀, Φ₀)`, `(2, 1)` among them and `(2, 0)` from two triples; a grid report with two pool entries; a base tick finer than the coarsest admissible `1//50`; events |
     | `rates_deployment`, `Δt_frame = 1//100`, `Δt_base = 1//200` | rate scopes on anchors alone: 3 rows, 3 scope rows and a hyperperiod of 40; a frame of two base ticks, so the frame tops are drawn |
-    | `approach_deployment`, `Δt_frame = 1//200` | the tutorial's model on the base grid alone, 17 rows on three periods under three rate scopes, and the examples' one event, `gear`'s `touchdown`, which 10b draws |
-    | `events_deployment`, `Δt_frame = 1//100`, `firing_budget = 2`, `localization_tol = 2.5e-5`, `localization_budget = 16` | the events' cases: 7 events over 5 primitives, localized and not, two keyed members and one nested two deep, a primitive with three; the event parameters off their defaults |
+    | `approach_deployment`, `Δt_frame = 1//200`, `Δt_base = 1//200` | the tutorial's model on the base grid alone, 17 rows on three periods under three rate scopes, and the examples' one event, `gear`'s `touchdown`, which 10b draws |
+    | `events_deployment`, `Δt_frame = 1//100`, `Δt_base = 1//100`, `firing_budget = 2`, `localization_tol = 2.5e-5`, `localization_budget = 16` | the events' cases: 7 events over 5 primitives, localized and not, two keyed members and one nested two deep, a primitive with three; the event parameters off their defaults |
     | `autopilot_deployment`, `Δt_frame = 1//400`, `Δt_base = 1//200` | chapter 5's loop, the README's pictures: 14 rows on three periods under three rate scopes, three rates at `cascade`; two frames in one base tick |
+    | `continuous_deployment`, `Δt_frame = 1//100` | `descent` with no `Δt_base`: no `dt_base` and no schedule row, so the head list without `Δt_base` and the tab's one sentence |
 
     A case no model shows is served in one of two ways. An inline copy,
     a committed deployment edited in the test, serves where the edit
@@ -990,10 +1005,11 @@ the user away): both stood open in the core's `pending.md`.*
       1 and subtracts a `Φₐ(s)` above 0.
 
     `timing` is committed as a build and as a deployment,
-    `timing_deployment`, at `Δt_frame = 1//100` and `Δt_base = :derive`.
-    The deployment adds an anchor with `Φ₀(a) = 1`, a frame of three base
-    ticks, a row that splits frames and the deployment's own warning, a
-    `GridUtilization`. The timeline past the threshold needs no file: a
+    `timing_deployment`, at `Δt_frame = 1//100` with no `Δt_base`, so
+    that the core derives `gcd(pool)`, `1//300`. The deployment adds an
+    anchor with `Φ₀(a) = 1`, a frame of three base ticks and a row that
+    splits frames. A deployment's own warning, which no core kind raises
+    since the core's D-485, is an inline copy's. The timeline past the threshold needs no file: a
     unit test passes a small threshold.
 
     The third pin bump, to the core's D-484, adds one deployment and
@@ -1046,7 +1062,14 @@ the user away): both stood open in the core's `pending.md`.*
     to provoke a scope's row that answer 9 no longer draws. Moving the
     two anchored fixtures to `1//50` would rewrite their checks and show
     nothing new, `autopilot_deployment` having two frames in one base
-    tick.*
+    tick. Amended 2026-11-29 (the pin bump to the core's `ecae8cb`): the
+    table gave `closed_loop_deployment`, `library_deployment`,
+    `approach_deployment` and `events_deployment` no `Δt_base`, the
+    frame giving it, and had no `continuous_deployment` row. The lead
+    counted six deployments and five joining. `timing_deployment` was
+    deployed at `Δt_base = :derive`, which the core's D-484 retires, and
+    carried the deployment's own warning, a `GridUtilization`, which its
+    D-485 retires. The figures came back as the probe gave them.*
     *Why:* `descent` has three primitives and about twenty test files
     read it, where `approach` has 19 under a child `vehicle`, so the move
     would rewrite every assertion on a path or a count for nothing. Each

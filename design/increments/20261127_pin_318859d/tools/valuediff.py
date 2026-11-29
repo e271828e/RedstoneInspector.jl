@@ -22,7 +22,9 @@ def walk(a, b, path):
         elif leaf == "line": kinds["line"] += 1; details.append(("LINE", path, a, b))
         else: kinds[leaf] += 1; details.append(("VALUE", path, a, b))
 for f in sorted(glob.glob(os.path.join(new, "*.json"))):
-    n = os.path.basename(f); a = json.load(open(os.path.join(old, n))); b = json.load(open(f))
+    n = os.path.basename(f)
+    if not os.path.exists(os.path.join(old, n)): print(n, "new,", os.path.getsize(f), "bytes"); continue
+    a = json.load(open(os.path.join(old, n))); b = json.load(open(f))
     before = sum(kinds.values()); walk(a, b, n[:-5])
     print(n, os.path.getsize(os.path.join(old, n)), "->", os.path.getsize(f), "diffs", sum(kinds.values()) - before)
 print(dict(kinds))
