@@ -456,6 +456,13 @@ full text stays.
   button in its first row when the group is taller than its scroller. A
   group that does not fit is scrolled to its top. Found 2026-11-27.
 
+## Pin traps
+
+- **A worktree carried across a pin bump**, as in a rebase, keeps its old
+  `Manifest.toml`. `Pkg.instantiate()` does not refresh it and the Julia
+  tests pass on it. Delete it and instantiate again before the gate; only
+  the fixture script's guard refuses it. Found 2026-11-29.
+
 ## Amending a record
 
 - An answer's text states the rule as it stands now.
