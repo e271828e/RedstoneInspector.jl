@@ -691,9 +691,8 @@ paths are on one machine.
   and the drift check are green on the merged tree, with the manifest of
   the new pin. Its record is
   `../20261128_pin_08c38aa/notes_pin_08c38aa.md`. The core's four
-  workflows at `08c38aa` are green. It waits for the user's push. Its
-  worktrees `pin_c4907c6` and `pin_c4907c6_review` stay until
-  then.
+  workflows at `08c38aa` are green. The user pushed it with the third
+  on 2026-11-29, and its worktrees and branch were removed that day.
 - **A third bump, ruled by the user on 2026-11-28** (ruling 6), at the
   core's session `redstone-jl-2c`'s question. That session sends the
   hash once the change is on the core's GitHub master, and the passage
@@ -758,9 +757,8 @@ paths are on one machine.
   `1931147` to `437fe5c`, then its record and the audit of the tests'
   inline copies. Its record is
   `../20261129_pin_ecae8cb/notes_pin_ecae8cb.md`. The user pushed it
-  with the second that day, master at `b24035e`. Its worktrees
-  `pin_ecae8cb`, `pin_ecae8cb_review` and `pin_ecae8cb_audit` stay until
-  the close.
+  with the second that day, master at `b24035e`. Its close is done that
+  day: the probes moved to its record, its worktrees and branch removed.
 - **The branch is rebased onto master's `d7a58fe`**, which holds the
   third bump, on 2026-11-29. No conflict, and `git range-diff` shows the
   eight patches unchanged: `5dd1b81` to `2ef8313`, `eaec92f` to
@@ -774,8 +772,8 @@ paths are on one machine.
   public, created empty that day with its Pages source set to "GitHub
   Actions".
 - **The worktrees**, under `~/.julia/dev/RedstoneInspector.jl-worktrees/`:
-  `pin_c4907c6`, `pin_c4907c6_review`, `release_mechanics` and
-  `release_mechanics_review`. Beside
+  `release_mechanics` and `release_mechanics_review`, the second still
+  at the branch's head before the last rebase, `bea0987`. Beside
   them, each agent's scratch with its `notes.txt`, the folder's name
   ending in `_scratch`, the mechanics' holding the rehearsal's clone; and
   `context_watch.py`, the coordinator's watch on the agents' context.

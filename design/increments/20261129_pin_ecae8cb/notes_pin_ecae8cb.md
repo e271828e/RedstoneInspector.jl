@@ -200,11 +200,12 @@ with their paths as arguments:
   in `<out_dir>`: `python3 -I <runner> <worktree>/frontend <out_dir> [name ...]`.
   Never pass the main checkout.
 
-## Owed at the close
+## The close
 
-Before the scratch is cleared: the probes and mutant runners the record
-rests on go to `probes/` beside this file with their paths as arguments,
-from `pin_ecae8cb_scratch`, `pin_ecae8cb_review_scratch` and
-`pin_ecae8cb_fix_scratch`; the screenshots stay in the scratch until the
-user's look. Then the worktrees `pin_ecae8cb`, `pin_ecae8cb_review` and
-`pin_ecae8cb_audit` go, with the branch once merged.
+Done on 2026-11-29. The probes and mutant runners the record rests on
+are in `probes/` ("The probes"), from `pin_ecae8cb_scratch`,
+`pin_ecae8cb_review_scratch` and `pin_ecae8cb_fix_scratch`. The worktrees
+`pin_ecae8cb`, `pin_ecae8cb_review` and `pin_ecae8cb_audit` are removed,
+with the branch `pin-ecae8cb`. The screenshots stay in
+`pin_ecae8cb_scratch/screenshots/` until the user's look, and the three
+scratch folders with them.
