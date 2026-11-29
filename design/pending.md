@@ -83,6 +83,20 @@ keyboard by family and the look pass have landed (`roadmap.md`).
 
 ## Unordered
 
+- **The tests' inline copies** (`deployment_overlay.md` answer 16). An
+  audit of 2026-11-29 checked every test that edits a committed fixture
+  in memory against answer 16's rule, and its report and probes are in
+  `increments/20261129_inline_copies/`. Most copies are sound. Two pin a
+  value no real file holds, `focus.test.ts:109` and `timing.test.ts:488`;
+  several pin cases the core never writes, without saying so; about
+  twenty leave a dependent field stale that the pinned function does not
+  read. The third pin bump took the two copies of a discrete deployment
+  with no rows. To rule first, with the user: whether "a face with no
+  producer" (`workspace.md` answer 9) stays a ruled case when no file
+  reaches it; whether each other unreachable case is dropped or labelled
+  a malformed file; and whether a copy that edits several sections may
+  stay when a probe shows it equals the writer's file. It does not gate
+  the release.
 - **A bare docstring link's joining** (`deployment_overlay.md` answer 15).
   The page joins one to its type's module, which sends 4 of `library`'s
   101 to a dead anchor. The pin bump that follows the core's export audit
