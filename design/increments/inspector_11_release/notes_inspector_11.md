@@ -745,6 +745,14 @@ paths are on one machine.
   under a `Relative(2, 1)` key; and an explicit `Δt_base` on the four
   fixtures D-484 would refuse or move. The draft's probes are in
   `../RedstoneInspector.jl-worktrees/no_base_tick_scratch/`.
+- **That reading is ruled on 2026-11-29, and the draft is superseded.**
+  The user asked why the tab should print the `A₀` row and a scope's row
+  where nothing ticks. The tab then keys on the model having a discrete
+  primitive and not on the missing base tick
+  (`../../deployment_overlay.md` answers 9, 10 and 16). `pending.md`'s
+  first bullet holds what the third bump takes. The core's question on
+  `show(::Deployment)`'s block is in its `pending.md` as `a1649857`,
+  local and unpushed.
 - **For the user**: the rehearsal repo to look at and delete.
 - **The rehearsal repo** exists, `e271828e/RedstoneInspector-rehearsal`,
   public, created empty that day with its Pages source set to "GitHub
