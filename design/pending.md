@@ -30,10 +30,14 @@ keyboard by family and the look pass have landed (`roadmap.md`).
   the help page's `Δt_base` row, and `frontend/MAP.md`'s timing and pane
   rows. The pin is the core's `ecae8cb9`, on its GitHub master since
   2026-11-29 with D-484 to D-486 and its four workflows green, the hash
-  sent by the core's session that day. Stage reached: launched on
-  2026-11-29, a builder in the worktree `pin_ecae8cb` on the branch
-  `pin-ecae8cb`, its record
-  `increments/20261129_pin_ecae8cb/notes_pin_ecae8cb.md`.
+  sent by the core's session that day. Stage reached: built, reviewed,
+  its findings fixed and their delta checked, the user's reading of the
+  record done, and merged on the local master on 2026-11-29 as
+  `1931147` to `437fe5c`. Its record is
+  `increments/20261129_pin_ecae8cb/notes_pin_ecae8cb.md`, which supersedes
+  this bullet's account of what the bump takes. Left: the user's push of
+  the second and third bumps; `release-mechanics` rebased onto them; and
+  the close, the record's "Owed at the close".
 - **Increment 11, the release** (`roadmap.md`). Stage reached: designed
   on 2026-11-27, and step 1's two units launched that day with the user
   away. The first pin bump, to the core's `318859d`, is pushed

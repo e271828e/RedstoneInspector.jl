@@ -753,6 +753,14 @@ paths are on one machine.
   first bullet holds what the third bump takes. The core's question on
   `show(::Deployment)`'s block is in its `pending.md` as `a1649857`,
   local and unpushed.
+- **The third bump is on the local master**, to the core's `ecae8cb9`,
+  built, reviewed and its delta checked on 2026-11-29: seven commits,
+  `1931147` to `437fe5c`, then its record and the audit of the tests'
+  inline copies. Its record is
+  `../20261129_pin_ecae8cb/notes_pin_ecae8cb.md`. It waits for the
+  user's push with the second. The mechanics' branch is not yet rebased
+  onto it. Its worktrees `pin_ecae8cb`, `pin_ecae8cb_review` and
+  `pin_ecae8cb_audit` stay until the close.
 - **For the user**: the rehearsal repo to look at and delete.
 - **The rehearsal repo** exists, `e271828e/RedstoneInspector-rehearsal`,
   public, created empty that day with its Pages source set to "GitHub
