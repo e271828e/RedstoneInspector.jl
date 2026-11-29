@@ -309,9 +309,9 @@ the user away): both stood open in the core's `pending.md`.*
    model with no
    anchors has an empty pool, no primes and no `admissible`. In the core,
    `show(::Structure)` derives the report and prints it under the anchor
-   table, and `Deployment` has no `grid` field. The refusal's message,
-   the derivation line and `GridUtilization` stay the deployment's and
-   keep the report in their payloads. So a build's page shows the report,
+   table, and `Deployment` has no `grid` field. The refusal's message
+   stays the deployment's and keeps the report in its payload. So a
+   build's page shows the report,
    a failure past the structure step shows it, and a deployment adds one
    comparison, its `Δt_base` against the coarsest admissible one. The
    comparison gives the two values, `Δt_base: 1/100 s, coarsest
@@ -323,7 +323,11 @@ the user away): both stood open in the core's `pending.md`.*
    comparison no form, which the core's D-471 has since fixed in
    `show`. Amended 2026-11-24 (increment 10's look, 1.8): the comparison
    read as `show(::Deployment)` prints it, the coarsest value and the
-   whole number the base tick divides it by, which the two values give.*
+   whole number the base tick divides it by, which the two values give.
+   Amended 2026-11-29 (the pin bump to the core's `ecae8cb`): the
+   derivation line and `GridUtilization` kept the report in their
+   payloads beside the refusal. The core's D-484 drops the derivation's
+   line and its D-485 retires the advisory.*
    *Why:* the report is a pure function of the anchors, and it answers
    which base ticks a model admits, which a user wants before choosing
    one. With the anchor index the page puts each factor beside the value

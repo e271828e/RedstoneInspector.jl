@@ -473,7 +473,7 @@ def main():
     check(len(p["schedule"]["rows"]) == 14 and not s["anchors"] and len(s["scopes"]) == 3 and sorted({r["D"] for r in p["schedule"]["rows"]}) == [1, 4, 20] and len(cascade) == 3 and fr(p["dt_frame"]) / fr(p["dt_base"]) == Fraction(1, 2), "a16 autopilot_deployment: 14 rows on three periods, three scopes, three rates at cascade, two frames in one base tick")
     t = fixtures["timing_deployment"]["deployment"]; s = st("timing_deployment")
     check(t["schedule"]["anchors"] == [{"D": 30, "phi": 1}, {"D": 6, "phi": 0}] and fr(t["dt_frame"]) / fr(t["dt_base"]) == 3, "a16 timing_deployment: an anchor with Φ₀ = 1, a frame of three base ticks")
-    check([w["kind"] for w in t["warnings"]] == ["GridUtilization"] and t["warnings"][0]["path"] == "" and len(t["warnings"][0]["message"].split("\n")) == 10, "a16 timing_deployment: one GridUtilization at the root, ten lines")
+    check(t["warnings"] == [], "a16 timing_deployment: no warning of its own (the core's D-485)")
     check(any("alternatives" in e and e["factor"] == 6 and [fr(x) for x in e["alternatives"]] == [0, Fraction(1, 50)] for e in s["grid"]["pool"]), "a16 timing: an offset of factor 6 with alternatives 0 and 1/50")
     pins = {x["name"]: [byp2["tier"] for byp2 in [next(n for n in s["nodes"] if n["path"] == e["path"]) for e in x["pinned_by"]]] for x in s["root_inputs"]}
     check(pins == {"u": ["discrete"] * 5, "ref": ["continuous"]}, f"a16 timing: u by tier through five, ref by declaration through one: {pins}")
