@@ -1,0 +1,64 @@
+{
+  "boundOf_throws": {
+    "file": "src/lib/timing.ts",
+    "old": "base: b.dt_base && fromRational(b.dt_base),",
+    "new": "base: fromRational(b.dt_base!),",
+    "build": true,
+    "checks": ["npx vitest run src/lib/timing.test.ts", "npx playwright test e2e/timing.spec.ts e2e/frames.spec.ts --project chromium -g 'continuous_deployment'"]
+  },
+  "key_is_deployment": {
+    "file": "src/lib/timing.ts",
+    "old": "export const hasDiscrete = (model: Model): boolean => !!model.structure?.nodes.some(isDiscretePrimitive);",
+    "new": "export const hasDiscrete = (model: Model): boolean => model.descriptor.kind === \"deployment\";",
+    "build": true,
+    "checks": ["npx vitest run src/lib/timing.test.ts src/lib/detail.test.ts", "npx playwright test e2e/timing.spec.ts --project chromium -g 'no discrete primitive|continuous_deployment'"]
+  },
+  "key_has_dt_base": {
+    "file": "src/lib/timing.ts",
+    "old": "export const hasDiscrete = (model: Model): boolean => !!model.structure?.nodes.some(isDiscretePrimitive);",
+    "new": "export const hasDiscrete = (model: Model): boolean => model.descriptor.kind === \"deployment\" && !!model.descriptor.deployment.dt_base;",
+    "build": true,
+    "checks": ["npx vitest run src/lib/timing.test.ts", "npx playwright test e2e/timing.spec.ts --project chromium -g 'given base tick'"]
+  },
+  "pane_section_without_discrete": {
+    "file": "src/lib/timing.ts",
+    "old": "  if (!hasDiscrete(model)) return undefined;\n",
+    "new": "",
+    "build": true,
+    "checks": ["npx vitest run src/lib/timing.test.ts src/lib/detail.test.ts", "npx playwright test e2e/frames.spec.ts --project chromium -g 'no discrete primitive'"]
+  },
+  "head_always_dt_base": {
+    "file": "src/lib/timing.ts",
+    "old": "...(bound.base ? [item(\"Δt_base\", seconds(bound.base))] : [])",
+    "new": "item(\"Δt_base\", bound.base ? seconds(bound.base) : \"Δt_base\")",
+    "build": true,
+    "checks": ["npx vitest run src/lib/timing.test.ts", "npx playwright test e2e/timing.spec.ts --project chromium -g 'continuous_deployment'"]
+  },
+  "tab_closing_sentence_without_discrete": {
+    "file": "src/frame/tabs/Timing.svelte",
+    "old": "    <p class=\"empty\">No discrete primitives.</p>\n  {:else}",
+    "new": "    <p class=\"empty\">No discrete primitives.</p>{#if !deployed}<p class=\"deployment-note\">The columns in base ticks and the hyperperiod chart need a deployment.</p>{/if}\n  {:else}",
+    "build": true,
+    "checks": ["npx playwright test e2e/timing.spec.ts --project chromium -g 'no discrete primitive'"]
+  },
+  "tab_sentence_missing": {
+    "file": "src/frame/tabs/Timing.svelte",
+    "old": "    <p class=\"empty\">No discrete primitives.</p>\n  {:else}",
+    "new": "  {:else}",
+    "build": true,
+    "checks": ["npx playwright test e2e/timing.spec.ts --project chromium -g 'no discrete primitive|continuous_deployment'"]
+  },
+  "own_warnings_dropped": {
+    "file": "src/lib/diagnostics.ts",
+    "old": "  const own = d.kind === \"deployment\" ? d.deployment.warnings : [];",
+    "new": "  const own: typeof b.warnings = [];",
+    "build": true,
+    "checks": ["npx vitest run src/lib/diagnostics.test.ts src/state/session.test.ts", "npx playwright test e2e/drawer.spec.ts --project chromium -g 'own warning'"]
+  },
+  "own_warnings_first": {
+    "file": "src/lib/diagnostics.ts",
+    "old": "...b.warnings, ...own]",
+    "new": "...own, ...b.warnings]",
+    "checks": ["npx vitest run src/lib/diagnostics.test.ts"]
+  }
+}

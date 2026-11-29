@@ -171,6 +171,35 @@ One records note: the margin of ruling 6 stands only here, in the CSS's
 comment and in its check's name, and no answer carries it. It is a look
 detail, and this record holds it.
 
+## The probes
+
+The probes and mutant runners are in `probes/`, one folder per role,
+with their paths as arguments:
+
+- `build/probe_keywords.jl` and `review/probe_nokw.jl` deploy each
+  fixture's model with no `Δt_base` keyword, and the builder's also with
+  it. Both print: `julia --project=<repo>/scripts <probe> <repo>`.
+- `build/probe_keyed_continuous.jl` and `review/probe_keyed.jl` write the
+  writer's files for a keyed assembly over continuous parts:
+  `julia --project=<repo>/scripts <probe> <repo> <out_dir>`.
+- `fix/probe_given_base.jl` writes `continuous_deployment`'s model with
+  and without `Δt_base = 1//100`:
+  `julia --project=<repo>/scripts probe_given_base.jl <out_dir>`.
+- `review/jdiff.py` diffs two folders of descriptors as values, and
+  `review/jdiff2.py` also normalizes the package folders' hashes:
+  `python3 -I <script> <old_dir> <new_dir>`.
+- `review/vprobe.test.ts` prints the timing and detail functions' results
+  on given files. From the frontend:
+  `FRONTEND=$PWD FILES=<a.json>:<b.json> DUMP=<probes>/review/vprobe.test.ts npx vitest run --config <repo>/design/increments/inspector_10_deployment_overlay/tools/vitest.config.mjs`.
+- `fix/gap.spec.ts` measures the gap under the head list after
+  `npm run build`:
+  `FRONTEND=<worktree>/frontend OUT=<out_dir> npx playwright test --config <probes>/fix/probe.config.ts`.
+- `build/mutants.py` with `mutants.json`, and `review/run.py` and
+  `fix/run.py` each with its `defs.py`, run the mutants of "What the tests
+  pin". Each edits the frontend it is given and restores it from copies
+  in `<out_dir>`: `python3 -I <runner> <worktree>/frontend <out_dir> [name ...]`.
+  Never pass the main checkout.
+
 ## Owed at the close
 
 Before the scratch is cleared: the probes and mutant runners the record
