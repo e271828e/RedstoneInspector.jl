@@ -37,9 +37,8 @@ keyboard by family and the look pass have landed (`roadmap.md`).
   `increments/20261129_pin_ecae8cb/notes_pin_ecae8cb.md`, which supersedes
   this bullet's account of what the bump takes. The user pushed the
   second and third bumps on 2026-11-29, master at `b24035e`, CI green
-  there (run 46299661334, its four jobs). Left:
-  `release-mechanics` rebased onto them, and the close, the record's
-  "Owed at the close".
+  there (run 46299661334, its four jobs). `release-mechanics` is
+  rebased onto them. Left: the close, the record's "Owed at the close".
 - **Increment 11, the release** (`roadmap.md`). Stage reached: designed
   on 2026-11-27, and step 1's two units launched that day with the user
   away. The first pin bump, to the core's `318859d`, is pushed

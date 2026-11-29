@@ -758,9 +758,17 @@ paths are on one machine.
   `1931147` to `437fe5c`, then its record and the audit of the tests'
   inline copies. Its record is
   `../20261129_pin_ecae8cb/notes_pin_ecae8cb.md`. The user pushed it
-  with the second that day, master at `b24035e`. The mechanics' branch is not yet rebased
-  onto it. Its worktrees `pin_ecae8cb`, `pin_ecae8cb_review` and
-  `pin_ecae8cb_audit` stay until the close.
+  with the second that day, master at `b24035e`. Its worktrees
+  `pin_ecae8cb`, `pin_ecae8cb_review` and `pin_ecae8cb_audit` stay until
+  the close.
+- **The branch is rebased onto master's `d7a58fe`**, which holds the
+  third bump, on 2026-11-29. No conflict, and `git range-diff` shows the
+  eight patches unchanged: `5dd1b81` to `2ef8313`, `eaec92f` to
+  `f618545`, `15af435` to `fb83e49`, `13f6fb9` to `ec64936`, `1549ea9` to
+  `2feb041`, `3efd798` to `463e670`, `f09b514` to `498a99d`, `bea0987` to
+  `007de57`. On it the gate is green with the manifest of the new pin:
+  131 Julia tests, 834 unit tests, 796 browser checks with 4 skipped,
+  `npm run live` 2, the drift line empty.
 - **For the user**: the rehearsal repo to look at and delete.
 - **The rehearsal repo** exists, `e271828e/RedstoneInspector-rehearsal`,
   public, created empty that day with its Pages source set to "GitHub
