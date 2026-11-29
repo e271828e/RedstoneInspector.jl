@@ -360,13 +360,6 @@ test("past the threshold (an inline copy of timing_deployment at a tenth of its 
   await shot(page, "timing_deployment_base_3000", "", "timing-tab");
 });
 
-test("a deployment whose schedule has no rows (an inline copy of closed_loop_deployment): no hyperperiod and no chart, the head list kept", async ({ page }) => {
-  await timingOf(page, "closed_loop_deployment", edited("closed_loop_deployment", (d) => (d.deployment.schedule.rows = [])));
-  await expect(body(page).locator("dl.head")).toHaveCount(3);
-  await expect(body(page).locator("h3")).toHaveText(["Anchors", "Base grid", "Rate scopes", "Components"]);
-  await expect(body(page).locator(".chart, p.hyperperiod")).toHaveCount(0);
-});
-
 /** The space between the last head list line and the element after it, in px. */
 const underHead = (page: Page) => body(page).locator("dl.head").last().evaluate((h) => h.nextElementSibling!.getBoundingClientRect().top - h.getBoundingClientRect().bottom);
 

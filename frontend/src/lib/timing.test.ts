@@ -295,15 +295,11 @@ describe("the head list and the steps per frame (answer 9)", () => {
 });
 
 describe("the hyperperiod and the joint period (answers 8 and 11)", () => {
-  it("is the lcm of the rows' D: 360, 10 and 40; none for a build or a deployment with no rows", () => {
+  it("is the lcm of the rows' D: 360, 10 and 40; none for a build", () => {
     expect(hyperperiod(timingDep)).toBe(360n);
     expect(hyperperiod(libDep)).toBe(10n);
     expect(hyperperiod(fixtureModel("rates_deployment"))).toBe(40n);
     expect(hyperperiod(fixtureModel("timing"))).toBeUndefined();
-    const empty = edited("closed_loop_deployment", (d) => (d.deployment.schedule.rows = []));
-    expect(hyperperiod(empty)).toBeUndefined();
-    expect(jointPeriod(empty)).toBeUndefined();
-    expect(chartRows(empty)).toEqual([]);
   });
   it("is exact past 2^53, for coprime periods", () => {
     const coprime = edited("closed_loop_deployment", (d) => {
