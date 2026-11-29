@@ -535,26 +535,28 @@ the user away): both stood open in the core's `pending.md`.*
    and a dash under a rate scope's `Δt` and `τ`. A draft of 2026-11-28
    followed `show`, with a fixture of `descent` under a `Relative(2, 1)`
    key to provoke the scope's row. The user asked why the rows print at
-   all. With no schedule row the loop reads no base tick, and a rate
-   scope frames only the discrete components beneath it, so the rows say
-   nothing of the run. The same rows are as idle in a continuous-only
-   build and in a continuous-only deployment with a given `Δt_base`, so
-   the tab keys on the discrete primitive and not on the missing base
-   tick. The departure from `show` is answer 1's. Rejected then: the
-   tables as `show` prints them, with the dash; a scope's seconds as
-   `2·Δt_base`, a symbol whose value never comes; the tables hidden
-   where `dt_base` is missing alone. A key declared in such a model stays
-   readable in its assembly's `sample_times` parameter, in the pane.
-   The core's `pending.md` holds the same question for
-   `show(::Deployment)`'s block, which the page does not wait on.*
+   all, and ruled the paragraph above. The core's `pending.md` holds the
+   same question for `show(::Deployment)`'s block, which the page does
+   not wait on.*
    *Why:* the build's `2·Δt_base` and the deployment's `1/50 s` are one
    cell before and after binding, which is the relation the notation
    exists to show. The list sits beside what depends on it: `Δt_base` is
    in the caption, `Δt_frame` drives the chart's frame tops, and the
-   steps per frame read against the chart. *Rejected:* a separate table
+   steps per frame read against the chart. With no schedule row the loop
+   reads no base tick, and a rate scope frames only the discrete
+   components beneath it, so the tables of a model with no discrete
+   primitive say nothing of the run. The same rows are as idle in a
+   continuous-only build and in a continuous-only deployment with a
+   given `Δt_base`, so the tab keys on the discrete primitive and not on
+   the missing base tick. A key declared in such a model stays readable
+   in its assembly's `sample_times` parameter, in the pane.
+   *Rejected:* a separate table
    of schedule rows; a fifth drawer tab for the deployment, one more
    thing for the keyboard and the map; a section in the root's pane,
-   which changes with the open level.
+   which changes with the open level; for a model with nothing discrete,
+   the tables as `show` prints them, with a dash under a scope's seconds;
+   a scope's seconds as `2·Δt_base`, a symbol whose value never comes;
+   the tables hidden where `dt_base` is missing alone.
 
 10. **The pane's timing: a frames table.** A discrete primitive's timing
     is one small table, a row per frame of answer 3 with the same

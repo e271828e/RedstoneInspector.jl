@@ -28,8 +28,12 @@ keyboard by family and the look pass have landed (`roadmap.md`).
   `continuous_deployment`, `descent` deployed with no keyword. It amends
   `deployment_overlay.md` answers 4 and 5 for the optional `dt_base`,
   the help page's `Δt_base` row, and `frontend/MAP.md`'s timing and pane
-  rows. The core's master holds D-484 to D-486 since 2026-11-29. The
-  bump waits for the hash from the core's session.
+  rows. The pin is the core's `ecae8cb9`, on its GitHub master since
+  2026-11-29 with D-484 to D-486 and its four workflows green, the hash
+  sent by the core's session that day. Stage reached: launched on
+  2026-11-29, a builder in the worktree `pin_ecae8cb` on the branch
+  `pin-ecae8cb`, its record
+  `increments/20261129_pin_ecae8cb/notes_pin_ecae8cb.md`.
 - **Increment 11, the release** (`roadmap.md`). Stage reached: designed
   on 2026-11-27, and step 1's two units launched that day with the user
   away. The first pin bump, to the core's `318859d`, is pushed
