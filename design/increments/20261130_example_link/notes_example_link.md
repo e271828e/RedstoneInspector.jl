@@ -15,7 +15,7 @@ The user ruled on 2026-11-30, taking every recommendation.
    fetches `examples/<name>.json` beside the page. A name is ASCII
    letters, digits, `_` and `-`. So the privacy statement holds by construction,
    and a link cannot show another site's file under the page's name.
-2. **Only the hosted copy reads it** (replaced by ruling 12)**.** The page fetches once its socket is
+2. **Only the hosted copy reads it.** (Replaced by ruling 12.) The page fetches once its socket is
    refused, which is how it already learns it is hosted. A live tab
    ignores the parameter, the server does nothing with it, and no fetch
    races a push. The bundle stays as it is: `examples/` is the `pages`
@@ -34,7 +34,7 @@ The user ruled on 2026-11-30, taking every recommendation.
    `?tab=` behaves the same.
 6. **No link on the landing.** It would make the bundle name an example
    that Pages alone serves.
-7. **The fetch waits for the refused handshake** (replaced by ruling 12)**.** Expected negligible on
+7. **The fetch waits for the refused handshake.** (Replaced by ruling 12.) Expected negligible on
    Pages, not measured.
 8. **A second example,** the fixture `failure_cycle`, which the README's
    third image is drawn from, beside the first in the `pages` job's `cp`
@@ -230,8 +230,15 @@ was traced: the example's refusal alone waits on `hosted`. Four findings:
    took the refusal to reach the page at once, and rulings 2 and 7 above.
 4. **The release checklist names no browser: left to the user.** The
    look that would have caught this is a real Firefox reloaded a few
-   times. Pages lets a browser keep the page ten minutes, so the look
-   reloads past the cache.
+   times. Pages serves the page with `cache-control: max-age=600`, read
+   at v0.1.2's release, so the look reloads past the cache.
+
+The reviewer checked the delta on `18365e2` and ran the gate there: 836
+unit tests, no checker error, 831 browser checks passed and 4 skipped, 2
+in `npm run live`. The four held-answer checks passed 80 of 80 over ten
+repeats in each browser. The guard skips an example in two cases only, a
+file refused while it loaded and, on a live tab, a push refused before
+it arrived; a skipped example does not come back until a reload.
 
 ## Out of scope
 

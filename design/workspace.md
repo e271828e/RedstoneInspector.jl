@@ -488,7 +488,8 @@ Open items live in `pending.md`.
     request after it loaded. Amended 2026-11-30 (v0.1.2 in Firefox, the
     same notes, ruling 12): the page asked for the example only once its
     socket was refused, and Firefox showed the bare landing for as long as
-    it held the socket back.*
+    it held the socket back; a file refused while the example loaded lost
+    its words to it.*
     *Why:* a wrong file should fail in words, and the structural check is
     the cheapest thing that does it; the hosted copy and the live session
     share one bundle, so the statement holds for both. *Rejected:* a
