@@ -1,0 +1,4 @@
+93c93
+<   if (!response?.ok) return { ok: false, reason: `This page serves no example named ${JSON.stringify(name)}.` };
+---
+>   if (!response) return { ok: false, reason: `This page serves no example named ${JSON.stringify(name)}.` };

@@ -84,13 +84,14 @@ keyboard by family and the look pass have landed (`roadmap.md`).
   the nearest layer and place; whether elkjs 0.12 reads them under the
   declaration-order steering is unprobed. Hand arrangement saved beside
   the code stays refused (`initial_design.md` answer 12).
-- **An example opened by a link** (the session of 2026-11-30). A README
-  link such as `…/RedstoneInspector.jl/?example=autopilot` would make the
-  hosted page fetch `examples/autopilot.json` from its own origin and draw
-  it, with no file saved or dropped. It is a new way into the page beside
-  the drop, Cmd-O and the socket: a reading in the page, browser checks,
-  `frontend/MAP.md`'s entry, and what the live server does with the
-  parameter. The page would still load nothing from another site.
+- **An example opened by a link** (the sessions of 2026-11-30). Built,
+  its record `increments/20261130_example_link/notes_example_link.md`: the
+  hosted copy opens `?example=<name>` (`workspace.md` answer 10), Pages
+  serves `autopilot_deployment` and `failure_cycle`, and the README's three images
+  link them. Reviewed. Left: the release. The
+  README's links reach a page that reads them only once Pages deploys, so
+  the version bump goes in the same push. The roadmap takes its entry
+  then, and the release's check opens the three links.
 - **Hints** (the keyboard session of 2026-11-25). Vimium's `f`, kept
   free: a label on every clickable thing, typed to press it. Wires, port
   squares and the legend's lines have no keyboard path, and on a build no

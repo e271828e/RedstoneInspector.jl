@@ -4,15 +4,25 @@
 
 A browser inspector for [Redstone.jl](https://github.com/e271828e/Redstone.jl)
 models. It draws a model as a block diagram you can navigate, color by rate,
-search and trace. A failed build shows its diagnostics on the diagram. The
-inspector reads the model and never edits it. It lays out each level from
+search and trace.
+
+**[Try it in your browser](https://e271828e.github.io/RedstoneInspector.jl/?example=autopilot_deployment)**,
+with nothing to install. Press `c` to color by rate and `?` for help.
+
+[![The core's autopilot example, colored by rate](https://e271828e.github.io/RedstoneInspector.jl/img/hero.png)](https://e271828e.github.io/RedstoneInspector.jl/?example=autopilot_deployment)
+
+The inspector reads the model and never edits it. It lays out each level from
 the model's declarations, so two readers of one model see the same diagram.
-Its icons come from the standard library's types, and a model carries none.
+Here is the autopilot's cascade level, colored by rate.
 
-![The core's autopilot example, colored by rate](https://e271828e.github.io/RedstoneInspector.jl/img/hero.png)
+[![The cascade level of the autopilot, colored by rate, with its legend](https://e271828e.github.io/RedstoneInspector.jl/img/cascade.png)](https://e271828e.github.io/RedstoneInspector.jl/?example=autopilot_deployment#level=cascade)
 
-**Status:** it draws a model, its timing and its diagnostics. Run control and
-live values come in later releases.
+A failed build shows its diagnostics on the diagram.
+
+[![A failed build: an algebraic loop drawn on the diagram and listed in the diagnostics tab](https://e271828e.github.io/RedstoneInspector.jl/img/diagnostics.png)](https://e271828e.github.io/RedstoneInspector.jl/?example=failure_cycle)
+
+The inspector shows a model as built, before any simulation runs. Watching and
+controlling a running simulation will come in later releases.
 
 ## Getting started
 
@@ -50,10 +60,6 @@ inspect(broken)                                                         # draw t
 inspect(err)                                                            # draw the DiagnosticError in the REPL's last error
 ```
 
-![The cascade level of the autopilot, colored by rate, with its legend](https://e271828e.github.io/RedstoneInspector.jl/img/cascade.png)
-
-![A failed build: an algebraic loop drawn on the diagram and listed in the diagnostics tab](https://e271828e.github.io/RedstoneInspector.jl/img/diagnostics.png)
-
 The first call starts a local server on `http://127.0.0.1:8601/` and opens the
 page in your browser. Later calls push to the open tab. Each `name` is its own
 channel: `inspect(x; name = "variant")` draws at `/?tab=variant`. The page
@@ -78,9 +84,7 @@ RedstoneInspector.write_descriptor("model.json", model; name = "my model")
 It takes a root component, a `Build`, a `Deployment` or a `DiagnosticError`, and
 an `IO` in place of the path. The hosted copy at
 <https://e271828e.github.io/RedstoneInspector.jl/> opens a descriptor file in
-the browser, with no Julia running. To try it, save
-[the autopilot's descriptor](https://e271828e.github.io/RedstoneInspector.jl/examples/autopilot.json)
-and drop it on the page.
+the browser, with no Julia running.
 
 ### Preferences
 

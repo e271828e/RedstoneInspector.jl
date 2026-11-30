@@ -467,6 +467,10 @@ full text stays.
   before the server joins the socket and reach the page as the answer to
   that `hello`. A check that pins a send to a joined socket uses the
   second push. Found 2026-11-27.
+- **A missing file on the preview server.** `vite preview` answers a path
+  with no file with `index.html` and 200, where Pages answers 404. A
+  check on a missing example routes the folder and answers 404 itself.
+  Found 2026-11-30.
 
 ## Pin traps
 

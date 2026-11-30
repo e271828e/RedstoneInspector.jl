@@ -1,0 +1,4 @@
+171c171
+<     if (live.state !== "hosted") return;
+---
+>     if (live.state === undefined) return;

@@ -1,0 +1,4 @@
+131c131
+<     if (!model || source !== "file" || import.meta.env.DEV) return;
+---
+>     if (!model || source === "socket" || import.meta.env.DEV) return;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { outputsOf, parseDescriptor, structureOf, type Loaded } from "./loader";
+import { exampleOf, examplePath, outputsOf, parseDescriptor, structureOf, type Loaded } from "./loader";
 import { fixtureJson, fixtureNames, fixtureText } from "./fixtures";
 
 const edit = (name: string, change: (d: any) => void): string => {
@@ -172,5 +172,24 @@ describe("the header check", () => {
 
   it("loads a failure with no structure, which has nothing to check", () => {
     expect(loaded(fixtureText("failure_structure")).descriptor.kind).toBe("failure");
+  });
+});
+
+describe("the example a link names", () => {
+  it("reads the example a search text names, none without the parameter, beside a tab's", () => {
+    expect(exampleOf("")).toBeUndefined();
+    expect(exampleOf("?tab=variant")).toBeUndefined();
+    expect(exampleOf("?example=autopilot")).toBe("autopilot");
+    expect(exampleOf("?tab=variant&example=algebraic_loop")).toBe("algebraic_loop");
+    expect(exampleOf("?example=")).toBe("");
+    expect(exampleOf("?example=..%2Fx")).toBe("../x");
+  });
+
+  it("gives an example's file under the page's folder, and none for a name that could leave it", () => {
+    expect(examplePath("autopilot")).toBe("examples/autopilot.json");
+    expect(examplePath("algebraic_loop-2")).toBe("examples/algebraic_loop-2.json");
+    for (const name of ["", "../x", "a/b", "a.b", "//example.org/x", "https://example.org/x", "a b", "a?b", "a#b", "a%2Fb", "a\\b", "é"]) {
+      expect(examplePath(name)).toBeUndefined();
+    }
   });
 });

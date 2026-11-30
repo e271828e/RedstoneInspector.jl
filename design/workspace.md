@@ -451,13 +451,24 @@ Open items live in `pending.md`.
     for a dropped or picked file, else the root type's display name, one
     step more than `visual_grammar.md`'s answer 10. A second file in a tab
     replaces the model under answer 9's rules; two models are two tabs. The
+    hosted copy also opens an example by a link. `?example=<name>` in its
+    address makes it fetch `examples/<name>.json` from its own folder and
+    read it as a file of that name. A name is ASCII letters, digits, `_` and `-`,
+    so none reaches another folder or another site, and any other name is
+    refused with no request made. A name with no file is refused on the
+    landing in words. The page reads the parameter only once its socket
+    has been refused, which is how it learns it is hosted, so a live tab
+    ignores it and no fetch races a push. The hash opens a level of the
+    example, and the parameter stays in the address when a file replaces
+    the example. The
     status bar names the kind; a failure descriptor opens with the drawer
     on its diagnostics and the overlay lit. The live tab offers a download
     of the current descriptor named after the model. While a model opened
     from a dropped or picked file is loaded, the page asks before it
     unloads, so a back past the first level, a reload or a closed tab does
     not lose it silently; the live tab does not ask, its channel serving
-    the model again, nor does the development server. The privacy
+    the model again, nor does an example, which a reload fetches again,
+    nor does the development server. The privacy
     statement, on the landing panel and the help page: the file is read
     inside the browser and never uploaded, and the page loads nothing from
     any other site.
@@ -466,12 +477,16 @@ Open items live in `pending.md`.
     network". Amended 2026-11-23 (`deployment_overlay.md` answer 2, the
     record at the new pin, the user away): a file from an older core
     loaded, the header saying 1.0 in both, and its anchors broke the
-    readers.*
+    readers. Amended 2026-11-30 (the example link,
+    `increments/20261130_example_link/notes_example_link.md`): a model
+    reached the hosted copy by drop or pick alone, and the page made no
+    request after it loaded.*
     *Why:* a wrong file should fail in words, and the structural check is
     the cheapest thing that does it; the hosted copy and the live session
     share one bundle, so the statement holds for both. *Rejected:* a
     recent-files list, which stores contents in the browser; a URL naming a
-    local file.
+    local file; a parameter holding an address, which would load another
+    site's file under the page's name.
 
 11. **The help page and the keyboard: five sections, Vim's cursor on the
     diagram.** A page in the bundle at `#help`, reached from the landing

@@ -6,7 +6,8 @@
   // the keyboard table outside text fields (workspace.md answer 11), its families
   // by the focused region and the cursor on a pane's stops, Cmd-O's file input of its own; the live
   // tab's socket, its descriptors fed
-  // to the loader a dropped file goes through (live_session.md answer 5).
+  // to the loader a dropped file goes through (live_session.md answer 5); on the hosted copy the
+  // example its URL names (workspace.md answer 10).
   import Canvas, { type Target } from "./canvas/Canvas.svelte";
   import { palette } from "./canvas/palette";
   import Breadcrumb from "./frame/Breadcrumb.svelte";
@@ -21,7 +22,7 @@
   import { parsePortId } from "./lib/level";
   import { dragged } from "./frame/tabs/rowClick";
   import { connect, sendOpenLocation } from "./live/socket";
-  import { fromFile, parseDescriptor, type Loaded, type Refusal } from "./lib/loader";
+  import { exampleOf, fromExample, fromFile, parseDescriptor, type Loaded, type Refusal } from "./lib/loader";
   import { loadModel } from "./lib/model";
   import { nearest, stopStep, walkOf, type Direction, type Stop } from "./lib/navigate";
   import { outlineRows, rowSelection, treeStep } from "./lib/outline";
@@ -47,8 +48,10 @@
   let prefix = $state.raw<Prefix | undefined>();
   /** The shell's own file input, outside the frame, for Cmd-O and Ctrl-O wherever the page shows. */
   let picker = $state<HTMLInputElement>();
-  /** The model came over the socket, so `live.text` holds its bytes for the download. */
-  let pushed = $state(false);
+  /** Where the model came from: a dropped or picked file, the socket, or the example the URL names. */
+  type Source = "file" | "socket" | "example";
+  /** The loaded model's source: a file's asks before the page unloads, the socket's has its bytes in `live.text` for the download. */
+  let source = $state<Source>("file");
 
   /** Screen pixels a panning key moves the view by. */
   const PAN_STEP = 48;
@@ -122,17 +125,17 @@
     document.title = model ? `${model.label} – Redstone inspector` : "Redstone inspector";
   });
 
-  // A model from a dropped or picked file asks before the page unloads; the socket serves its model again, and the
-  // development server reloads freely (workspace.md answer 10).
+  // A model from a dropped or picked file asks before the page unloads; the socket serves its model again, a reload
+  // fetches the example again, and the development server reloads freely (workspace.md answer 10).
   $effect(() => {
-    if (!model || pushed || import.meta.env.DEV) return;
+    if (!model || source !== "file" || import.meta.env.DEV) return;
     const ask = (e: BeforeUnloadEvent) => e.preventDefault();
     window.addEventListener("beforeunload", ask);
     return () => window.removeEventListener("beforeunload", ask);
   });
 
   /** A descriptor loaded, replacing the model, or refused, unloading it with the reason on the landing. */
-  function accept(r: Loaded | Refusal, fromSocket: boolean) {
+  function accept(r: Loaded | Refusal, from: Source) {
     if (!r.ok) {
       load(undefined);
       refusal = r.reason;
@@ -140,7 +143,7 @@
       return;
     }
     refusal = undefined;
-    pushed = fromSocket;
+    source = from;
     // A replaced canvas takes the focus with it, and a moved stop loses it; the stop gets it back while it stands, else
     // the region that held it.
     const held = session.model ? session.focus : undefined;
@@ -157,10 +160,21 @@
 
   async function openFile(file: File | undefined) {
     if (!file) return;
-    accept(await fromFile(file), false);
+    accept(await fromFile(file), "file");
   }
 
-  onMount(() => connect((text) => accept(parseDescriptor(text), true)));
+  onMount(() => connect((text) => accept(parseDescriptor(text), "socket")));
+
+  // The hosted copy opens the example its URL names, once the refused socket has told it is hosted; a live tab never
+  // reads the parameter. A file opened while the example loaded stays.
+  $effect(() => {
+    if (live.state !== "hosted") return;
+    const name = exampleOf(location.search);
+    if (name === undefined) return;
+    fromExample(name).then((r) => {
+      if (!session.model) accept(r, "example");
+    });
+  });
 
   /** A diagnostic's badge: the drawer open on diagnostics with its row focused. */
   function badge(index: number) {
@@ -684,7 +698,7 @@
       {#snippet status()}
         <StatusBar
           {model} mode={prefs.mode} fallback={session.note} notice={session.notice} connection={live.state} received={live.text !== undefined}
-          download={pushed ? live.text : undefined} route={traced && routeStatus(traced.origin, traced)} {focusNote} prefix={prefix?.key} onclear={clearRoute}
+          download={source === "socket" ? live.text : undefined} route={traced && routeStatus(traced.origin, traced)} {focusNote} prefix={prefix?.key} onclear={clearRoute}
         />
       {/snippet}
     </Frame>

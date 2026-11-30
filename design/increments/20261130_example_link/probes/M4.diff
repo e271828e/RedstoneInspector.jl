@@ -1,0 +1,4 @@
+94c94
+<   return parseDescriptor(await response.text(), `${name}.json`);
+---
+>   return parseDescriptor(await response.text());

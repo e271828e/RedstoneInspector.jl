@@ -1,0 +1,4 @@
+92c92
+<   const response = path === undefined ? undefined : await fetch(path).catch(() => undefined);
+---
+>   const response = path === undefined ? undefined : await fetch("/" + path).catch(() => undefined);

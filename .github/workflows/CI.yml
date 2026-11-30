@@ -288,7 +288,7 @@ jobs:
     if: ${{ !cancelled() && needs.release.outputs.deploy == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions:  # the Pages deployment, and the checkout of the example
+    permissions:  # the Pages deployment, and the checkout of the examples
       contents: read
       pages: write
       id-token: write
@@ -304,14 +304,14 @@ jobs:
         with:
           name: readme
           path: site/img
-      # The README's example descriptor, from this run's commit, so its format is the page's.
+      # The examples the README's links open (`?example=<name>`), from this run's commit, so their format is the page's.
       - uses: actions/checkout@v7
         with:
           sparse-checkout: frontend/fixtures
           path: src
       - run: |
           mkdir -p site/examples
-          cp src/frontend/fixtures/autopilot_deployment.json site/examples/autopilot.json
+          cp src/frontend/fixtures/autopilot_deployment.json src/frontend/fixtures/failure_cycle.json site/examples/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
