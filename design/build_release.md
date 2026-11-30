@@ -380,12 +380,12 @@ Open items live in `pending.md`.
    with `dist/`'s; it runs after the release is public and cannot gate
    it. `pages` then deploys `dist/` to Pages with GitHub's own Pages
    actions, the README's images in an `img/` folder beside the page. An
-   `examples/` folder beside them holds `autopilot.json`, the fixture
-   `autopilot_deployment`, and `algebraic_loop.json`, the fixture
-   `failure_cycle`, both taken from the run's commit. The hosted page
-   opens each by its link, `?example=autopilot` (`workspace.md` answer
-   10), and the README's three images link them, the second at
-   `#level=cascade`. The page and the examples deploy together, so an
+   `examples/` folder beside them holds two fixtures under their own
+   names, `autopilot_deployment.json` and `failure_cycle.json`, taken
+   from the run's commit. The hosted page opens each by its link,
+   `?example=autopilot_deployment` (`workspace.md` answer 10), so a
+   link's name is the label the page shows, and the README's three
+   images link them, the second at `#level=cascade`. The page and the examples deploy together, so an
    example's format is always the page's, and a link in the README
    reaches a page that reads it only from the release that carries both.
    `pages` alone names the `github-pages` environment, which deploys from
@@ -411,8 +411,9 @@ Open items live in `pending.md`.
    the release job; the sketch named Chromium alone and a types step.
    Amended 2026-11-30 (v0.1.1, the user's ruling): Pages held no example
    descriptor, and the README offered none to drop on the hosted copy.
-   Amended 2026-11-30 (the example link): the folder held `autopilot.json`
-   alone, which the README offered to save and drop.*
+   Amended 2026-11-30 (the example link, rulings 8 and 11): the folder
+   held the first fixture alone, as `autopilot.json`, which the README
+   offered to save and drop.*
    *Rejected:* a link to the fixture at master, which a pin bump can move
    past the hosted page's format before the next release; a link at the
    tag, which makes the README state the version; a release workflow

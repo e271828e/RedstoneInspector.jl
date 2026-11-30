@@ -6,20 +6,20 @@ A browser inspector for [Redstone.jl](https://github.com/e271828e/Redstone.jl)
 models. It draws a model as a block diagram you can navigate, color by rate,
 search and trace.
 
-**[Try it in your browser](https://e271828e.github.io/RedstoneInspector.jl/?example=autopilot)**,
+**[Try it in your browser](https://e271828e.github.io/RedstoneInspector.jl/?example=autopilot_deployment)**,
 with nothing to install. Press `c` to color by rate and `?` for help.
 
-[![The core's autopilot example, colored by rate](https://e271828e.github.io/RedstoneInspector.jl/img/hero.png)](https://e271828e.github.io/RedstoneInspector.jl/?example=autopilot)
+[![The core's autopilot example, colored by rate](https://e271828e.github.io/RedstoneInspector.jl/img/hero.png)](https://e271828e.github.io/RedstoneInspector.jl/?example=autopilot_deployment)
 
 The inspector reads the model and never edits it. It lays out each level from
 the model's declarations, so two readers of one model see the same diagram.
 Here is the autopilot's cascade level, colored by rate.
 
-[![The cascade level of the autopilot, colored by rate, with its legend](https://e271828e.github.io/RedstoneInspector.jl/img/cascade.png)](https://e271828e.github.io/RedstoneInspector.jl/?example=autopilot#level=cascade)
+[![The cascade level of the autopilot, colored by rate, with its legend](https://e271828e.github.io/RedstoneInspector.jl/img/cascade.png)](https://e271828e.github.io/RedstoneInspector.jl/?example=autopilot_deployment#level=cascade)
 
 A failed build shows its diagnostics on the diagram.
 
-[![A failed build: an algebraic loop drawn on the diagram and listed in the diagnostics tab](https://e271828e.github.io/RedstoneInspector.jl/img/diagnostics.png)](https://e271828e.github.io/RedstoneInspector.jl/?example=algebraic_loop)
+[![A failed build: an algebraic loop drawn on the diagram and listed in the diagnostics tab](https://e271828e.github.io/RedstoneInspector.jl/img/diagnostics.png)](https://e271828e.github.io/RedstoneInspector.jl/?example=failure_cycle)
 
 The inspector shows a model as built, before any simulation runs. Watching and
 controlling a running simulation will come in later releases.

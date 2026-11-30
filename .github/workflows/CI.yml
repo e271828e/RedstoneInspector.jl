@@ -311,8 +311,7 @@ jobs:
           path: src
       - run: |
           mkdir -p site/examples
-          cp src/frontend/fixtures/autopilot_deployment.json site/examples/autopilot.json
-          cp src/frontend/fixtures/failure_cycle.json site/examples/algebraic_loop.json
+          cp src/frontend/fixtures/autopilot_deployment.json src/frontend/fixtures/failure_cycle.json site/examples/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

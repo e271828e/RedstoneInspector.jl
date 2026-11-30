@@ -36,9 +36,9 @@ The user ruled on 2026-11-30, taking every recommendation.
    that Pages alone serves.
 7. **The fetch waits for the refused handshake.** Expected negligible on
    Pages, not measured.
-8. **A second example, `algebraic_loop`,** the fixture `failure_cycle`,
-   which the README's third image is drawn from. One `cp` line in the
-   `pages` job.
+8. **A second example,** the fixture `failure_cycle`, which the README's
+   third image is drawn from, beside the first in the `pages` job's `cp`
+   line.
 9. **The README's opening.** Three short paragraphs, each over the image
    it speaks of, and the images out of "Inspecting a model", where they
    stood between the code and its explanation. The link "Try it in your
@@ -57,6 +57,13 @@ The user ruled on 2026-11-30, taking every recommendation.
     the README's three example links, then drop a fixture on the hosted
     page" (`build_release.md` answer 8, `CONTRIBUTING.md`). The drop stays,
     since no link exercises it.
+11. **The examples keep their fixtures' names** (the user, on the
+    review's finding 6). Pages serves `autopilot_deployment.json` and
+    `failure_cycle.json`, and the links read `?example=autopilot_deployment`
+    and `?example=failure_cycle`, so a link's name is the label the page
+    shows. The branch first served them as `autopilot.json` and
+    `algebraic_loop.json`. `examples/autopilot.json`, which v0.1.1 served,
+    is no longer deployed.
 
 Three readings the coordinator took, shown to the user in the diff:
 
@@ -77,8 +84,8 @@ Three readings the coordinator took, shown to the user in the diff:
   `parseDescriptor` with `<name>.json` as the file name.
 - `frontend/src/App.svelte`: `source` in place of `pushed`; an effect on
   `live.state === "hosted"` that loads the example through `accept`.
-- `.github/workflows/CI.yml`: the `pages` job copies `failure_cycle.json`
-  to `examples/algebraic_loop.json`.
+- `.github/workflows/CI.yml`: the `pages` job copies the two fixtures
+  into `examples/` under their own names.
 - `README.md`, `CONTRIBUTING.md`, `workspace.md` answer 10,
   `build_release.md` answers 5, 6 and 8, `glossary.md`, `frontend/MAP.md`,
   `pending.md`.
@@ -146,10 +153,10 @@ path, and its eleven mutants as diffs, `M1.diff` to `M11.diff`. Seven findings, 
 5. **The preview server answers a missing file with the page and 200:**
    a trap in `design/rules.md`, no code change. Pages answers 404, where
    the record's sentence applies.
-6. **Visitors see the fixtures' names: left to the user.** The link
-   `?example=algebraic_loop` opens a page titled `failure_cycle`, and
-   `autopilot` one titled `autopilot_deployment`. Ruling 4 chose the
-   envelope's name; the second example's link and label now differ.
+6. **Visitors see the fixtures' names: ruled, ruling 11.** The link
+   `?example=algebraic_loop` opened a page titled `failure_cycle`, and
+   `?example=autopilot` one titled `autopilot_deployment`. The links now
+   carry the fixtures' names.
 7. **"Letters" is ASCII letters: fixed** in answer 10, the map and the
    code's comment.
 
