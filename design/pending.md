@@ -10,10 +10,6 @@ makes. `roadmap.md` holds the staging and each landed increment's facts.
 In working order, the first one next. Increments 1 to 11, 8b and 10b, the
 keyboard by family and the look pass have landed (`roadmap.md`).
 
-- **Increment 11's close.** Increment 11 landed on 2026-11-30 as v0.1.0
-  (`roadmap.md`). Left: step 5 of the notes' "The landing is ready", the
-  probes to `increments/inspector_11_release/probes/`, the traps to
-  `rules.md`, then the worktrees, the branch and the scratch removed.
 - **After the core's first release.** The bundle's docs constant flips
   from `dev/` to `stable/` (`build_release.md` answer 7). The first pin
   bump to the registered core turns the root's `[sources]` revision into a

@@ -1,0 +1,16 @@
+#!/bin/bash
+# Fake git: ls-remote answers from env; FAIL_<ref> makes that read fail like a network error.
+if [ "$1" = ls-remote ] && [[ " $* " == *" --tags "* ]]; then
+  [ -n "$FAIL_TAGS" ] && { echo "fatal: unable to access" >&2; exit 128; }
+  for t in $TAGS; do printf "x\trefs/tags/%s\n" "$t"; done; exit 0
+elif [ "$1" = ls-remote ]; then
+  for a in "$@"; do ref=$a; done
+  case $ref in
+    refs/heads/master) [ -n "$FAIL_MASTER" ] && { echo "fatal: unable to access" >&2; exit 128; }; [ -n "$MASTER" ] && printf '%s\t%s\n' "$MASTER" "$ref"; [ -n "$MASTER" ] || { [[ " $* " == *" --exit-code "* ]] && exit 2; }; exit 0;;
+    refs/tags/*) [ -n "$FAIL_TAG" ] && { echo "fatal: unable to access" >&2; exit 128; }; [ -n "$TAGC" ] && printf '%s\t%s\n' "$TAGC" "$ref"; exit 0;;
+    refs/heads/release) [ -n "$FAIL_RELEASE" ] && { echo "fatal: unable to access" >&2; exit 128; }; [ -n "$RELEASE" ] && printf '%s\t%s\n' "$RELEASE" "$ref"; [ -n "$RELEASE" ] || { [[ " $* " == *" --exit-code "* ]] && exit 2; }; exit 0;;
+  esac
+elif [ "$1" = fetch ]; then [ -n "$FAIL_FETCH" ] && exit 128; exit 0
+elif [ "$1" = rev-parse ]; then case $2 in *'^{commit}') echo "$TAGC";; *'^') echo "$PARENT";; esac; exit 0
+fi
+exit 1

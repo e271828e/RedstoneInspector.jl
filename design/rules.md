@@ -459,6 +459,14 @@ full text stays.
   loads, so a capture or a check that needs a folded pane or a color mode
   at the drop writes `redstone-inspector/prefs` before the page loads.
   Found 2026-11-30.
+- **The favicon in headless Chromium.** Headless Chromium requests no
+  favicon, so a check of failed requests sees a missing `icon.svg` in
+  Firefox alone. Found 2026-11-27.
+- **"connected" before the greeting.** The page shows "connected" when the
+  socket opens, before the server reads its `hello`. A first push can land
+  before the server joins the socket and reach the page as the answer to
+  that `hello`. A check that pins a send to a joined socket uses the
+  second push. Found 2026-11-27.
 
 ## Pin traps
 
@@ -466,6 +474,19 @@ full text stays.
   `Manifest.toml`. `Pkg.instantiate()` does not refresh it and the Julia
   tests pass on it. Delete it and instantiate again before the gate; only
   the fixture script's guard refuses it. Found 2026-11-29.
+
+## Release traps
+
+- **A scratch depot.** `JULIA_DEPOT_PATH="X:"` appends Julia's bundled
+  depots and not `~/.julia`, so a depot set that way is clean. Found
+  2026-11-27.
+- **A bare repo in `Pkg.add`.** `Pkg.add(url = …)` refuses a bare repo's
+  plain path and takes its `file://` address. Found 2026-11-27.
+- **`inspect` is not exported.** A script imports it by name,
+  `import RedstoneInspector: inspect`. Found 2026-11-27.
+- **One tree hash per release.** The version is baked into the page, so
+  each release's bundle has its own tree hash, and a bundle cannot be
+  carried from one release to the next. Found 2026-11-27.
 
 ## Amending a record
 

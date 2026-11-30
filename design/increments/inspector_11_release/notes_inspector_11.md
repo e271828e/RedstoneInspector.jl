@@ -870,6 +870,17 @@ paths are on one machine.
   socket to `/ws` (`../../live_session.md` answer 5). The local master
   is fast-forwarded to `eda7cd6`. Steps 1 to 4 are done, and the close
   is next.
+- **The close is done**, 2026-11-30. The mechanics' probes are in
+  `probes/` under "The mechanics' probes" of its README, their paths made
+  arguments. The rule's three probes became one, `release_rule/`, which
+  reads the step from a `CI.yml` and gives C25's answers on master's.
+  `pages_probe.mjs` ran again on the hosted copy in Chromium; Firefox
+  would not start in that session's sandbox. Of the traps above, six went
+  to `rules.md`, and the flaky check's was there already. The records'
+  job counts needed nothing: `5ddddfb` amended them. The worktrees
+  `release_mechanics` and `release_mechanics_review`, the branch
+  `release-mechanics`, both scratch folders and `context_watch.py` are
+  removed. The rehearsal repo is the user's to delete.
 - **For the user**: the rehearsal repo to look at and delete.
 - **The rehearsal repo** exists, `e271828e/RedstoneInspector-rehearsal`,
   public, created empty that day with its Pages source set to "GitHub
