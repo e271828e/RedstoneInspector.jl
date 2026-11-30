@@ -210,8 +210,16 @@ session.
   paragraph, the others after the code block of "Inspecting a model".
 - **C6. The README's released form.** The status line stops saying
   "unreleased". "Getting started" becomes the install line and the first
-  `inspect`. The build from a checkout moves under "Development". One
-  sentence points to the hosted copy.
+  `inspect`. One sentence points to the hosted copy. The README is for
+  users alone and ends with one line pointing to `CONTRIBUTING.md`, which
+  takes the build from a checkout, the checks, the pin, the layout and
+  the release with its recoveries. `AGENTS.md` cites that file for the
+  pin and the layout. *Amended 2026-11-30 (the user's ruling, on the
+  draft): the build from a checkout moved under the README's
+  "Development", which kept the pin and the layout.* *Why:* the release
+  and its recoveries serve the maintainer alone, and the checks and the
+  pin anyone who changes the code; GitHub links `CONTRIBUTING.md` from an
+  issue or a pull request.
 - **C7. The run's shape.** The prototype is the implementation, in a
   worktree under `../RedstoneInspector.jl-worktrees/`. The user is away
   for the run, so the coordinator rules on the prototype's readings and
