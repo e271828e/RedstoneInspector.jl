@@ -10,10 +10,6 @@ makes. `roadmap.md` holds the staging and each landed increment's facts.
 In working order, the first one next. Increments 1 to 11, 8b and 10b, the
 keyboard by family and the look pass have landed (`roadmap.md`).
 
-- **v0.1.1, the example descriptor** (`build_release.md` answer 6, amended
-  2026-11-30). The `pages` job serves `examples/autopilot.json` and the
-  README links it. Next: the user's push, then a check that the run
-  released v0.1.1 and that Pages serves the example.
 - **After the core's first release.** The bundle's docs constant flips
   from `dev/` to `stable/` (`build_release.md` answer 7). The first pin
   bump to the registered core turns the root's `[sources]` revision into a

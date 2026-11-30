@@ -690,7 +690,10 @@ images, and `CONTRIBUTING.md`. The rules are `build_release.md` answers 1, 2,
 stands at 690 lines; after each release, master on GitHub is one commit
 ahead of a clone. Checked by hand after the run: the tarball's sha256
 against `Artifacts.toml`, and a fixture dropped on the hosted page in
-Chromium.*
+Chromium. v0.1.1 followed that day, run `46336742549` and the tag's commit
+`d9194da`: Pages serves `examples/autopilot.json`, the fixture
+`autopilot_deployment` byte for byte, and the README links it
+(`build_release.md` answer 6).*
 
 **Parallelism.** The Julia track runs beside the frontend track by
 default: different language, files and suite, no merge risk, and it fills
