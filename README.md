@@ -7,24 +7,29 @@ models. It draws a model as a block diagram you can navigate, color by rate,
 search and trace. A failed build shows its diagnostics on the diagram. The
 inspector reads the model and never edits it.
 
-**Status:** stage 1, unreleased. It runs from a checkout. Run control and live
-values come in later stages.
+![The core's autopilot example, colored by rate](https://e271828e.github.io/RedstoneInspector.jl/img/hero.png)
+
+**Status:** stage 1. Run control and live values come in later stages.
 
 ## Getting started
 
-Until the first release ships the page as an artifact, build it once and point
-the package at it:
-
-```sh
-git clone https://github.com/e271828e/RedstoneInspector.jl
-cd RedstoneInspector.jl
-julia --project=. -e 'using Pkg; Pkg.instantiate()'
-cd frontend && npm ci && npm run build
+```julia
+using Pkg
+Pkg.add(url = "https://github.com/e271828e/RedstoneInspector.jl", rev = "release")
 ```
 
+The `release` branch always holds the latest release, and `Pkg.update()`
+follows it. For a fixed release, pass `rev = "vX.Y.Z"` instead.
+
+Each release is tested against the Redstone revision its `Project.toml`
+names, which a fresh environment gets. A Redstone already in the environment
+is used as it is.
+
+Then draw a model:
+
 ```julia
-using Preferences, RedstoneInspector
-Preferences.set_preferences!(RedstoneInspector, "bundle_dir" => "/path/to/RedstoneInspector.jl/frontend/dist")
+import RedstoneInspector: inspect
+inspect(model)
 ```
 
 ## Inspecting a model
@@ -40,6 +45,10 @@ inspect(Deployment(build(model); Δt_frame = 1//100, Δt_base = 1//100))  # draw
 inspect(broken)                                                         # draw the failure, then rethrow
 inspect(err)                                                            # draw the DiagnosticError in the REPL's last error
 ```
+
+![The cascade level of the autopilot, colored by rate, with its legend](https://e271828e.github.io/RedstoneInspector.jl/img/cascade.png)
+
+![A failed build: an algebraic loop drawn on the diagram and listed in the diagnostics tab](https://e271828e.github.io/RedstoneInspector.jl/img/diagnostics.png)
 
 The first call starts a local server on `http://127.0.0.1:8601/` and opens the
 page in your browser. Later calls push to the open tab. Each `name` is its own
@@ -63,7 +72,9 @@ RedstoneInspector.write_descriptor("model.json", model; name = "my model")
 ```
 
 It takes a root component, a `Build`, a `Deployment` or a `DiagnosticError`, and
-an `IO` in place of the path.
+an `IO` in place of the path. The hosted copy at
+<https://e271828e.github.io/RedstoneInspector.jl/> opens one with no Julia
+running, and reads it in the browser.
 
 ### Preferences
 
@@ -74,7 +85,7 @@ when the server starts:
 |---|---|---|
 | `port` | `8601` | The server tries the nine ports after it when it is taken. |
 | `open_browser` | `true` | `false` on a remote machine. |
-| `bundle_dir` | none | The page's folder, read from disk on every request. |
+| `bundle_dir` | the release's page | Another build's folder, read from disk on every request. |
 | `extra_origins` | none | Origins whose pages may open the socket beside the server's own. |
 
 ### Security
@@ -84,37 +95,10 @@ itself, or from an origin `extra_origins` lists. There is no TLS and no login: a
 read your files anyway. The page reads a dropped file in the browser and
 uploads nothing.
 
-## Development
+## Contributing
 
-- `julia --project=test test/runtests.jl` runs the package suite.
-- `frontend/`: `npm test`, `npm run check`, `npm run build`, then
-  `npm run e2e` (run `npx playwright install chromium firefox` once).
-- `julia --project=scripts scripts/fixtures.jl` regenerates the committed
-  fixtures and schema copy. CI fails if they drift.
-
-To work on the live page with instant updates, set `extra_origins` to
-`["http://localhost:5173"]` and run `npm run dev` in `frontend/`. Vite's dev
-server forwards the socket to port 8601, so open `http://localhost:5173/`
-and push with `inspect`.
-
-`AGENTS.md` routes the design records, `frontend/MAP.md` maps the page and
-`frontend/PROTOCOL.md` the socket.
-
-### The pin
-
-Redstone is unregistered. The root `Project.toml` and `scripts/Project.toml`
-pin it by the same commit, and the fixture script refuses to run when they
-differ. To bump, in one commit: set both revisions, delete `Manifest.toml`,
-instantiate from the root, regenerate the fixtures and commit. Without
-deleting the manifest, the fixtures regenerate against the old core.
-
-### Layout
-
-- `src/`: `write_descriptor`, `inspect` and the server.
-- `test/`: the suite, with HTTP.jl's client standing in for the page.
-- `frontend/`: the Vite and Svelte page, with its fixtures and schema copy.
-- `scripts/`: the fixture script and its synthetic models.
-- `design/`: the design records and the roadmap.
+Building the page from a checkout, the tests, the pin and the release
+procedure are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

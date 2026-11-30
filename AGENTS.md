@@ -17,8 +17,8 @@ the work, `src/` and `test/` the package, `frontend/` the page,
 - A bare path is this repo's. A path in the core carries the repo name as
   prefix, `Redstone.jl/design/spec.md`. The core cites this repo the same
   way, `RedstoneInspector.jl/design/workspace.md`.
-- The package pins the core by revision in two `[sources]` entries; the
-  README's "The pin" section gives the bump procedure.
+- The package pins the core by revision in two `[sources]` entries;
+  `CONTRIBUTING.md`'s "The pin" section gives the bump procedure.
 
 ## Where things live
 
@@ -35,6 +35,7 @@ the work, `src/` and `test/` the package, `frontend/` the page,
 | the protocol between the server and the page | `frontend/PROTOCOL.md` |
 | the committed fixtures and the schema copy | `frontend/fixtures/`, `frontend/schema/` |
 | the user's documentation | `README.md`, and the help page inside the bundle |
+| the contributor's documentation: the checkout build, the checks, the pin, the release and its recoveries, the layout | `CONTRIBUTING.md` |
 
 The records lived in the core repo under `design/inspector/` until
 2026-11-04, which is how older briefs and log entries cite them; file
@@ -61,7 +62,7 @@ names are unchanged, and `roadmap_inspector.md` became `roadmap.md`.
 - A brief or an increment: the core's `design/rules/brief_rules.md` and
   `design/rules/increment_rules.md` first, then `design/rules.md` here.
 - `src/` or `test/`: the core's `design/rules/code_rules.md` whole, then
-  the README's "Layout" section.
+  `CONTRIBUTING.md`'s "Layout" section.
 - `frontend/`: `frontend/MAP.md` whole, and
   `frontend/PROTOCOL.md` for anything on the socket.
 - A record: read it whole; the roadmap's "The rulings" section says what
