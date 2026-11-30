@@ -5,16 +5,20 @@
 A browser inspector for [Redstone.jl](https://github.com/e271828e/Redstone.jl)
 models. It draws a model as a block diagram you can navigate, color by rate,
 search and trace. A failed build shows its diagnostics on the diagram. The
-inspector reads the model and never edits it.
+inspector reads the model and never edits it. It lays out each level from
+the model's declarations and draws icons from the types, so a model carries
+no layout and no icons, and two readers of one model see the same diagram.
 
 ![The core's autopilot example, colored by rate](https://e271828e.github.io/RedstoneInspector.jl/img/hero.png)
 
-**Status:** stage 1. Run control and live values come in later stages.
+**Status:** it draws and explains a model. Run control and live values come
+in later releases.
 
 ## Getting started
 
 ```julia
 using Pkg
+Pkg.add(url = "https://github.com/e271828e/Redstone.jl")
 Pkg.add(url = "https://github.com/e271828e/RedstoneInspector.jl", rev = "release")
 ```
 
@@ -73,8 +77,8 @@ RedstoneInspector.write_descriptor("model.json", model; name = "my model")
 
 It takes a root component, a `Build`, a `Deployment` or a `DiagnosticError`, and
 an `IO` in place of the path. The hosted copy at
-<https://e271828e.github.io/RedstoneInspector.jl/> opens one with no Julia
-running, and reads it in the browser.
+<https://e271828e.github.io/RedstoneInspector.jl/> opens a descriptor file in
+the browser, with no Julia running.
 
 ### Preferences
 

@@ -42,7 +42,7 @@ Redstone is unregistered. The root `Project.toml` and `scripts/Project.toml`
 pin it by the same commit, and the fixture script refuses to run when they
 differ. To bump, in one commit: set both revisions, delete `Manifest.toml`,
 instantiate from the root, regenerate the fixtures and commit. Without
-deleting the manifest, the fixtures regenerate against the old core.
+deleting the manifest, the fixture script refuses to run.
 
 ## Releasing
 
@@ -55,26 +55,33 @@ deleting the manifest, the fixtures regenerate against the old core.
 3. Once the run is green, open the hosted page and drop a fixture on it.
 
 The run sees no tag for the new version and releases. It packs the built
-page and commits the new `Artifacts.toml` on master. It pushes master, the
-`release` branch and the tag `vX.Y.Z` in one push, publishes the GitHub
-Release with the tarball, and deploys the page and the README's images to
-Pages. Master on GitHub is then one commit ahead of your clone, so pull
-before the next change.
+page, uploads the tarball to a draft Release and commits the new
+`Artifacts.toml` on master. It pushes master, the `release` branch and the
+tag `vX.Y.Z` in one push, publishes the draft, and deploys the page and the
+README's images to Pages. Its last step installs the release in an empty
+environment and compares the page it serves with the built one. Master on
+GitHub is then one commit ahead of your clone, so pull before the next
+change.
 
-The job owns the tag's Release: it deletes any draft at the tag, one written
-by hand included. A run whose commit is no longer master's tip releases
-nothing and says so, and the next push releases. A version lower than the
-latest tag fails the run.
+A run red only at its last step has already published the Release and
+deployed Pages. Read that step's log.
+
+The job owns the tag's Release. It deletes every draft at the tag before it
+writes its own, a draft written by hand too. A run whose commit is no longer
+master's tip releases nothing and says so. The run of the newer commit
+releases instead. After a `[skip ci]` push, which starts no run, push again.
+A version lower than the latest tag fails the run.
 
 When a release goes wrong:
 
-- A publish failed and a new push came before a re-run: the new run's Julia
-  jobs fail on the bundle's 404. Re-run the old run's failed job, or publish
-  with `gh release edit vX.Y.Z --draft=false`.
-- Master was force-pushed without the bot's commit: `release` is no longer
-  an ancestor and every release push fails. Put the bot's commit back.
-- The `pages` job failed on fetching its artifact: re-run that job alone.
-- A Release was deleted by hand after its tag was pushed: release a new
+- If a publish failed and a new push came before a re-run, the new run's
+  Julia jobs fail on the bundle's 404. Re-run the old run's failed job, which
+  publishes the draft and deploys Pages, then re-run the new run.
+- If master was force-pushed without the bot's commit, `release` is no
+  longer an ancestor and every release push fails. Put the bot's commit
+  back.
+- If the `pages` job failed on fetching its artifact, re-run that job alone.
+- If a Release was deleted by hand after its tag was pushed, release a new
   version.
 
 ## Layout
