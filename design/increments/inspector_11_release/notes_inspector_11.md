@@ -805,6 +805,22 @@ paths are on one machine.
   them, and the delta check found each gap's mutant red and the images
   byte-identical. Next are the README's placement (C5) and its released
   form (C6).
+- **The README's released form is on `release-mechanics`**, three
+  commits on 2026-11-30, by C5 and C6 as amended that day. `8f9b146`
+  gives the README to users and moves the rest to `CONTRIBUTING.md`.
+  A cold review found two defects and three risks. The install did not
+  add Redstone, which a user's own code needs. A sentence of "The pin"
+  had been false since the fixture script began to refuse a stale
+  manifest. And the release text offered a recovery that skips Pages,
+  read the tip rule as an order to push again, and left a run red at its
+  last step unexplained. `d697dec` fixes them and restates two of
+  `initial_design.md` answer 15's refusals, which the README had lost in
+  `d065565`; the delta check found it accurate. `c808102` takes the
+  check's three wording nits. The user accepted that a Redstone added
+  by URL tracks the core's master, so a user may not run the revision a
+  release was tested against, until the core registers. Pages' source on
+  `RedstoneInspector.jl` was set to "GitHub Actions" by the user that
+  day, and the repo holds no `release` branch and no version tag.
 - **For the user**: the rehearsal repo to look at and delete.
 - **The rehearsal repo** exists, `e271828e/RedstoneInspector-rehearsal`,
   public, created empty that day with its Pages source set to "GitHub
