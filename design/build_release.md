@@ -503,7 +503,8 @@ Open items live in `pending.md`.
    want it, bumping it on its own commit first if the core moved, and look
    at the latest run's screenshots and at the live session once; bump
    `version` in `Project.toml` and push; once green, open the README's
-   three example links, then drop a fixture on the hosted page.
+   three example links in Chrome and in Firefox, reloading each a few
+   times past the cache, then drop a fixture on the hosted page.
    `CONTRIBUTING.md` holds the three lines. Before the core registers this is already a
    complete release, a user adding the inspector by URL at the `release`
    branch or at the tag, and Pkg fetching the bundle the tag's
@@ -519,7 +520,10 @@ Open items live in `pending.md`.
    note in `pending.md`): the install line named the tag, and the
    registration comment went on the bump commit. Amended 2026-11-30 (the
    example link, ruling 10): the third line opened the hosted page and
-   dropped a fixture, no link opened.*
+   dropped a fixture, no link opened. Amended 2026-11-30 (the example
+   link, ruling 14): the line named no browser and no reload, and
+   Firefox's delay on a refused socket shows only in Firefox, after a few
+   loads.*
    *Rejected:* a version in `package.json` kept in step by hand; a
    changelog file in stage 1, the release notes being the commits between
    tags, which GitHub drafts.

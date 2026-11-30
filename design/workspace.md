@@ -451,14 +451,18 @@ Open items live in `pending.md`.
     for a dropped or picked file, else the root type's display name, one
     step more than `visual_grammar.md`'s answer 10. A second file in a tab
     replaces the model under answer 9's rules; two models are two tabs. The
-    hosted copy also opens an example by a link. `?example=<name>` in its
-    address makes it fetch `examples/<name>.json` from its own folder and
+    page also opens an example by a link, which the hosted copy's folder
+    holds. `?example=<name>` in its address makes it fetch `examples/<name>.json` from its own folder and
     read it as a file of that name. A name is ASCII letters, digits, `_` and `-`,
     so none reaches another folder or another site, and any other name is
     refused with no request made. A name with no file is refused on the
-    landing in words. The page reads the parameter only once its socket
-    has been refused, which is how it learns it is hosted, so a live tab
-    ignores it and no fetch races a push. The hash opens a level of the
+    landing in words. The page asks for the example at once and loads it
+    when it arrives, unless a model stands. It never waits for its socket:
+    a browser delays a socket to a host that just refused one, Firefox by
+    up to a minute. A refusal shows at once too. On a live tab, whose
+    server has no `examples/` folder, the sentence is true, and a push
+    replaces it as it replaces an example or any model. A file opened while the example loads stays, and so do the
+    words of one refused then. The hash opens a level of the
     example, and the parameter stays in the address when a file replaces
     the example. The
     status bar names the kind; a failure descriptor opens with the drawer
@@ -480,7 +484,13 @@ Open items live in `pending.md`.
     readers. Amended 2026-11-30 (the example link,
     `increments/20261130_example_link/notes_example_link.md`): a model
     reached the hosted copy by drop or pick alone, and the page made no
-    request after it loaded.*
+    request after it loaded. Amended 2026-11-30 (v0.1.2 in Firefox, the
+    same notes, ruling 12): the page asked for the example only once its
+    socket was refused, and Firefox showed the bare landing for as long as
+    it held the socket back; a file refused while the example loaded lost
+    its words to it. Amended 2026-11-30 (the same notes, ruling 13): a
+    refusal waited until the page knew it was hosted, and a live tab
+    showed none.*
     *Why:* a wrong file should fail in words, and the structural check is
     the cheapest thing that does it; the hosted copy and the live session
     share one bundle, so the statement holds for both. *Rejected:* a

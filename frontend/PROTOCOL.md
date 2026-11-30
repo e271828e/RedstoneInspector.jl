@@ -19,6 +19,8 @@ On load, the page always opens a WebSocket to `/ws` at its own origin,
   `Origin` is not a browser, and it connects.
 - **The hosted page.** GitHub Pages serves no socket, so the handshake fails at
   once and the page is the hosted copy: no retry and no connection indicator.
+  A browser may hold the attempt back first, Firefox for up to a minute after
+  earlier refusals, so the page may learn it late.
 - **A lost connection.** A connection that closes after a successful handshake
   means the server went away. The page retries with a backoff, and when a
   server answers it greets again.

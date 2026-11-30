@@ -15,7 +15,7 @@ The user ruled on 2026-11-30, taking every recommendation.
    fetches `examples/<name>.json` beside the page. A name is ASCII
    letters, digits, `_` and `-`. So the privacy statement holds by construction,
    and a link cannot show another site's file under the page's name.
-2. **Only the hosted copy reads it.** The page fetches once its socket is
+2. **Only the hosted copy reads it.** (Replaced by ruling 12.) The page fetches once its socket is
    refused, which is how it already learns it is hosted. A live tab
    ignores the parameter, the server does nothing with it, and no fetch
    races a push. The bundle stays as it is: `examples/` is the `pages`
@@ -34,7 +34,7 @@ The user ruled on 2026-11-30, taking every recommendation.
    `?tab=` behaves the same.
 6. **No link on the landing.** It would make the bundle name an example
    that Pages alone serves.
-7. **The fetch waits for the refused handshake.** Expected negligible on
+7. **The fetch waits for the refused handshake.** (Replaced by ruling 12.) Expected negligible on
    Pages, not measured.
 8. **A second example,** the fixture `failure_cycle`, which the README's
    third image is drawn from, beside the first in the `pages` job's `cp`
@@ -166,6 +166,104 @@ repeats. The race check waits 200 ms in the page after the example's
 answer; on a machine too slow for that, its later steps still fail under
 the mutant, the click on a block for a refused example and the leave
 prompt for one that arrives.
+
+## After the release: Firefox
+
+v0.1.2 shipped ruling 2 as written, and the user found the same day that
+the README's link opened the bare landing in Firefox, where Chrome drew
+the example. Firefox delays a socket to a host that just refused one and
+doubles the delay at each failure, and the page asked for the example
+only once its socket was refused. `probes/ws.mjs` loads the hosted link
+in one browser several times. With Firefox's default,
+`network.websocket.delay-failed-reconnects` true, eight loads asked for
+the example after 1.4, 0.1, 0.5, 0.6, 1.1, 1.6, 2.9 and 4.5 s; with it
+false, within 0.3 s each; in Chromium, ten loads within 0.05 s after the
+first. Playwright's Firefox showed no delay until the probe set the
+preference, so the gate, the review's probes and the look at the hosted
+page all passed.
+
+12. **The page asks for the example at once** (the user, 2026-11-30, on
+    the coordinator's reading). It replaces rulings 2 and 7. (Its
+    refusal half is replaced by ruling 13.) An example that
+    arrives loads unless a model stands, whatever the socket's state. A
+    refusal shows only once the page knows it is hosted, so a live tab
+    shows none: the inspector's server has no `examples/` folder, and a
+    push replaces an example as it replaces any model. Rejected: a
+    deadline on the socket, a second clock beside the browser's; telling
+    the hosted copy by its host name, which a forwarded port or another
+    host of the bundle breaks.
+13. **A refusal shows at once too** (the user, on the second review's
+    finding 1). It replaces the refusal's half of ruling 12, which never
+    shipped. On a live tab the sentence is true and the next push
+    replaces it. The shell no longer reads the socket's state for the
+    example at all.
+14. **The checklist's third line names the browsers** (the user, on the
+    second review's finding 4): "in Chrome and in Firefox, reloading each
+    a few times past the cache".
+
+The shape as first built, under ruling 12 alone: `App.svelte` asks on
+mount and holds the answer in `example`; an effect takes an example at
+once and a refusal once `live.state` is `hosted`. Three checks in `e2e/example.spec.ts`: the example draws while
+a stubbed socket never settles; a live tab shows no refusal for a missing
+file; on a live tab whose folder holds the example it draws and a push
+replaces it. The mutants, each alone, in both browsers: the old wait
+restored turns the first and the third red; a refusal taken at once turns
+the second red. Against a `vite preview` of the fix with Firefox's delay
+on, `probes/ws.mjs` saw eight loads ask within 0.23 s and draw within
+0.45 s, two of them while the socket was still undecided. The gate on the
+fix, in its worktree: `npm test` 836 passed, `npm run check` no error,
+`npm run build`, `npm run e2e` 827 passed and 4 skipped, `npm run live` 2
+passed.
+
+A second cold review, on `d5cd38e`, a fresh reviewer. Its gate matched.
+Under Firefox's delay, fourteen loads of the fix asked within 0.23 s and
+drew within 0.34 s, four while the socket was undecided. A live tab's
+reconnect is not slowed by Firefox's delay. Every reader of `live.state`
+was traced: the example's refusal alone waits on `hosted`. Four findings:
+
+1. **A missing example's refusal still waits for the socket: ruled,
+   ruling 13.** Under Firefox's delay ten loads of a bad link showed the
+   sentence after 0.2 to 8.5 s, the bare landing until then. The
+   reviewer would show a refusal at once: on a live tab the sentence is
+   true and the next push replaces it, and the `example` state and its
+   effect then go. Ruling 12 holds the refusal back, so the trap in
+   `design/rules.md` was narrowed to say what the code does.
+2. **A file refused during the wait lost its words to the example's
+   refusal, 11 s later in the reviewer's run: fixed.** The example, or
+   its refusal, now gives way to a refused file as to a loaded one, and a
+   check holds the example's answer, drops a file that is no JSON and
+   releases it, for a 200 and a 404. With the guard removed both cases
+   go red in both browsers.
+3. **Stale text: fixed.** The shell's and the spec's header comments, the
+   probe's, `frontend/PROTOCOL.md` and `live_session.md` answer 5, which
+   took the refusal to reach the page at once, and rulings 2 and 7 above.
+4. **The release checklist names no browser: ruled, ruling 14.** The
+   look that would have caught this is a real Firefox reloaded a few
+   times. Pages serves the page with `cache-control: max-age=600`, read
+   at v0.1.2's release, so the look reloads past the cache.
+
+The reviewer checked the delta on `18365e2` and ran the gate there: 836
+unit tests, no checker error, 831 browser checks passed and 4 skipped, 2
+in `npm run live`. The four held-answer checks passed 80 of 80 over ten
+repeats in each browser. The guard skips an example in two cases only, a
+file refused while it loaded and, on a live tab, a push refused before
+it arrived; a skipped example does not come back until a reload.
+
+The shape after ruling 13: `App.svelte` asks on mount and takes the
+answer in the promise's own callback, unless a model or a file's refusal
+stands; `example` and its effect are gone. The checks changed with it: a
+missing file is refused while a stubbed socket never settles, and a live
+tab shows the refusal, which a push replaces.
+
+The reviewer checked this last delta on `99264ef` and ran the gate there:
+836 unit tests, no checker error, 833 browser checks passed and 4 skipped,
+2 in `npm run live`. Three mutants, each alone, in both browsers: without
+the refused file's guard its two checks go red; without the model's guard
+the two race checks; with the fetch behind `hosted` again, as v0.1.2 had
+it, four checks. `probes/order.mjs`, the reviewer's, times a bad link
+under Firefox's delay: ten loads showed the refusal within 0.41 s, where
+ruling 12's page took 0.2 to 8.5 s. Ten loads of `probes/ws.mjs` drew the
+example within 0.40 s, three before the socket had closed.
 
 ## Out of scope
 

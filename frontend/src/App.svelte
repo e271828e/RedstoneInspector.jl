@@ -6,8 +6,8 @@
   // the keyboard table outside text fields (workspace.md answer 11), its families
   // by the focused region and the cursor on a pane's stops, Cmd-O's file input of its own; the live
   // tab's socket, its descriptors fed
-  // to the loader a dropped file goes through (live_session.md answer 5); on the hosted copy the
-  // example its URL names (workspace.md answer 10).
+  // to the loader a dropped file goes through (live_session.md answer 5); the example its URL
+  // names, asked for on mount (workspace.md answer 10).
   import Canvas, { type Target } from "./canvas/Canvas.svelte";
   import { palette } from "./canvas/palette";
   import Breadcrumb from "./frame/Breadcrumb.svelte";
@@ -165,14 +165,14 @@
 
   onMount(() => connect((text) => accept(parseDescriptor(text), "socket")));
 
-  // The hosted copy opens the example its URL names, once the refused socket has told it is hosted; a live tab never
-  // reads the parameter. A file opened while the example loaded stays.
-  $effect(() => {
-    if (live.state !== "hosted") return;
+  // The example the URL names is asked for at once, never once the socket is refused: a browser delays a socket to a
+  // host that just refused one, Firefox by up to a minute. Its answer, the example or a refusal, is taken unless a file
+  // opened meanwhile stands, loaded or refused. A live tab's server has no `examples/`, so there a push replaces the refusal.
+  onMount(() => {
     const name = exampleOf(location.search);
     if (name === undefined) return;
     fromExample(name).then((r) => {
-      if (!session.model) accept(r, "example");
+      if (!session.model && refusal === undefined) accept(r, "example");
     });
   });
 

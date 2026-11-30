@@ -1,8 +1,9 @@
-// An example opened by a link (workspace.md answer 10): the hosted copy fetches the example its URL names from
+// An example opened by a link (workspace.md answer 10): the page fetches the example its URL names from
 // its own `examples/` folder and draws it as a file of that name; the hash opens a level of it and the parameter
 // stays in the address; a name with no file is refused on the landing, and a name that could leave the folder
 // makes no request; the example leaves without asking, a file dropped over it asks, and one dropped while it
-// loads stays; a live tab never reads the parameter. The preview server has no `examples/` folder, so a route plays Pages'.
+// loads stays; neither the example nor a refusal waits for the socket, which a browser may leave undecided for a
+// minute; on a live tab a push replaces either. The preview server has no `examples/` folder, so a route plays Pages'.
 import { test, type Page } from "@playwright/test";
 import { dropOver, expect, fixtureText, live, press, readyLevel, shot, status } from "./fixtures";
 
@@ -127,28 +128,49 @@ test("a file dropped over the example asks before the page unloads", async ({ pa
   await expect(page).toHaveTitle("closed_loop – Redstone inspector");
 });
 
+/**
+ * The link opened with the example's answer held. Resolves once the page has asked, with a function that lets the
+ * answer go, the example or a 404, and resolves once it has reached the page and the page has had a turn to read it.
+ */
+async function heldExample(page: Page, status: 200 | 404): Promise<() => Promise<void>> {
+  let letGo = () => {};
+  const held = new Promise<void>((resolve) => (letGo = resolve));
+  let asked = 0;
+  await page.route("**/examples/**", async (route) => {
+    asked += 1;
+    await held;
+    await (status === 200
+      ? route.fulfill({ contentType: "application/json", body: fixtureText("autopilot_deployment") })
+      : route.fulfill({ status, contentType: "text/html", body: "<h1>404</h1>" }));
+  });
+  await page.goto("/?example=autopilot_deployment");
+  await expect.poll(() => asked).toBe(1);
+  return async () => {
+    const answered = page.waitForEvent("requestfinished", (r) => new URL(r.url()).pathname === "/examples/autopilot_deployment.json");
+    letGo();
+    await answered;
+    await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 200)));
+  };
+}
+
+for (const [status, how] of [[200, "arrives"], [404, "is refused"]] as const) {
+  test(`a file refused while the example loads keeps its words when the example ${how}`, async ({ page }) => {
+    const release = await heldExample(page, status);
+    await dropOver(page, "broken", "not a descriptor");
+    const words = (await page.locator("pre.outcome").textContent())!;
+    expect(words).toContain("This file is not JSON");
+    await release();
+    await expect(page.locator("pre.outcome")).toHaveText(words);
+    await expect(page.locator("svg.canvas")).toHaveCount(0);
+  });
+}
+
 for (const [status, how] of [[200, "arrives"], [404, "is refused"]] as const) {
   test(`a file dropped while the example loads stays when the example ${how}, and still asks before the page unloads`, async ({ page }) => {
     await page.goto(BEFORE);
-    // the example's answer is held until the drop has drawn
-    let release = () => {};
-    const held = new Promise<void>((resolve) => (release = resolve));
-    let asked = 0;
-    await page.route("**/examples/**", async (route) => {
-      asked += 1;
-      await held;
-      await (status === 200
-        ? route.fulfill({ contentType: "application/json", body: fixtureText("autopilot_deployment") })
-        : route.fulfill({ status, contentType: "text/html", body: "<h1>404</h1>" }));
-    });
-    await page.goto("/?example=autopilot_deployment");
-    await expect.poll(() => asked).toBe(1);
+    const release = await heldExample(page, status);
     await dropOver(page, "closed_loop");
-    const answered = page.waitForEvent("requestfinished", (r) => new URL(r.url()).pathname === "/examples/autopilot_deployment.json");
-    release();
-    await answered;
-    // the sync point: the answer has reached the page, which then needs a turn to read it
-    await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 200)));
+    await release();
     await expect(page).toHaveTitle("closed_loop – Redstone inspector");
     await expect(page.locator("pre.outcome")).toHaveCount(0);
     const dialogs: string[] = [];
@@ -159,13 +181,45 @@ for (const [status, how] of [[200, "arrives"], [404, "is refused"]] as const) {
   });
 }
 
-test("a live tab does not read the parameter: no example is asked for, and a push draws", async ({ page }) => {
+test("the example draws while the socket is still undecided, as under a browser's delay on a host that refused one", async ({ page }) => {
+  // Firefox holds a socket to a host that just refused one, doubling the wait to a minute; this one never settles
+  await page.addInitScript(() => {
+    (window as any).WebSocket = class { static OPEN = 1; readyState = 0; send() {} close() {} };
+  });
+  await examples(page);
+  await page.goto("/?example=autopilot_deployment");
+  await page.locator(readyLevel("")).waitFor();
+  await expect(page).toHaveTitle("autopilot_deployment – Redstone inspector");
+});
+
+test("a name with no file is refused while the socket is still undecided", async ({ page }) => {
+  await page.addInitScript(() => {
+    (window as any).WebSocket = class { static OPEN = 1; readyState = 0; send() {} close() {} };
+  });
+  await examples(page);
+  await page.goto("/?example=nothing");
+  await expect(page.locator("pre.outcome")).toHaveText('This page serves no example named "nothing".');
+});
+
+test("a live tab shows the refusal for a name its server has no file for, and a push replaces it", async ({ page }) => {
   const asked = await examples(page);
-  const mock = await live(page, "/?example=autopilot_deployment");
+  const mock = await live(page, "/?example=nothing");
   await expect.poll(() => mock.sent.length).toBe(1);
-  expect(JSON.parse(mock.sent[0])).toEqual({ type: "hello", channel: "", major: 1 });
+  await expect(page.locator("pre.outcome")).toHaveText('This page serves no example named "nothing".');
+  expect(asked).toEqual(["/examples/nothing.json"]);
   mock.send(fixtureText("closed_loop"));
   await page.locator(readyLevel("")).waitFor();
   await expect(page).toHaveTitle("closed_loop – Redstone inspector");
-  expect(asked).toEqual([]);
+  await expect(page.locator("pre.outcome")).toHaveCount(0);
+});
+
+test("on a live tab whose folder holds the example it draws, and a push replaces it with the download offered", async ({ page }) => {
+  await examples(page);
+  const mock = await live(page, "/?example=autopilot_deployment");
+  await expect.poll(() => mock.sent.length).toBe(1);
+  await expect(page).toHaveTitle("autopilot_deployment – Redstone inspector");
+  await expect(page.locator("button.download")).toHaveCount(0);
+  mock.send(fixtureText("closed_loop"));
+  await expect(page).toHaveTitle("closed_loop – Redstone inspector");
+  await expect(page.locator("button.download")).toHaveCount(1);
 });
