@@ -38,10 +38,13 @@ Open items live in `pending.md`.
    already contain them, since Pkg reads the file from the package tree at
    the tag. So a workflow that runs on the tag is too late. The order that
    works, the URL being predictable from the version: build the bundle,
-   pack it and compute both hashes with `Pkg.Artifacts`, write
-   `Artifacts.toml`, commit that on master, tag the commit, create the
-   GitHub Release at the tag with the tarball, deploy the same bundle to
-   GitHub Pages. The workflow makes the tag; registration is then a
+   pack it and compute both hashes with `Pkg.Artifacts`, upload the
+   tarball to a draft GitHub Release at the tag, write `Artifacts.toml`
+   and commit it on master, push master, the `release` branch and the tag
+   on that commit in one atomic push, publish the draft, and deploy the
+   same bundle to GitHub Pages. A tarball cannot be rebuilt to the same
+   SHA-256, so the upload comes before the push. The `release` branch is
+   the revision the install line names. The workflow makes the tag; registration is then a
    JuliaRegistrator comment on that commit, and TagBot skips a tag that
    exists. The trigger is the tag-absent rule of answer 6, not a manual
    dispatch. Pages deploys from the release only, so the hosted copy is
@@ -49,6 +52,9 @@ Open items live in `pending.md`.
    releases, `Pkg.add` from master serves the last release's bundle, which
    may lag the frontend; the `bundle_dir` preference is the way to see
    master's.
+   *Amended 2026-11-30 (increment 11, C1 and ruling 7): the Release was
+   created after the tag, with no draft, and no branch moved with the
+   tag.*
    *Why:* the circularity has a clean order once the workflow owns the
    tag, and the version in `Project.toml` stays the one statement of what
    is released. A dispatch taking the version as input states it twice.
@@ -90,7 +96,7 @@ Open items live in `pending.md`.
    the root's entry instantiation fails from both projects. Even with it,
    when no manifest exists `Pkg.instantiate()` fails from both members, and
    only the root instantiates, resolving the one manifest every member
-   loads; CI and the README instantiate from the root. The fixture script
+   loads; CI and `CONTRIBUTING.md` instantiate from the root. The fixture script
    reads both files and refuses to run when the revisions differ.
    A pin bump is one commit: both revisions, the regenerated fixtures and
    schema copy, and whatever the inspector needs to follow the core. The
@@ -107,7 +113,8 @@ Open items live in `pending.md`.
    moves it, which is answer 14's "never silently". The inspector's own
    registration waits for Redstone's.
    *Amended 2026-10-30 (increment 1): with the root's entry in place, both
-   members were to instantiate.*
+   members were to instantiate. Amended 2026-11-30 (increment 11, C6): the
+   README held the instructions for a checkout.*
    *Why:* `[sources]` with `subdir` is what Pkg offers for exactly this,
    and keeping the examples out of the package's dependencies spares every
    user ControlSystemsBase. *Rejected:* including the examples' source
@@ -263,10 +270,16 @@ Open items live in `pending.md`.
    asserts each address is the page's own origin, so the privacy statement
    rests on a test. Before the unit tests, ajv, JSONSchema.jl's
    counterpart in JavaScript, validates every committed fixture against
-   the committed schema copy. The live session end to end, a real
-   `inspect`, the push, open-in-editor, stays manual: the Julia suite
-   covers each with an HTTP client playing the page, and the real browser
-   against the real server is checked by looking before a release.
+   the committed schema copy. The live session end to end has a check of
+   its own, `npm run live` over `frontend/live/`, kept apart from `e2e/`
+   so that `npm run e2e` needs no Julia. Its spec starts `inspect`'s own
+   server over the built bundle and checks five things: the page loads
+   with no failed request and no console error, the handshake succeeds, a
+   first push draws, a second replaces it, and a named channel reaches its
+   tab and leaves `/` alone. Open-in-editor and reconnection stay manual,
+   and the Julia suite covers each with an HTTP client playing the page.
+   *Amended 2026-11-30 (increment 11, ruling 3): the live session end to
+   end stayed manual, checked by looking before a release.*
    *Rejected:* pixel-by-pixel screenshot comparison, which goes red on
    every font tweak and gets ignored; testing through Vite's dev server
    instead of the built bundle, which lets a build-only problem such as
@@ -274,7 +287,7 @@ Open items live in `pending.md`.
    needs Julia, Node and a browser in one job for paths both suites cover
    from their side.
 
-6. **CI: one workflow, four jobs, the release gated by the other three.**
+6. **CI: one workflow, six jobs, the release gated by the four checks.**
    GitHub Actions calls a file handed between jobs an artifact too; here
    "artifact" keeps Pkg's sense and those files are job outputs. The core
    splits its CI into four files because its jobs are independent; the
@@ -296,15 +309,23 @@ Open items live in `pending.md`.
               instantiate from the root, run scripts/fixtures.jl,
               git status --porcelain -- frontend/fixtures frontend/schema
               must print nothing
-     frontend:   # everything of answer 5
+     frontend:   # everything of answer 5 but the live check
        steps: checkout, setup-node with npm cache, npm ci,
-              npm run types, npm run check, npm test,
-              npm run build, playwright install chromium, npm run e2e,
-              upload screenshots, the README's images and dist/ as job outputs
+              npm run check, npm test, npm run build,
+              playwright install chromium firefox, npm run e2e in each,
+              upload screenshots, dist/ and the README's images as job outputs
+     live:       # the real-server check over frontend's dist/
+       needs: frontend
+       steps: checkout, setup-julia, cache, instantiate from the root,
+              npm ci, playwright install, npm run live
      release:
-       needs: [julia, fixtures, frontend]
-       if: github.event_name == 'push'
-       steps: the tag-absent rule, then the release steps
+       needs: [julia, fixtures, frontend, live]
+       if: github.event_name != 'pull_request'
+       steps: the rule, then the release steps or a resume
+     pages:
+       needs: release
+       if: the release published something
+       steps: dist/ with the images as img/, deployed to Pages
    ```
 
    `julia` runs the package suite on Ubuntu and Windows, since the server
@@ -320,30 +341,42 @@ Open items live in `pending.md`.
    images: a smaller viewport, the detail pane hidden, one fixture each.
    It writes them to a folder of their own, never into `dist/`, since the
    bundle being served is the one the release packs. The job hands them
-   on beside it. `release` runs
-   only on a push to master, never on a pull request, and starts with the
-   tag-absent rule: read the version from `Project.toml`, and if the tag
-   `v<version>` exists, stop. That is every ordinary push; a bump opens
+   on beside it. `live` runs the real-server check of answer 5 over that
+   `dist/`. `release` runs on every event but a pull request and starts
+   with the rule: read the version from `Project.toml`, and release when
+   the tag `v<version>` is absent, the run's ref is master and its commit
+   is master's tip. A run whose commit is no longer the tip, or whose ref
+   is another, releases nothing, ends green and says why. A version lower
+   than the latest plain `vX.Y.Z` tag fails the run. When the tag exists
+   and its commit's parent is the run's commit, the run resumes: it
+   publishes the draft if it is one still, deploys Pages if `release`
+   holds that tag, and packs and pushes nothing. Any other run finds the
+   version tagged and stops; that is every ordinary push. A bump opens
    the gap between the version claimed and the versions tagged, and the
-   gap is the signal. A failed run before the tag is retried by re-running
-   the job; a forgotten bump does nothing; a bump to a tagged version
-   does nothing and the missing release says so. The release takes the
+   gap is the signal. A failed run before the push is retried by
+   re-running the job, which deletes the draft it finds; a forgotten bump
+   does nothing. The release takes the
    bundle the `frontend` job built, so the released bytes are the tested
    bytes, and runs `scripts/release.jl` over Pkg's own functions:
 
    ```julia
    using Pkg.Artifacts
-   dist, version = ARGS
-   url = "https://github.com/e271828e/RedstoneInspector.jl/releases/download/v$version/bundle.tar.gz"
+   dist, version, repo = ARGS
+   url = "https://github.com/$repo/releases/download/v$version/bundle.tar.gz"
    tree = create_artifact(dir -> cp(dist, dir; force = true))   # the tree hash
    sha = archive_artifact(tree, "bundle.tar.gz")                 # the tarball and its SHA-256
    bind_artifact!("Artifacts.toml", "bundle", tree; download_info = [(url, sha)], force = true)
    ```
 
-   Then it commits `Artifacts.toml`, pushes, tags that commit, creates the
-   GitHub Release at the tag with the tarball attached, and deploys `dist/`
-   to Pages with GitHub's own Pages actions, the README's images in an
-   `img/` folder beside the page. The README links each by its Pages
+   Then it follows answer 1's order: the tarball to a draft Release, the
+   commit of `Artifacts.toml`, one atomic push of master, `release` and
+   the tag, the draft published. Its last step adds the package at the new
+   tag in an empty environment and compares the `index.html` it serves
+   with `dist/`'s; it runs after the release is public and cannot gate
+   it. `pages` then deploys `dist/` to Pages with GitHub's own Pages
+   actions, the README's images in an `img/` folder beside the page.
+   `pages` alone names the `github-pages` environment, which deploys from
+   master alone, and it runs even when the last step failed. The README links each by its Pages
    address, `https://e271828e.github.io/RedstoneInspector.jl/img/hero.png`,
    so every release redraws them from the bundle it ships and no image is
    committed. The runner draws them in its own fonts, DejaVu Sans standing
@@ -351,13 +384,18 @@ Open items live in `pending.md`.
    workflow's token never starts another run, so the commit does not re-run
    CI, and the tag now exists, so a later push finds nothing; the one cost
    is that the tagged commit has no run of its own, its parent does, and
-   the two differ by one generated file. Pull requests run the three
-   check jobs, pushes to master all four, the dispatch is a second way to
+   the two differ by one generated file. Pull requests run the four
+   check jobs, pushes to master all six, the dispatch is a second way to
    run the same rule, and concurrency follows the core. No coverage job in
    stage 1. One setting is made by hand once: Pages' source set to
-   "GitHub Actions".
+   "GitHub Actions". `CONTRIBUTING.md` gives the procedure and the
+   recoveries by hand.
    *Amended 2026-11-16 (the README's images): the release deployed `dist/`
-   alone, and the README had no images.*
+   alone, and the README had no images. Amended 2026-11-30 (increment 11,
+   rulings 2 and 3, C1, C13, C14, C19 to C23 and C25): four jobs, the
+   release on a push alone, by the absent tag alone, with no resume, no
+   guard on a lowered version and no last step, and Pages deployed from
+   the release job; the sketch named Chromium alone and a types step.*
    *Rejected:* a release workflow triggered by the tag, answer 1's
    circularity; building the bundle again in the release job, which could
    differ from the tested one; browser checks on Windows, doubling the
@@ -444,15 +482,20 @@ Open items live in `pending.md`.
    want it, bumping it on its own commit first if the core moved, and look
    at the latest run's screenshots and at the live session once; bump
    `version` in `Project.toml` and push; once green, open the hosted page
-   and drop a fixture on it. Before the core registers this is already a
-   complete release, a user adding the inspector by URL at the tag and
-   Pkg fetching the bundle the tag's `Artifacts.toml` names. After the core
-   registers, the third line gains the registration comment on the bump
-   commit, and the root `[compat]` moves with the pin whenever a bump
+   and drop a fixture on it. `CONTRIBUTING.md` holds the three lines. Before the core registers this is already a
+   complete release, a user adding the inspector by URL at the `release`
+   branch or at the tag, and Pkg fetching the bundle the tag's
+   `Artifacts.toml` names. After the core
+   registers, the third line gains the registration comment on the commit
+   the workflow tagged, which holds the new `Artifacts.toml`, never on the
+   bump commit, and the root `[compat]` moves with the pin whenever a bump
    crosses a Redstone minor. "One tag for the package and the bundle"
    then holds by construction: the tag names one commit, whose
    `Artifacts.toml` names one tarball by hash, which sits on the release
    of that tag, and whose page shows that version string.
+   *Amended 2026-11-30 (increment 11, ruling 7 and the registration's
+   note in `pending.md`): the install line named the tag, and the
+   registration comment went on the bump commit.*
    *Rejected:* a version in `package.json` kept in step by hand; a
    changelog file in stage 1, the release notes being the commits between
    tags, which GitHub drafts.
