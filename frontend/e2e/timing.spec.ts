@@ -175,17 +175,14 @@ test("library_deployment, rates, rates_deployment, closed_loop and closed_loop_d
   }
 });
 
-test("a whole-second grid (an inline copy of library) shows no prime lines, an unfactored cofactor says so, and a structure with no anchors has no such section", async ({ page }) => {
-  await timingOf(page, "library", edited("library", (d) => {
-    const s = d.build.structure;
-    s.anchors.forEach((a: any) => (a.dt = { num: 2, den: 1 }));
-    s.grid = { admissible: { num: 2, den: 1 }, pool: [{ anchor: 1, kind: "period", factor: 1 }, { anchor: 2, kind: "period", factor: 1 }], primes: [] };
-  }));
-  expect(await baseGrid(page)).toEqual(["coarsest admissible Δt_base: 2 s"]);
-  await timingOf(page, "library", edited("library", (d) => {
-    Object.assign(d.build.structure.grid, { admissible: { num: 1, den: 1099511627791 }, primes: [{ prime: 1099511627791, power: 1, suppliers: [2], unfactored: true }] });
-  }));
-  expect((await baseGrid(page)).slice(-2)).toEqual(["Prime factors of the denominator, 1099511627791 = 1099511627791 unfactored", "1099511627791 unfactored: Δt(A₂) (dss)"]);
+test("whole_seconds_deployment's grid shows no prime lines, anchors' unfactored cofactor says so, and a structure with no anchors has no such section", async ({ page }) => {
+  await timingOf(page, "whole_seconds_deployment");
+  expect(await baseGrid(page)).toEqual(["Δt_base: 1 s, coarsest admissible: 1 s"]);
+  await timingOf(page, "anchors");
+  expect((await baseGrid(page)).slice(-5)).toEqual([
+    "Prime factors of the denominator, 659706976674600 = 2³·3·5²·1099511627791 unfactored",
+    "2³: Δt(A₃) (fast)", "3: τ(A₁) (staggered)", "5²: τ(A₁) (staggered)", "1099511627791 unfactored: Δt(A₄) (big)",
+  ]);
   await timingOf(page, "kinds");
   await expect(body(page).locator("table.anchors tr.anchor")).toHaveCount(1);
   await expect(body(page).locator("h3")).toHaveText(["Anchors", "Rate scopes", "Components"]);
@@ -320,7 +317,7 @@ test("timing_deployment: the timeline at the minimum pitch scrolls the tab's bod
   await shot(page, "timing_deployment", "", "timing-tab");
 });
 
-test("the look pass's chart (9.1 to 9.4): each lane's base ticks one stroke of 6 px per tick in the lighter text color; 360 ticks drawn at 10 px; an inline copy at half the base tick, 720 ticks, past the threshold of 500", async ({ page }) => {
+test("the look pass's chart (9.1 to 9.4): each lane's base ticks one stroke of 6 px per tick in the lighter text color; 360 ticks drawn at 10 px", async ({ page }) => {
   await timingOf(page, "timing_deployment");
   const grid = await body(page).locator(".chart svg.lane path.grid").first().evaluate((p: SVGPathElement) => {
     const probe = document.createElement("span");
@@ -336,28 +333,16 @@ test("the look pass's chart (9.1 to 9.4): each lane's base ticks one stroke of 6
   expect(grid.height).toBeCloseTo(6, 6);
   await expect(body(page).locator(".chart")).toHaveAttribute("data-fit", "scroll");
   await shot(page, "timing_deployment", "", "chart-pitch");
-  await timingOf(page, "timing_deployment", edited("timing_deployment", (d) => {
-    const s = d.deployment.schedule;
-    d.deployment.dt_base = { num: 1, den: 600 };
-    for (const r of [...s.anchors, ...s.rows, ...s.scopes]) [r.D, r.phi] = [r.D * 2, r.phi * 2];
-  }));
-  await expect(body(page).locator("p.chart-omitted")).toHaveText("chart omitted: the joint period is 720 base ticks (6/5 s)");
-  await expect(body(page).locator(".chart")).toHaveAttribute("data-fit", "omitted");
-  await shot(page, "timing_deployment_base_600", "", "chart-omitted");
 });
 
-test("past the threshold (an inline copy of timing_deployment at a tenth of its base tick): the timeline omitted with one line of its length, the rows kept", async ({ page }) => {
-  await timingOf(page, "timing_deployment", edited("timing_deployment", (d) => {
-    const s = d.deployment.schedule;
-    d.deployment.dt_base = { num: 1, den: 3000 };
-    for (const r of [...s.anchors, ...s.rows, ...s.scopes]) [r.D, r.phi] = [r.D * 10, r.phi * 10];
-  }));
-  await expect(body(page).locator("p.hyperperiod")).toHaveText("hyperperiod: 3600 base ticks (6/5 s)");
-  await expect(body(page).locator("p.chart-omitted")).toHaveText("chart omitted: the joint period is 3600 base ticks (6/5 s)");
+test("past the threshold, whole_seconds_deployment: the timeline omitted with one line of its length, the rows kept", async ({ page }) => {
+  await timingOf(page, "whole_seconds_deployment");
+  await expect(body(page).locator("p.hyperperiod")).toHaveText("hyperperiod: 59421119644418864203840873686 base ticks (59421119644418864203840873686 s)");
+  await expect(body(page).locator("p.chart-omitted")).toHaveText("chart omitted: the joint period is 59421119644418864203840873686 base ticks (59421119644418864203840873686 s)");
   await expect(body(page).locator(".chart")).toHaveAttribute("data-fit", "omitted");
   await expect(rows(page)).toHaveCount(5);
   await expect(body(page).locator(".chart svg.lane")).toHaveCount(0);
-  await shot(page, "timing_deployment_base_3000", "", "timing-tab");
+  await shot(page, "whole_seconds_deployment", "", "chart-omitted");
 });
 
 /** The space between the last head list line and the element after it, in px. */

@@ -742,6 +742,34 @@ passed in both browsers with the about section reading 0.1.3, and the
 tarball's sha256 equals `Artifacts.toml`'s. Left for the user: the look
 in a real Firefox.
 
+**The tests' inline copies.** Added from `pending.md`'s open items on
+2026-11-30, after the audit of 2026-11-29
+(`increments/20261129_inline_copies/audit.md`). The user took the
+coordinator's recommendations as the rulings: past the loader a file the
+core cannot write has no ruled behaviour, and an inline copy edits the
+fields of one object (`deployment_overlay.md` answer 16). The page lost
+its response to a face with no producer (`workspace.md` answer 8) and
+the clamp on a proposing method's upper step count
+(`deployment_overlay.md` answer 9); it draws every file the core writes
+as before, so the unit took no look. Five fixtures the writer builds
+replaced the copies that reached past one object: `anchors`,
+`whole_seconds_deployment`, `discrete_root_deployment`, `event_root` and
+`failure_user_types`. Two copies of a legal file the core writes for no
+model today stay, labelled: a deployment's own warning, and the marks'
+copy, now a `WireTypeMismatch` on a wire of `failure_cycle` (`rules.md`,
+"A wire mark on a fixture"). `pending.md` took the question the second
+leaves, "A mark beside a structure". The notes,
+`increments/20261129_inline_copies/notes_inline_copies.md`, hold the
+rulings, each audited site's remedy, the mutants and the cold review;
+`probes/` beside them holds the audit's and the unit's probes. Facts the
+next briefs take: the gate stands at 887 unit tests, 845 browser checks
+passed and 4 skipped, 2 checks in `npm run live` and 131 Julia tests;
+the 30 fixtures hold 1,624,091 bytes over 29 structures;
+`frontend/MAP.md` stands at 694 lines; a test that needs a case no
+fixture shows adds it to a model in `scripts/synthetic.jl`, and the
+draw table of `e2e/draw.spec.ts` takes a row per new fixture, from
+`probes/drawrows.mjs`.
+
 **Parallelism.** The Julia track runs beside the frontend track by
 default: different language, files and suite, no merge risk, and it fills
 the agents' time while the user looks. Inside the frontend the chain is 2,

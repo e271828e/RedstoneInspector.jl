@@ -53,7 +53,7 @@ export function originOf(model: Model, s: Selection | undefined): Face | undefin
   return undefined;
 }
 
-/** The route from a face; undefined when it resolves to no producer. */
+/** The route from a face, with the face as its origin. */
 export function routeOf(model: Model, origin: Face): Traced | undefined {
   const r = model.resolution && route(model.resolution, origin.path, origin.side, origin.port);
   return r && { ...r, origin };

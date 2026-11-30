@@ -87,6 +87,13 @@ const TABLE: Record<string, Record<string, Pins>> = {
   failure_dead: { "": row(5, 5, 2, 0, 0, 0, 0) },
   failure_probe: { "": row(3, 1, 1, 0, 1, 0, 0), s: row(4, 3, 1, 1, 0, 0, 0) },
   warning: { "": row(4, 3, 1, 1, 0, 0, 0) },
+  anchors: {
+    "": row(11, 10, 1, 5, 2, 0, 1), staggered: row(5, 4, 1, 2, 0, 0, 0), fast: row(3, 2, 1, 1, 1, 0, 0), "fast/outer": row(3, 2, 1, 1, 0, 0, 0),
+  },
+  whole_seconds_deployment: { "": row(13, 12, 1, 6, 0, 0, 1) },
+  discrete_root_deployment: { "": row(3, 2, 1, 1, 0, 0, 1) },
+  event_root: { "": row(2, 1, 0, 1, 0, 1, 0) },
+  failure_user_types: { "": row(5, 5, 2, 1, 1, 0, 1), ctl: row(4, 3, 2, 1, 0, 0, 0) },
 };
 
 test("the table holds every fixture with a structure, failure_structure aside, a row per assembly's level, the root's alone for a primitive root", () => {

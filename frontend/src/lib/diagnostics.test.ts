@@ -10,14 +10,21 @@ const sorted = (s: Iterable<string>) => [...s].sort();
 const marks = (m: Model) => Object.fromEntries([...treeMarks(m)].sort(([a], [b]) => a.localeCompare(b)));
 const cycleOf = (m: Model) => diagnosticsOf(m)[0].cycle!;
 
-/** `failure_cycle` with its diagnostics replaced by an unfed input at `ctl` and a warning at `plant`. */
+/**
+ * `failure_cycle` with its diagnostics replaced by the writer's row for a `WireTypeMismatch` on its wire
+ * `plant/power → ctl/y`, and a warning at `plant`. The core writes no such file today: the wire pass fails before the
+ * structure step, so its failure carries no structure (the inline copies unit's notes, ruling 4).
+ */
 function synthetic(): Model {
   const d = fixtureJson("failure_cycle") as any;
   d.failure.diagnostics = [{
-    kind: "UnconnectedInput", severity: "error", path: "ctl", message: "`ctl/ref` is fed by nothing",
-    marks: { ports: [{ path: "ctl", port: "ref" }], wires: [{ from: { path: "", port: "ref" }, to: { path: "ctl", port: "ref" } }] },
+    kind: "WireTypeMismatch", severity: "error", path: "ctl", message: "`ctl/y` declared Float64, fed from `plant/power`::Int64",
+    marks: { ports: [{ path: "ctl", port: "y" }], wires: [{ from: { path: "plant", port: "power" }, to: { path: "ctl", port: "y" } }] },
   }];
-  d.failure.warnings = [{ kind: "EmptyFaceSelection", severity: "warning", path: "plant", message: "nothing passes through" }];
+  d.failure.warnings = [{
+    kind: "EmptyFaceSelection", severity: "warning", path: "plant",
+    message: "`input_passthrough` at `plant`: `select` accepted no face of the child, so nothing passes through — its input faces are `u`, `d` (§8.8)",
+  }];
   const loaded = parseDescriptor(JSON.stringify(d), "failure_cycle.json");
   if (!loaded.ok) throw new Error(loaded.reason);
   return loadModel(loaded);
@@ -35,25 +42,31 @@ describe("diagnosticsOf", () => {
   });
 
   // deployment_overlay.md answer 4: a deployment's own warnings after its build's
-  it("a deployment's own warning at the root, three lines, as the one row (an inline copy of timing_deployment)", () => {
+  it("a deployment's own warning at the root, three lines, as the one row (an inline copy of timing_deployment; the core writes no such file today)", () => {
     const rows = diagnosticsOf(withOwnWarning(""));
     expect(rows.map((d) => [d.index, d.severity, d.kind, d.path])).toEqual([[0, "warning", "EmptyFaceSelection", ""]]);
     expect(rows[0].message.split("\n")).toHaveLength(3);
   });
 
-  it("lists a deployment's own warnings after its build's (an inline copy)", () => {
+  it("lists a deployment's own warnings after its build's (an inline copy; the core writes no such file today)", () => {
     const m = withOwnWarning("fast", true);
-    expect(diagnosticsOf(m).map((d) => [d.index, d.kind, d.path])).toEqual([[0, "EmptyFaceSelection", ""], [1, "EmptyFaceSelection", "fast"]]);
+    expect(diagnosticsOf(m).map((d) => [d.index, d.kind, d.path])).toEqual([[0, "EmptyFaceSelection", "staggered"], [1, "EmptyFaceSelection", "fast"]]);
   });
 });
 
 /**
- * `timing_deployment` with a warning of its own at `path`, three lines long, and with `build` one on its build at the
- * root. No core kind fills a deployment's warnings since the core's D-485, so the copy borrows a warning kind.
+ * `timing_deployment` with a warning of its own at `path`, three lines long, and with `build` one on its build at
+ * `staggered` in the writer's form. The core fills no deployment's warnings today (its D-485), so the own row is
+ * invented, no kind existing to copy, and it borrows a warning kind.
  */
 function withOwnWarning(path: string, build = false): Model {
   const d = fixtureJson("timing_deployment") as any;
-  if (build) d.deployment.build.warnings = [{ kind: "EmptyFaceSelection", severity: "warning", path: "", message: "nothing passes through" }];
+  if (build) {
+    d.deployment.build.warnings = [{
+      kind: "EmptyFaceSelection", severity: "warning", path: "staggered",
+      message: "`input_passthrough` at `staggered`: `select` accepted no face of the child, so nothing passes through — its input faces are `in` (§8.8)",
+    }];
+  }
   d.deployment.warnings = [{ kind: "EmptyFaceSelection", severity: "warning", path, message: "the deployment's own\nits second line\nits third line" }];
   const loaded = parseDescriptor(JSON.stringify(d), "timing_deployment.json");
   if (!loaded.ok) throw new Error(loaded.reason);
@@ -145,35 +158,34 @@ describe("overlayOf", () => {
     expect(o.blocks.get("g")?.badge?.text).toBe("EmptyFaceSelection");
   });
 
-  it("the synthetic marks: ctl's port and its wire from the root input, ctl red and plant amber", () => {
+  it("the synthetic marks, which the core writes in no file today: ctl's port y and its wire from plant/power, ctl red and plant amber", () => {
     const o = overlayOf(synthetic(), "");
-    expect(Object.fromEntries(o.ports)).toEqual({ "ctl|in|ref": "error" });
-    expect(Object.fromEntries(o.wires)).toEqual({ "ctl|in|ref": "error" });
+    expect(Object.fromEntries(o.ports)).toEqual({ "ctl|in|y": "error" });
+    expect(Object.fromEntries(o.wires)).toEqual({ "ctl|in|y": "error" });
     expect(o.blocks.get("ctl")?.severity).toBe("error");
     expect(o.blocks.get("plant")?.severity).toBe("warning");
   });
 
-  it("the error wins where an error and a warning land on one block, its badge the error's", () => {
+  it("the error wins where an error and a warning land on one block, its badge the error's (an inline copy)", () => {
     const d = fixtureJson("failure_probe") as any;
-    d.failure.warnings[0].path = "t";
+    Object.assign(d.failure.warnings[0], {
+      path: "t",
+      message: "`input_passthrough` at `t`: `select` was given and the child has no input face, so nothing passes through — a bare call over a faceless child says the same thing without the selector (§8.8)",
+    });
     const loaded = parseDescriptor(JSON.stringify(d), "failure_probe.json");
     if (!loaded.ok) throw new Error(loaded.reason);
     const t = overlayOf(loadModel(loaded), "").blocks.get("t")!;
     expect([t.severity, t.badge?.text, t.badge?.severity]).toEqual(["error", "y_state", "error"]);
   });
 
-  it("a diagnostic at the root marks nothing on the canvas but its own row in the tree, nor one on the level's own node; a structureless model draws nothing", () => {
-    const d = fixtureJson("failure_probe") as any;
-    d.failure.diagnostics[0].path = "";
-    d.failure.warnings[0].path = "s";
-    const loaded = parseDescriptor(JSON.stringify(d), "failure_probe.json");
-    if (!loaded.ok) throw new Error(loaded.reason);
-    const m = loadModel(loaded);
-    expect(overlayOf(m, "").blocks.has("")).toBe(false);
-    expect(overlayOf(m, "s").blocks.size).toBe(0);
-    expect(overlayOf(m, "").blocks.has("s")).toBe(true);
-    expect(treeMarks(m).get("")).toEqual({ errors: 1, warnings: 1, own: true });
-    expect(diagnosticTarget(m, diagnosticsOf(m)[0])).toBeUndefined();
+  it("a diagnostic at the root marks nothing on the canvas but its own row in the tree, nor one on the level's own node (inline copies of timing_deployment; the core writes no such file today); a structureless model draws nothing", () => {
+    const root = withOwnWarning("");
+    expect(overlayOf(root, "").blocks.has("")).toBe(false);
+    expect(treeMarks(root).get("")).toEqual({ errors: 0, warnings: 1, own: true });
+    expect(diagnosticTarget(root, diagnosticsOf(root)[0])).toBeUndefined();
+    const fast = withOwnWarning("fast");
+    expect(overlayOf(fast, "fast").blocks.size).toBe(0);
+    expect(overlayOf(fast, "").blocks.has("fast")).toBe(true);
     expect(overlayOf(fixtureModel("failure_structure"), "").blocks.size).toBe(0);
   });
 });
@@ -203,17 +215,19 @@ describe("treeMarks", () => {
     expect(marks(fixtureModel("warning"))).toEqual({ "": { errors: 0, warnings: 1, own: false }, g: { errors: 0, warnings: 1, own: true } });
   });
 
-  it("the synthetic: ctl red, plant amber", () => {
+  it("the synthetic, which the core writes in no file today: ctl red, plant amber", () => {
     expect(marks(synthetic())).toEqual({
       "": { errors: 1, warnings: 1, own: false }, ctl: { errors: 1, warnings: 0, own: true }, plant: { errors: 0, warnings: 1, own: true },
     });
   });
 
-  it("a deployment's own warning marks its path (an inline copy of timing_deployment): the root's row, and fast amber on the canvas when moved there", () => {
+  it("a deployment's own warning marks its path (an inline copy of timing_deployment; the core writes no such file today): the root's row, and fast amber on the canvas when moved there", () => {
     expect(marks(withOwnWarning(""))).toEqual({ "": { errors: 0, warnings: 1, own: true } });
     expect(overlayOf(withOwnWarning(""), "").blocks.size).toBe(0);
     const m = withOwnWarning("fast", true);
-    expect(marks(m)).toEqual({ "": { errors: 0, warnings: 2, own: true }, fast: { errors: 0, warnings: 1, own: true } });
+    expect(marks(m)).toEqual({
+      "": { errors: 0, warnings: 2, own: false }, fast: { errors: 0, warnings: 1, own: true }, staggered: { errors: 0, warnings: 1, own: true },
+    });
     expect(overlayOf(m, "").blocks.get("fast")?.severity).toBe("warning");
   });
 
@@ -258,29 +272,14 @@ describe("loopFacts, the drawer's loop row (the oracle's loop_row.py)", () => {
     expect(facts("failure_dead").members).toEqual([["m", "global", false], ["g2", "global", false]]);
   });
 
-  it("a holder of a user type is linked to its declaring method's location; one whose type locates none stays unlinked", () => {
-    const d = fixtureJson("failure_nested") as any;
-    d.failure.structure.nodes.find((n: any) => n.path === "ctl").type = "Main.User.Ctl";
-    d.failure.structure.types.push({ name: "Main.User.Ctl", locations: [{ function: "output_wires", file: "<repo>/ctl.jl", line: 7 }] });
-    const loaded = parseDescriptor(JSON.stringify(d), "failure_nested.json");
-    if (!loaded.ok) throw new Error(loaded.reason);
-    const m = loadModel(loaded);
-    const hops = loopFacts(m, diagnosticsOf(m)[0].cycle!).wires[0].hops;
-    expect(hops.map((h) => [h.declaration, h.location?.line])).toEqual([["local_wires", undefined], ["input_wires", undefined]]);
-    const back = loopFacts(m, diagnosticsOf(m)[0].cycle!).wires[1].hops;
-    expect(back.map((h) => [h.declaration, h.location && `${h.location.file}:${h.location.line}`])).toEqual([["output_wires", "<repo>/ctl.jl:7"], ["local_wires", undefined]]);
-  });
-
-  it("a root of a user type whose row locates local_wires links each root-level hop", () => {
-    const d = fixtureJson("failure_cycle") as any;
-    d.failure.structure.nodes.find((n: any) => n.path === "").type = "Main.User.Loop";
-    d.failure.structure.types.push({ name: "Main.User.Loop", locations: [{ function: "local_wires", file: "<repo>/loop.jl", line: 3 }] });
-    const loaded = parseDescriptor(JSON.stringify(d), "failure_cycle.json");
-    if (!loaded.ok) throw new Error(loaded.reason);
-    const m = loadModel(loaded);
-    const hops = loopFacts(m, diagnosticsOf(m)[0].cycle!).wires.flatMap((w) => w.hops);
-    expect(hops.map((h) => [h.level, h.declaration, h.location && `${h.location.file}:${h.location.line}`])).toEqual([
-      ["", "local_wires", "<repo>/loop.jl:3"], ["", "local_wires", "<repo>/loop.jl:3"],
+  it("failure_user_types: each hop's holder of a user type linked to its declaring method's location, the root's local_wires and ctl's input_wires and output_wires", () => {
+    expect(facts("failure_user_types").wires).toEqual([
+      ["plant/power → ctl/pi/y", [
+        ["", "plant/power → ctl/y", "local_wires", "<repo>/scripts/synthetic.jl:514"], ["ctl", "ctl/y → ctl/pi/y", "input_wires", "<repo>/scripts/synthetic.jl:505"],
+      ]],
+      ["ctl/pi/y → plant/u", [
+        ["ctl", "ctl/pi/y → ctl/u", "output_wires", "<repo>/scripts/synthetic.jl:506"], ["", "ctl/u → plant/u", "local_wires", "<repo>/scripts/synthetic.jl:514"],
+      ]],
     ]);
   });
 
@@ -309,15 +308,15 @@ describe("diagnosticTarget", () => {
     expect(targets("failure_structure")).toEqual([undefined, undefined]);
   });
 
-  it("a port mark before a wire mark; a pin's port for an endpoint on the root's path; a wire mark alone its wire", () => {
+  it("a port mark before a wire mark (the synthetic, which the core writes in no file today); a pin's port for an endpoint on the root's path; a wire mark alone its wire", () => {
     const m = synthetic();
     const [first, second] = diagnosticsOf(m);
-    expect(diagnosticTarget(m, first)).toEqual({ level: "", target: { kind: "port", id: "ctl|in|ref" } });
+    expect(diagnosticTarget(m, first)).toEqual({ level: "", target: { kind: "port", id: "ctl|in|y" } });
     expect(diagnosticTarget(m, second)).toEqual({ level: "", target: { kind: "block", id: "plant" } });
     const root: Diagnostic = { ...first, marks: { ports: [{ path: "", port: "ref" }], wires: [] } };
     expect(diagnosticTarget(m, root)).toEqual({ level: "", target: { kind: "port", id: "⟨in⟩ref|out|ref" } });
     const wire: Diagnostic = { ...first, marks: { ports: [], wires: first.marks!.wires } };
-    expect(diagnosticTarget(m, wire)).toEqual({ level: "", target: { kind: "wire", id: "ctl|in|ref" } });
+    expect(diagnosticTarget(m, wire)).toEqual({ level: "", target: { kind: "wire", id: "ctl|in|y" } });
   });
 
   it("every fixture row has a target exactly when the model has a structure and the row a node", () => {
@@ -338,10 +337,10 @@ describe("litBy", () => {
     expect([sorted(ctl.blocks), sorted(ctl.wires)]).toEqual([["ctl/pi", "⟨in⟩y", "⟨out⟩u"], ["ctl/pi|in|y", "⟨out⟩u|in|u"]]);
   });
 
-  it("the synthetic's first row lights ctl, its port and its wire", () => {
+  it("the synthetic's first row, which the core writes in no file today, lights ctl, its port and its wire", () => {
     const m = synthetic();
     const l = litBy(m, "", diagnosticsOf(m)[0]);
-    expect([sorted(l.blocks), sorted(l.wires), sorted(l.ports)]).toEqual([["ctl"], ["ctl|in|ref"], ["ctl|in|ref"]]);
+    expect([sorted(l.blocks), sorted(l.wires), sorted(l.ports)]).toEqual([["ctl"], ["ctl|in|y"], ["ctl|in|y"]]);
   });
 
   it("a probe failure lights its node alone; nothing on another level", () => {

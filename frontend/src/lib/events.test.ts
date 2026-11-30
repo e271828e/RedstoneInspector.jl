@@ -63,10 +63,11 @@ describe("the fixtures' events", () => {
     expect(eventCount(m)).toBe(walk(m, "")[0]);
   });
 
-  it("the counts the session read: 1 on approach_deployment, descent, continuous_deployment and anchored_continuous_deployment, 14 over 6 on library and library_deployment, 7 over 5 on events_deployment, none elsewhere", () => {
+  it("the counts the session read: 1 on approach_deployment, descent, continuous_deployment, anchored_continuous_deployment and event_root, 14 over 6 on library and library_deployment, 7 over 5 on events_deployment, none elsewhere", () => {
     const counts = Object.fromEntries(withEvents.map((n) => [n, eventsBeneath(models.get(n)!, "")]).filter(([, b]) => (b as { events: number }).events));
     expect(counts).toEqual({
-      anchored_continuous_deployment: { events: 1, primitives: 1 }, approach_deployment: { events: 1, primitives: 1 }, continuous_deployment: { events: 1, primitives: 1 }, descent: { events: 1, primitives: 1 }, events_deployment: { events: 7, primitives: 5 },
+      anchored_continuous_deployment: { events: 1, primitives: 1 }, approach_deployment: { events: 1, primitives: 1 }, continuous_deployment: { events: 1, primitives: 1 }, descent: { events: 1, primitives: 1 },
+      event_root: { events: 1, primitives: 1 }, events_deployment: { events: 7, primitives: 5 },
       library: { events: 14, primitives: 6 }, library_deployment: { events: 14, primitives: 6 },
     });
   });
@@ -116,12 +117,12 @@ describe("eventsPill", () => {
 });
 
 describe("the root path", () => {
-  // primitive's root declares one event in an edited copy: the root is the drawn block and the open level
-  const m = fromText(fixtureText("primitive").replace('"path": "",\n          "events": []', '"path": "",\n          "events": [{"name": "kick", "policy": "localized"}]'));
+  // event_root's root, a primitive, declares one event: the root is the drawn block and the open level
+  const m = models.get("event_root")!;
 
   it("a primitive root that declares an event: its own events, its pill, its count and the open level's EVENTS section", () => {
-    expect(eventsOf(m, "")).toEqual({ path: "", events: [{ position: 1, name: "kick", localized: true }], bundle: [] });
-    expect(eventsPill(m, "")).toEqual({ text: "1 event", title: "1 kick, localized" });
+    expect(eventsOf(m, "")).toEqual({ path: "", events: [{ position: 1, name: "bounce", localized: true }], bundle: ["x", "y", "t"] });
+    expect(eventsPill(m, "")).toEqual({ text: "1 event", title: "1 bounce, localized" });
     expect([eventsBeneath(m, ""), eventCount(m)]).toEqual([{ events: 1, primitives: 1 }, 1]);
     expect(levelFacts(m, "").eventTable?.path).toBe("");
     expect(eventsOf(models.get("primitive")!, "")).toBeUndefined();

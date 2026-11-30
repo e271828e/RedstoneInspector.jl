@@ -16,7 +16,7 @@
     /** The canvas's color mode, shown after the counts. */
     mode?: Mode;
     fallback?: string;
-    /** A one-off message, its face in backquotes: a route a push cleared, nothing to trace. */
+    /** A one-off message, its face in backquotes: a route a push cleared, nothing to resize. */
     notice?: string;
     /** The standing route's status, its face in backquotes: "tracing `h_ref`: 2 consumers across 3 levels". */
     route?: string;

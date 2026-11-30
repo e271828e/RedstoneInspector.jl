@@ -14,7 +14,7 @@ import { rekeyFocus } from "../lib/focus";
 import { ancestors, defaultExpansion, folderOf, foldersOf } from "../lib/outline";
 import { isLevel, rekey } from "../lib/rekey";
 import type { Face } from "../lib/resolve";
-import { faceText, rekeyRoute, routeOf, sameFace } from "../lib/routes";
+import { faceText, rekeyRoute, sameFace } from "../lib/routes";
 import type { Tree } from "../lib/tree";
 import type { View } from "../lib/view";
 
@@ -67,7 +67,7 @@ export const session = {
   get focus() { return focus; },
   /** The fallback note, while it stands. */
   get note() { return note; },
-  /** A one-off status message, until the next push, open, selection or trace: a route a push cleared, nothing to trace. */
+  /** A one-off status message, until the next push, open, selection or trace: a route a push cleared, nothing to resize. */
   get notice() { return notice; },
   /** The help page shows, in place of the frame or the landing. */
   get help() { return help; },
@@ -162,10 +162,9 @@ export function load(m: Model | undefined) {
     layouts = new Map(); // every level is laid out again
     query = r.query;
     legendFocus = legendFocus === undefined ? undefined : rekeyFocus(legendFocus, model!, m);
-    // a route stands while its origin is declared and still resolves; one dropped either way clears, said so
+    // a route stands while its origin is declared; one dropped clears, said so
     const was = route;
-    const kept = was && rekeyRoute(was, m);
-    route = kept && routeOf(m, kept) ? kept : undefined;
+    route = was && rekeyRoute(was, m);
     if (was && !route) notice = `the route from \`${faceText(was)}\` no longer resolves in this model; cleared`;
     note = r.note;
     if (opensDrawer(m)) drawer = { open: true, tab: "diagnostics" };

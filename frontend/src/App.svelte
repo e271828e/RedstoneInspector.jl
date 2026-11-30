@@ -93,11 +93,8 @@
   const traced = $derived(model?.tree && session.route ? routeOf(model, session.route) : undefined);
   const routeDrawn = $derived(traced ? routeDrawing(model!, traced, session.level) : undefined);
   const routeMarks = $derived(traced && routeLevels(model!.tree!, traced));
-  /** The selection's face when it has a route: the pane's trace button. */
-  const selectionOrigin = $derived.by(() => {
-    const o = model?.tree ? originOf(model, session.selection) : undefined;
-    return o && routeOf(model!, o) ? o : undefined;
-  });
+  /** The selection's face: the pane's trace button. */
+  const selectionOrigin = $derived(model?.tree ? originOf(model, session.selection) : undefined);
   // One dimming focus at a time: the route, else the focused diagnostic, else the legend line; the legend's button stays pressed.
   const focus = $derived(
     !model?.tree ? undefined : traced ? "route" as const : focusedDiagnostic ? "diagnostic" as const : legendFocus !== undefined ? "legend" as const : undefined,
@@ -195,14 +192,9 @@
     toggleLegendFocus(key);
   }
 
-  /**
-   * The trace action from the pane, the menu or `t`: a face with a route traced, or its standing route cleared; a
-   * face with no producer, which the pane offers no button for, says so in the status bar.
-   */
+  /** The trace action from the pane, the menu or `t`: a face's route traced, or its standing route cleared. */
   function traceFrom(face: Face | undefined) {
-    if (!face) return;
-    if (sameFace(face, session.route) || routeOf(model!, face)) trace(face);
-    else say(`nothing to trace: \`${faceText(face)}\` has no producer`);
+    if (face) trace(face);
   }
 
   // The help page leaves the frame or the landing mounted and inert, which drops the focus inside it: the element

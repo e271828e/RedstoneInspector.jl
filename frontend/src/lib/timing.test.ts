@@ -30,14 +30,11 @@ const cont = fixtureModel("continuous_deployment");
 const anchoredCont = fixtureModel("anchored_continuous_deployment");
 const timingDep = fixtureModel("timing_deployment");
 const libDep = fixtureModel("library_deployment");
-/** A deployment of `primitive` made discrete (an inline structure): one row at the root path, `D₀ = 1`, at the frame given. */
-const primitiveRootDep = (frame: { num: number; den: number }) => edited("library_deployment", (d) => {
-  const build = (fixtureJson("primitive") as any).build;
-  Object.assign(build.structure.nodes[0], { tier: "discrete", timing: { anchor: 0, D: 1, phi: 0 } });
-  Object.assign(d.deployment, {
-    build, dt_base: { num: 1, den: 150 }, dt_frame: frame, h_max: frame, schedule: { anchors: [], rows: [{ path: "", D: 1, phi: 0 }], scopes: [] }, warnings: [],
-  });
-});
+/** A discrete primitive root deployed at a frame of 1/100 s and a base tick of 1/150 s: one row at the root path, `D₀ = 1`. */
+const discreteRoot = fixtureModel("discrete_root_deployment");
+/** Anchors in whole seconds, three of them primes near 2³¹, beside the base grid's 2 s and 3 s. */
+const wholeSeconds = fixtureModel("whole_seconds_deployment");
+const anchors = fixtureModel("anchors");
 
 describe("exact fractions", () => {
   it("reduce over BigInt and print as seconds, as a multiple of Δt_base and as Julia prints them", () => {
@@ -98,26 +95,20 @@ describe("the grid report (answers 6 and 9)", () => {
       expect(gridReport(fixtureModel(name))!.primes).toBe("Prime factors of the denominator, 50 = 2·5²");
     }
   });
-  it("the sentences keep the pool's order, a period's before an offset's (an inline copy of timing)", () => {
-    const m = edited("timing", (d) => (d.build.structure.grid.pool[1].factor = 2));
-    expect(gridReport(m)!.entries.map((e) => e.split(".")[0])).toEqual([
-      "Δt(A₂) = 1/50 s (fast) makes the grid 2× finer", "τ(A₁) = 1/300 s (staggered) makes the grid 6× finer",
+  it("anchors: the sentences keep the pool's order, the periods' before the offset's, neither by factor nor by anchor", () => {
+    expect(gridReport(anchors)!.entries.map((e) => e.split(".")[0])).toEqual([
+      "Δt(A₃) = 1/40 s (fast) makes the grid 2× finer", "Δt(A₄) = 1/1099511627791 s (big) makes the grid 1099511627791× finer",
+      "τ(A₁) = 1/300 s (staggered) makes the grid 15× finer",
     ]);
   });
   it("a whole-second grid has no prime line, an unfactored cofactor says so, no anchors no report", () => {
-    const whole = edited("library", (d) => {
-      const s = d.build.structure;
-      s.anchors.forEach((a: any) => (a.dt = { num: 2, den: 1 }));
-      s.grid = { admissible: { num: 2, den: 1 }, pool: [{ anchor: 1, kind: "period", factor: 1 }, { anchor: 2, kind: "period", factor: 1 }], primes: [] };
-    });
-    expect(gridReport(whole)).toEqual({ entries: [], attribution: [] });
-    expect(gridReportLines(whole)).toEqual([]);
-    const big = edited("library", (d) => {
-      d.build.structure.grid.primes = [{ prime: 1099511627791, power: 1, suppliers: [2], unfactored: true }];
-      d.build.structure.grid.admissible = { num: 1, den: 1099511627791 };
-    });
-    expect(gridReportLines(big).slice(1)).toEqual(["Prime factors of the denominator, 1099511627791 = 1099511627791 unfactored", "1099511627791 unfactored: Δt(A₂) (dss)"]);
-    expect(gridReport(big)!.attribution.map((a) => a.unfactored)).toEqual([true]);
+    expect(gridReport(wholeSeconds)).toEqual({ entries: [], attribution: [] });
+    expect(gridReportLines(wholeSeconds)).toEqual([]);
+    expect(gridReportLines(anchors).slice(3)).toEqual([
+      "Prime factors of the denominator, 659706976674600 = 2³·3·5²·1099511627791 unfactored",
+      "2³: Δt(A₃) (fast)", "3: τ(A₁) (staggered)", "5²: τ(A₁) (staggered)", "1099511627791 unfactored: Δt(A₄) (big)",
+    ]);
+    expect(gridReport(anchors)!.attribution.map((a) => a.unfactored)).toEqual([false, false, false, true]);
     expect(gridReport(libDep)!.attribution.map((a) => a.unfactored)).toEqual([false, false]);
     expect(gridReportLines(fixtureModel("kinds"))).toEqual([]);
   });
@@ -163,17 +154,10 @@ describe("the components and scopes tables (answers 3, 5 and 9)", () => {
     expect(componentTable(libDep, true).map((r) => r.path)).toEqual(sorted);
     expect(componentTable(fixtureModel("failure_structure"), true)).toEqual([]);
   });
-  it("sorts a deployment by its exact Δt, ties in the palette's order, and a build in the palette's order (inline copies with d_limited at Dₐ 20)", () => {
-    const slow = (d: any) => {
-      const b = d.kind === "deployment" ? d.deployment : d;
-      (b.build ?? b).structure.nodes.find((n: any) => n.path === "d_limited").timing.D = 20;
-      if (d.kind === "deployment") d.deployment.schedule.rows.find((r: any) => r.path === "d_limited").D = 20;
-    };
-    const ones = ["unit_delay", "d_integrator", "rate_limiter", "dtf", "zoh_ss", "zoh_tf", "delay", "d_lqr", "backlash"];
-    const dep = componentTable(edited("library_deployment", slow), true);
-    expect(dep.map((r) => r.path)).toEqual([...ones, "d_pid", "dss", "noise", "d_limited"]);
-    expect(dep.slice(-4).map((r) => r.dt)).toEqual(["1/50 s", "1/50 s", "1/10 s", "1/5 s"]);
-    expect(componentTable(edited("library", slow), true).map((r) => r.path)).toEqual([...ones, "d_pid", "d_limited", "dss", "noise"]);
+  it("sorts a deployment by its exact Δt, ties in the palette's order: whole_seconds_deployment's thrice on the base grid after two's anchor, twice before two at 2 s", () => {
+    expect(componentTable(wholeSeconds, true).map((r) => [r.path, r.dt])).toEqual([
+      ["twice", "2 s"], ["two", "2 s"], ["thrice", "3 s"], ["p3", "2147483587 s"], ["p2", "2147483629 s"], ["p1", "2147483647 s"],
+    ]);
   });
   it("names an anchor's declaring key and scope in its tooltip, the base grid for A₀", () => {
     const cl = fixtureModel("closed_loop").structure!;
@@ -251,11 +235,10 @@ describe("the head list and the steps per frame (answer 9)", () => {
     expect(headList(fixtureModel("timing"))).toBeUndefined();
     expect(stepsPerFrame(fixtureModel("timing"))).toBeUndefined();
   });
-  it("names a splitting row at the root path as the components table's path cell does, /", () => {
-    const root = primitiveRootDep({ num: 1, den: 100 });
-    expect(componentTable(root).map((r) => [r.path, r.splits])).toEqual([["", true]]);
-    expect(stepsPerFrame(root)).toEqual({ label: "steps per unsplit frame", value: "1", splitting: ["/"] });
-    expect(headList(root)!.at(-1)!.at(-1)).toEqual({ label: "rows that split frames", values: ["/"] });
+  it("names a splitting row at the root path as the components table's path cell does, /: discrete_root_deployment", () => {
+    expect(componentTable(discreteRoot).map((r) => [r.path, r.splits])).toEqual([["", true]]);
+    expect(stepsPerFrame(discreteRoot)).toEqual({ label: "steps per unsplit frame", value: "1", splitting: ["/"] });
+    expect(headList(discreteRoot)!.at(-1)!.at(-1)).toEqual({ label: "rows that split frames", values: ["/"] });
   });
   it("library_deployment: one step per frame, no row splitting", () => {
     expect(stepsPerFrame(libDep)).toEqual({ label: "steps per frame", value: "1", splitting: [] });
@@ -272,18 +255,17 @@ describe("the head list and the steps per frame (answer 9)", () => {
     ]);
     expect(headList(proposing)![1].map((x) => x.values[0])).toEqual(["BS3(reltol = 1.0e-6, abstol = 1.0e-9)", "1/100 s", "1/400 s", "7"]);
   });
-  it("a proposing method with no h_min shows attempt_budget alone, a fixed-step one with h_min set neither (inline copies)", () => {
-    const line = (edit: (d: any) => void) => headList(edited("library_deployment", edit))![1].map((x) => x.label);
-    expect(line((d) => (d.deployment.algorithm.proposes = true))).toEqual(["algorithm", "h_max", "attempt_budget"]);
-    expect(line((d) => (d.deployment.h_min = { num: 1, den: 400 }))).toEqual(["algorithm", "h_max"]);
+  it("a fixed-step method with h_min set shows neither h_min nor attempt_budget (an inline copy)", () => {
+    const m = edited("library_deployment", (d) => (d.deployment.h_min = { num: 1, den: 400 }));
+    expect(headList(m)![1].map((x) => x.label)).toEqual(["algorithm", "h_max"]);
   });
-  it("the upper count is never below the lower", () => {
-    const floor = edited("library_deployment", (d) => {
+  it("the range meets at h_min = h_max / 2: h_max 1/120 and h_min 1/240 at the 1/100 frame read 2 to 2 (an inline copy)", () => {
+    const equal = edited("library_deployment", (d) => {
       d.deployment.algorithm = { text: "BS3()", proposes: true };
-      d.deployment.h_max = { num: 1, den: 150 };
-      d.deployment.h_min = { num: 1, den: 120 };
+      d.deployment.h_max = { num: 1, den: 120 };
+      d.deployment.h_min = { num: 1, den: 240 };
     });
-    expect(stepsPerFrame(floor)!.value).toBe("2 to 2, as proposed");
+    expect(stepsPerFrame(equal)!.value).toBe("2 to 2, as proposed");
   });
   it("a frame of one and a half base ticks: ⌈Δt_frame / h_max⌉ steps, and every row splits (an inline copy)", () => {
     const m = edited("library_deployment", (d) => (d.deployment.dt_frame = { num: 3, den: 200 }));
@@ -301,12 +283,8 @@ describe("the hyperperiod and the joint period (answers 8 and 11)", () => {
     expect(hyperperiod(fixtureModel("rates_deployment"))).toBe(40n);
     expect(hyperperiod(fixtureModel("timing"))).toBeUndefined();
   });
-  it("is exact past 2^53, for coprime periods", () => {
-    const coprime = edited("closed_loop_deployment", (d) => {
-      const ps = [2147483647, 2147483629, 2147483587];
-      d.deployment.schedule.rows = d.deployment.schedule.rows.slice(0, 3).map((r: any, i: number) => ({ ...r, D: ps[i], phi: 0 }));
-    });
-    expect(hyperperiod(coprime)).toBe(2147483647n * 2147483629n * 2147483587n);
+  it("is exact past 2^53: whole_seconds_deployment's three primes near 2³¹ beside 2 and 3", () => {
+    expect(hyperperiod(wholeSeconds)).toBe(6n * 2147483647n * 2147483629n * 2147483587n);
   });
   it("spans the lcm of the hyperperiod and the frame in time: timing 6/5 s, rates 1/5 s, a 3/200 s frame 3/10 s", () => {
     expect(jointPeriod(timingDep)).toEqual({ hyperperiod: 360n, hyperSeconds: q(6, 5), seconds: q(6, 5), baseTicks: 360n, frames: 120n, frameInTicks: q(3) });
@@ -361,12 +339,14 @@ describe("the chart's fit (answer 11, rulings 9 and 16)", () => {
   });
   it("takes the look pass's constants: a threshold of 500 units and a minimum pitch of 10 px (9.2 and 9.4)", () => {
     expect([CHART_THRESHOLD, CHART_PITCH]).toEqual([500, 10]);
-    const twice = edited("timing_deployment", (d) => {
-      d.deployment.dt_base = { num: 1, den: 600 };
-      for (const r of [...d.deployment.schedule.anchors, ...d.deployment.schedule.rows, ...d.deployment.schedule.scopes]) [r.D, r.phi] = [r.D * 2, r.phi * 2];
+    expect(fitOf(wholeSeconds, 1000)).toEqual({
+      kind: "omitted", line: "chart omitted: the joint period is 59421119644418864203840873686 base ticks (59421119644418864203840873686 s)",
     });
-    expect(jointPeriod(twice)!.baseTicks).toBe(720n);
-    expect(fitOf(twice, 1000)).toEqual({ kind: "omitted", line: "chart omitted: the joint period is 720 base ticks (6/5 s)" });
+  });
+  it("by default draws a joint period of exactly the threshold in base ticks and omits one a tick longer", () => {
+    const joint = (n: number) => ({ hyperperiod: BigInt(n), hyperSeconds: q(n), seconds: q(n), baseTicks: BigInt(n), frames: BigInt(n), frameInTicks: q(1) });
+    expect(chartFit(joint(CHART_THRESHOLD), { drawn: false }, 1000)).toEqual({ kind: "scroll", finer: "base tick", units: 500n, tickPx: 10, width: 5000 });
+    expect(chartFit(joint(CHART_THRESHOLD + 1), { drawn: false }, 1000).kind).toBe("omitted");
   });
   it("past the threshold omits the timeline with one line of its length in base ticks and seconds", () => {
     expect(fitOf(timingDep, 1000, 100)).toEqual({ kind: "omitted", line: "chart omitted: the joint period is 360 base ticks (6/5 s)" });
@@ -413,11 +393,13 @@ describe("the chart's lines and geometry (answers 8 and 11)", () => {
     expect(hyperperiodLine(jointPeriod(m)!)).toBe("hyperperiod: 10 base ticks (1/10 s)");
     expect(jointLine(jointPeriod(m)!)).toBe("the chart spans the joint period with Δt_frame: 30 base ticks (3/10 s), 20 frames");
   });
-  it("reads a count of one in the singular: a hyperperiod of 1 base tick, a joint period of 1 frame", () => {
-    const root = primitiveRootDep({ num: 1, den: 100 });
-    expect(hyperperiodLine(jointPeriod(root)!)).toBe("hyperperiod: 1 base tick (1/150 s)");
-    expect(jointLine(jointPeriod(root)!)).toBe("the chart spans the joint period with Δt_frame: 3 base ticks (1/50 s), 2 frames");
-    const one = primitiveRootDep({ num: 1, den: 50 });
+  it("reads a count of one in the singular: a hyperperiod of 1 base tick, a joint period of 1 frame (discrete_root_deployment, then its frame 1/50 s in an inline copy)", () => {
+    expect(hyperperiodLine(jointPeriod(discreteRoot)!)).toBe("hyperperiod: 1 base tick (1/150 s)");
+    expect(jointLine(jointPeriod(discreteRoot)!)).toBe("the chart spans the joint period with Δt_frame: 3 base ticks (1/50 s), 2 frames");
+    const one = edited("discrete_root_deployment", (d) => {
+      d.deployment.dt_frame = { num: 1, den: 50 };
+      d.deployment.h_max = { num: 1, den: 50 };
+    });
     expect(jointLine(jointPeriod(one)!)).toBe("the chart spans the joint period with Δt_frame: 3 base ticks (1/50 s), 1 frame");
   });
   it("puts base tick n at n pitches from the margin, and frame top k at k·Δt_frame/Δt_base ticks, between ticks when that is no whole", () => {
@@ -486,21 +468,11 @@ describe("the pane's frames table and the chain line (answer 10)", () => {
     ]);
     expect(chainLine(fixtureModel("library"), "d_lqr")).toBeUndefined();
   });
-  it("the nearest scope can be a grandparent: rates with fast/outer unkeyed reads hold against fast (an inline structure)", () => {
-    const m = edited("rates", (d) => {
-      const s = d.build.structure;
-      s.scopes = s.scopes.filter((x: any) => x.path !== "fast/outer");
-      s.nodes.find((n: any) => n.path === "fast/outer/hold").timing = { anchor: 1, D: 2, phi: 1 };
-    });
-    expect(rows(m, "fast/outer/hold")[0]).toEqual(["scope", "fast", "Dₛ = 2", "Φₛ = 1", "ticks of fast"]);
+  it("the nearest scope can be a grandparent: anchors' fast/outer is unkeyed, so hold reads against fast", () => {
+    expect(rows(anchors, "fast/outer/hold")[0]).toEqual(["scope", "fast", "Dₛ = 2", "Φₛ = 1", "ticks of fast"]);
   });
-  it("a discrete primitive root reads the root as its scope (an inline structure)", () => {
-    const root = edited("primitive", (d) => {
-      const n = d.build.structure.nodes[0];
-      n.tier = "discrete";
-      n.timing = { anchor: 0, D: 2, phi: 1 };
-    });
-    expect(rows(root, "")[0]).toEqual(["scope", "the root", "Dₛ = 2", "Φₛ = 1", "base ticks"]);
+  it("a discrete primitive root reads the root as its scope, at Dₛ = 1 and Φₛ = 0: discrete_root_deployment", () => {
+    expect(rows(discreteRoot, "")[0]).toEqual(["scope", "the root", "Dₛ = 1", "Φₛ = 0", "base ticks"]);
   });
   it("gives no table for a continuous primitive or an assembly, nor a scope's for a node that is none", () => {
     expect(framesTable(timingDep, "frozen")).toBeUndefined();

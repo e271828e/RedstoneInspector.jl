@@ -255,13 +255,9 @@ test("closed_loop at a narrow width: the route line ends in an ellipsis, its who
   await status(page).locator("button.clear-route").click();
   await expect(status(page).locator("span.route")).toHaveCount(0);
 
-  // the counts and a notice, from t on a face with no producer, end in an ellipsis too, each titled whole
-  const unfed = JSON.parse(fixtureText("closed_loop"));
-  const root = unfed.build.structure.nodes[0];
-  root.wires = root.wires.filter((w: any) => !(w.to.path === "plant" && w.to.port === "δe"));
-  await drop(page, "closed_loop", JSON.stringify(unfed));
-  await page.locator('rect.port[data-port="plant|in|δe"]').click();
-  await press(page, "t");
+  // the counts and a notice, the one > gives with the canvas focused, end in an ellipsis too, each titled whole
+  await press(page, "w");
+  await press(page, ">");
   for (const sel of [".counts", "span.notice"]) {
     const seg = status(page).locator(sel);
     await expect(seg).toHaveCount(1);

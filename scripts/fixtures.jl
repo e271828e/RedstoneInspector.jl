@@ -76,7 +76,7 @@ write_fixture("descent", descent())
 write_fixture("closed_loop", closed)
 write_fixture("closed_loop_deployment", Deployment(build(closed); Δt_frame = 1//100, Δt_base = 1//100))
 
-for base_name in ("large", "containers", "primitive", "kinds", "rates", "library", "warning", "timing")
+for base_name in ("large", "containers", "primitive", "kinds", "rates", "library", "warning", "timing", "anchors")
     write_fixture(base_name, getfield(Synthetic, Symbol(base_name))())
 end
 # deployment_overlay.md answer 16: each deployment shows what no other does.
@@ -94,7 +94,11 @@ write_fixture("autopilot_deployment", Deployment(build(autopilot(report.solution
 write_fixture("continuous_deployment", Deployment(build(keyed_descent(Redstone.Relative(2, 1))); Δt_frame = 1//100))
 # An absolute key over continuous parts: an anchor and a derived base tick, still nothing discrete.
 write_fixture("anchored_continuous_deployment", Deployment(build(keyed_descent(Redstone.Absolute(1//50))); Δt_frame = 1//100))
-for base_name in ("failure_cycle", "failure_structure", "failure_nested", "failure_dead", "failure_probe")
+# The inline copies unit's ruling 5: cases the tests once held as copies of a fixture edited in place.
+write_fixture("whole_seconds_deployment", Deployment(build(Synthetic.whole_seconds()); Δt_frame = 1//100, Δt_base = 1//1))
+write_fixture("discrete_root_deployment", Deployment(build(Synthetic.ZOH()); Δt_frame = 1//100, Δt_base = 1//150))
+write_fixture("event_root", Synthetic.Bouncer(0.8))
+for base_name in ("failure_cycle", "failure_structure", "failure_nested", "failure_dead", "failure_probe", "failure_user_types")
     write_failure_fixture(base_name, getfield(Synthetic, Symbol(base_name))())
 end
 

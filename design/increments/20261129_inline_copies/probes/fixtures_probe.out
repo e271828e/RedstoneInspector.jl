@@ -1,0 +1,25 @@
+aircraft
+anchored_continuous_deployment | grid entries=[] primes=Prime factors of the denominator, 50 = 2·5² | sortDiffers=false
+approach_deployment | joint baseTicks=20 frames=20 | sortDiffers=false
+autopilot_deployment | joint baseTicks=20 frames=40 | sortDiffers=false
+closed_loop | grid entries=[] primes=Prime factors of the denominator, 50 = 2·5² | ties=[["1/50",[[1,1,0],[2,1,0],[3,1,0],[4,1,0],[5,1,0],[6,1,0],[7,1,0],[8,1,0],[9,1,0],[10,1,0]]]]
+closed_loop_deployment | grid entries=[] primes=Prime factors of the denominator, 50 = 2·5² | joint baseTicks=2 frames=2 | sortDiffers=false | ties=[["1/50",[[1,1,0],[2,1,0],[3,1,0],[4,1,0],[5,1,0],[6,1,0],[7,1,0],[8,1,0],[9,1,0],[10,1,0]]]]
+containers | userAsm=:Main.Synthetic.Containers;scale:Main.Synthetic.Scale
+continuous_deployment | sortDiffers=false
+descent
+events_deployment | grid entries=["Δt(A₁) = 1/50 s (hold) 5× "] primes=Prime factors of the denominator, 50 = 2·5² | joint baseTicks=10 frames=10 | sortDiffers=false | userAsm=:Main.Synthetic.Events
+failure_cycle | grid entries=[] primes=Prime factors of the denominator, 50 = 2·5² | diags=[["error","AlgebraicCycle","plant",false]]
+failure_dead | diags=[["error","AlgebraicCycle","m",false]]
+failure_nested | grid entries=[] primes=Prime factors of the denominator, 50 = 2·5² | diags=[["error","AlgebraicCycle","plant",false]]
+failure_probe | userAsm=s:Main.Synthetic.SelectedNothing | diags=[["error","UserCodeFraming","t",false],["warning","EmptyFaceSelection","s/g",false]]
+failure_structure | diags=[["error","UnknownPort","g",false],["error","UnconnectedInput","s",true]]
+kinds
+large | grid entries=[] primes=Prime factors of the denominator, 50 = 2·5² | ties=[["1/50",[[1,1,0],[2,1,0],[3,1,0],[4,1,0],[5,1,0],[6,1,0],[7,1,0],[8,1,0],[9,1,0],[10,1,0],[11,1,0],[12,1,0],[13,1,0],[14,1,0],[15,1,0],[16,1,0],[17,1,0],[18,1,0],[19,1,0],[20,1,0],[21,1,0],[22,1,0],[23,1,0],[24,1,0],[25,1,0],[26,1,0],[27,1,0],[28,1,0],[29,1,0],[30,1,0],[31,1,0],[32,1,0],[33,1,0],[34,1,0],[35,1,0],[36,1,0],[37,1,0],[38,1,0],[39,1,0],[40,1,0],[41,1,0],[42,1,0],[43,1,0]]]]
+library | grid entries=["Δt(A₂) = 1/50 s (dss) 5× "] primes=Prime factors of the denominator, 50 = 2·5²
+library_deployment | grid entries=["Δt(A₂) = 1/50 s (dss) 5× "] primes=Prime factors of the denominator, 50 = 2·5² | joint baseTicks=10 frames=10 | sortDiffers=false
+primitive
+rates | grid entries=["Δt(A₁) = 1/50 s (fast) 5× "] primes=Prime factors of the denominator, 50 = 2·5²
+rates_deployment | grid entries=["Δt(A₁) = 1/50 s (fast) 5× "] primes=Prime factors of the denominator, 50 = 2·5² | joint baseTicks=40 frames=20 | sortDiffers=false
+timing | grid entries=["τ(A₁) = 1/300 s (staggered) 6× "] primes=Prime factors of the denominator, 300 = 2²·3·5²
+timing_deployment | grid entries=["τ(A₁) = 1/300 s (staggered) 6× "] primes=Prime factors of the denominator, 300 = 2²·3·5² | joint baseTicks=360 frames=120 | sortDiffers=false
+warning | userAsm=:Main.Synthetic.SelectedNothing | diags=[["warning","EmptyFaceSelection","g",false]]

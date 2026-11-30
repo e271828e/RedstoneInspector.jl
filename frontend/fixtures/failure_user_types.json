@@ -1,0 +1,419 @@
+{
+  "format_version": {
+    "major": 1,
+    "minor": 0
+  },
+  "redstone_version": "0.1.0",
+  "kind": "failure",
+  "name": "failure_user_types",
+  "failure": {
+    "policy": "collected",
+    "structure": {
+      "nodes": [
+        {
+          "path": "",
+          "class": "assembly",
+          "type": "Main.Synthetic.Loop",
+          "signature": "Main.Synthetic.Loop",
+          "inputs": [
+            {
+              "name": "ref"
+            },
+            {
+              "name": "d"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "y"
+            }
+          ],
+          "wires": [
+            {
+              "from": {
+                "path": "ctl",
+                "port": "u"
+              },
+              "to": {
+                "path": "plant",
+                "port": "u"
+              }
+            },
+            {
+              "from": {
+                "path": "plant",
+                "port": "power"
+              },
+              "to": {
+                "path": "ctl",
+                "port": "y"
+              }
+            },
+            {
+              "from": {
+                "path": "",
+                "port": "ref"
+              },
+              "to": {
+                "path": "ctl",
+                "port": "ref"
+              }
+            },
+            {
+              "from": {
+                "path": "",
+                "port": "d"
+              },
+              "to": {
+                "path": "plant",
+                "port": "d"
+              }
+            },
+            {
+              "from": {
+                "path": "plant",
+                "port": "y"
+              },
+              "to": {
+                "path": "",
+                "port": "y"
+              }
+            }
+          ],
+          "parameters": []
+        },
+        {
+          "path": "plant",
+          "field": "plant",
+          "class": "primitive",
+          "tier": "continuous",
+          "timing": {
+            "anchor": 0,
+            "D": 1,
+            "phi": 0
+          },
+          "rates": [],
+          "type": "Main.Synthetic.Plant",
+          "signature": "Main.Synthetic.Plant",
+          "inputs": [
+            {
+              "name": "u",
+              "type": "Float64",
+              "kind": {
+                "kind": "float"
+              },
+              "pinned": false
+            },
+            {
+              "name": "d",
+              "type": "Float64",
+              "kind": {
+                "kind": "float"
+              },
+              "pinned": false
+            }
+          ],
+          "outputs": [
+            {
+              "name": "y",
+              "type": "Float64",
+              "kind": {
+                "kind": "float"
+              },
+              "pinned": false
+            },
+            {
+              "name": "power",
+              "type": "Float64",
+              "kind": {
+                "kind": "float"
+              },
+              "pinned": false
+            }
+          ],
+          "parameters": [
+            {
+              "name": "ω",
+              "value": "2.0"
+            },
+            {
+              "name": "ζ",
+              "value": "0.3"
+            }
+          ]
+        },
+        {
+          "path": "ctl",
+          "field": "ctl",
+          "class": "assembly",
+          "type": "Main.Synthetic.Ctl",
+          "signature": "Main.Synthetic.Ctl",
+          "inputs": [
+            {
+              "name": "ref"
+            },
+            {
+              "name": "y"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "u"
+            }
+          ],
+          "wires": [
+            {
+              "from": {
+                "path": "ctl",
+                "port": "ref"
+              },
+              "to": {
+                "path": "ctl/pi",
+                "port": "ref"
+              }
+            },
+            {
+              "from": {
+                "path": "ctl",
+                "port": "y"
+              },
+              "to": {
+                "path": "ctl/pi",
+                "port": "y"
+              }
+            },
+            {
+              "from": {
+                "path": "ctl/pi",
+                "port": "y"
+              },
+              "to": {
+                "path": "ctl",
+                "port": "u"
+              }
+            }
+          ],
+          "parameters": []
+        },
+        {
+          "path": "ctl/pi",
+          "field": "pi",
+          "class": "primitive",
+          "tier": "discrete",
+          "timing": {
+            "anchor": 0,
+            "D": 1,
+            "phi": 0
+          },
+          "rates": [],
+          "type": "Main.Synthetic.PI",
+          "signature": "Main.Synthetic.PI",
+          "inputs": [
+            {
+              "name": "ref",
+              "type": "Float64",
+              "kind": {
+                "kind": "float"
+              },
+              "pinned": false
+            },
+            {
+              "name": "y",
+              "type": "Float64",
+              "kind": {
+                "kind": "float"
+              },
+              "pinned": false
+            }
+          ],
+          "outputs": [
+            {
+              "name": "y",
+              "type": "Float64",
+              "kind": {
+                "kind": "float"
+              },
+              "pinned": false
+            }
+          ],
+          "parameters": [
+            {
+              "name": "k_p",
+              "value": "3.0"
+            },
+            {
+              "name": "k_i",
+              "value": "2.0"
+            }
+          ]
+        }
+      ],
+      "root_inputs": [
+        {
+          "name": "ref",
+          "type": "Float64",
+          "kind": {
+            "kind": "float"
+          },
+          "pinned": true,
+          "pinned_by": [
+            {
+              "path": "ctl/pi",
+              "port": "ref"
+            }
+          ]
+        },
+        {
+          "name": "d",
+          "type": "Float64",
+          "kind": {
+            "kind": "float"
+          },
+          "pinned": false,
+          "pinned_by": []
+        }
+      ],
+      "anchors": [],
+      "scopes": [],
+      "grid": {
+        "pool": [],
+        "primes": []
+      },
+      "types": [
+        {
+          "name": "Main.Synthetic.Loop",
+          "docstring": "`failure_nested`'s loop as a user type: its wires declared by methods of its own.",
+          "locations": [
+            {
+              "function": "local_wires",
+              "file": "<repo>/scripts/synthetic.jl",
+              "line": 514
+            },
+            {
+              "function": "input_wires",
+              "file": "<repo>/scripts/synthetic.jl",
+              "line": 515
+            },
+            {
+              "function": "output_wires",
+              "file": "<repo>/scripts/synthetic.jl",
+              "line": 516
+            }
+          ]
+        },
+        {
+          "name": "Main.Synthetic.Plant",
+          "docstring": "A damped oscillator driven by `u` and `d`, with a state output and a direct one.",
+          "locations": [
+            {
+              "function": "u_types",
+              "file": "<repo>/scripts/synthetic.jl",
+              "line": 146
+            },
+            {
+              "function": "y_types",
+              "file": "<repo>/scripts/synthetic.jl",
+              "line": 147
+            },
+            {
+              "function": "x_init",
+              "file": "<repo>/scripts/synthetic.jl",
+              "line": 145
+            }
+          ]
+        },
+        {
+          "name": "Main.Synthetic.Ctl",
+          "docstring": "`failure_nested`'s controller as a user type: its boundary declared by methods of its own.",
+          "locations": [
+            {
+              "function": "local_wires",
+              "file": "<repo>/scripts/synthetic.jl",
+              "line": 504
+            },
+            {
+              "function": "input_wires",
+              "file": "<repo>/scripts/synthetic.jl",
+              "line": 505
+            },
+            {
+              "function": "output_wires",
+              "file": "<repo>/scripts/synthetic.jl",
+              "line": 506
+            }
+          ]
+        },
+        {
+          "name": "Main.Synthetic.PI",
+          "docstring": "A PI controller, discrete, its output direct.",
+          "locations": [
+            {
+              "function": "u_types",
+              "file": "<repo>/scripts/synthetic.jl",
+              "line": 283
+            },
+            {
+              "function": "y_types",
+              "file": "<repo>/scripts/synthetic.jl",
+              "line": 284
+            },
+            {
+              "function": "s_init",
+              "file": "<repo>/scripts/synthetic.jl",
+              "line": 282
+            }
+          ]
+        }
+      ]
+    },
+    "diagnostics": [
+      {
+        "kind": "AlgebraicCycle",
+        "severity": "error",
+        "path": "plant",
+        "message": "algebraic loop among `plant`, `ctl/pi`: plant/power → ctl/pi/y, ctl/pi/y → plant/u — real: direct dependencies run all the way around it (`ctl/pi` assumed from its declarations, the rest checked exactly from their code); break it with a state, a `y_state` port, or a `UnitDelay`, which makes the signal discrete, sampled every base tick and held in between (§5.5)",
+        "cycle": {
+          "members": [
+            "plant",
+            "ctl/pi"
+          ],
+          "wires": [
+            {
+              "from": {
+                "path": "plant",
+                "port": "power"
+              },
+              "to": {
+                "path": "ctl/pi",
+                "port": "y"
+              }
+            },
+            {
+              "from": {
+                "path": "ctl/pi",
+                "port": "y"
+              },
+              "to": {
+                "path": "plant",
+                "port": "u"
+              }
+            }
+          ],
+          "classification": "real",
+          "dead": [],
+          "traced": [
+            {
+              "path": "plant",
+              "mode": "global"
+            },
+            {
+              "path": "ctl/pi",
+              "mode": "structural"
+            }
+          ]
+        }
+      }
+    ],
+    "warnings": []
+  }
+}
