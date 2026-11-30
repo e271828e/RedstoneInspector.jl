@@ -695,6 +695,28 @@ Chromium. v0.1.1 followed that day, run `46336742549` and the tag's commit
 `autopilot_deployment` byte for byte, and the README links it
 (`build_release.md` answer 6).*
 
+**The example link.** Added from `pending.md`'s open items on 2026-11-30
+and released that day as v0.1.2, run `46426680791`, the tag's commit
+`9041db9`. The hosted copy opens `?example=<name>`, fetching
+`examples/<name>.json` beside the page (`workspace.md` answer 10). Pages
+serves the fixtures `autopilot_deployment` and `failure_cycle` under their
+own names, byte for byte, and no longer `examples/autopilot.json`. The
+README opens with three images that link them, and the release checklist
+opens the three links (`build_release.md` answers 6 and 8). The notes,
+`increments/20261130_example_link/notes_example_link.md`, hold the user's
+rulings 1 to 11, the cold review's seven findings and its delta check;
+`probes/` beside them holds the review's probe and mutants. Facts the next
+briefs take: the gate stands at 836 unit tests, 823 browser checks passed
+and 4 skipped, and 2 checks in `npm run live`, the Julia suite untouched;
+`frontend/MAP.md` stands at 694 lines. Checked after the run with
+`probes/hosted.mjs`, a headless Chromium and Firefox on the hosted page:
+each of the README's three links draws its example with no request to
+another origin, the second at `cascade`, the third with the drawer on its
+diagnostics; a dropped fixture draws; the about section reads 0.1.2. The
+tarball's sha256 equals `Artifacts.toml`'s. The page asked for the example
+0.2 to 0.7 s after the navigation began and had drawn it by 1.4 s at the
+latest, so the wait for the refused handshake (ruling 7) is not felt.
+
 **Parallelism.** The Julia track runs beside the frontend track by
 default: different language, files and suite, no merge risk, and it fills
 the agents' time while the user looks. Inside the frontend the chain is 2,

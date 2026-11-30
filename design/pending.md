@@ -8,7 +8,8 @@ makes. `roadmap.md` holds the staging and each landed increment's facts.
 ## The work order
 
 In working order, the first one next. Increments 1 to 11, 8b and 10b, the
-keyboard by family and the look pass have landed (`roadmap.md`).
+keyboard by family, the look pass and the example link have landed
+(`roadmap.md`).
 
 - **After the core's first release.** The bundle's docs constant flips
   from `dev/` to `stable/` (`build_release.md` answer 7). The first pin
@@ -84,14 +85,6 @@ keyboard by family and the look pass have landed (`roadmap.md`).
   the nearest layer and place; whether elkjs 0.12 reads them under the
   declaration-order steering is unprobed. Hand arrangement saved beside
   the code stays refused (`initial_design.md` answer 12).
-- **An example opened by a link** (the sessions of 2026-11-30). Built,
-  its record `increments/20261130_example_link/notes_example_link.md`: the
-  hosted copy opens `?example=<name>` (`workspace.md` answer 10), Pages
-  serves `autopilot_deployment` and `failure_cycle`, and the README's three images
-  link them. Reviewed. Left: the release. The
-  README's links reach a page that reads them only once Pages deploys, so
-  the version bump goes in the same push. The roadmap takes its entry
-  then, and the release's check opens the three links.
 - **Hints** (the keyboard session of 2026-11-25). Vimium's `f`, kept
   free: a label on every clickable thing, typed to press it. Wires, port
   squares and the legend's lines have no keyboard path, and on a build no
