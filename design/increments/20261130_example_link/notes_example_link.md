@@ -167,6 +167,45 @@ answer; on a machine too slow for that, its later steps still fail under
 the mutant, the click on a block for a refused example and the leave
 prompt for one that arrives.
 
+## After the release: Firefox
+
+v0.1.2 shipped ruling 2 as written, and the user found the same day that
+the README's link opened the bare landing in Firefox, where Chrome drew
+the example. Firefox delays a socket to a host that just refused one and
+doubles the delay at each failure, and the page asked for the example
+only once its socket was refused. `probes/ws.mjs` loads the hosted link
+in one browser several times. With Firefox's default,
+`network.websocket.delay-failed-reconnects` true, eight loads asked for
+the example after 1.4, 0.1, 0.5, 0.6, 1.1, 1.6, 2.9 and 4.5 s; with it
+false, within 0.3 s each; in Chromium, ten loads within 0.05 s after the
+first. Playwright's Firefox showed no delay until the probe set the
+preference, so the gate, the review's probes and the look at the hosted
+page all passed.
+
+12. **The page asks for the example at once** (the user, 2026-11-30, on
+    the coordinator's reading). It replaces rulings 2 and 7. An example that
+    arrives loads unless a model stands, whatever the socket's state. A
+    refusal shows only once the page knows it is hosted, so a live tab
+    shows none: the inspector's server has no `examples/` folder, and a
+    push replaces an example as it replaces any model. Rejected: a
+    deadline on the socket, a second clock beside the browser's; telling
+    the hosted copy by its host name, which a forwarded port or another
+    host of the bundle breaks.
+
+The shape: `App.svelte` asks on mount and holds the answer in `example`;
+an effect takes an example at once and a refusal once `live.state` is
+`hosted`. Three checks in `e2e/example.spec.ts`: the example draws while
+a stubbed socket never settles; a live tab shows no refusal for a missing
+file; on a live tab whose folder holds the example it draws and a push
+replaces it. The mutants, each alone, in both browsers: the old wait
+restored turns the first and the third red; a refusal taken at once turns
+the second red. Against a `vite preview` of the fix with Firefox's delay
+on, `probes/ws.mjs` saw eight loads ask within 0.23 s and draw within
+0.45 s, two of them while the socket was still undecided. The gate on the
+fix, in its worktree: `npm test` 836 passed, `npm run check` no error,
+`npm run build`, `npm run e2e` 827 passed and 4 skipped, `npm run live` 2
+passed.
+
 ## Out of scope
 
 - The version bump and the release. The README's links reach a page that

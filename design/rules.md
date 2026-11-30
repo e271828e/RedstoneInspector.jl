@@ -467,6 +467,13 @@ full text stays.
   before the server joins the socket and reach the page as the answer to
   that `hello`. A check that pins a send to a joined socket uses the
   second push. Found 2026-11-27.
+- **Firefox's delay on a refused socket.** Firefox delays a socket to a
+  host that just refused one and doubles the delay at each failure, to a
+  minute. On the hosted copy every load is such a failure, so nothing
+  the page shows may wait for the refusal. Playwright's Firefox showed
+  no delay until a probe set `network.websocket.delay-failed-reconnects`
+  to true in `firefoxUserPrefs`; a check holds the socket undecided with
+  a stub in an init script. Found 2026-11-30, after v0.1.2.
 - **A missing file on the preview server.** `vite preview` answers a path
   with no file with `index.html` and 200, where Pages answers 404. A
   check on a missing example routes the folder and answers 404 itself.
