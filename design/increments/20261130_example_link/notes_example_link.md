@@ -191,10 +191,18 @@ page all passed.
     deadline on the socket, a second clock beside the browser's; telling
     the hosted copy by its host name, which a forwarded port or another
     host of the bundle breaks.
+13. **A refusal shows at once too** (the user, on the second review's
+    finding 1). It replaces the refusal's half of ruling 12, which never
+    shipped. On a live tab the sentence is true and the next push
+    replaces it. The shell no longer reads the socket's state for the
+    example at all.
+14. **The checklist's third line names the browsers** (the user, on the
+    second review's finding 4): "in Chrome and in Firefox, reloading each
+    a few times past the cache".
 
-The shape: `App.svelte` asks on mount and holds the answer in `example`;
-an effect takes an example at once and a refusal once `live.state` is
-`hosted`. Three checks in `e2e/example.spec.ts`: the example draws while
+The shape as first built, under ruling 12 alone: `App.svelte` asks on
+mount and holds the answer in `example`; an effect takes an example at
+once and a refusal once `live.state` is `hosted`. Three checks in `e2e/example.spec.ts`: the example draws while
 a stubbed socket never settles; a live tab shows no refusal for a missing
 file; on a live tab whose folder holds the example it draws and a push
 replaces it. The mutants, each alone, in both browsers: the old wait
@@ -212,8 +220,8 @@ drew within 0.34 s, four while the socket was undecided. A live tab's
 reconnect is not slowed by Firefox's delay. Every reader of `live.state`
 was traced: the example's refusal alone waits on `hosted`. Four findings:
 
-1. **A missing example's refusal still waits for the socket: left to the
-   user.** Under Firefox's delay ten loads of a bad link showed the
+1. **A missing example's refusal still waits for the socket: ruled,
+   ruling 13.** Under Firefox's delay ten loads of a bad link showed the
    sentence after 0.2 to 8.5 s, the bare landing until then. The
    reviewer would show a refusal at once: on a live tab the sentence is
    true and the next push replaces it, and the `example` state and its
@@ -228,7 +236,7 @@ was traced: the example's refusal alone waits on `hosted`. Four findings:
 3. **Stale text: fixed.** The shell's and the spec's header comments, the
    probe's, `frontend/PROTOCOL.md` and `live_session.md` answer 5, which
    took the refusal to reach the page at once, and rulings 2 and 7 above.
-4. **The release checklist names no browser: left to the user.** The
+4. **The release checklist names no browser: ruled, ruling 14.** The
    look that would have caught this is a real Firefox reloaded a few
    times. Pages serves the page with `cache-control: max-age=600`, read
    at v0.1.2's release, so the look reloads past the cache.
@@ -239,6 +247,12 @@ in `npm run live`. The four held-answer checks passed 80 of 80 over ten
 repeats in each browser. The guard skips an example in two cases only, a
 file refused while it loaded and, on a live tab, a push refused before
 it arrived; a skipped example does not come back until a reload.
+
+The shape after ruling 13: `App.svelte` asks on mount and takes the
+answer in the promise's own callback, unless a model or a file's refusal
+stands; `example` and its effect are gone. The checks changed with it: a
+missing file is refused while a stubbed socket never settles, and a live
+tab shows the refusal, which a push replaces.
 
 ## Out of scope
 

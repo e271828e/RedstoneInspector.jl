@@ -147,7 +147,7 @@ Open items live in `pending.md`.
    at once and the page is the hosted copy, with no retry and no
    connection indicator. A browser may hold the attempt back first,
    Firefox for up to a minute after earlier refusals, so the page may
-   learn late that it is hosted, and no model it draws waits for that.
+   learn late that it is hosted, and nothing it shows waits for that.
    A connection lost after a successful one is the
    server going away, and the page retries with a backoff and greets again
    when a server answers. No keepalive: loopback is reliable, a closing tab

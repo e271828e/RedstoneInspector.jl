@@ -459,10 +459,9 @@ Open items live in `pending.md`.
     landing in words. The page asks for the example at once and loads it
     when it arrives, unless a model stands. It never waits for its socket:
     a browser delays a socket to a host that just refused one, Firefox by
-    up to a minute. A refusal shows only once the refused socket has told
-    the page it is hosted, so a live tab, whose server has no `examples/`
-    folder, shows none, and a push replaces an example as it replaces any
-    model. A file opened while the example loads stays, and so do the
+    up to a minute. A refusal shows at once too. On a live tab, whose
+    server has no `examples/` folder, the sentence is true, and a push
+    replaces it as it replaces an example or any model. A file opened while the example loads stays, and so do the
     words of one refused then. The hash opens a level of the
     example, and the parameter stays in the address when a file replaces
     the example. The
@@ -489,7 +488,9 @@ Open items live in `pending.md`.
     same notes, ruling 12): the page asked for the example only once its
     socket was refused, and Firefox showed the bare landing for as long as
     it held the socket back; a file refused while the example loaded lost
-    its words to it.*
+    its words to it. Amended 2026-11-30 (the same notes, ruling 13): a
+    refusal waited until the page knew it was hosted, and a live tab
+    showed none.*
     *Why:* a wrong file should fail in words, and the structural check is
     the cheapest thing that does it; the hosted copy and the live session
     share one bundle, so the statement holds for both. *Rejected:* a
