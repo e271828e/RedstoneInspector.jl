@@ -88,7 +88,7 @@ keyboard by family and the look pass have landed (`roadmap.md`).
   its record `increments/20261130_example_link/notes_example_link.md`: the
   hosted copy opens `?example=<name>` (`workspace.md` answer 10), Pages
   serves `autopilot` and `algebraic_loop`, and the README's three images
-  link them. Left: the cold review, the user's look and the release. The
+  link them. Reviewed. Left: the release. The
   README's links reach a page that reads them only once Pages deploys, so
   the version bump goes in the same push. The roadmap takes its entry
   then, and the release's check opens the three links.

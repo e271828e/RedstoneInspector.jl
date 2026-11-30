@@ -105,17 +105,20 @@ Chromium, then restored from a copy.
 | `!response?.ok` read as `!response` | "a name with no file is refused on the landing in words" |
 
 The last four are the review's: it found the first two unpinned, and the
-checks were added. Two survivors are accepted as equivalent. The download
-reading `source !== "file"`, or the example accepted as `socket`, shows
-nothing, since `live.text` is empty on the hosted copy. The file name
-passed without `.json` gives the same label.
+checks were added. Three survivors are accepted as equivalent. The
+download reading `source !== "file"` and the example accepted as `socket`
+show nothing, since `live.text` is empty on the hosted copy. The file
+name passed without `.json` gives the same label.
 
 The gate in the worktree, 2026-11-30, on macOS: `npm test` 836 passed in
 31 files, `npm run check` no error, `npm run build`, `npm run e2e` 817
 passed and 4 skipped over both browsers, the new file's 18 among them,
 `npm run live` 2 passed. The Julia suite and the fixtures' drift check
 were not run: nothing under `src/`, `test/`, `scripts/` or
-`frontend/fixtures/` changed.
+`frontend/fixtures/` changed. On the fix commit `73c93e9`: `npm test` 836
+passed, `npm run check` no error, `npm run build`, `npm run e2e` 823
+passed and 4 skipped, the example file's 22 among them, `npm run live` 2
+passed.
 
 ## The cold review
 
@@ -149,6 +152,13 @@ path, and its eleven mutants as diffs, `M1.diff` to `M11.diff`. Seven findings, 
    envelope's name; the second example's link and label now differ.
 7. **"Letters" is ASCII letters: fixed** in answer 10, the map and the
    code's comment.
+
+The reviewer checked the delta on `73c93e9`. The two new checks go red
+under their mutants in both browsers and passed 20 of 20 in each over ten
+repeats. The race check waits 200 ms in the page after the example's
+answer; on a machine too slow for that, its later steps still fail under
+the mutant, the click on a block for a refused example and the leave
+prompt for one that arrives.
 
 ## Out of scope
 
