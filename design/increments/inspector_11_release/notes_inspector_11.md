@@ -781,6 +781,22 @@ paths are on one machine.
   looked at the third bump's screenshots, and the scratch folders of the
   second and third bumps were removed that day. Steps 1 to 3 of the
   order of the work are done; step 4, the captures, is next.
+- **Step 4 is done on `release-mechanics`**, two commits on 2026-11-30.
+  `f6bb182` adds `frontend/e2e/readme.spec.ts`. It draws `hero.png`,
+  `cascade.png` and `diagnostics.png` into `frontend/e2e/readme/` in
+  Chromium alone. The workflow uploads that folder as `readme`, and
+  `pages` serves it as `img/`. `f295c90` adds three checks from the
+  review. The user chose the pictures from captures (ruling 4, C3). On
+  the branch the gate is green: 131 Julia tests, 834 unit tests, 799
+  browser checks with 4 skipped, `npm run live` 2, the drift line empty.
+  Rehearsal run 46325072414 released `v0.1.9` with all seven jobs green,
+  and the rehearsal's Pages serves the three images. In Linux fonts the
+  diagnostic wraps to four lines and still shows whole. A cold review of
+  `f6bb182` found no defect. It found three gaps in the checks: a focus
+  ring, a selection, and where the ready check sat. `f295c90` fixes
+  them, and the delta check found each gap's mutant red and the images
+  byte-identical. Next are the README's placement (C5) and its released
+  form (C6).
 - **For the user**: the rehearsal repo to look at and delete.
 - **The rehearsal repo** exists, `e271828e/RedstoneInspector-rehearsal`,
   public, created empty that day with its Pages source set to "GitHub
