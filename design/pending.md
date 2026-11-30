@@ -7,34 +7,13 @@ makes. `roadmap.md` holds the staging and each landed increment's facts.
 
 ## The work order
 
-In working order, the first one next. Increments 1 to 10, 8b and 10b, the
+In working order, the first one next. Increments 1 to 11, 8b and 10b, the
 keyboard by family and the look pass have landed (`roadmap.md`).
 
-- **Increment 11, the release** (`roadmap.md`). Stage reached: designed
-  on 2026-11-27, and steps 1 to 3 of its order of the work done. The
-  three pin bumps are pushed: to the core's `318859d`
-  (`increments/20261127_pin_318859d/notes_pin_318859d.md`); to `08c38aa`
-  with the fixture `autopilot_deployment`
-  (`increments/20261128_pin_08c38aa/notes_pin_08c38aa.md`); and to
-  `ecae8cb`, with D-484 to D-486 and the page's reading of a deployment
-  with no base tick (`deployment_overlay.md` answers 9, 10 and 16,
-  `increments/20261129_pin_ecae8cb/notes_pin_ecae8cb.md`). The last push
-  was on 2026-11-29, master at `7f56b56`. The mechanics are built on the
-  branch `release-mechanics`, rehearsed on disk and in
-  `e271828e/RedstoneInspector-rehearsal`, reviewed, and rebased onto the
-  third bump with the gate green; they stay off master, on one machine,
-  until the landing push, and rebase onto each bump. Steps 4 and 5 are
-  done: the README's images and its released form are on the branch,
-  and Pages' source is set. The branch is rebased onto master and its
-  gate green, ready to land. Next: the user's fast-forward of master and
-  push, which is v0.1.0, then the steps the notes' "The landing is
-  ready" lists. The rulings, the order of
-  the work, the prototype's answers and the state of the run are
-  `increments/inspector_11_release/notes_inspector_11.md`. The README's
-  pictures follow the third bump and show the core's reworked
-  `autopilot`. No image of `closed_loop`'s root: its tangle is the
-  model's feedback loops (`rules.md`, ELK's pass), and with the drag
-  gone it cannot be tidied by hand.
+- **Increment 11's close.** Increment 11 landed on 2026-11-30 as v0.1.0
+  (`roadmap.md`). Left: step 5 of the notes' "The landing is ready", the
+  probes to `increments/inspector_11_release/probes/`, the traps to
+  `rules.md`, then the worktrees, the branch and the scratch removed.
 - **After the core's first release.** The bundle's docs constant flips
   from `dev/` to `stable/` (`build_release.md` answer 7). The first pin
   bump to the registered core turns the root's `[sources]` revision into a
@@ -45,8 +24,8 @@ keyboard by family and the look pass have landed (`roadmap.md`).
 - **The inspector's registration**, after the core's and before the core's
   announcement, so that the tutorial installs both by name on that day. The
   registration comment goes on the commit the workflow tagged, which holds
-  the new `Artifacts.toml`, and never on the bump commit: answer 1 of
-  `build_release.md` is right and answer 8's wording is not. The install
+  the new `Artifacts.toml`, and never on the bump commit
+  (`build_release.md` answers 1 and 8). The install
   line becomes `Pkg.add("RedstoneInspector")` in the README and in the
   core's tutorial, and the `release` branch leaves the job's push and the
   repo (`increments/inspector_11_release/notes_inspector_11.md`, ruling 7).

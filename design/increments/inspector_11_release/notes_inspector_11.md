@@ -131,7 +131,9 @@ point by point.
    core's `d2cccb07`). *Rejected:* `approach_deployment`'s root and
    cascade, the first candidates; retiming the model in the fixture
    script alone; the timing tab, mostly text; `timing_deployment`, whose
-   names say "test model".
+   names say "test model"; `closed_loop`'s root, whose tangle is the
+   model's feedback loops (`../../rules.md`, ELK's pass) and which cannot
+   be tidied by hand with the drag gone.
 5. **The format's bump rules bind from this release.** Version 1.0 is the
    format as of the inspector's first release. After it an addition bumps
    the minor and a break the major. The ruling is the core's D-483, which
@@ -857,6 +859,17 @@ paths are on one machine.
      heights. Then the worktrees `release_mechanics` and
      `release_mechanics_review` go, with the branch once merged, and the
      rehearsal repo goes to the user to delete.
+- **v0.1.0 is released**, 2026-11-30. The user pushed `873f9c7` at 01:11
+  UTC. Run `46333330355` was green on its seven jobs, and published the
+  Release at 01:23. The workflow's commit `eda7cd6` is the tag `v0.1.0`,
+  `release` and master on GitHub. The Release is public with
+  `bundle.tar.gz`, 520,348 bytes, whose sha256 `0d82284f…` matches
+  `Artifacts.toml`. Pages answers 200 for the page and the three images.
+  In headless Chromium the hosted page drew a dropped
+  `autopilot_deployment`. Its one console error was the expected failed
+  socket to `/ws` (`../../live_session.md` answer 5). The local master
+  is fast-forwarded to `eda7cd6`. Steps 1 to 4 are done, and the close
+  is next.
 - **For the user**: the rehearsal repo to look at and delete.
 - **The rehearsal repo** exists, `e271828e/RedstoneInspector-rehearsal`,
   public, created empty that day with its Pages source set to "GitHub

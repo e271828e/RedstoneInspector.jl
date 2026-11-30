@@ -670,7 +670,27 @@ real server, `inspect` serving the built bundle, where until then the live
 tab is looked at by hand through `inspect` with `bundle_dir` at
 `frontend/dist`. Visible: the hosted copy, the
 README's images, and `Pkg.add` by URL at the tag serving the bundle. Draws on
-`build_release.md` answers 1, 6, 7 and 8.
+`build_release.md` answers 1, 6, 7 and 8. *Landed on 2026-11-30 as v0.1.0.
+The user fast-forwarded master to the branch `release-mechanics` and pushed
+`873f9c7`. Run `46333330355` released it with its seven jobs green and
+published the Release 12 minutes after the push. The workflow's commit
+`eda7cd6` binds the bundle in `Artifacts.toml` and carries the tag `v0.1.0`
+and the branch `release`. The Release holds `bundle.tar.gz`, 520,348 bytes,
+and Pages serves the hosted copy and the README's three images. The work ran
+from 2026-11-27: three pin bumps, the mechanics on a branch of their own, two
+rehearsals and a cold review. The notes,
+`increments/inspector_11_release/notes_inspector_11.md`, hold the user's
+rulings 1 to 7, the coordinator's C1 to C25, the prototype's answers, the
+rehearsals and the review. Landed: the `base` line, `scripts/release.jl`, the
+jobs `live`, `release` and `pages`, the README's released form with its
+images, and `CONTRIBUTING.md`. The rules are `build_release.md` answers 1, 2,
+5, 6 and 8. Facts the next briefs take: the gate stands at 131 Julia tests,
+834 unit tests, 799 browser checks passed and 4 skipped, and 2 checks in
+`npm run live`; the 25 fixtures hold 1,561,703 bytes; `frontend/MAP.md`
+stands at 690 lines; after each release, master on GitHub is one commit
+ahead of a clone. Checked by hand after the run: the tarball's sha256
+against `Artifacts.toml`, and a fixture dropped on the hosted page in
+Chromium.*
 
 **Parallelism.** The Julia track runs beside the frontend track by
 default: different language, files and suite, no merge risk, and it fills
