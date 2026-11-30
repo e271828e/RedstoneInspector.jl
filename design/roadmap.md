@@ -715,7 +715,32 @@ another origin, the second at `cascade`, the third with the drawer on its
 diagnostics; a dropped fixture draws; the about section reads 0.1.2. The
 tarball's sha256 equals `Artifacts.toml`'s. The page asked for the example
 0.2 to 0.7 s after the navigation began and had drawn it by 1.4 s at the
-latest, so the wait for the refused handshake (ruling 7) is not felt.
+latest, in Playwright's browsers. A user's Firefox was another matter:
+see v0.1.3 below.
+
+**The example's fetch on mount.** The user found on the day of v0.1.2 that
+the README's link opened the bare landing in Firefox. The page asked for
+the example only once its socket was refused, and Firefox delays a socket
+to a host that just refused one, doubling to a minute; Playwright's
+Firefox shows no delay unless a preference is set, so the gate, the
+review and the look had passed (`rules.md`, "Firefox's delay on a refused
+socket"). Released that day as v0.1.3, run `46441890636`, the tag's
+commit `7c633da`. The page asks on mount and takes the answer, the
+example or a refusal, unless a model or a file's refusal stands, and
+reads the socket's state for it no more (`workspace.md` answer 10). The
+release checklist's look names Chrome and Firefox with reloads past the
+cache (`build_release.md` answer 8). The same notes hold rulings 12 to 14
+and a second cold review with its two delta checks; `probes/ws.mjs` and
+`probes/order.mjs` time a good and a bad link under Firefox's delay.
+Facts the next briefs take: the gate stands at 836 unit tests, 833
+browser checks passed and 4 skipped, and 2 checks in `npm run live`;
+`frontend/MAP.md` stands at 694 lines. Checked after the run on the
+hosted page, Firefox's delay on: ten loads of the good link drew it
+within 0.2 s after the first, at 1.4 s; ten of a bad link showed its
+sentence within 0.36 s; a refused file kept its words. `probes/hosted.mjs`
+passed in both browsers with the about section reading 0.1.3, and the
+tarball's sha256 equals `Artifacts.toml`'s. Left for the user: the look
+in a real Firefox.
 
 **Parallelism.** The Julia track runs beside the frontend track by
 default: different language, files and suite, no merge risk, and it fills
