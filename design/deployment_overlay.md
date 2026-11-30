@@ -1011,9 +1011,11 @@ the user away): both stood open in the core's `pending.md`.*
     message. The writer's output serves where an edit would reach a
     second object or a second section, whatever a probe says of the
     edited file. A file the core cannot write serves no test but the
-    loader's, and one copy is neither: a wire-pass failure given a
-    structure, the only way to draw a port or a wire mark
-    (`rules.md`, "A wire mark on a fixture"). A synthetic model, `timing`, holds the first such cases, in the
+    loader's. A legal file it writes for no model today keeps a copy
+    whose tests say so: a deployment's own warning, and a wire-pass
+    failure given a structure, the only way to draw a port or a wire
+    mark (`rules.md`, "A wire mark on a fixture"). A synthetic model,
+    `timing`, holds the first cases that need the writer, in the
     pattern of `kinds` and `library`:
 
     - an anchor with a nonzero `τ(a)` and a pool entry with alternatives,

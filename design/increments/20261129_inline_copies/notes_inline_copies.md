@@ -5,8 +5,10 @@ coordinator put its recommendations on the three questions of the
 `pending.md` bullet to the user, who took them as the rulings and left
 the rest to the coordinator with one direction: favor simplicity and
 minimize future maintenance. Rulings 1 to 5 below are those
-recommendations, each with its reason, and ruling 6 is the coordinator's
-own. The unit started at `1e13d72`, with the pin at the core's `ecae8cb`.
+recommendations, each with its reason. Rulings 6 and 7 are the
+coordinator's own, and so is the second half of ruling 4, which the cold
+review's first finding asked for. The unit started at `1e13d72`, with the
+pin at the core's `ecae8cb`.
 
 ## The rulings
 
@@ -40,17 +42,24 @@ own. The unit started at `1e13d72`, with the pin at the core's `ecae8cb`.
    copy pins the bound at equality. An execution order that lacks a
    primitive: the assertions go.
 
-4. **The marks synthetic stays, as a legal file no step order writes.**
-   The format defines `marks` and `visual_grammar.md` answer 8 rules their
-   drawing. Every kind that carries a port or a wire mark is raised
-   before the structure step, so no file holds a mark beside a structure,
-   and the copy is the only way to draw one. It becomes a
-   `WireTypeMismatch`, whose port and wire both exist in the structure,
-   and its tests say that the core writes no such file today.
-   *Why:* the case is not a model that cannot exist. It is a pairing of
-   sections that a change to the core's step order would produce. Whether
-   a wire-pass failure should carry a structure is the core's question,
-   entered in `pending.md`.
+4. **A legal file the core writes for no model today keeps its copy,
+   labelled.** The format defines the field, a record rules how the page
+   shows it, and no step of the core fills it yet. Two cases stand, and
+   each one's tests say that the core writes no such file today.
+   - A mark beside a structure. The format defines `marks` and
+     `visual_grammar.md` answer 8 rules their drawing. Every kind that
+     carries a port or a wire mark is raised before the structure step,
+     so the copy is the only way to draw one. It becomes a
+     `WireTypeMismatch`, whose port and wire both exist in the structure.
+   - A deployment's own warning. The format keeps `deployment.warnings`
+     and `deployment_overlay.md` answer 4 rules their rows and marks. The
+     core fills the list with no kind since its D-485, so the row is
+     invented.
+   *Why:* neither is a model that cannot exist. Each is a field or a
+   pairing of sections that a change in the core would fill, and the
+   page's code for it is ruled and live. Whether a wire-pass failure
+   should carry a structure is the core's question, entered in
+   `pending.md`.
 
 5. **An inline copy edits the fields of one object.** An edit that must
    reach a second object or a second section to keep the file true is the
@@ -160,6 +169,9 @@ By the audit's line numbers at `5f21af2`.
   path: dropped. Past the structure step an error sits on a primitive,
   so the case needs a failing primitive root, a file of its own, and the
   root's own mark stays pinned by a deployment's warning at the root.
+  One pin went with it: the title of a row's own mark that counts an
+  error and a warning, "1 error, 1 warning". The own form with one kind
+  and the mixed form beneath a row both stay pinned.
 - `e2e/routes.spec.ts` 189: the three checks went. The notice's `code`
   and its clearing on the next selection moved to the push of `rates`
   over `closed_loop`, and "an output face reads itself" stays on
@@ -244,8 +256,49 @@ lines.
 
 An independent high-tier agent, over the branch from `1e13d72`. It
 checks the rulings against the tree: that no test past the loader's
-pins a file the core cannot write, the labelled marks' copy apart; that
+pins a file the core cannot write, ruling 4's labelled copies apart; that
 every inline copy left edits one object; that each removal on the page
 changes nothing for a committed fixture; and that each new fixture
 shows what its row above says. It runs the mutants not yet run, each on
 a scratch copy, and the gate. Empty is acceptable.
+
+## The review's record
+
+The cold review ran on `7ae5d83`. Its verdict: the code holds. A probe
+over the 29 fixtures with a structure made 3,265 face selections, every
+pin and port on both sides at every level and 981 wires, and checked 824
+inputs below the root: each has a route and a producer, so the page's
+removals are dead for every file the core writes. The core resolves
+`h_max` to at most the frame and then refuses an `h_min` above half of
+it, so no legal file reached the clamp. Every mutant listed above as not
+run came back red, and so did three of those run. The gate matched the
+figures above, runner by runner. Four findings:
+
+- **F1, the rule overstated.** Copies that give a deployment a warning
+  of its own stayed, in `diagnostics.test.ts`, `session.test.ts` and
+  `e2e/drawer.spec.ts`, where the records said the marks' copy was the
+  one copy of a file the core does not write. Ruled as the second half
+  of ruling 4: the tests are labelled, and `rules.md`,
+  `deployment_overlay.md` answer 16 and the roadmap name both cases.
+  `session.test.ts` also gave `descent` the cycle of `failure_cycle` as
+  a warning, a file the core cannot write, which the audit had missed;
+  its two pins moved onto the `warning` fixture.
+- **F2, a lost pin.** With the copies at 720 and 3600 base ticks gone,
+  the chart's default threshold was tested nowhere below about 6·10²⁸.
+  `timing.test.ts` now calls `chartFit` with no threshold on a joint
+  period of 500 base ticks, drawn, and of 501, omitted. Mutant, run and
+  red: the default raised to a million.
+- **F3, a lost pin, accepted.** The title of a row's own mark that
+  counts an error and a warning went with `drawer.spec.ts` 218, named
+  under "Each audited site". Pinning it needs a failing primitive root.
+- **F4, an invented message.** The marks' copy's warning at `plant`, the
+  warning `e2e/overlay.spec.ts` appends at `ctl`, and the build's warning
+  in the deployment-warning helper each take the message the core writes
+  for a selection over that child, by ruling 7. The last moved from the
+  root's path to `staggered`, a child's, so the root is no longer pinned
+  as its own mark with a count of two; it stays pinned as its own with
+  one, and as not its own with two.
+
+After the fixes: 887 unit tests, the checker clean, and the two specs
+touched, `drawer.spec.ts` and `overlay.spec.ts`, at 55 passed and 1
+skipped in both browsers.

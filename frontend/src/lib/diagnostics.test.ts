@@ -21,7 +21,10 @@ function synthetic(): Model {
     kind: "WireTypeMismatch", severity: "error", path: "ctl", message: "`ctl/y` declared Float64, fed from `plant/power`::Int64",
     marks: { ports: [{ path: "ctl", port: "y" }], wires: [{ from: { path: "plant", port: "power" }, to: { path: "ctl", port: "y" } }] },
   }];
-  d.failure.warnings = [{ kind: "EmptyFaceSelection", severity: "warning", path: "plant", message: "nothing passes through" }];
+  d.failure.warnings = [{
+    kind: "EmptyFaceSelection", severity: "warning", path: "plant",
+    message: "`input_passthrough` at `plant`: `select` accepted no face of the child, so nothing passes through — its input faces are `u`, `d` (§8.8)",
+  }];
   const loaded = parseDescriptor(JSON.stringify(d), "failure_cycle.json");
   if (!loaded.ok) throw new Error(loaded.reason);
   return loadModel(loaded);
@@ -39,25 +42,31 @@ describe("diagnosticsOf", () => {
   });
 
   // deployment_overlay.md answer 4: a deployment's own warnings after its build's
-  it("a deployment's own warning at the root, three lines, as the one row (an inline copy of timing_deployment)", () => {
+  it("a deployment's own warning at the root, three lines, as the one row (an inline copy of timing_deployment; the core writes no such file today)", () => {
     const rows = diagnosticsOf(withOwnWarning(""));
     expect(rows.map((d) => [d.index, d.severity, d.kind, d.path])).toEqual([[0, "warning", "EmptyFaceSelection", ""]]);
     expect(rows[0].message.split("\n")).toHaveLength(3);
   });
 
-  it("lists a deployment's own warnings after its build's (an inline copy)", () => {
+  it("lists a deployment's own warnings after its build's (an inline copy; the core writes no such file today)", () => {
     const m = withOwnWarning("fast", true);
-    expect(diagnosticsOf(m).map((d) => [d.index, d.kind, d.path])).toEqual([[0, "EmptyFaceSelection", ""], [1, "EmptyFaceSelection", "fast"]]);
+    expect(diagnosticsOf(m).map((d) => [d.index, d.kind, d.path])).toEqual([[0, "EmptyFaceSelection", "staggered"], [1, "EmptyFaceSelection", "fast"]]);
   });
 });
 
 /**
- * `timing_deployment` with a warning of its own at `path`, three lines long, and with `build` one on its build at the
- * root. No core kind fills a deployment's warnings since the core's D-485, so the copy borrows a warning kind.
+ * `timing_deployment` with a warning of its own at `path`, three lines long, and with `build` one on its build at
+ * `staggered` in the writer's form. The core fills no deployment's warnings today (its D-485), so the own row is
+ * invented, no kind existing to copy, and it borrows a warning kind.
  */
 function withOwnWarning(path: string, build = false): Model {
   const d = fixtureJson("timing_deployment") as any;
-  if (build) d.deployment.build.warnings = [{ kind: "EmptyFaceSelection", severity: "warning", path: "", message: "nothing passes through" }];
+  if (build) {
+    d.deployment.build.warnings = [{
+      kind: "EmptyFaceSelection", severity: "warning", path: "staggered",
+      message: "`input_passthrough` at `staggered`: `select` accepted no face of the child, so nothing passes through — its input faces are `in` (§8.8)",
+    }];
+  }
   d.deployment.warnings = [{ kind: "EmptyFaceSelection", severity: "warning", path, message: "the deployment's own\nits second line\nits third line" }];
   const loaded = parseDescriptor(JSON.stringify(d), "timing_deployment.json");
   if (!loaded.ok) throw new Error(loaded.reason);
@@ -169,7 +178,7 @@ describe("overlayOf", () => {
     expect([t.severity, t.badge?.text, t.badge?.severity]).toEqual(["error", "y_state", "error"]);
   });
 
-  it("a diagnostic at the root marks nothing on the canvas but its own row in the tree, nor one on the level's own node (inline copies of timing_deployment); a structureless model draws nothing", () => {
+  it("a diagnostic at the root marks nothing on the canvas but its own row in the tree, nor one on the level's own node (inline copies of timing_deployment; the core writes no such file today); a structureless model draws nothing", () => {
     const root = withOwnWarning("");
     expect(overlayOf(root, "").blocks.has("")).toBe(false);
     expect(treeMarks(root).get("")).toEqual({ errors: 0, warnings: 1, own: true });
@@ -212,11 +221,13 @@ describe("treeMarks", () => {
     });
   });
 
-  it("a deployment's own warning marks its path (an inline copy of timing_deployment): the root's row, and fast amber on the canvas when moved there", () => {
+  it("a deployment's own warning marks its path (an inline copy of timing_deployment; the core writes no such file today): the root's row, and fast amber on the canvas when moved there", () => {
     expect(marks(withOwnWarning(""))).toEqual({ "": { errors: 0, warnings: 1, own: true } });
     expect(overlayOf(withOwnWarning(""), "").blocks.size).toBe(0);
     const m = withOwnWarning("fast", true);
-    expect(marks(m)).toEqual({ "": { errors: 0, warnings: 2, own: true }, fast: { errors: 0, warnings: 1, own: true } });
+    expect(marks(m)).toEqual({
+      "": { errors: 0, warnings: 2, own: false }, fast: { errors: 0, warnings: 1, own: true }, staggered: { errors: 0, warnings: 1, own: true },
+    });
     expect(overlayOf(m, "").blocks.get("fast")?.severity).toBe("warning");
   });
 

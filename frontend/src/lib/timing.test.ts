@@ -343,6 +343,11 @@ describe("the chart's fit (answer 11, rulings 9 and 16)", () => {
       kind: "omitted", line: "chart omitted: the joint period is 59421119644418864203840873686 base ticks (59421119644418864203840873686 s)",
     });
   });
+  it("by default draws a joint period of exactly the threshold in base ticks and omits one a tick longer", () => {
+    const joint = (n: number) => ({ hyperperiod: BigInt(n), hyperSeconds: q(n), seconds: q(n), baseTicks: BigInt(n), frames: BigInt(n), frameInTicks: q(1) });
+    expect(chartFit(joint(CHART_THRESHOLD), { drawn: false }, 1000)).toEqual({ kind: "scroll", finer: "base tick", units: 500n, tickPx: 10, width: 5000 });
+    expect(chartFit(joint(CHART_THRESHOLD + 1), { drawn: false }, 1000).kind).toBe("omitted");
+  });
   it("past the threshold omits the timeline with one line of its length in base ticks and seconds", () => {
     expect(fitOf(timingDep, 1000, 100)).toEqual({ kind: "omitted", line: "chart omitted: the joint period is 360 base ticks (6/5 s)" });
     expect(fitOf(timingDep, 1000, 360).kind).toBe("scroll");

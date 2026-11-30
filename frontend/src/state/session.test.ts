@@ -8,19 +8,15 @@ import {
 } from "./session.svelte";
 
 describe("the drawer's open rule on load", () => {
-  it("a build carrying one warning and no diagnostic loads with the drawer closed, the warning counted", () => {
-    const d = fixtureJson("descent") as any;
-    const cycle = fixtureJson("failure_cycle") as any;
-    d.build.warnings = [{ ...cycle.failure.diagnostics[0], severity: "warning" }];
-    const loaded = parseDescriptor(JSON.stringify(d), "descent.json");
-    if (!loaded.ok) throw new Error(loaded.reason);
-    const m = loadModel(loaded);
+  it("warning, a build carrying one warning and no diagnostic, loads with the drawer closed, the warning counted", () => {
+    const m = fixtureModel("warning");
     load(m);
     expect(session.drawer).toEqual({ open: false, tab: "diagnostics" });
     expect(diagnosticCount(m)).toBe(1);
   });
 
-  it("a deployment's own warning alone leaves the drawer closed and counts on the tab (an inline copy of timing_deployment; deployment_overlay.md answer 4)", () => {
+  it("a deployment's own warning alone leaves the drawer closed and counts on the tab (an inline copy of timing_deployment; the core writes no such file today; deployment_overlay.md answer 4)", () => {
+    // The core fills no deployment's warnings today (its D-485), so the row is invented, no kind existing to copy.
     const d = fixtureJson("timing_deployment") as any;
     d.deployment.warnings = [{ kind: "EmptyFaceSelection", severity: "warning", path: "", message: "the deployment's own" }];
     const loaded = parseDescriptor(JSON.stringify(d), "timing_deployment.json");

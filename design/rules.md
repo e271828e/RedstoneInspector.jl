@@ -67,7 +67,9 @@ increments run the pipeline unchanged.
   nothing else in the file follows from; any other case is a model in
   `scripts/synthetic.jl` and the writer's file (`deployment_overlay.md`
   answer 16). A file the core cannot write is pinned nowhere but in the
-  loader's tests.
+  loader's tests. A legal file it writes for no model today, a mark
+  beside a structure or a deployment's own warning, keeps a copy whose
+  tests say so.
 - Probe the type generator and `tsc --strict` on a probe file outside the
   tree before the brief: the schema's idioms decide whether a core commit
   must precede launch.
@@ -295,8 +297,8 @@ full text stays.
 - **A wire mark on a fixture.** The diagnostics that mark a port or a wire
   are raised before the structure step, so no file holds a mark beside a
   structure. The marks are pinned on a copy of `failure_cycle` given the
-  writer's `WireTypeMismatch` row for a wire of its own, the one copy of
-  a file the core does not write, and its tests say so.
+  writer's `WireTypeMismatch` row for a wire of its own, a file the core
+  does not write today, and its tests say so.
 - **An endpoint carries no side.** A port mark names `{path, port}`; the side
   is an input when the node declares one by that name, else an output, and
   on the level's own path the mark lands on the pin's square.

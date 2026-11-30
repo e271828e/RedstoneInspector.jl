@@ -248,7 +248,7 @@ test("a long diagnostic pill is cut with an ellipsis to end at the block's left 
 test("failure_nested with a warning on ctl, edited in: the diagnostic's text cut so that it and the loop's pill end at the left inset, or 2 short of the order badge, the loop's 2 left of it (visual_grammar.md answer 8 as amended by the look pass, 11.3)", async ({ page }) => {
   const d = JSON.parse(fixtureText("failure_nested"));
   d.failure.warnings = [...(d.failure.warnings ?? []), {
-    kind: "EmptyFaceSelection", severity: "warning", path: "ctl", message: "`input_passthrough` at `ctl`: `select` accepted no face of the child (§8.8)",
+    kind: "EmptyFaceSelection", severity: "warning", path: "ctl", message: "`input_passthrough` at `ctl`: `select` accepted no face of the child, so nothing passes through — its input faces are `ref`, `y` (§8.8)",
   }];
   await drop(page, "failure_nested", JSON.stringify(d));
   const p = await diagnosticPill(page, "ctl");
@@ -296,7 +296,10 @@ test("a synthetic wire type mismatch, which the core writes in no file today, ma
     kind: "WireTypeMismatch", severity: "error", path: "ctl", message: "`ctl/y` declared Float64, fed from `plant/power`::Int64",
     marks: { ports: [{ path: "ctl", port: "y" }], wires: [{ from: { path: "plant", port: "power" }, to: { path: "ctl", port: "y" } }] },
   }];
-  d.failure.warnings = [{ kind: "EmptyFaceSelection", severity: "warning", path: "plant", message: "nothing passes through" }];
+  d.failure.warnings = [{
+    kind: "EmptyFaceSelection", severity: "warning", path: "plant",
+    message: "`input_passthrough` at `plant`: `select` accepted no face of the child, so nothing passes through — its input faces are `u`, `d` (§8.8)",
+  }];
   await drop(page, "failure_cycle", JSON.stringify(d));
   await expect(page.locator('rect.mark-port[data-port="ctl|in|y"]')).toHaveAttribute("data-severity", "error");
   await expect(page.locator("rect.mark-port")).toHaveCount(1);

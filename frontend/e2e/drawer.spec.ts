@@ -261,8 +261,9 @@ test("large: with the drawer focused, z with j k scrolls its body by the step, w
   await expect(page.locator("aside.detail.focused")).toHaveCount(1);
 });
 
-// deployment_overlay.md answer 4: a deployment's own warnings after its build's, under the same rules. No core kind
-// fills a deployment's warnings since the core's D-485, so the copies borrow a warning kind.
+// deployment_overlay.md answer 4: a deployment's own warnings after its build's, under the same rules. The core fills
+// no deployment's warnings today (its D-485), so the row is invented, no kind existing to copy, and it borrows a
+// warning kind.
 /** `timing_deployment` with a warning of its own at `path`, three lines long. */
 function withOwnWarning(path: string): string {
   const d = JSON.parse(fixtureText("timing_deployment"));
@@ -270,7 +271,7 @@ function withOwnWarning(path: string): string {
   return JSON.stringify(d);
 }
 
-test("a deployment's own warning (an inline copy of timing_deployment): the one amber row, counted, the drawer closed, the root's tree row marked, the message whole", async ({ page }) => {
+test("a deployment's own warning (an inline copy of timing_deployment; the core writes no such file today): the one amber row, counted, the drawer closed, the root's tree row marked, the message whole", async ({ page }) => {
   await drop(page, "timing_deployment", withOwnWarning(""));
   await expect(drawer(page)).toHaveAttribute("data-open", "false");
   await expect(drawer(page).locator('button.tab[data-tab="diagnostics"] .count')).toHaveText("1");
@@ -285,7 +286,7 @@ test("a deployment's own warning (an inline copy of timing_deployment): the one 
   await shot(page, "timing_deployment_own_warning", "", "drawer-deployment-warning");
 });
 
-test("a deployment's own warning at fast (an inline copy of timing_deployment): fast amber on the canvas and in the tree", async ({ page }) => {
+test("a deployment's own warning at fast (an inline copy of timing_deployment; the core writes no such file today): fast amber on the canvas and in the tree", async ({ page }) => {
   await drop(page, "timing_deployment", withOwnWarning("fast"));
   await expect(page.locator('rect.mark-halo[data-id="fast"][data-severity="warning"]')).toHaveCount(1);
   await expect(treeRow(page, "fast").locator('span.mark[data-mark="warning"]')).toHaveAttribute("title", "1 warning");
