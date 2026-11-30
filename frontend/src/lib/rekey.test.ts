@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { PrimitiveFace, StructureSection } from "./descriptor";
-import { fixtureJson, fixtureModel } from "./fixtures";
-import { parseDescriptor } from "./loader";
-import { loadModel, type Model } from "./model";
+import { fixtureModel } from "./fixtures";
+import type { Model } from "./model";
 import { rekey, sameBlocks, type PerTab } from "./rekey";
 import { buildResolution } from "./resolve";
 import { buildTree } from "./tree";
@@ -35,16 +34,14 @@ describe("rekey", () => {
     expect(r.query).toBe("h");
   });
 
-  it("keeps a pin on sensing against the deployment and drops it where sensing lacks the face", () => {
+  it("keeps a pin on sensing against the deployment and drops it where the level's node lacks the face: rates' fast/outer has out, timing's does not", () => {
     const pin = { level: "sensing", target: { kind: "block" as const, id: "⟨in⟩h" } };
     expect(rekey(atSensing(pin), deployment).selection).toEqual(pin);
-    const d = fixtureJson("closed_loop") as any;
-    const sensing = d.build.structure.nodes.find((n: any) => n.path === "sensing");
-    sensing.inputs = sensing.inputs.filter((f: any) => f.name !== "h");
-    const loaded = parseDescriptor(JSON.stringify(d), "no_h.json");
-    if (!loaded.ok) throw new Error(loaded.reason);
-    const r = rekey(atSensing(pin), loadModel(loaded));
-    expect(r.level).toBe("sensing");
+    const out = { level: "fast/outer", target: { kind: "block" as const, id: "⟨out⟩out" } };
+    const atOuter: PerTab = { level: "fast/outer", selection: out, expanded: new Set([""]), views: new Map(), query: "" };
+    expect(rekey(atOuter, fixtureModel("rates_deployment")).selection).toEqual(out);
+    const r = rekey(atOuter, fixtureModel("timing"));
+    expect(r.level).toBe("fast/outer");
     expect(r.selection).toBeUndefined();
   });
 

@@ -1,0 +1,994 @@
+{
+  "format_version": {
+    "major": 1,
+    "minor": 0
+  },
+  "redstone_version": "0.1.0",
+  "kind": "build",
+  "name": "anchors",
+  "build": {
+    "structure": {
+      "nodes": [
+        {
+          "path": "",
+          "class": "assembly",
+          "type": "Redstone.Group",
+          "signature": "Redstone.Group{@NamedTuple{sink::Main.Synthetic.Sink, staggered::Redstone.Group{@NamedTuple{once::Main.Synthetic.ZOH, thrice::Main.Synthetic.ZOH}, Tuple{}, Tuple{Pair{String, Tuple{String, String}}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{thrice::Redstone.Relative}}, tenths::Main.Synthetic.ZOH, fast::Redstone.Group{@NamedTuple{outer::Redstone.Group{@NamedTuple{hold::Main.Synthetic.ZOH}, Tuple{}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{hold::Redstone.Relative}}}, Tuple{}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, big::Main.Synthetic.ZOH}, Tuple{}, Tuple{Pair{String, NTuple{5, String}}}, NTuple{5, Pair{String, String}}, @NamedTuple{staggered::Redstone.Absolute, tenths::Redstone.Absolute, fast::Redstone.Absolute, big::Redstone.Absolute}}",
+          "inputs": [
+            {
+              "name": "u"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "once"
+            },
+            {
+              "name": "thrice"
+            },
+            {
+              "name": "tenths"
+            },
+            {
+              "name": "fast"
+            },
+            {
+              "name": "big"
+            }
+          ],
+          "wires": [
+            {
+              "from": {
+                "path": "",
+                "port": "u"
+              },
+              "to": {
+                "path": "sink",
+                "port": "in"
+              }
+            },
+            {
+              "from": {
+                "path": "",
+                "port": "u"
+              },
+              "to": {
+                "path": "staggered",
+                "port": "in"
+              }
+            },
+            {
+              "from": {
+                "path": "",
+                "port": "u"
+              },
+              "to": {
+                "path": "tenths",
+                "port": "in"
+              }
+            },
+            {
+              "from": {
+                "path": "",
+                "port": "u"
+              },
+              "to": {
+                "path": "fast",
+                "port": "in"
+              }
+            },
+            {
+              "from": {
+                "path": "",
+                "port": "u"
+              },
+              "to": {
+                "path": "big",
+                "port": "in"
+              }
+            },
+            {
+              "from": {
+                "path": "staggered",
+                "port": "once"
+              },
+              "to": {
+                "path": "",
+                "port": "once"
+              }
+            },
+            {
+              "from": {
+                "path": "staggered",
+                "port": "thrice"
+              },
+              "to": {
+                "path": "",
+                "port": "thrice"
+              }
+            },
+            {
+              "from": {
+                "path": "tenths",
+                "port": "out"
+              },
+              "to": {
+                "path": "",
+                "port": "tenths"
+              }
+            },
+            {
+              "from": {
+                "path": "fast",
+                "port": "out"
+              },
+              "to": {
+                "path": "",
+                "port": "fast"
+              }
+            },
+            {
+              "from": {
+                "path": "big",
+                "port": "out"
+              },
+              "to": {
+                "path": "",
+                "port": "big"
+              }
+            }
+          ],
+          "parameters": [
+            {
+              "name": "local_wires",
+              "value": "()"
+            },
+            {
+              "name": "input_wires",
+              "value": "(\"u\"=>(\"sink/in\", \"staggered/in\", \"tenths/in\", \"fast/in\", \"big/in\"),)"
+            },
+            {
+              "name": "output_wires",
+              "value": "(\"staggered/once\"=>\"once\", \"staggered/thrice\"=>\"thrice\", \"tenths/out\"=>\"tenths\",…"
+            },
+            {
+              "name": "sample_times.staggered",
+              "value": "Absolute(1//10, 1//300)"
+            },
+            {
+              "name": "sample_times.tenths",
+              "value": "Absolute(3//10, 0//1)"
+            },
+            {
+              "name": "sample_times.fast",
+              "value": "Absolute(1//40, 0//1)"
+            },
+            {
+              "name": "sample_times.big",
+              "value": "Absolute(1//1099511627791, 0//1)"
+            }
+          ]
+        },
+        {
+          "path": "sink",
+          "field": "children",
+          "key": "sink",
+          "class": "primitive",
+          "tier": "continuous",
+          "timing": {
+            "anchor": 0,
+            "D": 1,
+            "phi": 0
+          },
+          "rates": [],
+          "type": "Main.Synthetic.Sink",
+          "signature": "Main.Synthetic.Sink",
+          "inputs": [
+            {
+              "name": "in",
+              "type": "Float64",
+              "kind": {
+                "kind": "float"
+              },
+              "pinned": false
+            }
+          ],
+          "outputs": [],
+          "parameters": []
+        },
+        {
+          "path": "staggered",
+          "field": "children",
+          "key": "staggered",
+          "class": "assembly",
+          "type": "Redstone.Group",
+          "signature": "Redstone.Group{@NamedTuple{once::Main.Synthetic.ZOH, thrice::Main.Synthetic.ZOH}, Tuple{}, Tuple{Pair{String, Tuple{String, String}}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{thrice::Redstone.Relative}}",
+          "inputs": [
+            {
+              "name": "in"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "once"
+            },
+            {
+              "name": "thrice"
+            }
+          ],
+          "wires": [
+            {
+              "from": {
+                "path": "staggered",
+                "port": "in"
+              },
+              "to": {
+                "path": "staggered/once",
+                "port": "in"
+              }
+            },
+            {
+              "from": {
+                "path": "staggered",
+                "port": "in"
+              },
+              "to": {
+                "path": "staggered/thrice",
+                "port": "in"
+              }
+            },
+            {
+              "from": {
+                "path": "staggered/once",
+                "port": "out"
+              },
+              "to": {
+                "path": "staggered",
+                "port": "once"
+              }
+            },
+            {
+              "from": {
+                "path": "staggered/thrice",
+                "port": "out"
+              },
+              "to": {
+                "path": "staggered",
+                "port": "thrice"
+              }
+            }
+          ],
+          "parameters": [
+            {
+              "name": "local_wires",
+              "value": "()"
+            },
+            {
+              "name": "input_wires",
+              "value": "(\"in\"=>(\"once/in\", \"thrice/in\"),)"
+            },
+            {
+              "name": "output_wires",
+              "value": "(\"once/out\"=>\"once\", \"thrice/out\"=>\"thrice\")"
+            },
+            {
+              "name": "sample_times.thrice",
+              "value": "Relative(3, 0)"
+            }
+          ]
+        },
+        {
+          "path": "staggered/once",
+          "field": "children",
+          "key": "once",
+          "class": "primitive",
+          "tier": "discrete",
+          "timing": {
+            "anchor": 1,
+            "D": 1,
+            "phi": 0
+          },
+          "rates": [
+            {
+              "scope": "",
+              "key": "staggered",
+              "dt": {
+                "num": 1,
+                "den": 10
+              },
+              "tau": {
+                "num": 1,
+                "den": 300
+              }
+            }
+          ],
+          "type": "Main.Synthetic.ZOH",
+          "signature": "Main.Synthetic.ZOH",
+          "inputs": [
+            {
+              "name": "in",
+              "type": "Float64",
+              "kind": {
+                "kind": "float"
+              },
+              "pinned": false
+            }
+          ],
+          "outputs": [
+            {
+              "name": "out",
+              "type": "Float64",
+              "kind": {
+                "kind": "float"
+              },
+              "pinned": false
+            }
+          ],
+          "parameters": []
+        },
+        {
+          "path": "staggered/thrice",
+          "field": "children",
+          "key": "thrice",
+          "class": "primitive",
+          "tier": "discrete",
+          "timing": {
+            "anchor": 1,
+            "D": 3,
+            "phi": 0
+          },
+          "rates": [
+            {
+              "scope": "",
+              "key": "staggered",
+              "dt": {
+                "num": 1,
+                "den": 10
+              },
+              "tau": {
+                "num": 1,
+                "den": 300
+              }
+            },
+            {
+              "scope": "staggered",
+              "key": "thrice",
+              "D": 3,
+              "phi": 0
+            }
+          ],
+          "type": "Main.Synthetic.ZOH",
+          "signature": "Main.Synthetic.ZOH",
+          "inputs": [
+            {
+              "name": "in",
+              "type": "Float64",
+              "kind": {
+                "kind": "float"
+              },
+              "pinned": false
+            }
+          ],
+          "outputs": [
+            {
+              "name": "out",
+              "type": "Float64",
+              "kind": {
+                "kind": "float"
+              },
+              "pinned": false
+            }
+          ],
+          "parameters": []
+        },
+        {
+          "path": "tenths",
+          "field": "children",
+          "key": "tenths",
+          "class": "primitive",
+          "tier": "discrete",
+          "timing": {
+            "anchor": 2,
+            "D": 1,
+            "phi": 0
+          },
+          "rates": [
+            {
+              "scope": "",
+              "key": "tenths",
+              "dt": {
+                "num": 3,
+                "den": 10
+              },
+              "tau": {
+                "num": 0,
+                "den": 1
+              }
+            }
+          ],
+          "type": "Main.Synthetic.ZOH",
+          "signature": "Main.Synthetic.ZOH",
+          "inputs": [
+            {
+              "name": "in",
+              "type": "Float64",
+              "kind": {
+                "kind": "float"
+              },
+              "pinned": false
+            }
+          ],
+          "outputs": [
+            {
+              "name": "out",
+              "type": "Float64",
+              "kind": {
+                "kind": "float"
+              },
+              "pinned": false
+            }
+          ],
+          "parameters": []
+        },
+        {
+          "path": "fast",
+          "field": "children",
+          "key": "fast",
+          "class": "assembly",
+          "type": "Redstone.Group",
+          "signature": "Redstone.Group{@NamedTuple{outer::Redstone.Group{@NamedTuple{hold::Main.Synthetic.ZOH}, Tuple{}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{hold::Redstone.Relative}}}, Tuple{}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}",
+          "inputs": [
+            {
+              "name": "in"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "out"
+            }
+          ],
+          "wires": [
+            {
+              "from": {
+                "path": "fast",
+                "port": "in"
+              },
+              "to": {
+                "path": "fast/outer",
+                "port": "in"
+              }
+            },
+            {
+              "from": {
+                "path": "fast/outer",
+                "port": "out"
+              },
+              "to": {
+                "path": "fast",
+                "port": "out"
+              }
+            }
+          ],
+          "parameters": [
+            {
+              "name": "local_wires",
+              "value": "()"
+            },
+            {
+              "name": "input_wires",
+              "value": "(\"in\"=>\"outer/in\",)"
+            },
+            {
+              "name": "output_wires",
+              "value": "(\"outer/out\"=>\"out\",)"
+            },
+            {
+              "name": "sample_times",
+              "value": "NamedTuple()"
+            }
+          ]
+        },
+        {
+          "path": "fast/outer",
+          "field": "children",
+          "key": "outer",
+          "class": "assembly",
+          "type": "Redstone.Group",
+          "signature": "Redstone.Group{@NamedTuple{hold::Main.Synthetic.ZOH}, Tuple{}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{hold::Redstone.Relative}}",
+          "inputs": [
+            {
+              "name": "in"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "out"
+            }
+          ],
+          "wires": [
+            {
+              "from": {
+                "path": "fast/outer",
+                "port": "in"
+              },
+              "to": {
+                "path": "fast/outer/hold",
+                "port": "in"
+              }
+            },
+            {
+              "from": {
+                "path": "fast/outer/hold",
+                "port": "out"
+              },
+              "to": {
+                "path": "fast/outer",
+                "port": "out"
+              }
+            }
+          ],
+          "parameters": [
+            {
+              "name": "local_wires",
+              "value": "()"
+            },
+            {
+              "name": "input_wires",
+              "value": "(\"in\"=>\"hold/in\",)"
+            },
+            {
+              "name": "output_wires",
+              "value": "(\"hold/out\"=>\"out\",)"
+            },
+            {
+              "name": "sample_times.hold",
+              "value": "Relative(2, 1)"
+            }
+          ]
+        },
+        {
+          "path": "fast/outer/hold",
+          "field": "children",
+          "key": "hold",
+          "class": "primitive",
+          "tier": "discrete",
+          "timing": {
+            "anchor": 3,
+            "D": 2,
+            "phi": 1
+          },
+          "rates": [
+            {
+              "scope": "",
+              "key": "fast",
+              "dt": {
+                "num": 1,
+                "den": 40
+              },
+              "tau": {
+                "num": 0,
+                "den": 1
+              }
+            },
+            {
+              "scope": "fast/outer",
+              "key": "hold",
+              "D": 2,
+              "phi": 1
+            }
+          ],
+          "type": "Main.Synthetic.ZOH",
+          "signature": "Main.Synthetic.ZOH",
+          "inputs": [
+            {
+              "name": "in",
+              "type": "Float64",
+              "kind": {
+                "kind": "float"
+              },
+              "pinned": false
+            }
+          ],
+          "outputs": [
+            {
+              "name": "out",
+              "type": "Float64",
+              "kind": {
+                "kind": "float"
+              },
+              "pinned": false
+            }
+          ],
+          "parameters": []
+        },
+        {
+          "path": "big",
+          "field": "children",
+          "key": "big",
+          "class": "primitive",
+          "tier": "discrete",
+          "timing": {
+            "anchor": 4,
+            "D": 1,
+            "phi": 0
+          },
+          "rates": [
+            {
+              "scope": "",
+              "key": "big",
+              "dt": {
+                "num": 1,
+                "den": 1099511627791
+              },
+              "tau": {
+                "num": 0,
+                "den": 1
+              }
+            }
+          ],
+          "type": "Main.Synthetic.ZOH",
+          "signature": "Main.Synthetic.ZOH",
+          "inputs": [
+            {
+              "name": "in",
+              "type": "Float64",
+              "kind": {
+                "kind": "float"
+              },
+              "pinned": false
+            }
+          ],
+          "outputs": [
+            {
+              "name": "out",
+              "type": "Float64",
+              "kind": {
+                "kind": "float"
+              },
+              "pinned": false
+            }
+          ],
+          "parameters": []
+        }
+      ],
+      "root_inputs": [
+        {
+          "name": "u",
+          "type": "Float64",
+          "kind": {
+            "kind": "float"
+          },
+          "pinned": true,
+          "pinned_by": [
+            {
+              "path": "staggered/once",
+              "port": "in"
+            },
+            {
+              "path": "staggered/thrice",
+              "port": "in"
+            },
+            {
+              "path": "tenths",
+              "port": "in"
+            },
+            {
+              "path": "fast/outer/hold",
+              "port": "in"
+            },
+            {
+              "path": "big",
+              "port": "in"
+            }
+          ]
+        }
+      ],
+      "anchors": [
+        {
+          "dt": {
+            "num": 1,
+            "den": 10
+          },
+          "tau": {
+            "num": 1,
+            "den": 300
+          },
+          "scope": "",
+          "key": "staggered"
+        },
+        {
+          "dt": {
+            "num": 3,
+            "den": 10
+          },
+          "tau": {
+            "num": 0,
+            "den": 1
+          },
+          "scope": "",
+          "key": "tenths"
+        },
+        {
+          "dt": {
+            "num": 1,
+            "den": 40
+          },
+          "tau": {
+            "num": 0,
+            "den": 1
+          },
+          "scope": "",
+          "key": "fast"
+        },
+        {
+          "dt": {
+            "num": 1,
+            "den": 1099511627791
+          },
+          "tau": {
+            "num": 0,
+            "den": 1
+          },
+          "scope": "",
+          "key": "big"
+        }
+      ],
+      "scopes": [
+        {
+          "path": "staggered",
+          "key": "staggered",
+          "timing": {
+            "anchor": 1,
+            "D": 1,
+            "phi": 0
+          }
+        },
+        {
+          "path": "fast",
+          "key": "fast",
+          "timing": {
+            "anchor": 3,
+            "D": 1,
+            "phi": 0
+          }
+        }
+      ],
+      "grid": {
+        "admissible": {
+          "num": 1,
+          "den": 659706976674600
+        },
+        "pool": [
+          {
+            "anchor": 1,
+            "kind": "period",
+            "factor": 1
+          },
+          {
+            "anchor": 2,
+            "kind": "period",
+            "factor": 1
+          },
+          {
+            "anchor": 3,
+            "kind": "period",
+            "factor": 2
+          },
+          {
+            "anchor": 4,
+            "kind": "period",
+            "factor": 1099511627791
+          },
+          {
+            "anchor": 1,
+            "kind": "offset",
+            "factor": 15,
+            "alternatives": [
+              {
+                "num": 36650387593,
+                "den": 10995116277910
+              },
+              {
+                "num": 146601550373,
+                "den": 43980465111640
+              }
+            ]
+          }
+        ],
+        "primes": [
+          {
+            "prime": 2,
+            "power": 3,
+            "suppliers": [
+              3
+            ]
+          },
+          {
+            "prime": 3,
+            "power": 1,
+            "suppliers": [
+              5
+            ]
+          },
+          {
+            "prime": 5,
+            "power": 2,
+            "suppliers": [
+              5
+            ]
+          },
+          {
+            "prime": 1099511627791,
+            "power": 1,
+            "suppliers": [
+              4
+            ],
+            "unfactored": true
+          }
+        ]
+      },
+      "types": [
+        {
+          "name": "Redstone.Group",
+          "docstring": "    Group\n\nAn [assembly](@ref g-assembly) written as a value, the form an assembly takes\nunless domain code needs its type.\n\nA `Group` is an assembly that holds its children and its declarations as field\nvalues. The elements of its `children` field, a `NamedTuple` of\n[components](@ref g-component), are its children. Its [`local_wires`](@ref),\n[`input_wires`](@ref), [`output_wires`](@ref) and [`sample_times`](@ref) are\nordinary functions of the instance, which read its fields. A wire field holds\nthe [entries](@ref g-entry) or a function that computes them, as the\nconstructor states.\n\nThe one declaration it adds is [`transparent_container`](@ref). `children` is\n[name-transparent](@ref g-container-children), so its elements go by bare key\neverywhere a child name appears. That is `\"ctl/out\" => \"plant/u\"` for a wire,\n`(ctl = Relative(2),)` for a rate, `at(\"ctl\", …)` for a\n[condition](@ref g-condition) prefix and `\"plant\"` for a read path, as in\n`port(sim, \"plant\", :y)`. A `Group`'s declarations are then textually identical\nto a named assembly's. The rate declaration's field-name sugar, keying on the\nfield rather than on a path segment, keeps working as\n`(children = Relative(2),)` for the uniform case.\n",
+          "locations": [
+            {
+              "function": "sample_times",
+              "file": "<depot>/packages/Redstone/U4bOV/src/assembly.jl",
+              "line": 990
+            },
+            {
+              "function": "local_wires",
+              "file": "<depot>/packages/Redstone/U4bOV/src/assembly.jl",
+              "line": 987
+            },
+            {
+              "function": "input_wires",
+              "file": "<depot>/packages/Redstone/U4bOV/src/assembly.jl",
+              "line": 988
+            },
+            {
+              "function": "output_wires",
+              "file": "<depot>/packages/Redstone/U4bOV/src/assembly.jl",
+              "line": 989
+            },
+            {
+              "function": "transparent_container",
+              "file": "<depot>/packages/Redstone/U4bOV/src/assembly.jl",
+              "line": 991
+            }
+          ]
+        },
+        {
+          "name": "Main.Synthetic.Sink",
+          "docstring": "A sink, continuous and stateless: one input and no output.",
+          "locations": [
+            {
+              "function": "u_types",
+              "file": "<repo>/scripts/synthetic.jl",
+              "line": 469
+            },
+            {
+              "function": "y_types",
+              "file": "<repo>/scripts/synthetic.jl",
+              "line": 470
+            },
+            {
+              "function": "x_init",
+              "file": "<repo>/scripts/synthetic.jl",
+              "line": 468
+            }
+          ]
+        },
+        {
+          "name": "Main.Synthetic.ZOH",
+          "docstring": "A sample-and-hold, discrete and stateless.",
+          "locations": [
+            {
+              "function": "u_types",
+              "file": "<repo>/scripts/synthetic.jl",
+              "line": 199
+            },
+            {
+              "function": "y_types",
+              "file": "<repo>/scripts/synthetic.jl",
+              "line": 200
+            },
+            {
+              "function": "s_init",
+              "file": "<repo>/scripts/synthetic.jl",
+              "line": 198
+            }
+          ]
+        }
+      ]
+    },
+    "outputs": {
+      "order": [
+        "sink",
+        "staggered/once",
+        "staggered/thrice",
+        "tenths",
+        "fast/outer/hold",
+        "big"
+      ],
+      "components": [
+        {
+          "path": "sink",
+          "stage1": [],
+          "stage2": []
+        },
+        {
+          "path": "staggered/once",
+          "stage1": [],
+          "stage2": [
+            "out"
+          ]
+        },
+        {
+          "path": "staggered/thrice",
+          "stage1": [],
+          "stage2": [
+            "out"
+          ]
+        },
+        {
+          "path": "tenths",
+          "stage1": [],
+          "stage2": [
+            "out"
+          ]
+        },
+        {
+          "path": "fast/outer/hold",
+          "stage1": [],
+          "stage2": [
+            "out"
+          ]
+        },
+        {
+          "path": "big",
+          "stage1": [],
+          "stage2": [
+            "out"
+          ]
+        }
+      ]
+    },
+    "events": {
+      "components": [
+        {
+          "path": "sink",
+          "events": [],
+          "bundle": []
+        },
+        {
+          "path": "staggered/once",
+          "events": [],
+          "bundle": []
+        },
+        {
+          "path": "staggered/thrice",
+          "events": [],
+          "bundle": []
+        },
+        {
+          "path": "tenths",
+          "events": [],
+          "bundle": []
+        },
+        {
+          "path": "fast/outer/hold",
+          "events": [],
+          "bundle": []
+        },
+        {
+          "path": "big",
+          "events": [],
+          "bundle": []
+        }
+      ]
+    },
+    "warnings": []
+  }
+}

@@ -128,25 +128,17 @@ test("failure_probe: a row's location link sits under its message, left-aligned 
   expect(Math.abs(link.x - message.x)).toBeLessThanOrEqual(1);
 });
 
-/** failure_nested with ctl of a user type whose output_wires has a location of the user's. */
-const userCtl = () => {
-  const d = JSON.parse(fixtureText("failure_nested"));
-  d.failure.structure.nodes.find((n: any) => n.path === "ctl").type = "Main.User.Ctl";
-  d.failure.structure.types.push({ name: "Main.User.Ctl", locations: [{ function: "output_wires", file: "<repo>/ctl.jl", line: 7 }] });
-  return JSON.stringify(d);
-};
-
-test("failure_nested with ctl of a user type: its output_wires linked, the root's Group wires not", async ({ page }) => {
-  await drop(page, "failure_nested", userCtl());
-  await expect(row(page, 0).locator("a.declaration")).toHaveCount(1);
-  await expect(row(page, 0).locator('li.hop[data-level="ctl"][data-declaration="output_wires"] a.declaration')).toHaveText("<repo>/ctl.jl:7");
-  await expect(row(page, 0).locator('li.hop[data-level=""] a.declaration')).toHaveCount(0);
+test("failure_user_types: each hop linked to its holder's declaring method, the root's local_wires and ctl's input_wires and output_wires", async ({ page }) => {
+  await drop(page, "failure_user_types");
+  await expect(row(page, 0).locator("a.declaration")).toHaveCount(4);
+  await expect(row(page, 0).locator('li.hop[data-level="ctl"][data-declaration="output_wires"] a.declaration')).toHaveText("<repo>/scripts/synthetic.jl:506");
+  await expect(row(page, 0).locator('li.hop[data-level=""] a.declaration')).toHaveText(["<repo>/scripts/synthetic.jl:514", "<repo>/scripts/synthetic.jl:514"]);
 });
 
-test("failure_nested with ctl of a user type: a click on a declaration copies its file label, and leaves the row unfocused", async ({ page, context, browserName }) => {
+test("failure_user_types: a click on a declaration copies its file label, and leaves the row unfocused", async ({ page, context, browserName }) => {
   test.skip(browserName === "firefox", "clipboard permissions are Chromium's");
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await drop(page, "failure_nested", userCtl());
+  await drop(page, "failure_user_types");
   const link = row(page, 0).locator('li.hop[data-declaration="output_wires"] a.declaration');
   await expect(link).toHaveAttribute("title", "Copy the file label of the wire's declaration, output_wires of ctl");
   const label = (await link.textContent())!;
@@ -212,15 +204,6 @@ test("failure_probe: the tree's counts, red on the root for one error and one wa
   await treeRow(page, "s").locator("button.chevron").click();
   await expect(treeRow(page, "s/g").locator('span.mark[data-mark="warning"]')).toHaveAttribute("title", "1 warning");
   await expect(treeRow(page, "s/src").locator("span.mark")).toHaveCount(0);
-});
-
-test("failure_probe with its error at the root: the root's row red for its own error and the warning, t's row bare", async ({ page }) => {
-  const d = JSON.parse(fixtureText("failure_probe"));
-  d.failure.diagnostics[0].path = "";
-  await drop(page, "failure_probe", JSON.stringify(d));
-  await expect(treeRow(page, "").locator('span.mark[data-mark="error"]')).toHaveAttribute("title", "1 error, 1 warning");
-  await expect(treeRow(page, "t").locator("span.mark")).toHaveCount(0);
-  await expect(treeRow(page, "s").locator('span.mark[data-mark="warning"]')).toHaveAttribute("title", "1 warning, beneath");
 });
 
 test("a push drops the focused diagnostic and keeps the drawer open on diagnostics", async ({ page }) => {

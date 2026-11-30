@@ -1,0 +1,823 @@
+{
+  "format_version": {
+    "major": 1,
+    "minor": 0
+  },
+  "redstone_version": "0.1.0",
+  "kind": "deployment",
+  "name": "whole_seconds_deployment",
+  "deployment": {
+    "build": {
+      "structure": {
+        "nodes": [
+          {
+            "path": "",
+            "class": "assembly",
+            "type": "Redstone.Group",
+            "signature": "Redstone.Group{@NamedTuple{two::Main.Synthetic.ZOH, twice::Main.Synthetic.ZOH, thrice::Main.Synthetic.ZOH, p1::Main.Synthetic.ZOH, p2::Main.Synthetic.ZOH, p3::Main.Synthetic.ZOH}, Tuple{}, Tuple{Pair{String, NTuple{6, String}}}, NTuple{6, Pair{String, String}}, @NamedTuple{two::Redstone.Absolute, twice::Redstone.Relative, thrice::Redstone.Relative, p1::Redstone.Absolute, p2::Redstone.Absolute, p3::Redstone.Absolute}}",
+            "inputs": [
+              {
+                "name": "u"
+              }
+            ],
+            "outputs": [
+              {
+                "name": "two"
+              },
+              {
+                "name": "twice"
+              },
+              {
+                "name": "thrice"
+              },
+              {
+                "name": "p1"
+              },
+              {
+                "name": "p2"
+              },
+              {
+                "name": "p3"
+              }
+            ],
+            "wires": [
+              {
+                "from": {
+                  "path": "",
+                  "port": "u"
+                },
+                "to": {
+                  "path": "two",
+                  "port": "in"
+                }
+              },
+              {
+                "from": {
+                  "path": "",
+                  "port": "u"
+                },
+                "to": {
+                  "path": "twice",
+                  "port": "in"
+                }
+              },
+              {
+                "from": {
+                  "path": "",
+                  "port": "u"
+                },
+                "to": {
+                  "path": "thrice",
+                  "port": "in"
+                }
+              },
+              {
+                "from": {
+                  "path": "",
+                  "port": "u"
+                },
+                "to": {
+                  "path": "p1",
+                  "port": "in"
+                }
+              },
+              {
+                "from": {
+                  "path": "",
+                  "port": "u"
+                },
+                "to": {
+                  "path": "p2",
+                  "port": "in"
+                }
+              },
+              {
+                "from": {
+                  "path": "",
+                  "port": "u"
+                },
+                "to": {
+                  "path": "p3",
+                  "port": "in"
+                }
+              },
+              {
+                "from": {
+                  "path": "two",
+                  "port": "out"
+                },
+                "to": {
+                  "path": "",
+                  "port": "two"
+                }
+              },
+              {
+                "from": {
+                  "path": "twice",
+                  "port": "out"
+                },
+                "to": {
+                  "path": "",
+                  "port": "twice"
+                }
+              },
+              {
+                "from": {
+                  "path": "thrice",
+                  "port": "out"
+                },
+                "to": {
+                  "path": "",
+                  "port": "thrice"
+                }
+              },
+              {
+                "from": {
+                  "path": "p1",
+                  "port": "out"
+                },
+                "to": {
+                  "path": "",
+                  "port": "p1"
+                }
+              },
+              {
+                "from": {
+                  "path": "p2",
+                  "port": "out"
+                },
+                "to": {
+                  "path": "",
+                  "port": "p2"
+                }
+              },
+              {
+                "from": {
+                  "path": "p3",
+                  "port": "out"
+                },
+                "to": {
+                  "path": "",
+                  "port": "p3"
+                }
+              }
+            ],
+            "parameters": [
+              {
+                "name": "local_wires",
+                "value": "()"
+              },
+              {
+                "name": "input_wires",
+                "value": "(\"u\"=>(\"two/in\", \"twice/in\", \"thrice/in\", \"p1/in\", \"p2/in\", \"p3/in\"),)"
+              },
+              {
+                "name": "output_wires",
+                "value": "(\"two/out\"=>\"two\", \"twice/out\"=>\"twice\", \"thrice/out\"=>\"thrice\", \"p1/out\"=>\"p1\",…"
+              },
+              {
+                "name": "sample_times.two",
+                "value": "Absolute(2//1, 0//1)"
+              },
+              {
+                "name": "sample_times.twice",
+                "value": "Relative(2, 0)"
+              },
+              {
+                "name": "sample_times.thrice",
+                "value": "Relative(3, 0)"
+              },
+              {
+                "name": "sample_times.p1",
+                "value": "Absolute(2147483647//1, 0//1)"
+              },
+              {
+                "name": "sample_times.p2",
+                "value": "Absolute(2147483629//1, 0//1)"
+              },
+              {
+                "name": "sample_times.p3",
+                "value": "Absolute(2147483587//1, 0//1)"
+              }
+            ]
+          },
+          {
+            "path": "two",
+            "field": "children",
+            "key": "two",
+            "class": "primitive",
+            "tier": "discrete",
+            "timing": {
+              "anchor": 1,
+              "D": 1,
+              "phi": 0
+            },
+            "rates": [
+              {
+                "scope": "",
+                "key": "two",
+                "dt": {
+                  "num": 2,
+                  "den": 1
+                },
+                "tau": {
+                  "num": 0,
+                  "den": 1
+                }
+              }
+            ],
+            "type": "Main.Synthetic.ZOH",
+            "signature": "Main.Synthetic.ZOH",
+            "inputs": [
+              {
+                "name": "in",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              }
+            ],
+            "outputs": [
+              {
+                "name": "out",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              }
+            ],
+            "parameters": []
+          },
+          {
+            "path": "twice",
+            "field": "children",
+            "key": "twice",
+            "class": "primitive",
+            "tier": "discrete",
+            "timing": {
+              "anchor": 0,
+              "D": 2,
+              "phi": 0
+            },
+            "rates": [
+              {
+                "scope": "",
+                "key": "twice",
+                "D": 2,
+                "phi": 0
+              }
+            ],
+            "type": "Main.Synthetic.ZOH",
+            "signature": "Main.Synthetic.ZOH",
+            "inputs": [
+              {
+                "name": "in",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              }
+            ],
+            "outputs": [
+              {
+                "name": "out",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              }
+            ],
+            "parameters": []
+          },
+          {
+            "path": "thrice",
+            "field": "children",
+            "key": "thrice",
+            "class": "primitive",
+            "tier": "discrete",
+            "timing": {
+              "anchor": 0,
+              "D": 3,
+              "phi": 0
+            },
+            "rates": [
+              {
+                "scope": "",
+                "key": "thrice",
+                "D": 3,
+                "phi": 0
+              }
+            ],
+            "type": "Main.Synthetic.ZOH",
+            "signature": "Main.Synthetic.ZOH",
+            "inputs": [
+              {
+                "name": "in",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              }
+            ],
+            "outputs": [
+              {
+                "name": "out",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              }
+            ],
+            "parameters": []
+          },
+          {
+            "path": "p1",
+            "field": "children",
+            "key": "p1",
+            "class": "primitive",
+            "tier": "discrete",
+            "timing": {
+              "anchor": 2,
+              "D": 1,
+              "phi": 0
+            },
+            "rates": [
+              {
+                "scope": "",
+                "key": "p1",
+                "dt": {
+                  "num": 2147483647,
+                  "den": 1
+                },
+                "tau": {
+                  "num": 0,
+                  "den": 1
+                }
+              }
+            ],
+            "type": "Main.Synthetic.ZOH",
+            "signature": "Main.Synthetic.ZOH",
+            "inputs": [
+              {
+                "name": "in",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              }
+            ],
+            "outputs": [
+              {
+                "name": "out",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              }
+            ],
+            "parameters": []
+          },
+          {
+            "path": "p2",
+            "field": "children",
+            "key": "p2",
+            "class": "primitive",
+            "tier": "discrete",
+            "timing": {
+              "anchor": 3,
+              "D": 1,
+              "phi": 0
+            },
+            "rates": [
+              {
+                "scope": "",
+                "key": "p2",
+                "dt": {
+                  "num": 2147483629,
+                  "den": 1
+                },
+                "tau": {
+                  "num": 0,
+                  "den": 1
+                }
+              }
+            ],
+            "type": "Main.Synthetic.ZOH",
+            "signature": "Main.Synthetic.ZOH",
+            "inputs": [
+              {
+                "name": "in",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              }
+            ],
+            "outputs": [
+              {
+                "name": "out",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              }
+            ],
+            "parameters": []
+          },
+          {
+            "path": "p3",
+            "field": "children",
+            "key": "p3",
+            "class": "primitive",
+            "tier": "discrete",
+            "timing": {
+              "anchor": 4,
+              "D": 1,
+              "phi": 0
+            },
+            "rates": [
+              {
+                "scope": "",
+                "key": "p3",
+                "dt": {
+                  "num": 2147483587,
+                  "den": 1
+                },
+                "tau": {
+                  "num": 0,
+                  "den": 1
+                }
+              }
+            ],
+            "type": "Main.Synthetic.ZOH",
+            "signature": "Main.Synthetic.ZOH",
+            "inputs": [
+              {
+                "name": "in",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              }
+            ],
+            "outputs": [
+              {
+                "name": "out",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              }
+            ],
+            "parameters": []
+          }
+        ],
+        "root_inputs": [
+          {
+            "name": "u",
+            "type": "Float64",
+            "kind": {
+              "kind": "float"
+            },
+            "pinned": true,
+            "pinned_by": [
+              {
+                "path": "two",
+                "port": "in"
+              },
+              {
+                "path": "twice",
+                "port": "in"
+              },
+              {
+                "path": "thrice",
+                "port": "in"
+              },
+              {
+                "path": "p1",
+                "port": "in"
+              },
+              {
+                "path": "p2",
+                "port": "in"
+              },
+              {
+                "path": "p3",
+                "port": "in"
+              }
+            ]
+          }
+        ],
+        "anchors": [
+          {
+            "dt": {
+              "num": 2,
+              "den": 1
+            },
+            "tau": {
+              "num": 0,
+              "den": 1
+            },
+            "scope": "",
+            "key": "two"
+          },
+          {
+            "dt": {
+              "num": 2147483647,
+              "den": 1
+            },
+            "tau": {
+              "num": 0,
+              "den": 1
+            },
+            "scope": "",
+            "key": "p1"
+          },
+          {
+            "dt": {
+              "num": 2147483629,
+              "den": 1
+            },
+            "tau": {
+              "num": 0,
+              "den": 1
+            },
+            "scope": "",
+            "key": "p2"
+          },
+          {
+            "dt": {
+              "num": 2147483587,
+              "den": 1
+            },
+            "tau": {
+              "num": 0,
+              "den": 1
+            },
+            "scope": "",
+            "key": "p3"
+          }
+        ],
+        "scopes": [],
+        "grid": {
+          "admissible": {
+            "num": 1,
+            "den": 1
+          },
+          "pool": [
+            {
+              "anchor": 1,
+              "kind": "period",
+              "factor": 1
+            },
+            {
+              "anchor": 2,
+              "kind": "period",
+              "factor": 1
+            },
+            {
+              "anchor": 3,
+              "kind": "period",
+              "factor": 1
+            },
+            {
+              "anchor": 4,
+              "kind": "period",
+              "factor": 1
+            }
+          ],
+          "primes": []
+        },
+        "types": [
+          {
+            "name": "Redstone.Group",
+            "docstring": "    Group\n\nAn [assembly](@ref g-assembly) written as a value, the form an assembly takes\nunless domain code needs its type.\n\nA `Group` is an assembly that holds its children and its declarations as field\nvalues. The elements of its `children` field, a `NamedTuple` of\n[components](@ref g-component), are its children. Its [`local_wires`](@ref),\n[`input_wires`](@ref), [`output_wires`](@ref) and [`sample_times`](@ref) are\nordinary functions of the instance, which read its fields. A wire field holds\nthe [entries](@ref g-entry) or a function that computes them, as the\nconstructor states.\n\nThe one declaration it adds is [`transparent_container`](@ref). `children` is\n[name-transparent](@ref g-container-children), so its elements go by bare key\neverywhere a child name appears. That is `\"ctl/out\" => \"plant/u\"` for a wire,\n`(ctl = Relative(2),)` for a rate, `at(\"ctl\", …)` for a\n[condition](@ref g-condition) prefix and `\"plant\"` for a read path, as in\n`port(sim, \"plant\", :y)`. A `Group`'s declarations are then textually identical\nto a named assembly's. The rate declaration's field-name sugar, keying on the\nfield rather than on a path segment, keeps working as\n`(children = Relative(2),)` for the uniform case.\n",
+            "locations": [
+              {
+                "function": "sample_times",
+                "file": "<depot>/packages/Redstone/U4bOV/src/assembly.jl",
+                "line": 990
+              },
+              {
+                "function": "local_wires",
+                "file": "<depot>/packages/Redstone/U4bOV/src/assembly.jl",
+                "line": 987
+              },
+              {
+                "function": "input_wires",
+                "file": "<depot>/packages/Redstone/U4bOV/src/assembly.jl",
+                "line": 988
+              },
+              {
+                "function": "output_wires",
+                "file": "<depot>/packages/Redstone/U4bOV/src/assembly.jl",
+                "line": 989
+              },
+              {
+                "function": "transparent_container",
+                "file": "<depot>/packages/Redstone/U4bOV/src/assembly.jl",
+                "line": 991
+              }
+            ]
+          },
+          {
+            "name": "Main.Synthetic.ZOH",
+            "docstring": "A sample-and-hold, discrete and stateless.",
+            "locations": [
+              {
+                "function": "u_types",
+                "file": "<repo>/scripts/synthetic.jl",
+                "line": 199
+              },
+              {
+                "function": "y_types",
+                "file": "<repo>/scripts/synthetic.jl",
+                "line": 200
+              },
+              {
+                "function": "s_init",
+                "file": "<repo>/scripts/synthetic.jl",
+                "line": 198
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": {
+        "order": [
+          "two",
+          "twice",
+          "thrice",
+          "p1",
+          "p2",
+          "p3"
+        ],
+        "components": [
+          {
+            "path": "two",
+            "stage1": [],
+            "stage2": [
+              "out"
+            ]
+          },
+          {
+            "path": "twice",
+            "stage1": [],
+            "stage2": [
+              "out"
+            ]
+          },
+          {
+            "path": "thrice",
+            "stage1": [],
+            "stage2": [
+              "out"
+            ]
+          },
+          {
+            "path": "p1",
+            "stage1": [],
+            "stage2": [
+              "out"
+            ]
+          },
+          {
+            "path": "p2",
+            "stage1": [],
+            "stage2": [
+              "out"
+            ]
+          },
+          {
+            "path": "p3",
+            "stage1": [],
+            "stage2": [
+              "out"
+            ]
+          }
+        ]
+      },
+      "events": {
+        "components": [
+          {
+            "path": "two",
+            "events": [],
+            "bundle": []
+          },
+          {
+            "path": "twice",
+            "events": [],
+            "bundle": []
+          },
+          {
+            "path": "thrice",
+            "events": [],
+            "bundle": []
+          },
+          {
+            "path": "p1",
+            "events": [],
+            "bundle": []
+          },
+          {
+            "path": "p2",
+            "events": [],
+            "bundle": []
+          },
+          {
+            "path": "p3",
+            "events": [],
+            "bundle": []
+          }
+        ]
+      },
+      "warnings": []
+    },
+    "dt_frame": {
+      "num": 1,
+      "den": 100
+    },
+    "dt_base": {
+      "num": 1,
+      "den": 1
+    },
+    "h_max": {
+      "num": 1,
+      "den": 100
+    },
+    "algorithm": {
+      "text": "RK4()",
+      "proposes": false
+    },
+    "firing_budget": 4,
+    "localization_tol": 1.0e-6,
+    "localization_budget": 8,
+    "attempt_budget": 7,
+    "schedule": {
+      "anchors": [
+        {
+          "D": 2,
+          "phi": 0
+        },
+        {
+          "D": 2147483647,
+          "phi": 0
+        },
+        {
+          "D": 2147483629,
+          "phi": 0
+        },
+        {
+          "D": 2147483587,
+          "phi": 0
+        }
+      ],
+      "rows": [
+        {
+          "path": "two",
+          "D": 2,
+          "phi": 0
+        },
+        {
+          "path": "twice",
+          "D": 2,
+          "phi": 0
+        },
+        {
+          "path": "thrice",
+          "D": 3,
+          "phi": 0
+        },
+        {
+          "path": "p1",
+          "D": 2147483647,
+          "phi": 0
+        },
+        {
+          "path": "p2",
+          "D": 2147483629,
+          "phi": 0
+        },
+        {
+          "path": "p3",
+          "D": 2147483587,
+          "phi": 0
+        }
+      ],
+      "scopes": []
+    },
+    "warnings": []
+  }
+}

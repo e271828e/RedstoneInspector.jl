@@ -287,17 +287,20 @@ test("warning: the drawer closed with its count, g's halo amber, nothing in the 
   await expect(page.locator('[data-severity="error"]')).toHaveCount(0);
 });
 
-test("a synthetic unfed input marks ctl's port and its wire in the error hue, a warning plant in amber", async ({ page }) => {
+// The core writes no file with a port or wire mark beside a structure today: the kinds that carry marks fail before the
+// structure step, so the synthetic grafts the writer's row for a WireTypeMismatch onto failure_cycle (the inline copies
+// unit's notes, ruling 4).
+test("a synthetic wire type mismatch, which the core writes in no file today, marks ctl's port and its wire from plant/power in the error hue, a warning plant in amber", async ({ page }) => {
   const d = JSON.parse(fixtureText("failure_cycle"));
   d.failure.diagnostics = [{
-    kind: "UnconnectedInput", severity: "error", path: "ctl", message: "`ctl/ref` is fed by nothing",
-    marks: { ports: [{ path: "ctl", port: "ref" }], wires: [{ from: { path: "", port: "ref" }, to: { path: "ctl", port: "ref" } }] },
+    kind: "WireTypeMismatch", severity: "error", path: "ctl", message: "`ctl/y` declared Float64, fed from `plant/power`::Int64",
+    marks: { ports: [{ path: "ctl", port: "y" }], wires: [{ from: { path: "plant", port: "power" }, to: { path: "ctl", port: "y" } }] },
   }];
   d.failure.warnings = [{ kind: "EmptyFaceSelection", severity: "warning", path: "plant", message: "nothing passes through" }];
   await drop(page, "failure_cycle", JSON.stringify(d));
-  await expect(page.locator('rect.mark-port[data-port="ctl|in|ref"]')).toHaveAttribute("data-severity", "error");
+  await expect(page.locator('rect.mark-port[data-port="ctl|in|y"]')).toHaveAttribute("data-severity", "error");
   await expect(page.locator("rect.mark-port")).toHaveCount(1);
-  await expect(page.locator('path.mark-wire[data-wire="ctl|in|ref"]')).toHaveAttribute("data-severity", "error");
+  await expect(page.locator('path.mark-wire[data-wire="ctl|in|y"]')).toHaveAttribute("data-severity", "error");
   await expect(page.locator("path.mark-wire")).toHaveCount(1);
   await expect(halo(page, "ctl")).toHaveAttribute("data-severity", "error");
   await expect(halo(page, "plant")).toHaveAttribute("data-severity", "warning");

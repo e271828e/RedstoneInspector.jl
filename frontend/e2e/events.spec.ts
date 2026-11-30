@@ -102,15 +102,13 @@ test("events_deployment: the pods' natural width is below what their two pills n
   expect(own).toBeLessThan(need);
 });
 
-test("a primitive root that declares an event carries the pill on its block and the EVENTS section on the open level's pane", async ({ page }) => {
-  const text = fixtureText("primitive").replace('"path": "",\n          "events": []', '"path": "",\n          "events": [{"name": "kick", "policy": "non_localized"}]');
-  expect(text).not.toBe(fixtureText("primitive"));
-  await drop(page, "primitive", text);
-  expect((await pills(page, "")).events).toMatchObject({ text: "1 event", title: "1 kick, not localized" });
-  await expect(section(page, "events").locator("tr.event")).toHaveText(["1kickno"]);
+test("event_root: a primitive root that declares an event carries the pill on its block and the EVENTS section on the open level's pane", async ({ page }) => {
+  await drop(page, "event_root");
+  expect((await pills(page, "")).events).toMatchObject({ text: "1 event", title: "1 bounce, localized" });
+  await expect(section(page, "events").locator("tr.event")).toHaveText(["1bounceyes"]);
   // the tab's group names the root `/`, as the rest of the page does
   await openEvents(page);
-  expect(await tableRows(page)).toEqual(["/|1|kick|no"]);
+  expect(await tableRows(page)).toEqual(["/|1|bounce|yes"]);
 });
 
 test("failure_cycle: a failure draws no pill and no EVENTS section, and its tab says the build did not reach the events, no count", async ({ page }) => {

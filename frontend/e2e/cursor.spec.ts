@@ -660,11 +660,8 @@ test("the keys of the level and of go act from a stop as from anywhere: Shift-h 
   expect(await cursor(page)).toBe(at);
 });
 
-test("failure_nested with ctl of a user type: a loop's declaration link is a control of its row", async ({ page }) => {
-  const d = JSON.parse(fixtureText("failure_nested"));
-  d.failure.structure.nodes.find((n: { path: string }) => n.path === "ctl").type = "Main.User.Ctl";
-  d.failure.structure.types.push({ name: "Main.User.Ctl", locations: [{ function: "output_wires", file: "<repo>/ctl.jl", line: 7 }] });
-  await drop(page, "failure_nested", JSON.stringify(d));
+test("failure_user_types: a loop's declaration link is a control of its row", async ({ page }) => {
+  await drop(page, "failure_user_types");
   await drawer(page).focus();
-  expect((await walk(page, "j", "l", "h"))).toEqual([expect.stringContaining("button.row "), "a.declaration <repo>/ctl.jl:7", expect.stringContaining("button.row ")]);
+  expect((await walk(page, "j", "l", "h"))).toEqual([expect.stringContaining("button.row "), "a.declaration <repo>/scripts/synthetic.jl:514", expect.stringContaining("button.row ")]);
 });

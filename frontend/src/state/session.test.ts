@@ -195,7 +195,7 @@ describe("the standing route", () => {
     load(fixtureModel("closed_loop"));
     trace(hRef);
     load(fixtureModel("closed_loop_deployment"));
-    expect(session.route).toEqual(hRef);
+    expect([session.route, session.notice]).toEqual([hRef, undefined]);
     trace(hRef);
     trace(plantV);
     load(fixtureModel("closed_loop_deployment"));
@@ -210,32 +210,14 @@ describe("the standing route", () => {
     expect(session.route).toBeUndefined();
   });
 
-  it("is cleared by a push whose model still declares its origin but no longer feeds it, with a notice a selection clears", () => {
-    const δe = { path: "plant", side: "in" as const, port: "δe" };
-    const d = fixtureJson("closed_loop") as any;
-    const root = d.build.structure.nodes[0];
-    root.wires = root.wires.filter((w: any) => !(w.to.path === "plant" && w.to.port === "δe"));
-    const loaded = parseDescriptor(JSON.stringify(d), "closed_loop.json");
-    if (!loaded.ok) throw new Error(loaded.reason);
-    load(undefined);
-    load(fixtureModel("closed_loop"));
-    trace(δe);
-    load(loadModel(loaded));
-    expect(session.route).toBeUndefined();
-    expect(session.notice).toBe("the route from `plant/δe` no longer resolves in this model; cleared");
-    select({ level: "", target: { kind: "block", id: "plant" } });
-    expect(session.notice).toBeUndefined();
-    trace(hRef);
-    load(loadModel(loaded));
-    expect([session.route, session.notice]).toEqual([hRef, undefined]);
-  });
-
-  it("is cleared by a push whose model no longer declares its origin, with the same notice", () => {
+  it("is cleared by a push whose model no longer declares its origin, with a notice a selection clears", () => {
     load(undefined);
     load(fixtureModel("closed_loop"));
     trace(hRef);
     load(fixtureModel("rates"));
     expect([session.route, session.notice]).toEqual([undefined, "the route from `h_ref` no longer resolves in this model; cleared"]);
+    select({ level: "", target: { kind: "block", id: "fast" } });
+    expect(session.notice).toBeUndefined();
   });
 
   it("Escape clears it ahead of the focused diagnostic", () => {

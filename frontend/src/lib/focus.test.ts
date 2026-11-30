@@ -104,11 +104,10 @@ describe("rekeyFocus", () => {
     expect(rekeyFocus("0,2,0", cl, next)).toBe("0,2,0");
   });
 
-  it("follows an anchor by its key, not its index", () => {
-    const anchors = rates.structure!.anchors;
-    const swapped = { ...rates, structure: { ...rates.structure!, anchors: [anchors[1], anchors[0]] } } as Model;
-    // in the copy the index points elsewhere, so a triple of anchor 1 there is anchor 2 here
-    expect(rekeyFocus("1,2,0", rates, swapped)).toBeUndefined();
-    expect(rekeyFocus("2,1,0", swapped, rates)).toBe("1,1,0");
+  it("follows an anchor by its key, not its index: fast is rates' A₁ and timing's A₂, where A₁ is staggered", () => {
+    const timing = fixtureModel("timing");
+    expect(rekeyFocus("1,1,0", rates, timing)).toBe("2,1,0");
+    expect(rekeyFocus("2,1,0", timing, rates)).toBe("1,1,0");
+    expect(rekeyFocus("2,1,0", rates, timing)).toBeUndefined();
   });
 });

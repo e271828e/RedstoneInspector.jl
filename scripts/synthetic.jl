@@ -460,4 +460,61 @@ events() = Events((a = pod(0.8, 1//50), b = pod(0.5, 1//10)),
                         output_wires = ("step/y" => "y", "deep/h" => "h")),
                   Thermostat(18.0, 22.0, 30.0))
 
+# --- the cases the tests' inline copies held (the inline copies unit's notes, ruling 5) --------
+
+"A sink, continuous and stateless: one input and no output."
+struct Sink <: AbstractComponent end
+
+x_init(::Sink) = nothing
+u_types(::Sink) = (in = Float64,)
+y_types(::Sink) = (;)
+
+# A sink first in the order; an offset anchor, a period refining the grid and an anchor whose prime the writer leaves
+# unfactored; `thrice` at A₁ × 3 ties `tenths` at 3/10 s; `fast/outer` unkeyed, so `hold`'s nearest scope is `fast`.
+anchors() = Group((; sink = Sink(),
+                     staggered = Group((; once = ZOH(), thrice = ZOH());
+                                       input_wires = ("in" => ("once/in", "thrice/in"),),
+                                       output_wires = ("once/out" => "once", "thrice/out" => "thrice"),
+                                       sample_times = (thrice = Relative(3),)),
+                     tenths = ZOH(),
+                     fast = Group((; outer = Group((; hold = ZOH()); input_wires = ("in" => "hold/in",),
+                                                   output_wires = ("hold/out" => "out",),
+                                                   sample_times = (hold = Relative(2, 1),)));
+                                  input_wires = ("in" => "outer/in",), output_wires = ("outer/out" => "out",)),
+                     big = ZOH());
+                  input_wires = ("u" => ("sink/in", "staggered/in", "tenths/in", "fast/in", "big/in"),),
+                  output_wires = ("staggered/once" => "once", "staggered/thrice" => "thrice", "tenths/out" => "tenths",
+                                  "fast/out" => "fast", "big/out" => "big"),
+                  sample_times = (staggered = Absolute(1//10, 1//300), tenths = Absolute(3//10), fast = Absolute(1//40),
+                                  big = Absolute(1//1099511627791)))
+
+# Anchors in whole seconds, three of them primes near 2³¹, beside the base grid's 2 s, which ties `two`, and 3 s.
+whole_seconds() = Group((; two = ZOH(), twice = ZOH(), thrice = ZOH(), p1 = ZOH(), p2 = ZOH(), p3 = ZOH());
+                        input_wires = ("u" => ("two/in", "twice/in", "thrice/in", "p1/in", "p2/in", "p3/in"),),
+                        output_wires = ("two/out" => "two", "twice/out" => "twice", "thrice/out" => "thrice",
+                                        "p1/out" => "p1", "p2/out" => "p2", "p3/out" => "p3"),
+                        sample_times = (two = Absolute(2), twice = Relative(2), thrice = Relative(3),
+                                        p1 = Absolute(2147483647), p2 = Absolute(2147483629), p3 = Absolute(2147483587)))
+
+"`failure_nested`'s controller as a user type: its boundary declared by methods of its own."
+struct Ctl <: AbstractComponent
+    pi::PI
+end
+
+local_wires(::Ctl) = ()
+input_wires(::Ctl) = ("ref" => "pi/ref", "y" => "pi/y")
+output_wires(::Ctl) = ("pi/y" => "u",)
+
+"`failure_nested`'s loop as a user type: its wires declared by methods of its own."
+struct Loop <: AbstractComponent
+    plant::Plant
+    ctl::Ctl
+end
+
+local_wires(::Loop) = ("ctl/u" => "plant/u", "plant/power" => "ctl/y")
+input_wires(::Loop) = ("ref" => "ctl/ref", "d" => "plant/d")
+output_wires(::Loop) = ("plant/y" => "y",)
+
+failure_user_types() = Loop(Plant(2.0, 0.3), Ctl(PI(3.0, 2.0)))
+
 end # module Synthetic

@@ -277,7 +277,7 @@ export function stepsPerFrame(model: Model): Steps | undefined {
   if (!bound || d.kind !== "deployment") return undefined;
   const lower = ceilQ(div(bound.frame, bound.hMax));
   const upper = d.deployment.algorithm.proposes && bound.hMin ? floorQ(div(bound.frame, bound.hMin)) : undefined;
-  const value = upper === undefined ? `${lower}` : `${lower} to ${upper > lower ? upper : lower}, as proposed`;
+  const value = upper === undefined ? `${lower}` : `${lower} to ${upper}, as proposed`;
   const base = bound.base;
   const splitting = base ? d.deployment.schedule.rows.filter((r) => splitsFrames(r.D, r.phi, base, bound.frame)).map((r) => r.path || "/") : [];
   return { label: splitting.length ? "steps per unsplit frame" : "steps per frame", value, splitting };

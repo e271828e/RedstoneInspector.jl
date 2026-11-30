@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { orderBadge, orderGroups, pinCause, ranges, rootInputRows, rowTarget } from "./analysis";
-import { fixtureJson, fixtureModel } from "./fixtures";
-import { parseDescriptor } from "./loader";
-import { loadModel, type Model } from "./model";
+import { fixtureModel } from "./fixtures";
+import type { Model } from "./model";
 import type { Face } from "./resolve";
 
 // Counts from the oracles over the committed fixtures: `scratchpad/oracle/analysis.py`, and `stage2.py` for the two
@@ -12,12 +11,6 @@ const rates = fixtureModel("rates");
 const lib = fixtureModel("library");
 const prim = fixtureModel("primitive");
 const text = (f: Face) => `${f.path}/${f.port}`;
-/** A copy of a model whose execution order lacks some primitives. */
-const without = (m: Model, ...paths: string[]): Model => ({ ...m, outputs: { ...m.outputs!, order: m.outputs!.order.filter((p) => !paths.includes(p)) } });
-/** A copy of a model in which some primitives publish no output port, which no fixture has. */
-const portless = (m: Model, ...paths: string[]): Model => ({
-  ...m, outputs: { ...m.outputs!, components: m.outputs!.components.map((c) => (paths.includes(c.path) ? { ...c, stage1: [], stage2: [] } : c)) },
-});
 const groups = (m: Model) => orderGroups(m)!;
 /** The group sizes: the order, the first group, the second, and the paths in both. */
 const sizes = (m: Model) => {
@@ -85,16 +78,15 @@ describe("orderGroups", () => {
     });
   });
 
-  it("leaves a primitive with no output port out of both groups and out of the numbering", () => {
-    const m = portless(cl, "plant", "pid_controller/h_ctl");
-    expect(sizes(m)).toEqual([24, 11, 15, 4]);
-    const g = groups(m);
-    expect([...g.stage1, ...g.stage2].map((r) => r.path)).not.toContain("plant");
-    expect([...g.stage1, ...g.stage2].map((r) => r.path)).not.toContain("pid_controller/h_ctl");
-    expect(g.stage2.map((r) => r.position)).toEqual(Array.from({ length: 15 }, (_, i) => i + 1));
-    expect(g.stage2[6].path).toBe("lqr_controller/z_pack");
-    expect(orderBadge(m, "pid_controller/h_ctl")).toBeUndefined();
-    expect(orderBadge(m, "pid_controller")).toBe("2, 8, 10");
+  it("leaves a primitive with no output port out of both groups and out of the numbering: anchors' sink, first in the order", () => {
+    const m = fixtureModel("anchors");
+    expect(m.outputs!.order[0]).toBe("sink");
+    expect(sizes(m)).toEqual([6, 0, 5, 0]);
+    expect(groups(m).stage2.map((r) => [r.path, r.position])).toEqual([
+      ["staggered/once", 1], ["staggered/thrice", 2], ["tenths", 3], ["fast/outer/hold", 4], ["big", 5],
+    ]);
+    expect(orderBadge(m, "sink")).toBeUndefined();
+    expect(orderBadge(m, "staggered")).toBe("1–2");
   });
 
   it("gives a model without outputs no groups", () => {
@@ -128,11 +120,7 @@ describe("orderBadge", () => {
     for (const n of large.structure!.nodes) expect(orderBadge(large, n.path), n.path).toBeUndefined();
   });
 
-  it("gives no badge to a primitive absent from the order, an assembly with none beneath, or a model without outputs", () => {
-    const m = without(cl, "sensing/altimeter");
-    expect(orderBadge(m, "sensing/altimeter")).toBeUndefined();
-    expect(orderBadge(m, "sensing")).toBeUndefined();
-    expect(orderBadge(m, "pid_controller")).toBe("1, 6, 8, 10");
+  it("gives no badge in a model without outputs", () => {
     const fc = fixtureModel("failure_cycle");
     for (const n of fc.structure!.nodes) expect(orderBadge(fc, n.path), n.path).toBeUndefined();
   });
@@ -171,16 +159,9 @@ describe("rootInputRows", () => {
     expect(ref.consumers.map((c) => [text(c), pinCause(ref, c)])).toEqual([["frozen/in", "declaration"]]);
   });
 
-  it("a primitive root's own input pins with its tier's cause though it lists no consumer (an inline structure)", () => {
-    const d = fixtureJson("primitive") as any;
-    const s = d.build.structure;
-    s.nodes[0].tier = "discrete";
-    s.root_inputs[0].pinned = true;
-    s.root_inputs[0].pinned_by = [{ path: "", port: "u" }];
-    const loaded = parseDescriptor(JSON.stringify(d), "primitive.json");
-    if (!loaded.ok) throw new Error(loaded.reason);
-    const [u] = rootInputRows(loadModel(loaded));
-    expect([u.pinned, u.consumers, u.pins]).toEqual([true, [], [{ path: "", port: "u", cause: "tier" }]]);
+  it("a primitive root's own input pins with its tier's cause though it lists no consumer: discrete_root_deployment", () => {
+    const [input] = rootInputRows(fixtureModel("discrete_root_deployment"));
+    expect([input.name, input.pinned, input.consumers, input.pins]).toEqual(["in", true, [], [{ path: "", port: "in", cause: "tier" }]]);
   });
 });
 

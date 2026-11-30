@@ -1,0 +1,108 @@
+{
+  "format_version": {
+    "major": 1,
+    "minor": 0
+  },
+  "redstone_version": "0.1.0",
+  "kind": "build",
+  "name": "event_root",
+  "build": {
+    "structure": {
+      "nodes": [
+        {
+          "path": "",
+          "class": "primitive",
+          "tier": "continuous",
+          "timing": {
+            "anchor": 0,
+            "D": 1,
+            "phi": 0
+          },
+          "rates": [],
+          "type": "Main.Synthetic.Bouncer",
+          "signature": "Main.Synthetic.Bouncer",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "h",
+              "type": "Float64",
+              "kind": {
+                "kind": "float"
+              },
+              "pinned": false
+            }
+          ],
+          "parameters": [
+            {
+              "name": "restitution",
+              "value": "0.8"
+            }
+          ]
+        }
+      ],
+      "root_inputs": [],
+      "anchors": [],
+      "scopes": [],
+      "grid": {
+        "pool": [],
+        "primes": []
+      },
+      "types": [
+        {
+          "name": "Main.Synthetic.Bouncer",
+          "docstring": "A ball's height under gravity, bounced off the floor by one localized event.",
+          "locations": [
+            {
+              "function": "y_types",
+              "file": "<repo>/scripts/synthetic.jl",
+              "line": 408
+            },
+            {
+              "function": "x_init",
+              "file": "<repo>/scripts/synthetic.jl",
+              "line": 407
+            },
+            {
+              "function": "state_events",
+              "file": "<repo>/scripts/synthetic.jl",
+              "line": 413
+            }
+          ]
+        }
+      ]
+    },
+    "outputs": {
+      "order": [
+        ""
+      ],
+      "components": [
+        {
+          "path": "",
+          "stage1": [
+            "h"
+          ],
+          "stage2": []
+        }
+      ]
+    },
+    "events": {
+      "components": [
+        {
+          "path": "",
+          "events": [
+            {
+              "name": "bounce",
+              "policy": "localized"
+            }
+          ],
+          "bundle": [
+            "x",
+            "y",
+            "t"
+          ]
+        }
+      ]
+    },
+    "warnings": []
+  }
+}

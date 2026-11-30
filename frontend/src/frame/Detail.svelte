@@ -28,7 +28,7 @@
     onopen: (path: string) => void;
     /** A location clicked: true when the shell sent it to the editor, false to copy it here. */
     onlocation: (file: string, line: number) => boolean;
-    /** The face the selection traces, when it has a route: the trace button shows. */
+    /** The face the selection traces: the trace button shows. */
     origin?: Face;
     /** The origin's route stands: the button clears it. */
     tracing?: boolean;
@@ -262,7 +262,7 @@
         <p class="root-input">root input: <code>{facts.rootInput.name}</code> <code>{facts.rootInput.type}</code></p>
       {/if}
       <h3>Fed by</h3>
-      <p>{#if facts.producer}{@render faceLink("producer", facts.producer)}{:else if facts.rootInput}the model's input{:else if facts.face.side === "out"}itself{:else}nothing{/if}</p>
+      <p>{#if facts.producer}{@render faceLink("producer", facts.producer)}{:else if facts.rootInput}the model's input{:else}itself{/if}</p>
       {#if facts.consumers}
         <h3>Feeds</h3>
         <ul class="consumers">{#each facts.consumers as c, i (i)}<li>{@render faceLink("consumer", c)}</li>{:else}<li>nothing</li>{/each}</ul>
