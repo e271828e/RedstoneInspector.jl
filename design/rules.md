@@ -469,8 +469,9 @@ full text stays.
   second push. Found 2026-11-27.
 - **Firefox's delay on a refused socket.** Firefox delays a socket to a
   host that just refused one and doubles the delay at each failure, to a
-  minute. On the hosted copy every load is such a failure, so nothing
-  the page shows may wait for the refusal. Playwright's Firefox showed
+  minute. On the hosted copy every load is such a failure, so no model
+  the page draws may wait for the refusal; a missing example's refusal
+  still does (`workspace.md` answer 10). Playwright's Firefox showed
   no delay until a probe set `network.websocket.delay-failed-reconnects`
   to true in `firefoxUserPrefs`; a check holds the socket undecided with
   a stub in an init script. Found 2026-11-30, after v0.1.2.

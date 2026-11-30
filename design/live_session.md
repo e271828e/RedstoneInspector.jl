@@ -145,7 +145,10 @@ Open items live in `pending.md`.
    always tries a WebSocket to `/ws` at its own origin: the inspector's
    server accepts and the page is live; GitHub Pages fails the handshake
    at once and the page is the hosted copy, with no retry and no
-   connection indicator. A connection lost after a successful one is the
+   connection indicator. A browser may hold the attempt back first,
+   Firefox for up to a minute after earlier refusals, so the page may
+   learn late that it is hosted, and no model it draws waits for that.
+   A connection lost after a successful one is the
    server going away, and the page retries with a backoff and greets again
    when a server answers. No keepalive: loopback is reliable, a closing tab
    sends a close frame, and a failed send drops the socket. No protocol
@@ -155,6 +158,8 @@ Open items live in `pending.md`.
    type, each stage appending. This brings the status bar's connection
    state forward from stage 2 to stage 1, an amendment to `workspace.md`'s
    answer 1, since the connection now exists in stage 1.
+   *Amended 2026-11-30 (v0.1.2 in Firefox, `workspace.md` answer 10): the
+   text took the refusal to reach the page at once in every browser.*
    *Why:* wrapping the envelope inside a control message either
    double-encodes it as a string or forces the page to re-serialize for
    the download, where JavaScript's number formatting breaks answer 2's

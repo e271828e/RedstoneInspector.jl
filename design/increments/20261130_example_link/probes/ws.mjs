@@ -1,6 +1,6 @@
 // Probe: how long after the navigation the hosted page asks for its example, over consecutive loads in one browser.
-// The page asks only once its WebSocket to the host has been refused, and browsers delay a WebSocket to a host that
-// just refused one. Usage, beside a `node_modules` symlink:
+// v0.1.2's page asked only once its WebSocket to the host had been refused, and browsers delay a WebSocket to a host
+// that just refused one; the page asks on mount since. Usage, beside a `node_modules` symlink:
 //   node ws.mjs <chromium|firefox-delay|firefox-nodelay> <loads> [<page's address> <path of the fixture to serve as its example>]
 // Without an address it loads the hosted copy. With one, as for a `vite preview` over dist/, a route serves the example.
 import { chromium, firefox } from "playwright";

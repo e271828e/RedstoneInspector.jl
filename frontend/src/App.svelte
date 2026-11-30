@@ -6,8 +6,8 @@
   // the keyboard table outside text fields (workspace.md answer 11), its families
   // by the focused region and the cursor on a pane's stops, Cmd-O's file input of its own; the live
   // tab's socket, its descriptors fed
-  // to the loader a dropped file goes through (live_session.md answer 5); on the hosted copy the
-  // example its URL names (workspace.md answer 10).
+  // to the loader a dropped file goes through (live_session.md answer 5); the example its URL
+  // names, asked for on mount (workspace.md answer 10).
   import Canvas, { type Target } from "./canvas/Canvas.svelte";
   import { palette } from "./canvas/palette";
   import Breadcrumb from "./frame/Breadcrumb.svelte";
@@ -168,6 +168,7 @@
   // The example the URL names is asked for at once, never once the socket is refused: a browser delays a socket to a
   // host that just refused one, Firefox by up to a minute. An example that arrives loads unless a model stands. A
   // refusal waits until the page knows it is hosted, so a live tab, whose server has no `examples/`, shows none.
+  // Either gives way to a file opened meanwhile, loaded or refused.
   let example = $state.raw<Loaded | Refusal | undefined>();
   onMount(() => {
     const name = exampleOf(location.search);
@@ -178,7 +179,8 @@
     if (!r || (!r.ok && live.state !== "hosted")) return;
     untrack(() => {
       example = undefined;
-      if (!session.model) accept(r, "example");
+      // a file opened meanwhile stays, and so do a refused file's words
+      if (!session.model && refusal === undefined) accept(r, "example");
     });
   });
 

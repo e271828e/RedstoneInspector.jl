@@ -462,7 +462,8 @@ Open items live in `pending.md`.
     up to a minute. A refusal shows only once the refused socket has told
     the page it is hosted, so a live tab, whose server has no `examples/`
     folder, shows none, and a push replaces an example as it replaces any
-    model. The hash opens a level of the
+    model. A file opened while the example loads stays, and so do the
+    words of one refused then. The hash opens a level of the
     example, and the parameter stays in the address when a file replaces
     the example. The
     status bar names the kind; a failure descriptor opens with the drawer

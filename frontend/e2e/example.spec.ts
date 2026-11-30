@@ -1,4 +1,4 @@
-// An example opened by a link (workspace.md answer 10): the hosted copy fetches the example its URL names from
+// An example opened by a link (workspace.md answer 10): the page fetches the example its URL names from
 // its own `examples/` folder and draws it as a file of that name; the hash opens a level of it and the parameter
 // stays in the address; a name with no file is refused on the landing, and a name that could leave the folder
 // makes no request; the example leaves without asking, a file dropped over it asks, and one dropped while it
@@ -128,28 +128,49 @@ test("a file dropped over the example asks before the page unloads", async ({ pa
   await expect(page).toHaveTitle("closed_loop – Redstone inspector");
 });
 
+/**
+ * The link opened with the example's answer held. Resolves once the page has asked, with a function that lets the
+ * answer go, the example or a 404, and resolves once it has reached the page and the page has had a turn to read it.
+ */
+async function heldExample(page: Page, status: 200 | 404): Promise<() => Promise<void>> {
+  let letGo = () => {};
+  const held = new Promise<void>((resolve) => (letGo = resolve));
+  let asked = 0;
+  await page.route("**/examples/**", async (route) => {
+    asked += 1;
+    await held;
+    await (status === 200
+      ? route.fulfill({ contentType: "application/json", body: fixtureText("autopilot_deployment") })
+      : route.fulfill({ status, contentType: "text/html", body: "<h1>404</h1>" }));
+  });
+  await page.goto("/?example=autopilot_deployment");
+  await expect.poll(() => asked).toBe(1);
+  return async () => {
+    const answered = page.waitForEvent("requestfinished", (r) => new URL(r.url()).pathname === "/examples/autopilot_deployment.json");
+    letGo();
+    await answered;
+    await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 200)));
+  };
+}
+
+for (const [status, how] of [[200, "arrives"], [404, "is refused"]] as const) {
+  test(`a file refused while the example loads keeps its words when the example ${how}`, async ({ page }) => {
+    const release = await heldExample(page, status);
+    await dropOver(page, "broken", "not a descriptor");
+    const words = (await page.locator("pre.outcome").textContent())!;
+    expect(words).toContain("This file is not JSON");
+    await release();
+    await expect(page.locator("pre.outcome")).toHaveText(words);
+    await expect(page.locator("svg.canvas")).toHaveCount(0);
+  });
+}
+
 for (const [status, how] of [[200, "arrives"], [404, "is refused"]] as const) {
   test(`a file dropped while the example loads stays when the example ${how}, and still asks before the page unloads`, async ({ page }) => {
     await page.goto(BEFORE);
-    // the example's answer is held until the drop has drawn
-    let release = () => {};
-    const held = new Promise<void>((resolve) => (release = resolve));
-    let asked = 0;
-    await page.route("**/examples/**", async (route) => {
-      asked += 1;
-      await held;
-      await (status === 200
-        ? route.fulfill({ contentType: "application/json", body: fixtureText("autopilot_deployment") })
-        : route.fulfill({ status, contentType: "text/html", body: "<h1>404</h1>" }));
-    });
-    await page.goto("/?example=autopilot_deployment");
-    await expect.poll(() => asked).toBe(1);
+    const release = await heldExample(page, status);
     await dropOver(page, "closed_loop");
-    const answered = page.waitForEvent("requestfinished", (r) => new URL(r.url()).pathname === "/examples/autopilot_deployment.json");
-    release();
-    await answered;
-    // the sync point: the answer has reached the page, which then needs a turn to read it
-    await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 200)));
+    await release();
     await expect(page).toHaveTitle("closed_loop – Redstone inspector");
     await expect(page.locator("pre.outcome")).toHaveCount(0);
     const dialogs: string[] = [];
