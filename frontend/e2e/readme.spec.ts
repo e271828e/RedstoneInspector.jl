@@ -16,16 +16,18 @@ async function prefs(page: Page, mode: "tier" | "rate", drawer = 200) {
     { version: 1, sizes: { tree: 280, detail: 360, drawer }, collapsed: { tree: false, detail: true }, mode })), { mode, drawer });
 }
 
-/** The pointer on the status bar, the focus dropped, a fit, then the image. */
+/** The level drawn, the pointer on the status bar, the focus dropped, a fit, then the image. */
 async function capture(page: Page, name: string, mode: "tier" | "rate", level: string) {
+  await expect(page.locator(readyLevel(level))).toHaveCount(1);
   const bar = (await status(page).boundingBox())!;
   await page.mouse.move(bar.x + 2, bar.y + bar.height / 2);
   await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
   await press(page, "0");
   await expect(page.locator('.pane[data-pane="detail"]')).toHaveClass(/collapsed/);
   await expect(status(page).locator(".mode")).toHaveAttribute("data-mode", mode);
-  await expect(page.locator(readyLevel(level))).toHaveCount(1);
   await expect(page.locator("svg.canvas .hover")).toHaveCount(0);
+  await expect(page.locator(".focused")).toHaveCount(0);
+  await expect(page.locator(".selected")).toHaveCount(0);
   await page.screenshot({ path: fileURLToPath(new URL(`${name}.png`, out)) });
 }
 
