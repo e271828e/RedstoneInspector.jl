@@ -211,7 +211,7 @@ session.
 - **C6. The README's released form.** The status line stops saying
   "unreleased". "Getting started" becomes the install line and the first
   `inspect`. One sentence points to the hosted copy. The README is for
-  users alone and ends with one line pointing to `CONTRIBUTING.md`, which
+  users alone and closes with one line pointing to `CONTRIBUTING.md`, which
   takes the build from a checkout, the checks, the pin, the layout and
   the release with its recoveries. `AGENTS.md` cites that file for the
   pin and the layout. *Amended 2026-11-30 (the user's ruling, on the
