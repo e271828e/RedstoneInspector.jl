@@ -268,7 +268,7 @@ Open items live in `pending.md`.
    check made cheap. One check records every network request the page
    makes while loading, dropping a fixture and opening the help page, and
    asserts each address is the page's own origin, so the privacy statement
-   rests on a test. A second pins the one request the page makes of its
+   rests on a test. A second pins the one file the page fetches of its
    own accord, an example's (`workspace.md` answer 10): a name that could
    leave the page's folder makes none. Before the unit tests, ajv, JSONSchema.jl's
    counterpart in JavaScript, validates every committed fixture against
@@ -282,8 +282,8 @@ Open items live in `pending.md`.
    and the Julia suite covers each with an HTTP client playing the page.
    *Amended 2026-11-30 (increment 11, ruling 3): the live session end to
    end stayed manual, checked by looking before a release. Amended
-   2026-11-30 (the example link): the page made no request of its own
-   accord, and one check covered them all.*
+   2026-11-30 (the example link): the page fetched no file of its own
+   accord, and one check covered every request.*
    *Rejected:* pixel-by-pixel screenshot comparison, which goes red on
    every font tweak and gets ignored; testing through Vite's dev server
    instead of the built bundle, which lets a build-only problem such as

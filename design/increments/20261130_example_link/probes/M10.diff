@@ -1,0 +1,4 @@
+701c701
+<           download={source === "socket" ? live.text : undefined} route={traced && routeStatus(traced.origin, traced)} {focusNote} prefix={prefix?.key} onclear={clearRoute}
+---
+>           download={source !== "example" ? live.text : undefined} route={traced && routeStatus(traced.origin, traced)} {focusNote} prefix={prefix?.key} onclear={clearRoute}

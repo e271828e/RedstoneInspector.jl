@@ -4,16 +4,16 @@ The unit is `design/pending.md`'s bullet "An example opened by a link" as
 it stood at `fbd47b0`, with the README's opening section folded in by the
 user. The prototype is the implementation, so this file is the record and
 there is no brief. It is the branch `example-link` in
-`~/.julia/dev/RedstoneInspector.jl-worktrees/example-link`, from `fbd47b0`,
-uncommitted.
+`~/.julia/dev/RedstoneInspector.jl-worktrees/example-link`, from `fbd47b0`:
+`27deb5c` for the records, `47e4482` for the code, then the review's fixes.
 
 ## Rulings
 
 The user ruled on 2026-11-30, taking every recommendation.
 
 1. **The parameter names a file, never an address.** `?example=<name>`
-   fetches `examples/<name>.json` beside the page. A name is letters,
-   digits, `_` and `-`. So the privacy statement holds by construction,
+   fetches `examples/<name>.json` beside the page. A name is ASCII
+   letters, digits, `_` and `-`. So the privacy statement holds by construction,
    and a link cannot show another site's file under the page's name.
 2. **Only the hosted copy reads it.** The page fetches once its socket is
    refused, which is how it already learns it is hosted. A live tab
@@ -99,10 +99,16 @@ Chromium, then restored from a copy.
 | the effect runs on any settled `live.state` | "a live tab does not read the parameter" |
 | the leave prompt asks unless `source` is `socket` | "the example leaves without asking" |
 | `fromExample` passes no file name | "an example with no envelope name is labelled by the name in its link" |
+| the guard `!session.model` removed | "a file dropped while the example loads stays", both cases, both browsers |
+| the download offered unless `source` is `example` | `live.spec.ts`, "a file dropped over a pushed model offers no download" |
+| `fetch("/" + path)` | "under a base path, as Pages serves the hosted copy, the example comes from the page's own folder" |
+| `!response?.ok` read as `!response` | "a name with no file is refused on the landing in words" |
 
-Two survivors, both accepted. The guard `!session.model` covers a race no
-check stages. The download reading `source !== "file"` shows nothing
-either, since `live.text` is empty on the hosted copy.
+The last four are the review's: it found the first two unpinned, and the
+checks were added. Two survivors are accepted as equivalent. The download
+reading `source !== "file"`, or the example accepted as `socket`, shows
+nothing, since `live.text` is empty on the hosted copy. The file name
+passed without `.json` gives the same label.
 
 The gate in the worktree, 2026-11-30, on macOS: `npm test` 836 passed in
 31 files, `npm run check` no error, `npm run build`, `npm run e2e` 817
@@ -110,6 +116,39 @@ passed and 4 skipped over both browsers, the new file's 18 among them,
 `npm run live` 2 passed. The Julia suite and the fixtures' drift check
 were not run: nothing under `src/`, `test/`, `scripts/` or
 `frontend/fixtures/` changed.
+
+## The cold review
+
+One independent reviewer on `47e4482`, 2026-11-30. Its gate matched the
+figures above. It loaded 26 hostile values of the parameter in both
+browsers, and none made a request for a `.json` file, under `examples/`
+or to another origin; a repeated parameter takes its first value. Under a
+base path the fetch stays in the page's folder, with and without
+`index.html`. `probes/` beside this file holds its probe of both,
+`escape.mjs`, which takes a preview server's origin and the fixture's
+path, and its eleven mutants as diffs, `M1.diff` to `M11.diff`. Seven findings, adjudicated by the coordinator:
+
+1. **The race deserves a check: fixed.** With the guard removed, a file
+   dropped while the example loads is replaced by the example, or
+   unloaded by its refusal, and the leave prompt goes with it. The check
+   holds the example's answer, drops a file and releases it, for a 200
+   and a 404.
+2. **The download after a drop over a push was unpinned: fixed.** The gap
+   stood at `fbd47b0` too, on the line the increment rewrote.
+3. **Answer 5 called the fetch "the one request the page makes of its own
+   accord": fixed.** The socket is another. It now reads "the one file
+   the page fetches".
+4. **Stale text: fixed.** The `pages` job's permissions comment, and this
+   file's "uncommitted".
+5. **The preview server answers a missing file with the page and 200:**
+   a trap in `design/rules.md`, no code change. Pages answers 404, where
+   the record's sentence applies.
+6. **Visitors see the fixtures' names: left to the user.** The link
+   `?example=algebraic_loop` opens a page titled `failure_cycle`, and
+   `autopilot` one titled `autopilot_deployment`. Ruling 4 chose the
+   envelope's name; the second example's link and label now differ.
+7. **"Letters" is ASCII letters: fixed** in answer 10, the map and the
+   code's comment.
 
 ## Out of scope
 

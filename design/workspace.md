@@ -453,7 +453,7 @@ Open items live in `pending.md`.
     replaces the model under answer 9's rules; two models are two tabs. The
     hosted copy also opens an example by a link. `?example=<name>` in its
     address makes it fetch `examples/<name>.json` from its own folder and
-    read it as a file of that name. A name is letters, digits, `_` and `-`,
+    read it as a file of that name. A name is ASCII letters, digits, `_` and `-`,
     so none reaches another folder or another site, and any other name is
     refused with no request made. A name with no file is refused on the
     landing in words. The page reads the parameter only once its socket

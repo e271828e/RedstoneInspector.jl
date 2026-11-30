@@ -83,7 +83,7 @@ export async function fromFile(file: File): Promise<Loaded | Refusal> {
 /** The example a URL's search text names in its `example` parameter, undefined without one. */
 export const exampleOf = (search: string): string | undefined => new URLSearchParams(search).get("example") ?? undefined;
 
-/** An example's file under the page's own folder; none unless the name is letters, digits, `_` and `-`, so no name reaches another folder or site. */
+/** An example's file under the page's own folder; none unless the name is ASCII letters, digits, `_` and `-`, so no name reaches another folder or site. */
 export const examplePath = (name: string): string | undefined => (/^[A-Za-z0-9_-]+$/.test(name) ? `examples/${name}.json` : undefined);
 
 /** The example fetched from the page's folder and read as a file of its name; a name with no file is refused, one with no path unasked. */

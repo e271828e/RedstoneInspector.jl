@@ -5,7 +5,7 @@
 // and greeted again, a refused push; and the hosted copy, where none of it shows.
 import { readFileSync } from "node:fs";
 import { test } from "@playwright/test";
-import { drop, expect, fixtureText, live, openSection, readyLevel, rows, shot, status } from "./fixtures";
+import { drop, dropOver, expect, fixtureText, live, openSection, readyLevel, rows, shot, status } from "./fixtures";
 
 const connection = (page: import("@playwright/test").Page) => status(page).locator(".connection");
 
@@ -65,6 +65,17 @@ test("a live tab greets, draws pushes, saves the bytes, opens locations, and rec
   mock.send(major2());
   await expect(page.locator(".landing pre.outcome")).toContainText("format 2.0");
   await expect(page.locator(".frame")).toHaveCount(0);
+});
+
+test("a file dropped over a pushed model offers no download, the bytes held being the push's", async ({ page }) => {
+  const mock = await live(page, "/");
+  await expect.poll(() => mock.sent.length).toBe(1);
+  mock.send(fixtureText("closed_loop"));
+  await page.locator(readyLevel("")).waitFor();
+  await expect(page.locator("button.download")).toHaveCount(1);
+  await dropOver(page, "descent");
+  await expect(page).toHaveTitle("descent – Redstone inspector");
+  await expect(page.locator("button.download")).toHaveCount(0);
 });
 
 test("a push keeps the keyboard's focus in the region that held it", async ({ page }) => {

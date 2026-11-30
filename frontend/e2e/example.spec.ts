@@ -1,8 +1,8 @@
 // An example opened by a link (workspace.md answer 10): the hosted copy fetches the example its URL names from
 // its own `examples/` folder and draws it as a file of that name; the hash opens a level of it and the parameter
 // stays in the address; a name with no file is refused on the landing, and a name that could leave the folder
-// makes no request; the example leaves without asking, a file dropped over it asks; a live tab never reads the
-// parameter. The preview server has no `examples/` folder, so a route plays Pages'.
+// makes no request; the example leaves without asking, a file dropped over it asks, and one dropped while it
+// loads stays; a live tab never reads the parameter. The preview server has no `examples/` folder, so a route plays Pages'.
 import { test, type Page } from "@playwright/test";
 import { dropOver, expect, fixtureText, live, press, readyLevel, shot, status } from "./fixtures";
 
@@ -126,6 +126,38 @@ test("a file dropped over the example asks before the page unloads", async ({ pa
   await expect.poll(() => dialogs).toEqual(["beforeunload"]);
   await expect(page).toHaveTitle("closed_loop – Redstone inspector");
 });
+
+for (const [status, how] of [[200, "arrives"], [404, "is refused"]] as const) {
+  test(`a file dropped while the example loads stays when the example ${how}, and still asks before the page unloads`, async ({ page }) => {
+    await page.goto(BEFORE);
+    // the example's answer is held until the drop has drawn
+    let release = () => {};
+    const held = new Promise<void>((resolve) => (release = resolve));
+    let asked = 0;
+    await page.route("**/examples/**", async (route) => {
+      asked += 1;
+      await held;
+      await (status === 200
+        ? route.fulfill({ contentType: "application/json", body: fixtureText("autopilot_deployment") })
+        : route.fulfill({ status, contentType: "text/html", body: "<h1>404</h1>" }));
+    });
+    await page.goto("/?example=autopilot");
+    await expect.poll(() => asked).toBe(1);
+    await dropOver(page, "closed_loop");
+    const answered = page.waitForEvent("requestfinished", (r) => new URL(r.url()).pathname === "/examples/autopilot.json");
+    release();
+    await answered;
+    // the sync point: the answer has reached the page, which then needs a turn to read it
+    await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 200)));
+    await expect(page).toHaveTitle("closed_loop – Redstone inspector");
+    await expect(page.locator("pre.outcome")).toHaveCount(0);
+    const dialogs: string[] = [];
+    page.on("dialog", (d) => { dialogs.push(d.type()); d.dismiss(); });
+    await page.locator('g.block[data-id="plant"]').click();
+    await page.goBack({ timeout: 2000 }).catch(() => undefined);
+    await expect.poll(() => dialogs).toEqual(["beforeunload"]);
+  });
+}
 
 test("a live tab does not read the parameter: no example is asked for, and a push draws", async ({ page }) => {
   const asked = await examples(page);

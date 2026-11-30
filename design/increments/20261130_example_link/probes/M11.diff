@@ -1,0 +1,4 @@
+87c87
+< export const examplePath = (name: string): string | undefined => (/^[A-Za-z0-9_-]+$/.test(name) ? `examples/${name}.json` : undefined);
+---
+> export const examplePath = (name: string): string | undefined => (/^[A-Za-z0-9_.-]+$/.test(name) ? `examples/${name}.json` : undefined);

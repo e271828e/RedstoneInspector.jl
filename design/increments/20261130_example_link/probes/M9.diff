@@ -1,0 +1,4 @@
+175c175
+<       if (!session.model) accept(r, "example");
+---
+>       if (!session.model) accept(r, "socket");

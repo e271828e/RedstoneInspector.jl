@@ -288,7 +288,7 @@ jobs:
     if: ${{ !cancelled() && needs.release.outputs.deploy == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions:  # the Pages deployment, and the checkout of the example
+    permissions:  # the Pages deployment, and the checkout of the examples
       contents: read
       pages: write
       id-token: write
