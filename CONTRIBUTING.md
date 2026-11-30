@@ -52,13 +52,14 @@ deleting the manifest, the fixture script refuses to run.
    first if the core moved. Look at the latest run's screenshots and at the
    live session once.
 2. Bump `version` in `Project.toml` and push to master.
-3. Once the run is green, open the hosted page and drop a fixture on it.
+3. Once the run is green, open the README's three example links, then drop
+   a fixture on the hosted page.
 
 The run sees no tag for the new version and releases. It packs the built
 page, uploads the tarball to a draft Release and commits the new
 `Artifacts.toml` on master. It pushes master, the `release` branch and the
 tag `vX.Y.Z` in one push, publishes the draft, and deploys the page, the
-README's images and its example descriptor to Pages. Its last step installs the release in an empty
+README's images and the examples its links open to Pages. Its last step installs the release in an empty
 environment and compares the page it serves with the built one. Master on
 GitHub is then one commit ahead of your clone, so pull before the next
 change.

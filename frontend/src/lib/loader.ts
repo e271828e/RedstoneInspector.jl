@@ -1,6 +1,6 @@
 // The header check, the refusal of a file an older core wrote and the label rule
 // (workspace.md answer 10, deployment_overlay.md answer 2). The page validates
-// nothing else at runtime.
+// nothing else at runtime. The example a link names is read as a file is.
 import type { OutputsSection, RedstoneDescriptor, StructureSection } from "./descriptor";
 import { MAJOR } from "./protocol";
 import { displayName } from "./tree";
@@ -78,6 +78,20 @@ function labelOf(d: RedstoneDescriptor, fileName?: string): string {
 
 export async function fromFile(file: File): Promise<Loaded | Refusal> {
   return parseDescriptor(await file.text(), file.name);
+}
+
+/** The example a URL's search text names in its `example` parameter, undefined without one. */
+export const exampleOf = (search: string): string | undefined => new URLSearchParams(search).get("example") ?? undefined;
+
+/** An example's file under the page's own folder; none unless the name is letters, digits, `_` and `-`, so no name reaches another folder or site. */
+export const examplePath = (name: string): string | undefined => (/^[A-Za-z0-9_-]+$/.test(name) ? `examples/${name}.json` : undefined);
+
+/** The example fetched from the page's folder and read as a file of its name; a name with no file is refused, one with no path unasked. */
+export async function fromExample(name: string): Promise<Loaded | Refusal> {
+  const path = examplePath(name);
+  const response = path === undefined ? undefined : await fetch(path).catch(() => undefined);
+  if (!response?.ok) return { ok: false, reason: `This page serves no example named ${JSON.stringify(name)}.` };
+  return parseDescriptor(await response.text(), `${name}.json`);
 }
 
 /** The structure section, undefined for a structureless failure. */
