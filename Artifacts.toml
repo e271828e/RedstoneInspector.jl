@@ -1,1 +1,6 @@
-# The release workflow writes the `bundle` entry here.
+[bundle]
+git-tree-sha1 = "142b8bef555c7f10205bf1fcb9b592ad08ef98e6"
+
+    [[bundle.download]]
+    sha256 = "0d82284ffdfc2c6d51eddcb93426c2121a54b01d99c92c0b551b5baddadcadc7"
+    url = "https://github.com/e271828e/RedstoneInspector.jl/releases/download/v0.1.0/bundle.tar.gz"
