@@ -91,8 +91,8 @@ keyboard by family, the look pass and the example link have landed
   not affected. The fix, the page asking for the example at once, is
   built and its gate run
   (`increments/20261130_example_link/notes_example_link.md`, "After the
-  release: Firefox"), and the user ruled it. Left: a review of the delta
-  and the release as v0.1.3, since Pages deploys from one alone. The
+  release: Firefox"), ruled by the user and reviewed. Left: the release
+  as v0.1.3, since Pages deploys from one alone. The
   roadmap's entry for v0.1.2 says the wait is not felt, which holds for
   Chromium only.
 - **Hints** (the keyboard session of 2026-11-25). Vimium's `f`, kept

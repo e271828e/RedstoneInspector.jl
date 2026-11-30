@@ -451,8 +451,8 @@ Open items live in `pending.md`.
     for a dropped or picked file, else the root type's display name, one
     step more than `visual_grammar.md`'s answer 10. A second file in a tab
     replaces the model under answer 9's rules; two models are two tabs. The
-    hosted copy also opens an example by a link. `?example=<name>` in its
-    address makes it fetch `examples/<name>.json` from its own folder and
+    page also opens an example by a link, which the hosted copy's folder
+    holds. `?example=<name>` in its address makes it fetch `examples/<name>.json` from its own folder and
     read it as a file of that name. A name is ASCII letters, digits, `_` and `-`,
     so none reaches another folder or another site, and any other name is
     refused with no request made. A name with no file is refused on the

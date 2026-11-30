@@ -183,7 +183,8 @@ preference, so the gate, the review's probes and the look at the hosted
 page all passed.
 
 12. **The page asks for the example at once** (the user, 2026-11-30, on
-    the coordinator's reading). It replaces rulings 2 and 7. An example that
+    the coordinator's reading). It replaces rulings 2 and 7. (Its
+    refusal half is replaced by ruling 13.) An example that
     arrives loads unless a model stands, whatever the socket's state. A
     refusal shows only once the page knows it is hosted, so a live tab
     shows none: the inspector's server has no `examples/` folder, and a
@@ -253,6 +254,16 @@ answer in the promise's own callback, unless a model or a file's refusal
 stands; `example` and its effect are gone. The checks changed with it: a
 missing file is refused while a stubbed socket never settles, and a live
 tab shows the refusal, which a push replaces.
+
+The reviewer checked this last delta on `99264ef` and ran the gate there:
+836 unit tests, no checker error, 833 browser checks passed and 4 skipped,
+2 in `npm run live`. Three mutants, each alone, in both browsers: without
+the refused file's guard its two checks go red; without the model's guard
+the two race checks; with the fetch behind `hosted` again, as v0.1.2 had
+it, four checks. `probes/order.mjs`, the reviewer's, times a bad link
+under Firefox's delay: ten loads showed the refusal within 0.41 s, where
+ruling 12's page took 0.2 to 8.5 s. Ten loads of `probes/ws.mjs` drew the
+example within 0.40 s, three before the socket had closed.
 
 ## Out of scope
 
