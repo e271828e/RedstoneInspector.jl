@@ -1,0 +1,36 @@
+// Scratch probe: what the new fixtures give the pinned functions. Copied into src/lib to run; writes PROBE_OUT.
+import { it } from "vitest";
+import { writeFileSync } from "node:fs";
+import { fixtureModel } from "./fixtures";
+import { componentTable, gridReport, hyperperiod, jointPeriod, frameLines, framesTable, stepsPerFrame, headList, hyperperiodLine, jointLine, chartRows, coarsestLine, chartFit } from "./timing";
+import { tripleOrder } from "./rates";
+import { orderGroups, orderBadge, rootInputRows } from "./analysis";
+import { eventsOf, eventsPill, eventsBeneath, eventCount } from "./events";
+import { loopFacts, diagnosticsOf, overlayOf, treeMarks } from "./diagnostics";
+it("p", () => {
+  const o: Record<string, unknown> = {};
+  const a = fixtureModel("anchors");
+  o.aGrid = gridReport(a); o.aCoarsest = coarsestLine(a); o.aOrder = tripleOrder(a); o.aAnchors = a.structure!.anchors.map((x) => [x.key, x.dt, x.tau]);
+  o.aHold = framesTable(a, "fast/outer/hold")!.rows.map((r) => [r.frame, r.name, r.period, r.phase, r.unit]);
+  const g = orderGroups(a)!; o.aGroups = [a.outputs!.order, g.stage1.map((r) => r.path), g.stage2.map((r) => [r.path, (r as any).position])];
+  o.aSinkBadge = orderBadge(a, "sink"); o.aComp = a.outputs!.components.find((c) => c.path === "sink");
+  const w = fixtureModel("whole_seconds_deployment");
+  o.wGrid = gridReport(w); o.wCoarsest = coarsestLine(w); o.wHyper = String(hyperperiod(w)); const jp = jointPeriod(w)!;
+  o.wJoint = [String(jp.baseTicks), String(jp.frames), hyperperiodLine(jp), jointLine(jp)];
+  o.wFit = chartFit(jp, frameLines(w)!, 1000);
+  o.wSortDep = componentTable(w, true).map((r) => [r.path, r.dt]); o.wSortBuild = componentTable({ ...w, descriptor: { ...w.descriptor, kind: "build" } } as any, true).map((r) => r.path);
+  o.wRows = chartRows(w).map((r) => r.label); o.wHead = headList(w);
+  const d = fixtureModel("discrete_root_deployment");
+  o.dComp = componentTable(d).map((r) => [r.path, r.splits]); o.dSteps = stepsPerFrame(d); o.dHead = headList(d);
+  const djp = jointPeriod(d)!; o.dLines = [hyperperiodLine(djp), jointLine(djp)];
+  o.dFrames = framesTable(d, "")!.rows.map((r) => [r.frame, r.name, r.period, r.phase, r.unit]);
+  o.dRoot = rootInputRows(d).map((r) => [r.name, r.pinned, r.consumers, r.pins]);
+  o.dTypes = d.structure!.types; o.dRootInputs = d.structure!.root_inputs;
+  const e = fixtureModel("event_root");
+  o.eOf = eventsOf(e, ""); o.ePill = eventsPill(e, ""); o.eBeneath = [eventsBeneath(e, ""), eventCount(e)];
+  const f = fixtureModel("failure_user_types");
+  const lf = loopFacts(f, diagnosticsOf(f)[0].cycle!);
+  o.fLoop = lf.wires.map((x) => x.hops.map((h) => [h.level, h.declaration, h.location && `${h.location.file}:${h.location.line}`]));
+  o.fOverlay = [...overlayOf(f, "").blocks]; o.fMarks = [...treeMarks(f)];
+  writeFileSync(process.env.PROBE_OUT!, JSON.stringify(o, (_, v) => (typeof v === "bigint" ? `${v}n` : v), 1));
+});

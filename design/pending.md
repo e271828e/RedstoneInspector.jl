@@ -8,8 +8,8 @@ makes. `roadmap.md` holds the staging and each landed increment's facts.
 ## The work order
 
 In working order, the first one next. Increments 1 to 11, 8b and 10b, the
-keyboard by family, the look pass and the example link with its fetch on
-mount have landed (`roadmap.md`).
+keyboard by family, the look pass, the example link with its fetch on
+mount and the tests' inline copies have landed (`roadmap.md`).
 
 - **After the core's first release.** The bundle's docs constant flips
   from `dev/` to `stable/` (`build_release.md` answer 7). The first pin
@@ -39,20 +39,15 @@ mount have landed (`roadmap.md`).
 
 ## Unordered
 
-- **The tests' inline copies** (`deployment_overlay.md` answer 16). An
-  audit of 2026-11-29 checked every test that edits a committed fixture
-  in memory against answer 16's rule, and its report and probes are in
-  `increments/20261129_inline_copies/`. Most copies are sound. Two pin a
-  value no real file holds, `focus.test.ts:109` and `timing.test.ts:488`;
-  several pin cases the core never writes, without saying so; about
-  twenty leave a dependent field stale that the pinned function does not
-  read. The third pin bump took the two copies of a discrete deployment
-  with no rows. To rule first, with the user: whether "a face with no
-  producer" (`workspace.md` answer 9) stays a ruled case when no file
-  reaches it; whether each other unreachable case is dropped or labelled
-  a malformed file; and whether a copy that edits several sections may
-  stay when a probe shows it equals the writer's file. It does not gate
-  the release.
+- **A mark beside a structure** (`visual_grammar.md` answer 8,
+  `failure_descriptor.md` answer 2). The four kinds that mark a port or
+  a wire are raised before the structure step, so their failures carry
+  no structure, and the page draws a port or a wire mark for no file the
+  core writes. The checks pin the drawing on one labelled copy
+  (`rules.md`, "A wire mark on a fixture"). To raise in the core:
+  whether a failure of the wire pass, which runs on a clean walk, should
+  carry the structure. Until it does, a wiring error opens with its rows
+  in the drawer and no diagram.
 - **A bare docstring link's joining** (`deployment_overlay.md` answer 15).
   The page joins one to its type's module, which sends 4 of `library`'s
   101 to a dead anchor. The pin bump that follows the core's export audit

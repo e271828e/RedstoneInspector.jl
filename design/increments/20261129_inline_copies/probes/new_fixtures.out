@@ -1,0 +1,526 @@
+{
+ "aGrid": {
+  "entries": [
+   "Δt(A₃) = 1/40 s (fast) makes the grid 2× finer.",
+   "Δt(A₄) = 1/1099511627791 s (big) makes the grid 1099511627791× finer.",
+   "τ(A₁) = 1/300 s (staggered) makes the grid 15× finer. With τ(A₁) = 36650387593/10995116277910 s or 146601550373/43980465111640 s, the coarsest admissible Δt_base would be 1/43980465111640 s."
+  ],
+  "primes": "Prime factors of the denominator, 659706976674600 = 2³·3·5²·1099511627791 unfactored",
+  "attribution": [
+   {
+    "power": "2³",
+    "unfactored": false,
+    "suppliers": [
+     {
+      "anchor": 3,
+      "kind": "period",
+      "text": "Δt(A₃) (fast)"
+     }
+    ]
+   },
+   {
+    "power": "3",
+    "unfactored": false,
+    "suppliers": [
+     {
+      "anchor": 1,
+      "kind": "offset",
+      "text": "τ(A₁) (staggered)"
+     }
+    ]
+   },
+   {
+    "power": "5²",
+    "unfactored": false,
+    "suppliers": [
+     {
+      "anchor": 1,
+      "kind": "offset",
+      "text": "τ(A₁) (staggered)"
+     }
+    ]
+   },
+   {
+    "power": "1099511627791 unfactored",
+    "unfactored": true,
+    "suppliers": [
+     {
+      "anchor": 4,
+      "kind": "period",
+      "text": "Δt(A₄) (big)"
+     }
+    ]
+   }
+  ]
+ },
+ "aCoarsest": "coarsest admissible Δt_base: 1/659706976674600 s",
+ "aOrder": [
+  [
+   4,
+   1,
+   0
+  ],
+  [
+   3,
+   2,
+   1
+  ],
+  [
+   1,
+   1,
+   0
+  ],
+  [
+   1,
+   3,
+   0
+  ],
+  [
+   2,
+   1,
+   0
+  ]
+ ],
+ "aAnchors": [
+  [
+   "staggered",
+   {
+    "num": 1,
+    "den": 10
+   },
+   {
+    "num": 1,
+    "den": 300
+   }
+  ],
+  [
+   "tenths",
+   {
+    "num": 3,
+    "den": 10
+   },
+   {
+    "num": 0,
+    "den": 1
+   }
+  ],
+  [
+   "fast",
+   {
+    "num": 1,
+    "den": 40
+   },
+   {
+    "num": 0,
+    "den": 1
+   }
+  ],
+  [
+   "big",
+   {
+    "num": 1,
+    "den": 1099511627791
+   },
+   {
+    "num": 0,
+    "den": 1
+   }
+  ]
+ ],
+ "aHold": [
+  [
+   "scope",
+   "fast",
+   "Dₛ = 2",
+   "Φₛ = 1",
+   "ticks of fast"
+  ],
+  [
+   "anchor",
+   "A₃ (fast)",
+   "Dₐ = 2",
+   "Φₐ = 1",
+   "ticks of A₃"
+  ],
+  [
+   "seconds",
+   "",
+   "Δt = 1/20 s",
+   "τ = 1/40 s",
+   ""
+  ]
+ ],
+ "aGroups": [
+  [
+   "staggered/once",
+   "staggered/thrice",
+   "tenths",
+   "fast/outer/hold",
+   "big",
+   "sink"
+  ],
+  [],
+  [
+   [
+    "staggered/once",
+    1
+   ],
+   [
+    "staggered/thrice",
+    2
+   ],
+   [
+    "tenths",
+    3
+   ],
+   [
+    "fast/outer/hold",
+    4
+   ],
+   [
+    "big",
+    5
+   ]
+  ]
+ ],
+ "aComp": {
+  "path": "sink",
+  "stage1": [],
+  "stage2": []
+ },
+ "wGrid": {
+  "entries": [],
+  "attribution": []
+ },
+ "wCoarsest": "Δt_base: 1 s, coarsest admissible: 1 s",
+ "wHyper": "59421119644418864203840873686",
+ "wJoint": [
+  "59421119644418864203840873686",
+  "5942111964441886420384087368600",
+  "hyperperiod: 59421119644418864203840873686 base ticks (59421119644418864203840873686 s)",
+  null
+ ],
+ "wFit": {
+  "kind": "omitted",
+  "line": "chart omitted: the joint period is 59421119644418864203840873686 base ticks (59421119644418864203840873686 s)"
+ },
+ "wSortDep": [
+  [
+   "twice",
+   "2 s"
+  ],
+  [
+   "two",
+   "2 s"
+  ],
+  [
+   "thrice",
+   "3 s"
+  ],
+  [
+   "p3",
+   "2147483587 s"
+  ],
+  [
+   "p2",
+   "2147483629 s"
+  ],
+  [
+   "p1",
+   "2147483647 s"
+  ]
+ ],
+ "wSortBuild": [
+  "twice",
+  "thrice",
+  "two",
+  "p3",
+  "p2",
+  "p1"
+ ],
+ "wRows": [
+  "D₀ 2 · Φ₀ 0",
+  "D₀ 3 · Φ₀ 0",
+  "D₀ 2147483587 · Φ₀ 0",
+  "D₀ 2147483629 · Φ₀ 0",
+  "D₀ 2147483647 · Φ₀ 0"
+ ],
+ "wHead": [
+  [
+   {
+    "label": "Δt_frame",
+    "values": [
+     "1/100 s"
+    ]
+   },
+   {
+    "label": "Δt_base",
+    "values": [
+     "1 s"
+    ]
+   }
+  ],
+  [
+   {
+    "label": "algorithm",
+    "values": [
+     "RK4()"
+    ]
+   },
+   {
+    "label": "h_max",
+    "values": [
+     "1/100 s"
+    ]
+   }
+  ],
+  [
+   {
+    "label": "steps per frame",
+    "values": [
+     "1"
+    ],
+    "prose": true
+   }
+  ]
+ ],
+ "dComp": [
+  [
+   "",
+   true
+  ]
+ ],
+ "dSteps": {
+  "label": "steps per unsplit frame",
+  "value": "1",
+  "splitting": [
+   "/"
+  ]
+ },
+ "dHead": [
+  [
+   {
+    "label": "Δt_frame",
+    "values": [
+     "1/100 s"
+    ]
+   },
+   {
+    "label": "Δt_base",
+    "values": [
+     "1/150 s"
+    ]
+   }
+  ],
+  [
+   {
+    "label": "algorithm",
+    "values": [
+     "RK4()"
+    ]
+   },
+   {
+    "label": "h_max",
+    "values": [
+     "1/100 s"
+    ]
+   }
+  ],
+  [
+   {
+    "label": "steps per unsplit frame",
+    "values": [
+     "1"
+    ],
+    "prose": true
+   },
+   {
+    "label": "rows that split frames",
+    "values": [
+     "/"
+    ]
+   }
+  ]
+ ],
+ "dLines": [
+  "hyperperiod: 1 base tick (1/150 s)",
+  "the chart spans the joint period with Δt_frame: 3 base ticks (1/50 s), 2 frames"
+ ],
+ "dFrames": [
+  [
+   "scope",
+   "the root",
+   "Dₛ = 1",
+   "Φₛ = 0",
+   "base ticks"
+  ],
+  [
+   "anchor",
+   "A₀ (base)",
+   "Dₐ = 1",
+   "Φₐ = 0",
+   "base ticks"
+  ],
+  [
+   "base grid",
+   "",
+   "D₀ = 1",
+   "Φ₀ = 0",
+   "base ticks"
+  ],
+  [
+   "seconds",
+   "",
+   "Δt = 1/150 s",
+   "τ = 0",
+   ""
+  ]
+ ],
+ "dRoot": [
+  [
+   "in",
+   true,
+   [],
+   [
+    {
+     "path": "",
+     "port": "in",
+     "cause": "tier"
+    }
+   ]
+  ]
+ ],
+ "dTypes": [
+  {
+   "name": "Main.Synthetic.ZOH",
+   "docstring": "A sample-and-hold, discrete and stateless.",
+   "locations": [
+    {
+     "function": "u_types",
+     "file": "<repo>/scripts/synthetic.jl",
+     "line": 199
+    },
+    {
+     "function": "y_types",
+     "file": "<repo>/scripts/synthetic.jl",
+     "line": 200
+    },
+    {
+     "function": "s_init",
+     "file": "<repo>/scripts/synthetic.jl",
+     "line": 198
+    }
+   ]
+  }
+ ],
+ "dRootInputs": [
+  {
+   "name": "in",
+   "type": "Float64",
+   "kind": {
+    "kind": "float"
+   },
+   "pinned": true,
+   "pinned_by": [
+    {
+     "path": "",
+     "port": "in"
+    }
+   ]
+  }
+ ],
+ "eOf": {
+  "path": "",
+  "events": [
+   {
+    "position": 1,
+    "name": "bounce",
+    "localized": true
+   }
+  ],
+  "bundle": [
+   "x",
+   "y",
+   "t"
+  ]
+ },
+ "ePill": {
+  "text": "1 event",
+  "title": "1 bounce, localized"
+ },
+ "eBeneath": [
+  {
+   "events": 1,
+   "primitives": 1
+  },
+  1
+ ],
+ "fLoop": [
+  [
+   [
+    "",
+    "local_wires",
+    "<repo>/scripts/synthetic.jl:513"
+   ],
+   [
+    "ctl",
+    "input_wires",
+    "<repo>/scripts/synthetic.jl:504"
+   ]
+  ],
+  [
+   [
+    "ctl",
+    "output_wires",
+    "<repo>/scripts/synthetic.jl:505"
+   ],
+   [
+    "",
+    "local_wires",
+    "<repo>/scripts/synthetic.jl:513"
+   ]
+  ]
+ ],
+ "fOverlay": [
+  [
+   "plant",
+   {
+    "severity": "error"
+   }
+  ]
+ ],
+ "fMarks": [
+  [
+   "plant",
+   {
+    "errors": 1,
+    "warnings": 0,
+    "own": true
+   }
+  ],
+  [
+   "",
+   {
+    "errors": 1,
+    "warnings": 0,
+    "own": false
+   }
+  ],
+  [
+   "ctl/pi",
+   {
+    "errors": 1,
+    "warnings": 0,
+    "own": true
+   }
+  ],
+  [
+   "ctl",
+   {
+    "errors": 1,
+    "warnings": 0,
+    "own": true
+   }
+  ]
+ ]
+}

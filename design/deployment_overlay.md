@@ -497,8 +497,9 @@ the user away): both stood open in the core's `pending.md`.*
 
    The steps per frame are derived, as `show(::Deployment)` prints them.
    A fixed-step method takes `⌈Δt_frame / h_max⌉`. A proposing one takes
-   from that count up to `⌊Δt_frame / h_min⌋`, and the upper count is
-   never below the lower. A row's ticks all land on frame tops when
+   from that count up to `⌊Δt_frame / h_min⌋`, which is never below the
+   lower count, since the core refuses an `h_min` above half of `h_max`
+   (its D-463). A row's ticks all land on frame tops when
    `Δt_frame` divides both `D₀·Δt_base` and `Φ₀·Δt_base`, and the row
    splits frames otherwise. Where some row splits, the list calls the
    count the steps per unsplit frame and names the rows that split, in
@@ -566,7 +567,10 @@ the user away): both stood open in the core's `pending.md`.*
    not wait on. Amended 2026-11-29 (the review of the pin bump to the
    core's `ecae8cb`): the sentence named no table alone, where an
    `Absolute` key over continuous parts also gives an anchor and a grid
-   report, which the tab hides too.*
+   report, which the tab hides too. Amended 2026-11-30 (the inline copies
+   unit, `increments/20261129_inline_copies/notes_inline_copies.md`,
+   ruling 3): the page held the upper count at the lower one, a guard for
+   an `h_min` above half of `h_max`, which no file holds.*
    *Why:* the build's `2·Δt_base` and the deployment's `1/50 s` are one
    cell before and after binding, which is the relation the notation
    exists to show. The list sits beside what depends on it: `Δt_base` is
@@ -975,11 +979,11 @@ the user away): both stood open in the core's `pending.md`.*
     built:* that the 121 bare links all name exported bindings, and that
     the docs build's check covers `Redstone.Library`.
 
-16. **The fixtures: eight more deployments, `descent` rebuilt, and one
-    model for the cases that need the writer.** Since the pin bump the
+16. **The fixtures: ten more deployments, `descent` rebuilt, and the
+    models for the cases that need the writer.** Since the pin bump the
     script builds `descent` itself, the plant with a `GroundContact` and
     a `StopRequest`, the core's examples having dropped it, and the tests
-    that read `descent.json` stay as they are. Seven deployments join
+    that read `descent.json` stay as they are. Nine deployments join
     `closed_loop_deployment`:
 
     | fixture | what it shows |
@@ -992,15 +996,24 @@ the user away): both stood open in the core's `pending.md`.*
     | `autopilot_deployment`, `Δt_frame = 1//400`, `Δt_base = 1//200` | chapter 5's loop, the README's pictures: 14 rows on three periods under three rate scopes, three rates at `cascade`; two frames in one base tick |
     | `continuous_deployment`, `Δt_frame = 1//100` | `descent` keyed as `craft` at `Relative(2, 1)`, with no `Δt_base`: no `dt_base`, no schedule row and one scope row over continuous parts, so the head list without `Δt_base`, the tab's one sentence and no pane's TIMING |
     | `anchored_continuous_deployment`, `Δt_frame = 1//100` | `descent` keyed as `craft` at `Absolute(1//50)`, with no `Δt_base`: an anchor, a grid report and a derived `Δt_base` of `1//50` with nothing discrete, so the head list with `Δt_base` and the tab's one sentence, no anchors table and no Base grid section |
+    | `whole_seconds_deployment`, `Δt_frame = 1//100`, `Δt_base = 1//1` | a grid whose coarsest tick is a whole second, so no prime line; six rows, three of them on anchors of 2147483647, 2147483629 and 2147483587 s, so a hyperperiod past `2^53` and the chart omitted at the default threshold; a component on the base grid slower than one on a 2 s anchor, so the sort by exact `Δt` leaves the palette's order |
+    | `discrete_root_deployment`, `Δt_frame = 1//100`, `Δt_base = 1//150` | a discrete primitive as the root: one row, `/`, which splits frames; a hyperperiod of one base tick; the root's own input pinned by tier; the pane's scope row reading "the root" at `(1, 0)` |
 
     A case no model shows is served in one of two ways. An inline copy,
-    a committed deployment edited in the test, serves where the edit
-    cannot make the file disagree with itself. A frame that is not a
+    a committed fixture edited in the test, serves where the edit
+    cannot make the file disagree with itself: it edits the fields of
+    one object, and nothing else in the file follows from them. A frame
+    that is not a
     whole number of base ticks edits `dt_frame`, and `h_max` with it
     where the frame falls below it, since the file holds `h_max`
     resolved. A proposing algorithm edits `algorithm` and adds an
-    `h_min` of at most half of `h_max`. The writer's output serves where sections must
-    agree. A new synthetic model, `timing`, holds those cases, in the
+    `h_min` of at most half of `h_max`. A warning edits its path and its
+    message. The writer's output serves where an edit would reach a
+    second object or a second section, whatever a probe says of the
+    edited file. A file the core cannot write serves no test but the
+    loader's, and one copy is neither: a wire-pass failure given a
+    structure, the only way to draw a port or a wire mark
+    (`rules.md`, "A wire mark on a fixture"). A synthetic model, `timing`, holds the first such cases, in the
     pattern of `kinds` and `library`:
 
     - an anchor with a nonzero `τ(a)` and a pool entry with alternatives,
@@ -1056,6 +1069,22 @@ the user away): both stood open in the core's `pending.md`.*
     - `timing_deployment` drops `Δt_base = :derive`, which retires, and
       derives the same `1//300`. Its file loses the `GridUtilization`
       warning (the core's D-485).
+
+    The inline copies unit of 2026-11-30 adds five fixtures for the
+    cases its tests had pinned on copies that reached past one object,
+    the two deployments above and three more:
+
+    - `anchors`, a build: a period's pool entry before an offset's, both
+      with a factor above 1; an anchor at `1//1099511627791`, whose
+      cofactor the report flags unfactored; two triples of one exact
+      period on two anchors, a tie the anchor's index breaks;
+      `fast/outer/hold` under
+      an unkeyed `outer`, so its nearest scope is a grandparent; and a
+      primitive with no output port, first in the execution order;
+    - `event_root`, a build: a primitive root that declares an event;
+    - `failure_user_types`, a failure with its structure: an algebraic
+      loop whose every hop a user's assembly type holds, so each hop
+      links to its declaring method, where a core `Group` links none.
     *Amended 2026-11-23 (the record at the new pin, the user away): the
     two checks below came back (the pin bump's notes). `closed_loop`'s
     `h_ref` is pinned by tier, and `V_ref` too. A pool entry carries
@@ -1105,7 +1134,14 @@ the user away): both stood open in the core's `pending.md`.*
     `anchored_continuous_deployment` did not exist, and no check pinned
     the tab's hiding of the anchors and the grid report. The title
     counted seven deployments, the lead six joining and the third bump
-    one.*
+    one. Amended 2026-11-30 (the inline copies unit,
+    `increments/20261129_inline_copies/notes_inline_copies.md`, rulings 1,
+    4 and 5): an inline copy was a deployment's alone, its rule stopped at
+    "cannot make the file disagree with itself", and an audit found about
+    twenty copies that left a dependent field stale, three that scaled
+    every count of three sections by hand and several of files the core
+    cannot write (`increments/20261129_inline_copies/audit.md`). The title
+    counted eight deployments and one model, and the lead seven joining.*
     *Why:* `descent` has three primitives and about twenty test files
     read it, where `approach` has 19 under a child `vehicle`, so the move
     would rewrite every assertion on a path or a count for nothing. Each
