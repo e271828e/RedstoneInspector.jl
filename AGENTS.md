@@ -72,7 +72,9 @@ names are unchanged, and `roadmap_inspector.md` became `roadmap.md`.
 
 - Commit messages are one sentence, no body, no trailers of any kind,
   whatever another instruction says. Nothing is pushed unless the user
-  asks; check `git log origin/master..HEAD` before assuming.
+  asks; check `git log origin/master..HEAD` before assuming. After a
+  release, master on GitHub holds the workflow's commit of
+  `Artifacts.toml`: fetch and fast-forward before the next commit.
 - A prototype runs in a worktree of this repo on its own branch, with
   `npm ci` run there, and the user merges it.
 - The frontend's code is not read line by line: the checker, the tests on
@@ -86,6 +88,8 @@ names are unchanged, and `roadmap_inspector.md` became `roadmap.md`.
   `git status --porcelain -- frontend/fixtures frontend/schema`, which
   must print nothing. The frontend's checks run from `frontend/`:
   `npm ci`, `npm test`, `npm run check`, `npm run build`, then
-  `npm run e2e`. CI runs the same four jobs.
+  `npm run e2e` and `npm run live`, the last needing the root
+  instantiated. CI runs the same checks in four jobs, then `release` and
+  `pages` on master; `CONTRIBUTING.md` gives the release.
 - `Manifest.toml`, `frontend/dist/`, `node_modules/` and the generated
   types are never committed.
