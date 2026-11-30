@@ -268,7 +268,9 @@ Open items live in `pending.md`.
    check made cheap. One check records every network request the page
    makes while loading, dropping a fixture and opening the help page, and
    asserts each address is the page's own origin, so the privacy statement
-   rests on a test. Before the unit tests, ajv, JSONSchema.jl's
+   rests on a test. A second pins the one request the page makes of its
+   own accord, an example's (`workspace.md` answer 10): a name that could
+   leave the page's folder makes none. Before the unit tests, ajv, JSONSchema.jl's
    counterpart in JavaScript, validates every committed fixture against
    the committed schema copy. The live session end to end has a check of
    its own, `npm run live` over `frontend/live/`, kept apart from `e2e/`
@@ -279,7 +281,9 @@ Open items live in `pending.md`.
    tab and leaves `/` alone. Open-in-editor and reconnection stay manual,
    and the Julia suite covers each with an HTTP client playing the page.
    *Amended 2026-11-30 (increment 11, ruling 3): the live session end to
-   end stayed manual, checked by looking before a release.*
+   end stayed manual, checked by looking before a release. Amended
+   2026-11-30 (the example link): the page made no request of its own
+   accord, and one check covered them all.*
    *Rejected:* pixel-by-pixel screenshot comparison, which goes red on
    every font tweak and gets ignored; testing through Vite's dev server
    instead of the built bundle, which lets a build-only problem such as
@@ -325,7 +329,7 @@ Open items live in `pending.md`.
      pages:
        needs: release
        if: the release published something
-       steps: dist/ with the images as img/ and the example as examples/,
+       steps: dist/ with the images as img/ and the examples as examples/,
               deployed to Pages
    ```
 
@@ -377,9 +381,13 @@ Open items live in `pending.md`.
    it. `pages` then deploys `dist/` to Pages with GitHub's own Pages
    actions, the README's images in an `img/` folder beside the page. An
    `examples/` folder beside them holds `autopilot.json`, the fixture
-   `autopilot_deployment` taken from the run's commit, which the README
-   offers to save and drop on the hosted copy. The page and the example
-   deploy together, so the example's format is always the page's.
+   `autopilot_deployment`, and `algebraic_loop.json`, the fixture
+   `failure_cycle`, both taken from the run's commit. The hosted page
+   opens each by its link, `?example=autopilot` (`workspace.md` answer
+   10), and the README's three images link them, the second at
+   `#level=cascade`. The page and the examples deploy together, so an
+   example's format is always the page's, and a link in the README
+   reaches a page that reads it only from the release that carries both.
    `pages` alone names the `github-pages` environment, which deploys from
    master alone, and it runs even when the last step failed. The README links each by its Pages
    address, `https://e271828e.github.io/RedstoneInspector.jl/img/hero.png`,
@@ -402,7 +410,9 @@ Open items live in `pending.md`.
    guard on a lowered version and no last step, and Pages deployed from
    the release job; the sketch named Chromium alone and a types step.
    Amended 2026-11-30 (v0.1.1, the user's ruling): Pages held no example
-   descriptor, and the README offered none to drop on the hosted copy.*
+   descriptor, and the README offered none to drop on the hosted copy.
+   Amended 2026-11-30 (the example link): the folder held `autopilot.json`
+   alone, which the README offered to save and drop.*
    *Rejected:* a link to the fixture at master, which a pin bump can move
    past the hosted page's format before the next release; a link at the
    tag, which makes the README state the version; a release workflow
@@ -491,8 +501,9 @@ Open items live in `pending.md`.
    constant. One release is three lines: make sure the pin is where you
    want it, bumping it on its own commit first if the core moved, and look
    at the latest run's screenshots and at the live session once; bump
-   `version` in `Project.toml` and push; once green, open the hosted page
-   and drop a fixture on it. `CONTRIBUTING.md` holds the three lines. Before the core registers this is already a
+   `version` in `Project.toml` and push; once green, open the README's
+   three example links, then drop a fixture on the hosted page.
+   `CONTRIBUTING.md` holds the three lines. Before the core registers this is already a
    complete release, a user adding the inspector by URL at the `release`
    branch or at the tag, and Pkg fetching the bundle the tag's
    `Artifacts.toml` names. After the core
@@ -505,7 +516,9 @@ Open items live in `pending.md`.
    of that tag, and whose page shows that version string.
    *Amended 2026-11-30 (increment 11, ruling 7 and the registration's
    note in `pending.md`): the install line named the tag, and the
-   registration comment went on the bump commit.*
+   registration comment went on the bump commit. Amended 2026-11-30 (the
+   example link, ruling 10): the third line opened the hosted page and
+   dropped a fixture, no link opened.*
    *Rejected:* a version in `package.json` kept in step by hand; a
    changelog file in stage 1, the release notes being the commits between
    tags, which GitHub drafts.

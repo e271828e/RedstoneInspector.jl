@@ -155,8 +155,9 @@ no entry here.
   a script, which is what Playwright runs the checks in
   (`build_release.md` answer 5).
 - **Hosted copy.** The bundle published on GitHub Pages. It opens
-  descriptor files locally and uploads nothing (`initial_design.md`
-  answer 10, `workspace.md` answer 10).
+  descriptor files locally and uploads nothing, and opens an example of
+  its own `examples/` folder by a link (`initial_design.md` answer 10,
+  `workspace.md` answer 10).
 - **Hosted page, live page.** The same bundle loaded from GitHub Pages,
   with no socket, or from the inspector's server, with one
   (`live_session.md` answer 5).
