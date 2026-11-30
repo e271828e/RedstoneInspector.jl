@@ -171,7 +171,9 @@ By the audit's line numbers at `5f21af2`.
   root's own mark stays pinned by a deployment's warning at the root.
   One pin went with it: the title of a row's own mark that counts an
   error and a warning, "1 error, 1 warning". The own form with one kind
-  and the mixed form beneath a row both stay pinned.
+  and the mixed form beneath a row both stay pinned. A browser check on
+  ruling 7's copy, whose `t` holds an error and a warning of its own,
+  could pin the title; the unit leaves it.
 - `e2e/routes.spec.ts` 189: the three checks went. The notice's `code`
   and its clearing on the next selection moved to the push of `rates`
   over `closed_loop`, and "an output face reads itself" stays on
@@ -290,7 +292,7 @@ figures above, runner by runner. Four findings:
   red: the default raised to a million.
 - **F3, a lost pin, accepted.** The title of a row's own mark that
   counts an error and a warning went with `drawer.spec.ts` 218, named
-  under "Each audited site". Pinning it needs a failing primitive root.
+  under "Each audited site" with the check that could pin it.
 - **F4, an invented message.** The marks' copy's warning at `plant`, the
   warning `e2e/overlay.spec.ts` appends at `ctl`, and the build's warning
   in the deployment-warning helper each take the message the core writes
@@ -302,3 +304,14 @@ figures above, runner by runner. Four findings:
 After the fixes: 887 unit tests, the checker clean, and the two specs
 touched, `drawer.spec.ts` and `overlay.spec.ts`, at 55 passed and 1
 skipped in both browsers.
+
+The delta check ran on `f34e09c`, the reviewer resumed. Each fix holds:
+every test that gives a deployment its own warning is labelled, no
+record contradicts ruling 4, the three messages match the core's for
+their children's faces, and the threshold's mutant is red, as is one
+that moves the limit by a tick. One correction, D1: these notes gave a
+failing primitive root as what the lost title needs, where ruling 7's
+copy would do; the two sentences above now say so. The gate on
+`f34e09c`: 131 Julia tests, the drift check empty, 887 unit tests in 31
+files, the checker clean over 414 files, the build, 845 browser checks
+passed and 4 skipped, and 2 checks in `npm run live`.
