@@ -325,7 +325,8 @@ Open items live in `pending.md`.
      pages:
        needs: release
        if: the release published something
-       steps: dist/ with the images as img/, deployed to Pages
+       steps: dist/ with the images as img/ and the example as examples/,
+              deployed to Pages
    ```
 
    `julia` runs the package suite on Ubuntu and Windows, since the server
@@ -374,7 +375,11 @@ Open items live in `pending.md`.
    tag in an empty environment and compares the `index.html` it serves
    with `dist/`'s; it runs after the release is public and cannot gate
    it. `pages` then deploys `dist/` to Pages with GitHub's own Pages
-   actions, the README's images in an `img/` folder beside the page.
+   actions, the README's images in an `img/` folder beside the page. An
+   `examples/` folder beside them holds `autopilot.json`, the fixture
+   `autopilot_deployment` taken from the run's commit, which the README
+   offers to save and drop on the hosted copy. The page and the example
+   deploy together, so the example's format is always the page's.
    `pages` alone names the `github-pages` environment, which deploys from
    master alone, and it runs even when the last step failed. The README links each by its Pages
    address, `https://e271828e.github.io/RedstoneInspector.jl/img/hero.png`,
@@ -395,15 +400,20 @@ Open items live in `pending.md`.
    rulings 2 and 3, C1, C13, C14, C19 to C23 and C25): four jobs, the
    release on a push alone, by the absent tag alone, with no resume, no
    guard on a lowered version and no last step, and Pages deployed from
-   the release job; the sketch named Chromium alone and a types step.*
-   *Rejected:* a release workflow triggered by the tag, answer 1's
-   circularity; building the bundle again in the release job, which could
-   differ from the tested one; browser checks on Windows, doubling the
-   slowest job for a page that runs in Chrome either way; committing the
-   README's images, binaries in history at every redraw and a step to
-   remember; comparing them pixel by pixel against committed copies,
-   answer 5's rejection; a bot committing them on each push; a font
-   installed on the runner for the capture, showing one no user's page has.
+   the release job; the sketch named Chromium alone and a types step.
+   Amended 2026-11-30 (v0.1.1, the user's ruling): Pages held no example
+   descriptor, and the README offered none to drop on the hosted copy.*
+   *Rejected:* a link to the fixture at master, which a pin bump can move
+   past the hosted page's format before the next release; a link at the
+   tag, which makes the README state the version; a release workflow
+   triggered by the tag, answer 1's circularity; building the bundle again
+   in the release job, which could differ from the tested one; browser
+   checks on Windows, doubling the slowest job for a page that runs in
+   Chrome either way; committing the README's images, binaries in history
+   at every redraw and a step to remember; comparing them pixel by pixel
+   against committed copies, answer 5's rejection; a bot committing them
+   on each push; a font installed on the runner for the capture, showing
+   one no user's page has.
 
 7. **The hosted address, and the five facts it fixes.** The hosted copy
    lives at `https://e271828e.github.io/RedstoneInspector.jl/`, the live

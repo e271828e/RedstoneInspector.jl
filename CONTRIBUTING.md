@@ -57,8 +57,8 @@ deleting the manifest, the fixture script refuses to run.
 The run sees no tag for the new version and releases. It packs the built
 page, uploads the tarball to a draft Release and commits the new
 `Artifacts.toml` on master. It pushes master, the `release` branch and the
-tag `vX.Y.Z` in one push, publishes the draft, and deploys the page and the
-README's images to Pages. Its last step installs the release in an empty
+tag `vX.Y.Z` in one push, publishes the draft, and deploys the page, the
+README's images and its example descriptor to Pages. Its last step installs the release in an empty
 environment and compares the page it serves with the built one. Master on
 GitHub is then one commit ahead of your clone, so pull before the next
 change.

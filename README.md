@@ -78,7 +78,9 @@ RedstoneInspector.write_descriptor("model.json", model; name = "my model")
 It takes a root component, a `Build`, a `Deployment` or a `DiagnosticError`, and
 an `IO` in place of the path. The hosted copy at
 <https://e271828e.github.io/RedstoneInspector.jl/> opens a descriptor file in
-the browser, with no Julia running.
+the browser, with no Julia running. To try it, save
+[the autopilot's descriptor](https://e271828e.github.io/RedstoneInspector.jl/examples/autopilot.json)
+and drop it on the page.
 
 ### Preferences
 

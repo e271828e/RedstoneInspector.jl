@@ -10,6 +10,10 @@ makes. `roadmap.md` holds the staging and each landed increment's facts.
 In working order, the first one next. Increments 1 to 11, 8b and 10b, the
 keyboard by family and the look pass have landed (`roadmap.md`).
 
+- **v0.1.1, the example descriptor** (`build_release.md` answer 6, amended
+  2026-11-30). The `pages` job serves `examples/autopilot.json` and the
+  README links it. Next: the user's push, then a check that the run
+  released v0.1.1 and that Pages serves the example.
 - **After the core's first release.** The bundle's docs constant flips
   from `dev/` to `stable/` (`build_release.md` answer 7). The first pin
   bump to the registered core turns the root's `[sources]` revision into a
@@ -84,6 +88,13 @@ keyboard by family and the look pass have landed (`roadmap.md`).
   the nearest layer and place; whether elkjs 0.12 reads them under the
   declaration-order steering is unprobed. Hand arrangement saved beside
   the code stays refused (`initial_design.md` answer 12).
+- **An example opened by a link** (the session of 2026-11-30). A README
+  link such as `…/RedstoneInspector.jl/?example=autopilot` would make the
+  hosted page fetch `examples/autopilot.json` from its own origin and draw
+  it, with no file saved or dropped. It is a new way into the page beside
+  the drop, Cmd-O and the socket: a reading in the page, browser checks,
+  `frontend/MAP.md`'s entry, and what the live server does with the
+  parameter. The page would still load nothing from another site.
 - **Hints** (the keyboard session of 2026-11-25). Vimium's `f`, kept
   free: a label on every clickable thing, typed to press it. Wires, port
   squares and the legend's lines have no keyboard path, and on a build no
