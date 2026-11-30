@@ -85,6 +85,16 @@ keyboard by family, the look pass and the example link have landed
   the nearest layer and place; whether elkjs 0.12 reads them under the
   declaration-order steering is unprobed. Hand arrangement saved beside
   the code stays refused (`initial_design.md` answer 12).
+- **The example link in Firefox** (2026-11-30, after v0.1.2). The README's
+  link opens the bare landing in Firefox for as long as Firefox holds
+  back the page's socket, up to a minute after repeated loads; Chrome is
+  not affected. The fix, the page asking for the example at once, is
+  built and its gate run
+  (`increments/20261130_example_link/notes_example_link.md`, "After the
+  release: Firefox"), and the user ruled it. Left: a review of the delta
+  and the release as v0.1.3, since Pages deploys from one alone. The
+  roadmap's entry for v0.1.2 says the wait is not felt, which holds for
+  Chromium only.
 - **Hints** (the keyboard session of 2026-11-25). Vimium's `f`, kept
   free: a label on every clickable thing, typed to press it. Wires, port
   squares and the legend's lines have no keyboard path, and on a build no

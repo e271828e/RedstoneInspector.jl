@@ -165,13 +165,19 @@
 
   onMount(() => connect((text) => accept(parseDescriptor(text), "socket")));
 
-  // The hosted copy opens the example its URL names, once the refused socket has told it is hosted; a live tab never
-  // reads the parameter. A file opened while the example loaded stays.
-  $effect(() => {
-    if (live.state !== "hosted") return;
+  // The example the URL names is asked for at once, never once the socket is refused: a browser delays a socket to a
+  // host that just refused one, Firefox by up to a minute. An example that arrives loads unless a model stands. A
+  // refusal waits until the page knows it is hosted, so a live tab, whose server has no `examples/`, shows none.
+  let example = $state.raw<Loaded | Refusal | undefined>();
+  onMount(() => {
     const name = exampleOf(location.search);
-    if (name === undefined) return;
-    fromExample(name).then((r) => {
+    if (name !== undefined) fromExample(name).then((r) => (example = r));
+  });
+  $effect(() => {
+    const r = example;
+    if (!r || (!r.ok && live.state !== "hosted")) return;
+    untrack(() => {
+      example = undefined;
       if (!session.model) accept(r, "example");
     });
   });
