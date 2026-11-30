@@ -821,13 +821,49 @@ paths are on one machine.
   release was tested against, until the core registers. Pages' source on
   `RedstoneInspector.jl` was set to "GitHub Actions" by the user that
   day, and the repo holds no `release` branch and no version tag.
+- **`build_release.md` answers 1, 2, 5, 6 and 8 are amended**
+  (`5ddddfb`), and `AGENTS.md` names the live check, the release jobs
+  and the fetch after a release, on the branch. `roadmap.md` and
+  `pending.md` wait for the release's facts.
+- **The landing is ready**, 2026-11-30. `release-mechanics` is rebased
+  onto master's `46944e5`, 14 commits from `6c96b66` to its head
+  `08c3a0f`, no conflict and `git range-diff` showing every patch
+  unchanged. On it the gate is green in 240 s: 131 Julia tests, 834 unit
+  tests, 799 browser checks with 4 skipped, `npm run live` 2, the drift
+  line empty. This record and `pending.md`'s are one commit on the
+  branch above `08c3a0f`, so that master still fast-forwards; it
+  changes no code. `Project.toml` says `0.1.0`. The steps left, in
+  order:
+  1. The user fast-forwards master to `release-mechanics`
+     (`git merge --ff-only release-mechanics`) and pushes. That push is
+     v0.1.0.
+  2. The run releases about 15 to 20 minutes later. Check that its seven
+     jobs are green, that the Release `v0.1.0` is public with
+     `bundle.tar.gz`, that the hosted page loads and draws a dropped
+     fixture, and that Pages serves `img/hero.png`, `img/cascade.png`
+     and `img/diagnostics.png`. A failure goes by `CONTRIBUTING.md`'s
+     recoveries.
+  3. Fetch and fast-forward the local master to the workflow's commit of
+     `Artifacts.toml`, which the tag `v0.1.0` and `release` name.
+  4. `roadmap.md`'s entry for increment 11 takes its landed note, with
+     the run, the tag's commit and the gate. `pending.md`'s release
+     bullet closes, and its registration bullet drops "answer 8's
+     wording is not", which `5ddddfb` corrected.
+  5. The close: the bullet "Owed at the close" above. The probes are in
+     `release_mechanics_scratch`, `release_mechanics_review_scratch`
+     (with the README delta's in `readme_delta/`) and
+     `release_mechanics_scratch/captures/capture.mjs`, the script behind
+     the captures the user chose from, last run over three drawer
+     heights. Then the worktrees `release_mechanics` and
+     `release_mechanics_review` go, with the branch once merged, and the
+     rehearsal repo goes to the user to delete.
 - **For the user**: the rehearsal repo to look at and delete.
 - **The rehearsal repo** exists, `e271828e/RedstoneInspector-rehearsal`,
   public, created empty that day with its Pages source set to "GitHub
   Actions".
 - **The worktrees**, under `~/.julia/dev/RedstoneInspector.jl-worktrees/`:
-  `release_mechanics` and `release_mechanics_review`, the second still
-  at the branch's head before the last rebase, `bea0987`. Beside
+  `release_mechanics` on the branch, and `release_mechanics_review`
+  detached at `f295c90`, a head before the last rebase. Beside
   them, each agent's scratch with its `notes.txt`, the folder's name
   ending in `_scratch`, the mechanics' holding the rehearsal's clone; and
   `context_watch.py`, the coordinator's watch on the agents' context.

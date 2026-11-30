@@ -23,10 +23,12 @@ keyboard by family and the look pass have landed (`roadmap.md`).
   branch `release-mechanics`, rehearsed on disk and in
   `e271828e/RedstoneInspector-rehearsal`, reviewed, and rebased onto the
   third bump with the gate green; they stay off master, on one machine,
-  until the landing push, and rebase onto each bump. Step 4, the
-  captures, is done on the branch. Next: the README's placement and
-  released form (C5, C6), then Pages' source and the landing push. The
-  rulings, the order of
+  until the landing push, and rebase onto each bump. Steps 4 and 5 are
+  done: the README's images and its released form are on the branch,
+  and Pages' source is set. The branch is rebased onto master and its
+  gate green, ready to land. Next: the user's fast-forward of master and
+  push, which is v0.1.0, then the steps the notes' "The landing is
+  ready" lists. The rulings, the order of
   the work, the prototype's answers and the state of the run are
   `increments/inspector_11_release/notes_inspector_11.md`. The README's
   pictures follow the third bump and show the core's reworked
