@@ -2,8 +2,8 @@
 // its own `examples/` folder and draws it as a file of that name; the hash opens a level of it and the parameter
 // stays in the address; a name with no file is refused on the landing, and a name that could leave the folder
 // makes no request; the example leaves without asking, a file dropped over it asks, and one dropped while it
-// loads stays; the example never waits for the socket, which a browser may leave undecided for a minute; a live
-// tab shows no refusal, and a push replaces an example. The preview server has no `examples/` folder, so a route plays Pages'.
+// loads stays; neither the example nor a refusal waits for the socket, which a browser may leave undecided for a
+// minute; on a live tab a push replaces either. The preview server has no `examples/` folder, so a route plays Pages'.
 import { test, type Page } from "@playwright/test";
 import { dropOver, expect, fixtureText, live, press, readyLevel, shot, status } from "./fixtures";
 
@@ -192,20 +192,25 @@ test("the example draws while the socket is still undecided, as under a browser'
   await expect(page).toHaveTitle("autopilot_deployment – Redstone inspector");
 });
 
-test("a live tab shows no refusal for a name its server has no file for, and a push draws", async ({ page }) => {
+test("a name with no file is refused while the socket is still undecided", async ({ page }) => {
+  await page.addInitScript(() => {
+    (window as any).WebSocket = class { static OPEN = 1; readyState = 0; send() {} close() {} };
+  });
+  await examples(page);
+  await page.goto("/?example=nothing");
+  await expect(page.locator("pre.outcome")).toHaveText('This page serves no example named "nothing".');
+});
+
+test("a live tab shows the refusal for a name its server has no file for, and a push replaces it", async ({ page }) => {
   const asked = await examples(page);
-  const answered = page.waitForEvent("requestfinished", (r) => new URL(r.url()).pathname === "/examples/nothing.json");
   const mock = await live(page, "/?example=nothing");
   await expect.poll(() => mock.sent.length).toBe(1);
-  await answered;
-  // the sync point: the 404 has reached the page, which then needs a turn to read it
-  await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 200)));
+  await expect(page.locator("pre.outcome")).toHaveText('This page serves no example named "nothing".');
   expect(asked).toEqual(["/examples/nothing.json"]);
-  await expect(page.locator("pre.outcome")).toHaveCount(0);
-  await expect(page.locator(".landing")).toHaveCount(1);
   mock.send(fixtureText("closed_loop"));
   await page.locator(readyLevel("")).waitFor();
   await expect(page).toHaveTitle("closed_loop – Redstone inspector");
+  await expect(page.locator("pre.outcome")).toHaveCount(0);
 });
 
 test("on a live tab whose folder holds the example it draws, and a push replaces it with the download offered", async ({ page }) => {

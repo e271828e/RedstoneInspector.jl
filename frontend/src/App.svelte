@@ -166,20 +166,12 @@
   onMount(() => connect((text) => accept(parseDescriptor(text), "socket")));
 
   // The example the URL names is asked for at once, never once the socket is refused: a browser delays a socket to a
-  // host that just refused one, Firefox by up to a minute. An example that arrives loads unless a model stands. A
-  // refusal waits until the page knows it is hosted, so a live tab, whose server has no `examples/`, shows none.
-  // Either gives way to a file opened meanwhile, loaded or refused.
-  let example = $state.raw<Loaded | Refusal | undefined>();
+  // host that just refused one, Firefox by up to a minute. Its answer, the example or a refusal, is taken unless a file
+  // opened meanwhile stands, loaded or refused. A live tab's server has no `examples/`, so there a push replaces the refusal.
   onMount(() => {
     const name = exampleOf(location.search);
-    if (name !== undefined) fromExample(name).then((r) => (example = r));
-  });
-  $effect(() => {
-    const r = example;
-    if (!r || (!r.ok && live.state !== "hosted")) return;
-    untrack(() => {
-      example = undefined;
-      // a file opened meanwhile stays, and so do a refused file's words
+    if (name === undefined) return;
+    fromExample(name).then((r) => {
       if (!session.model && refusal === undefined) accept(r, "example");
     });
   });
