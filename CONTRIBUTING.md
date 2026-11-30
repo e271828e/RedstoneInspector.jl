@@ -67,7 +67,7 @@ A run red only at its last step has already published the Release and
 deployed Pages. Read that step's log.
 
 The job owns the tag's Release. It deletes every draft at the tag before it
-writes its own, a draft written by hand too. A run whose commit is no longer
+writes its own. That includes a draft written by hand. A run whose commit is no longer
 master's tip releases nothing and says so. The run of the newer commit
 releases instead. After a `[skip ci]` push, which starts no run, push again.
 A version lower than the latest tag fails the run.
