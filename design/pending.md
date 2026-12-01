@@ -84,3 +84,21 @@ mount and the tests' inline copies have landed (`roadmap.md`).
   free: a label on every clickable thing, typed to press it. Wires, port
   squares and the legend's lines have no keyboard path, and on a build no
   key sets the legend's focus.
+- **The fixture script at the next pin bump** (`scripts/fixtures.jl`; the
+  core's `Redstone.jl/design/increments/20261201_tutorial_tracker/notes_tutorial_tracker.md`).
+  The script imports two names the core's examples no longer ship past
+  the pin, `ecae8cb`. `closed_loop` left in the core's `847a50ae`: the
+  tutorial's last model is `flight_modes(solution, linearization)` with
+  the condition `manual(solution)`, under a root input `mode` of the enum
+  `FlightMode`, and `lqr_gains` takes its weights by label. `aircraft`
+  left earlier, when the first chapters took `Longitudinal()` as the
+  model's root. At the bump the fixtures `closed_loop.json` and
+  `closed_loop_deployment.json` are rebuilt on the new model or renamed,
+  with the tests under `frontend/src/lib/` that name them, the README's
+  `inspect(model; name = "closed_loop")` and the same example in
+  `src/RedstoneInspector.jl`'s docstring. From the same commit `sensing`
+  measures the flight path angle, so `autopilot_deployment.json` gains
+  two components on the INS, and the hosted example that the core's
+  chapter 5 links shows a sensing without them until the release after
+  the bump.
+
