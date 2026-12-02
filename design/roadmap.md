@@ -815,6 +815,33 @@ gate stands as the last pin left it: 878 unit tests, 855 browser checks
 passed and 4 skipped, 2 checks in `npm run live` and 131 Julia tests. No
 release.*
 
+**Cycle breaking that counts block pairs, not wires.** Filed from the
+user's look at `flight_modes`' root on 2026-12-02, where ELK's
+`GREEDY_MODEL_ORDER` reversed the fewest wires and three wires back from
+`selection` turned the chain around. The page now ranks each level's
+children, `forwardRanks` in `src/lib/level.ts`: declaration order within
+each feedback loop, every pair between loops forward. Each block gets its
+rank as x, a whole step apart with the pins outside the children, and
+ELK's `INTERACTIVE` cycle breaking reverses an edge pointing left. A
+probe of twelve settings over five models ruled out ELK's other
+strategies. `SCC_CONNECTIVITY` and `SCC_NODE_TYPE` drew the same picture
+but ran past two minutes on `large`'s root. Crossings summed over every
+level fell from 142 to 106 on `flight_modes` and from 622 to 411 on
+`large`, and every level with no loop draws as before. The legend check
+that wants the fit at the left moved to `whole_seconds_deployment`, and
+"zz centres" measures a path's geometry box, since Firefox's client box
+holds its arrowhead. *Landed on 2026-12-02 at `c0bc829` and `e62c515` of
+`RedstoneInspector.jl`, not pushed. The notes,
+`increments/20261202_cycle_breaking/notes_cycle_breaking.md`, hold the
+four rulings, the probe's table, the mutants and the cold review; its
+`probes/` folder holds the oracle and the probes the record rests on.
+Facts the next briefs take: the gate stands at 903 unit tests, 855
+browser checks passed and 4 skipped, 2 checks in `npm run live` and 131
+Julia tests; `flight_modes`' root draws `plant`, `sensing`, `[cascade,
+tracker]`, `selection`, `actuators`, and its rate-mode fit scale is 0.729;
+`large`'s root fits with the legend below the drawing; the root input
+pins keep ELK's order, which the user's look accepted. No release.*
+
 **Parallelism.** The Julia track runs beside the frontend track by
 default: different language, files and suite, no merge risk, and it fills
 the agents' time while the user looks. Inside the frontend the chain is 2,

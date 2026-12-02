@@ -280,3 +280,15 @@ The coordinator's adjudication, the user taking each recommendation:
   review", in this file and in `../../rules.md`; the positions' reach
   reads verified.
 
+## The close
+
+- The user's look on 2026-12-02 found nothing to adjust, the pin order
+  of ruling 2 and the smaller fit of F4 included, so no pending item
+  follows.
+- The work order's first bullet retired from `../../pending.md`, and
+  `../../roadmap.md` took the entry.
+- Left for after the push: the worktrees `../RedstoneInspector.jl-cycles`,
+  branch `probe-cycle-breaking`, and `../RedstoneInspector.jl-review`,
+  detached, go by `git worktree remove` once their uncommitted scratch is
+  read; the record rests on nothing there.
+
