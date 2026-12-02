@@ -303,27 +303,27 @@
           "locations": [
             {
               "function": "sample_times",
-              "file": "<depot>/packages/Redstone/Esqea/src/assembly.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/assembly.jl",
               "line": 990
             },
             {
               "function": "local_wires",
-              "file": "<depot>/packages/Redstone/Esqea/src/assembly.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/assembly.jl",
               "line": 987
             },
             {
               "function": "input_wires",
-              "file": "<depot>/packages/Redstone/Esqea/src/assembly.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/assembly.jl",
               "line": 988
             },
             {
               "function": "output_wires",
-              "file": "<depot>/packages/Redstone/Esqea/src/assembly.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/assembly.jl",
               "line": 989
             },
             {
               "function": "transparent_container",
-              "file": "<depot>/packages/Redstone/Esqea/src/assembly.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/assembly.jl",
               "line": 991
             }
           ]
@@ -377,7 +377,7 @@
         "kind": "AlgebraicCycle",
         "severity": "error",
         "path": "plant",
-        "message": "algebraic loop among `plant`, `ctl`: plant/power → ctl/y, ctl/y → plant/u — break it with a state, a `y_state` port, or a `UnitDelay`, which makes the signal discrete, sampled every base tick and held in between (§5.5); if a member's stage 2 does not route its input on the loop to its output on the loop, narrow that member's contract or split it (§5.4)",
+        "message": "algebraic loop among `plant`, `ctl`: plant/power → ctl/y, ctl/y → plant/u. Break it with a state, a `y_state` port, or a `UnitDelay`, which makes the signal discrete, sampled every base tick and held in between (§5.5). If a member's output on the loop does not depend on its input on the loop, split or refactor that member (§5.4)",
         "cycle": {
           "members": [
             "plant",

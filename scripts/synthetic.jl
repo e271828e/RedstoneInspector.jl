@@ -3,7 +3,7 @@ module Synthetic
 
 using Redstone
 import Redstone: AbstractComponent, x_init, s_init, m_init, u_types, y_types, y_state,
-    y_direct, x_deriv, s_update, local_wires, input_wires, output_wires, sample_times,
+    y_feedthrough, x_deriv, s_update, local_wires, input_wires, output_wires, sample_times,
     transparent_container, input_passthrough, Absolute, Relative, Group, Pinned, state_events, StateEvent
 import Redstone.Library: Constant, Junction, SumJunction, Or, And, Pack, Unpack, Switch, StopRequest,
     Step, Source, GaussianWhiteNoise, Integrator, LimitedIntegrator, FirstOrderLag, StateSpace,
@@ -112,7 +112,7 @@ end
 x_init(::Gain) = nothing
 u_types(::Gain) = (e = Float64,)
 y_types(::Gain) = (out = Float64,)
-y_direct(c::Gain, (; u)) = (out = c.k * u.e,)
+y_feedthrough(c::Gain, (; u)) = (out = c.k * u.e,)
 
 """
 Gains through a keyed container `gains`, a `Tuple` container `pair`, the
@@ -147,7 +147,7 @@ u_types(::Plant) = (u = Float64, d = Float64)
 y_types(::Plant) = (y = Float64, power = Float64)
 
 y_state(::Plant, (; x)) = (y = x.q,)
-y_direct(::Plant, (; x, u)) = (power = u.u * x.v,)
+y_feedthrough(::Plant, (; x, u)) = (power = u.u * x.v,)
 x_deriv(p::Plant, (; x, u)) = (q = x.v, v = -p.ω^2 * x.q - 2p.ζ * p.ω * x.v + u.u + u.d)
 
 primitive() = Plant(2.0, 0.3)
@@ -178,7 +178,7 @@ struct PhaseReader <: AbstractComponent end
 x_init(::PhaseReader) = nothing
 u_types(::PhaseReader) = (phase = Symbol,)
 y_types(::PhaseReader) = (armed = Bool,)
-y_direct(::PhaseReader, (; u)) = (armed = u.phase === :armed,)
+y_feedthrough(::PhaseReader, (; u)) = (armed = u.phase === :armed,)
 
 scaled(k) = x -> k * x
 
@@ -198,7 +198,7 @@ struct ZOH <: AbstractComponent end
 s_init(::ZOH) = nothing
 u_types(::ZOH) = (in = Float64,)
 y_types(::ZOH) = (out = Float64,)
-y_direct(::ZOH, (; u)) = (out = u.in,)
+y_feedthrough(::ZOH, (; u)) = (out = u.in,)
 
 "A clock, continuous and stateless: `out = t`."
 struct Ramp <: AbstractComponent end
@@ -283,7 +283,7 @@ s_init(::PI) = 0.0
 u_types(::PI) = (ref = Float64, y = Float64)
 y_types(::PI) = Float64
 
-y_direct(c::PI, (; s, u)) = c.k_p * (u.ref - u.y) + s
+y_feedthrough(c::PI, (; s, u)) = c.k_p * (u.ref - u.y) + s
 s_update(c::PI, (; s, u, Δt)) = s + c.k_i * Δt * (u.ref - u.y)
 
 "The core README's loop, closed through the plant's stage-2 `power`: an algebraic cycle."
@@ -299,7 +299,7 @@ struct Sum <: AbstractComponent end
 x_init(::Sum) = nothing
 u_types(::Sum) = (a = Float64, b = Float64)
 y_types(::Sum) = (e = Float64,)
-y_direct(::Sum, (; u)) = (e = u.a - u.b,)
+y_feedthrough(::Sum, (; u)) = (e = u.a - u.b,)
 
 "A wire from a port `g` does not declare, which leaves `s/a` unfed: two structure failures."
 failure_structure() = Group((; g = Gain(1.0), s = Sum());
@@ -360,7 +360,7 @@ struct PinnedGain <: AbstractComponent end
 x_init(::PinnedGain) = nothing
 u_types(::PinnedGain) = (in = Pinned{Float64},)
 y_types(::PinnedGain) = (out = Float64,)
-y_direct(::PinnedGain, (; u)) = (out = 2u.in,)
+y_feedthrough(::PinnedGain, (; u)) = (out = 2u.in,)
 
 timing_deep() = Group((; hold = ZOH()); input_wires = ("in" => "hold/in",), output_wires = ("hold/out" => "out",))
 

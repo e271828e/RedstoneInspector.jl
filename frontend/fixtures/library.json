@@ -2824,27 +2824,27 @@
           "locations": [
             {
               "function": "sample_times",
-              "file": "<depot>/packages/Redstone/Esqea/src/assembly.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/assembly.jl",
               "line": 990
             },
             {
               "function": "local_wires",
-              "file": "<depot>/packages/Redstone/Esqea/src/assembly.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/assembly.jl",
               "line": 987
             },
             {
               "function": "input_wires",
-              "file": "<depot>/packages/Redstone/Esqea/src/assembly.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/assembly.jl",
               "line": 988
             },
             {
               "function": "output_wires",
-              "file": "<depot>/packages/Redstone/Esqea/src/assembly.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/assembly.jl",
               "line": 989
             },
             {
               "function": "transparent_container",
-              "file": "<depot>/packages/Redstone/Esqea/src/assembly.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/assembly.jl",
               "line": 991
             }
           ]
@@ -2855,17 +2855,17 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 116
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 118
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 115
             }
           ]
@@ -2876,17 +2876,17 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 192
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 193
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 191
             }
           ]
@@ -2897,17 +2897,17 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 261
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 262
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 260
             }
           ]
@@ -2918,22 +2918,22 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 439
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 440
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 438
             },
             {
               "function": "stop_reason",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 442
             }
           ]
@@ -2944,12 +2944,12 @@
           "locations": [
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 350
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 349
             }
           ]
@@ -2960,22 +2960,22 @@
           "locations": [
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1641
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1639
             },
             {
               "function": "m_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1640
             },
             {
               "function": "state_events",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1646
             }
           ]
@@ -2986,12 +2986,12 @@
           "locations": [
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 899
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 898
             }
           ]
@@ -3002,12 +3002,12 @@
           "locations": [
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 858
             },
             {
               "function": "s_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 857
             }
           ]
@@ -3018,17 +3018,17 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 960
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 961
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 959
             }
           ]
@@ -3039,27 +3039,27 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1842
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1843
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1840
             },
             {
               "function": "m_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1841
             },
             {
               "function": "state_events",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1877
             }
           ]
@@ -3070,17 +3070,17 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1011
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1012
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1010
             }
           ]
@@ -3091,17 +3091,17 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1048
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1049
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1047
             }
           ]
@@ -3112,17 +3112,17 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1048
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1049
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1047
             }
           ]
@@ -3133,27 +3133,27 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 2141
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 2142
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 2139
             },
             {
               "function": "m_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 2140
             },
             {
               "function": "state_events",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 2148
             }
           ]
@@ -3164,17 +3164,17 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 381
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 382
             },
             {
               "function": "s_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 380
             }
           ]
@@ -3185,17 +3185,17 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 606
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 607
             },
             {
               "function": "s_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 605
             }
           ]
@@ -3206,17 +3206,17 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 725
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 726
             },
             {
               "function": "s_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 724
             }
           ]
@@ -3227,17 +3227,17 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1329
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1330
             },
             {
               "function": "s_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1328
             }
           ]
@@ -3248,17 +3248,17 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1329
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1330
             },
             {
               "function": "s_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1328
             }
           ]
@@ -3269,17 +3269,17 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1329
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1330
             },
             {
               "function": "s_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1328
             }
           ]
@@ -3290,17 +3290,17 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1329
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1330
             },
             {
               "function": "s_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1328
             }
           ]
@@ -3311,17 +3311,17 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 667
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 668
             },
             {
               "function": "s_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 666
             }
           ]
@@ -3332,17 +3332,17 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 545
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 546
             },
             {
               "function": "s_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 544
             }
           ]
@@ -3353,102 +3353,102 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 407
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 408
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 406
             }
           ]
         },
         {
           "name": "Redstone.Library.PID",
-          "docstring": "    PID(; Kp, Ki = 0.0, Kd = 0.0, τd = 0.1, Tt = Inf, u_min = -Inf, u_max = Inf,\n          b = 1.0, c = 0.0, hold::Bool = false, tracking::Bool = false) -> PID\n\nA continuous [primitive](@ref g-primitive) that runs a PID controller with\nanti-windup.\n\nThe inputs are `r` and `y`, with the error `e = r - y`. Two outputs come from\n[stage 2](@ref g-stage-function), `u_raw` and `u`, its clamp to\n`[u_min, u_max]`:\n\n    u_raw = Kp (b r - y) + q - Kd (w - yf) / τd\n\nThe [library component](@ref g-library-component) holds two continuous states.\n`q` is the integral term. `yf` is the weighted measurement `w = y - c r` through\na lag, `ẏf = (w - yf) / τd`. One law moves the integral term:\n\n    q̇ = Ki ε + (ref - u_raw) / Tt\n\nTwo independent keywords, `hold` and `tracking`, each adding inputs, fill the\nslots `ε` and `ref` over the error `e` by the table of\n[`AbstractAntiWindupController`](@ref).\n\n`hold = true` adds two inputs. `saturation` is an `Int8` code such as a\n[`LimitedIntegrator`](@ref) publishes for the path downstream. It gates the\nerror by sign. `engaged` is a `Bool` that reads true while the component is in\ncommand. Not engaged, the error is gated to zero whatever the code. Without\ntracking, a component not engaged freezes. `q` then holds while the own clamp is\nfree and back-calculates against it otherwise.\n\n`tracking = true` adds the input `v`, a value the path delivered or the selected\ncommand. It takes the place of the own `u` as the correction's reference. With\nthe hold, `v` is the reference only while the component is limited or not\nengaged, and `u` while it is free. A component not in command therefore follows\nthe selected command at rate `1/Tt` and engages without a bump. It chases a\nmoving `v` with lag `Tt`, so a component out of command wants a short `Tt`.\n\nThe default `Tt = Inf` follows nothing. `tracking = true` with a `Tt` given as a\nvalue and infinite in any channel is therefore refused as an `ArgumentError`.\nTracking needs `Tt` spelled, or given as `AsPort()`, which leaves it to the\ncomponent tree to keep finite.\n\nA `u_min` above `u_max`, both given as values, is refused as an `ArgumentError`.\nSo is a `τd` or a `Tt` given as a value and not positive in every channel. The\ndefault `Tt = Inf` passes.\n\n`q` holds the integral term in output units, with `Ki` inside the integral, so\na change in `Ki` alters only future accumulation.\n\nThe setpoint weights `b` and `c` multiply `r` alone, and the integral's error\nstays `e`. `b` acts in the proportional term and `c` in the derivative's\nweighted measurement. Their defaults, `b = 1` and `c = 0`, put the derivative on\nthe measurement, so a step in `r` makes no kick. `c = 1` puts it on the error.\n\nThe defaults make the plain spelling a P controller, with `Ki = Kd = 0` and\ninfinite limits. They also set `Tt = Inf`, which switches the correction off.\n\nThe parameters, the inputs `r`, `y` and `v`, the outputs `u` and `u_raw` and\nthe states share one type, the parameter `V`, `Float64` or an `SArray` of\n`Float64`, the broadcast of the nine keywords given as values. Over an `SArray`\nthe law is componentwise, and `saturation` is an `SArray` of `Int8` of `V`'s\nshape and `engaged` one of `Bool`.\n\nThe nine keywords given as values broadcast to one `V`, so a scalar pairs with a\nvector and integer values qualify. A vector PID with uniform gains spells at\nleast one keyword as a vector, `Kp = @SVector fill(2.0, 3)`.\n\nAny of the nine parameters may be an input [port](@ref g-port) in place of a\nfield, spelled `Kp = AsPort()` with [`AsPort`](@ref). The port is named for the\nparameter and typed `V`. It takes no part in the shape, so when every\nvalue-carrying keyword is a port, `V` is `Float64`. Under a `Dual`\n[activation](@ref g-activation), a parameter given as a port carries partials,\nso a linearization sees the coupling through the port. A component tree that\nwants it frozen at its plain `Float64` value routes the port through\n[`Freeze`](@ref).\n\n`u` is a stage-2 output, so every input makes a\n[feedthrough](@ref g-feedthrough) edge, whether `y_direct` reads it or not. A\ntracking input wired from a memoryless clamp of the component's own `u` is\nrefused as an `AlgebraicCycle`, though `y_direct` does not read `v`. `v` serves a\nvalue published from state, such as a stateful actuator's position. A parameter\nport computed memorylessly from `u` closes a cycle too, `Ki` and `Tt` included,\nwhich only the derivative reads. One read from a state is fine.\n\n# Keywords\n\n- `Kp`: the proportional gain.\n- `Ki`: the integral gain, inside the integral.\n- `Kd`: the derivative gain.\n- `τd`: the time constant of the derivative's lag, positive.\n- `Tt`: the time constant of the correction, `Inf` to switch it off.\n- `u_min`: the lower limit of `u`.\n- `u_max`: the upper limit of `u`.\n- `b`: the setpoint weight in the proportional term.\n- `c`: the setpoint weight in the derivative's weighted measurement.\n- `hold`: `true` to add the inputs `saturation` and `engaged`.\n- `tracking`: `true` to add the input `v`.\n\nSee also [`DiscretePID`](@ref), [`AbstractPID`](@ref), [`LQRTracker`](@ref).\n",
+          "docstring": "    PID(; Kp, Ki = 0.0, Kd = 0.0, τd = 0.1, Tt = Inf, u_min = -Inf, u_max = Inf,\n          b = 1.0, c = 0.0, hold::Bool = false, tracking::Bool = false) -> PID\n\nA continuous [primitive](@ref g-primitive) that runs a PID controller with\nanti-windup.\n\nThe inputs are `r` and `y`, with the error `e = r - y`. Two outputs come from\n[stage 2](@ref g-stage-function), `u_raw` and `u`, its clamp to\n`[u_min, u_max]`:\n\n    u_raw = Kp (b r - y) + u_int - Kd (w - yf) / τd\n\nThe [library component](@ref g-library-component) holds two continuous states.\n`u_int` is the integral term. `yf` is the weighted measurement `w = y - c r`\nthrough a lag, `ẏf = (w - yf) / τd`. One law moves the integral term:\n\n    u̇_int = Ki ε + (ref - u_raw) / Tt\n\nTwo independent keywords, `hold` and `tracking`, each adding inputs, fill the\nslots `ε` and `ref` over the error `e` by the table of\n[`AbstractAntiWindupController`](@ref).\n\n`hold = true` adds two inputs. `saturation` is an `Int8` code such as a\n[`LimitedIntegrator`](@ref) publishes for the path downstream. It gates the\nerror by sign. `engaged` is a `Bool` that reads true while the component is in\ncommand. Not engaged, the error is gated to zero whatever the code. Without\ntracking, a component not engaged freezes. `u_int` then holds while the own\nclamp is free and back-calculates against it otherwise.\n\n`tracking = true` adds the input `v`, a value the path delivered or the selected\ncommand. It takes the place of the own `u` as the correction's reference. With\nthe hold, `v` is the reference only while the component is limited or not\nengaged, and `u` while it is free. A component not in command therefore follows\nthe selected command at rate `1/Tt` and engages without a bump. It chases a\nmoving `v` with lag `Tt`, so a component out of command wants a short `Tt`.\n\nThe default `Tt = Inf` follows nothing. `tracking = true` with a `Tt` given as a\nvalue and infinite in any channel is therefore refused as an `ArgumentError`.\nTracking needs `Tt` spelled, or given as `AsPort()`, which leaves it to the\ncomponent tree to keep finite.\n\nA `u_min` above `u_max`, both given as values, is refused as an `ArgumentError`.\nSo is a `τd` or a `Tt` given as a value and not positive in every channel. The\ndefault `Tt = Inf` passes.\n\n`u_int` holds the integral term in output units, with `Ki` inside the integral,\nso a change in `Ki` alters only future accumulation.\n\nThe setpoint weights `b` and `c` multiply `r` alone, and the integral's error\nstays `e`. `b` acts in the proportional term and `c` in the derivative's\nweighted measurement. Their defaults, `b = 1` and `c = 0`, put the derivative on\nthe measurement, so a step in `r` makes no kick. `c = 1` puts it on the error.\n\nThe defaults make the plain spelling a P controller, with `Ki = Kd = 0` and\ninfinite limits. They also set `Tt = Inf`, which switches the correction off.\n\nThe parameters, the inputs `r`, `y` and `v`, the outputs `u` and `u_raw` and\nthe states share one type, the parameter `V`, `Float64` or an `SArray` of\n`Float64`, the broadcast of the nine keywords given as values. Over an `SArray`\nthe law is componentwise, and `saturation` is an `SArray` of `Int8` of `V`'s\nshape and `engaged` one of `Bool`.\n\nThe nine keywords given as values broadcast to one `V`, so a scalar pairs with a\nvector and integer values qualify. A vector PID with uniform gains spells at\nleast one keyword as a vector, `Kp = @SVector fill(2.0, 3)`.\n\nAny of the nine parameters may be an input [port](@ref g-port) in place of a\nfield, spelled `Kp = AsPort()` with [`AsPort`](@ref). The port is named for the\nparameter and typed `V`. It takes no part in the shape, so when every\nvalue-carrying keyword is a port, `V` is `Float64`. Under a `Dual`\n[activation](@ref g-activation), a parameter given as a port carries partials,\nso a linearization sees the coupling through the port. A component tree that\nwants it frozen at its plain `Float64` value routes the port through\n[`Freeze`](@ref).\n\n`u` is a stage-2 output, so every input makes a\n[feedthrough](@ref g-feedthrough) edge, whether `y_feedthrough` reads it or\nnot. A tracking input wired from a memoryless clamp of the component's own `u`\nis refused as an `AlgebraicCycle`, though `y_feedthrough` does not read `v`.\n`v` serves a value published from state, such as a stateful actuator's\nposition. A parameter port computed memorylessly from `u` closes a cycle too,\n`Ki` and `Tt` included, which only the derivative reads. One read from a state\nis fine.\n\n# Keywords\n\n- `Kp`: the proportional gain.\n- `Ki`: the integral gain, inside the integral.\n- `Kd`: the derivative gain.\n- `τd`: the time constant of the derivative's lag, positive.\n- `Tt`: the time constant of the correction, `Inf` to switch it off.\n- `u_min`: the lower limit of `u`.\n- `u_max`: the upper limit of `u`.\n- `b`: the setpoint weight in the proportional term.\n- `c`: the setpoint weight in the derivative's weighted measurement.\n- `hold`: `true` to add the inputs `saturation` and `engaged`.\n- `tracking`: `true` to add the input `v`.\n\nSee also [`DiscretePID`](@ref), [`AbstractPID`](@ref), [`LQRTracker`](@ref).\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 2381
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 2385
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
-              "line": 2556
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
+              "line": 2557
             }
           ]
         },
         {
           "name": "Redstone.Library.DiscretePID",
-          "docstring": "    DiscretePID(; Kp, Ki = 0.0, Kd = 0.0, τd = 0.1, Tt = Inf, u_min = -Inf, u_max = Inf,\n                  b = 1.0, c = 0.0, hold::Bool = false, tracking::Bool = false) -> DiscretePID\n\nA discrete [primitive](@ref g-primitive) that runs a PID controller with\nanti-windup.\n\nThe [library component](@ref g-library-component) takes the parameters,\ndefaults, [ports](@ref g-port) and law of [`PID`](@ref) to the discrete\n[tier](@ref g-tier). Two [store](@ref g-store) fields stand in for its\ncontinuous states. `q` is the integral term, and `yf` is the weighted\nmeasurement `w = y - c r` through a lag. A third, `saturated`, holds its code.\n`Δt` is the [component](@ref g-component)'s own period.\n\nThe inputs are `r` and `y`, with the error `e = r - y`. Two outputs come from\n[stage 2](@ref g-stage-function), `u_raw` and `u`, its clamp to\n`[u_min, u_max]`:\n\n    u_raw = Kp (b r - y) + q - Kd (w - yf) / (τd + Δt)\n\nEach [tick](@ref g-tick) moves the lag by backward Euler,\n`yf⁺ = yf + Δt (w - yf) / (τd + Δt)`. It moves the integral term by forward\nEuler and the correction's exact step:\n\n    q⁺ = q + Δt Ki ε + β (ref - u_raw),    β = 1 - exp(-Δt / Tt)\n\nThe two anti-windup axes fill the slots `ε` and `ref` by the table of\n[`AbstractAntiWindupController`](@ref).\n\n`hold` adds the inputs `saturation` and `engaged`. A component not engaged\nwithout tracking freezes. `tracking` adds the input `v`. With the hold, the\nreference falls back to `u` while the component is free. All of this is as in\n`PID`. The setpoint weights `b` and `c` multiply `r` alone, as in `PID`, and the\nintegral's error stays `e`.\n\n`tracking = true` with a `Tt` given infinite in any channel is refused as an\n`ArgumentError`, as in `PID`. So is a `u_min` above `u_max`, both given as\nvalues, and so is a `τd` or a `Tt` given as a value and negative in any channel.\nEither may be zero.\n\nThe parameters, the inputs `r`, `y` and `v`, the outputs `u` and `u_raw` and the\nstore fields `q` and `yf` share one type, the parameter `V`, `Float64` or an\n`SArray` of `Float64`. Over an `SArray` the law is componentwise, as in `PID`.\nThe nine keywords given as values broadcast to one `V` by the rule of `PID`. A\nscalar therefore pairs with a vector, and a uniform vector gain spells one\nkeyword as a vector, `Kp = @SVector fill(2.0, 3)`.\n\nAny parameter may be an input port, spelled `Kp = AsPort()` with\n[`AsPort`](@ref), typed `V` and outside the shape. Under a `Dual`\n[activation](@ref g-activation) the discrete tier does not run and holds its\n`Float64` values, so a linearization sees no coupling through the port and a\n[`Freeze`](@ref) on it changes nothing.\n\nThe backward Euler lag is stable at every period, and `τd = 0` is legal. `yf` is\nthen the previous weighted measurement, and the D term the backward difference\n`(w - yf) / Δt`.\n\n`β` is the exact step of the correction's relaxation over one period, so every\n`Tt` is stable. `Tt = Inf` switches the correction off. `Tt = 0` is legal and\nbrings `u_raw` to the reference plus the tick's integral step `Δt Ki ε` by the\nnext tick, the clamping scheme as the limit of tracking. Not engaged with\ntracking, `Tt = 0` lands `u_raw` on the tick's `v` one tick later, exact for a\nconstant `v` while `r` and `y` hold.\n\nA third output, `saturated`, publishes the `Int8` code of the component's own\nclamp, an `SArray` of `Int8` of `V`'s shape over an array. The code is `1` with\n`u_raw` at or above `u_max`, `-1` at or below `u_min` and `0` between. The\ncomponent stores the code from `u_raw` at the tick and publishes it from stage 1\nat the next. It is therefore one tick stale, and flips only on a tick\n[boundary](@ref g-boundary).\n\nThe code serves the hold of an outer controller in a cascade, wired to its input\n`saturation`. The outer controller's integrator takes one extra step before the\nhold engages. As a stage-1 port the code closes no cycle through the outer\ncontroller's `u`.\n\nA tracking input wired from a memoryless clamp of the component's own `u` is\nrefused as an `AlgebraicCycle`, as for `PID`, though `y_direct` does not read\n`v`. A parameter port computed memorylessly from `u` closes a cycle likewise.\n\n# Keywords\n\n- `Kp`: the proportional gain.\n- `Ki`: the integral gain, inside the integral.\n- `Kd`: the derivative gain.\n- `τd`: the time constant of the derivative's lag, `0` for the backward\n  difference.\n- `Tt`: the time constant of the correction, `Inf` to switch it off and `0` to\n  correct within one tick.\n- `u_min`: the lower limit of `u`.\n- `u_max`: the upper limit of `u`.\n- `b`: the setpoint weight in the proportional term.\n- `c`: the setpoint weight in the derivative's weighted measurement.\n- `hold`: `true` to add the inputs `saturation` and `engaged`.\n- `tracking`: `true` to add the input `v`.\n\nSee also [`AbstractPID`](@ref), [`DiscreteLQRTracker`](@ref).\n",
+          "docstring": "    DiscretePID(; Kp, Ki = 0.0, Kd = 0.0, τd = 0.1, Tt = Inf, u_min = -Inf, u_max = Inf,\n                  b = 1.0, c = 0.0, hold::Bool = false, tracking::Bool = false) -> DiscretePID\n\nA discrete [primitive](@ref g-primitive) that runs a PID controller with\nanti-windup.\n\nThe [library component](@ref g-library-component) takes the parameters,\ndefaults, [ports](@ref g-port) and law of [`PID`](@ref) to the discrete\n[tier](@ref g-tier). Two [store](@ref g-store) fields stand in for its\ncontinuous states. `u_int` is the integral term, and `yf` is the weighted\nmeasurement `w = y - c r` through a lag. A third, `saturated`, holds its code.\n`Δt` is the [component](@ref g-component)'s own period.\n\nThe inputs are `r` and `y`, with the error `e = r - y`. Two outputs come from\n[stage 2](@ref g-stage-function), `u_raw` and `u`, its clamp to\n`[u_min, u_max]`:\n\n    u_raw = Kp (b r - y) + u_int - Kd (w - yf) / (τd + Δt)\n\nEach [tick](@ref g-tick) moves the lag by backward Euler,\n`yf⁺ = yf + Δt (w - yf) / (τd + Δt)`. It moves the integral term by forward\nEuler and the correction's exact step:\n\n    u_int⁺ = u_int + Δt Ki ε + β (ref - u_raw),    β = 1 - exp(-Δt / Tt)\n\nThe two anti-windup axes fill the slots `ε` and `ref` by the table of\n[`AbstractAntiWindupController`](@ref).\n\n`hold` adds the inputs `saturation` and `engaged`. A component not engaged\nwithout tracking freezes. `tracking` adds the input `v`. With the hold, the\nreference falls back to `u` while the component is free. All of this is as in\n`PID`. The setpoint weights `b` and `c` multiply `r` alone, as in `PID`, and the\nintegral's error stays `e`.\n\n`tracking = true` with a `Tt` given infinite in any channel is refused as an\n`ArgumentError`, as in `PID`. So is a `u_min` above `u_max`, both given as\nvalues, and so is a `τd` or a `Tt` given as a value and negative in any channel.\nEither may be zero.\n\nThe parameters, the inputs `r`, `y` and `v`, the outputs `u` and `u_raw` and the\nstore fields `u_int` and `yf` share one type, the parameter `V`, `Float64` or an\n`SArray` of `Float64`. Over an `SArray` the law is componentwise, as in `PID`.\nThe nine keywords given as values broadcast to one `V` by the rule of `PID`. A\nscalar therefore pairs with a vector, and a uniform vector gain spells one\nkeyword as a vector, `Kp = @SVector fill(2.0, 3)`.\n\nAny parameter may be an input port, spelled `Kp = AsPort()` with\n[`AsPort`](@ref), typed `V` and outside the shape. Under a `Dual`\n[activation](@ref g-activation) the discrete tier does not run and holds its\n`Float64` values, so a linearization sees no coupling through the port and a\n[`Freeze`](@ref) on it changes nothing.\n\nThe backward Euler lag is stable at every period, and `τd = 0` is legal. `yf` is\nthen the previous weighted measurement, and the D term the backward difference\n`(w - yf) / Δt`.\n\n`β` is the exact step of the correction's relaxation over one period, so every\n`Tt` is stable. `Tt = Inf` switches the correction off. `Tt = 0` is legal and\nbrings `u_raw` to the reference plus the tick's integral step `Δt Ki ε` by the\nnext tick, the clamping scheme as the limit of tracking. Not engaged with\ntracking, `Tt = 0` lands `u_raw` on the tick's `v` one tick later, exact for a\nconstant `v` while `r` and `y` hold.\n\nA third output, `saturated`, publishes the `Int8` code of the component's own\nclamp, an `SArray` of `Int8` of `V`'s shape over an array. The code is `1` with\n`u_raw` at or above `u_max`, `-1` at or below `u_min` and `0` between. The\ncomponent stores the code from `u_raw` at the tick and publishes it from stage 1\nat the next. It is therefore one tick stale, and flips only on a tick\n[boundary](@ref g-boundary).\n\nThe code serves the hold of an outer controller in a cascade, wired to its input\n`saturation`. The outer controller's integrator takes one extra step before the\nhold engages. As a stage-1 port the code closes no cycle through the outer\ncontroller's `u`.\n\nA tracking input wired from a memoryless clamp of the component's own `u` is\nrefused as an `AlgebraicCycle`, as for `PID`, though `y_feedthrough` does not\nread `v`. A parameter port computed memorylessly from `u` closes a cycle likewise.\n\n# Keywords\n\n- `Kp`: the proportional gain.\n- `Ki`: the integral gain, inside the integral.\n- `Kd`: the derivative gain.\n- `τd`: the time constant of the derivative's lag, `0` for the backward\n  difference.\n- `Tt`: the time constant of the correction, `Inf` to switch it off and `0` to\n  correct within one tick.\n- `u_min`: the lower limit of `u`.\n- `u_max`: the upper limit of `u`.\n- `b`: the setpoint weight in the proportional term.\n- `c`: the setpoint weight in the derivative's weighted measurement.\n- `hold`: `true` to add the inputs `saturation` and `engaged`.\n- `tracking`: `true` to add the input `v`.\n\nSee also [`AbstractPID`](@ref), [`DiscreteLQRTracker`](@ref).\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 2381
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
-              "line": 2692
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
+              "line": 2693
             },
             {
               "function": "s_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
-              "line": 2691
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
+              "line": 2692
             }
           ]
         },
         {
           "name": "Redstone.Library.LQRTracker",
-          "docstring": "    LQRTracker(; K_fbk, K_fwd, K_int = zero(SMatrix{NU, NZ, Float64}),\n               x_trim = zero(SVector{NX, Float64}), u_trim = zero(SVector{NU, Float64}),\n               z_trim = zero(SVector{NZ, Float64}), Tt = Inf, u_min = -Inf, u_max = Inf,\n               hold::Bool = false, tracking::Bool = false) -> LQRTracker\n    LQRTracker{NX, NU, NZ}(; K_fbk, K_fwd, K_int = zero(SMatrix{NU, NZ, Float64}),\n                           x_trim = zero(SVector{NX, Float64}), u_trim = zero(SVector{NU, Float64}),\n                           z_trim = zero(SVector{NZ, Float64}), Tt = Inf, u_min = -Inf, u_max = Inf,\n                           hold::Bool = false, tracking::Bool = false) -> LQRTracker{NX, NU, NZ}\n\nA continuous [primitive](@ref g-primitive) that runs an LQR tracker about a trim\npoint, with anti-windup.\n\nThe inputs are `x`, the plant state, `z`, the command variables, and `z_ref`,\ntheir reference. Two outputs come from [stage 2](@ref g-stage-function), `u_raw`\nand `u`, its clamp to `[u_min, u_max]` per channel:\n\n    u_raw = u_trim + K_fwd (z_ref - z_trim) - K_fbk (x - x_trim) + q\n\nThe [library component](@ref g-library-component) holds one continuous state,\nthe field `x`, written `q` below. It is the integral term in output units, one\nchannel per control input. One law moves it:\n\n    q̇ = ε + (ref - u_raw) / Tt\n\nThe two anti-windup axes of [`PID`](@ref), each adding inputs, fill the slots\n`ε` and `ref` over the integrator input `e = K_int (z_ref - z)`. They fill them\nchannel by channel, by the table of [`AbstractAntiWindupController`](@ref).\n\n`hold = true` adds two inputs. `saturation`, a code per channel from the path\ndownstream, gates each channel whose code agrees with the sign of its integrator\ninput. `engaged`, a flag per channel that reads true in command, zeroes the\nintegrator input of a channel not engaged whatever its code. Without tracking, a\nchannel not engaged freezes, its own clamp's correction alone moving it.\n\n`tracking = true` adds the input `v` as the correction's reference in place of\nthe own `u`. With the hold, `v` is the reference in a channel only while it is\nlimited or not engaged. A channel not engaged therefore converges to `v` at rate\n`1/Tt` and engagement is bumpless. The own clamp is the correction's, and\n`Tt = Inf` switches it off.\n\nTracking with a `Tt` given as a value and infinite in any channel is refused as\nan `ArgumentError`, as for `PID`. A `u_min` above `u_max`, both given as values,\nis refused as an `ArgumentError`, and so is a `Tt` given as a value and not\npositive in every channel. The default `Tt = Inf` passes.\n\nThe [ports](@ref g-port) are each an `SVector` at every size. `x` is an\n`SVector{NX, Float64}`, `z` and `z_ref` are `SVector{NZ, Float64}`, and `u`,\n`u_raw` and `v` are `SVector{NU, Float64}`. `saturation` is an\n`SVector{NU, Int8}` and `engaged` an `SVector{NU, Bool}`.\n\nAny of the nine parameters may be an input port in place of a field, spelled\n`K_fbk = AsPort()` with [`AsPort`](@ref) and typed as the field would be, an\n`SMatrix{NU, NX, Float64, NU * NX}` for `K_fbk`. That is how a gain schedule\nreaches the component. Under a `Dual` [activation](@ref g-activation), the port\ncarries partials. A component tree that wants it frozen at its plain `Float64`\nvalue routes it through [`Freeze`](@ref).\n\nThe first form reads `NX`, `NU` and `NZ` off the values given, `K_fbk` first,\nthen `K_fwd`, `K_int` and the trims. The second, the explicit spelling, takes\nthe sizes and the same keywords. A matrix or a vector that does not fit the\nsizes read is refused as an `ArgumentError`. A size no value carries, every\ncarrier a port or left at its default, is refused likewise, naming the explicit\nspelling.\n\n`u` is a stage-2 output, so every input makes a\n[feedthrough](@ref g-feedthrough) edge, whether `y_direct` reads it or not. An\n`x` assembled from what the plant publishes from state, and a `z` selected from\nthe same, close no loop. A `z_ref` computed memorylessly from the component's\nown `u` closes an `AlgebraicCycle`, and the direct law reads it. A tracking\ninput wired from a memoryless clamp of `u` closes one too, though only the\nderivative reads it. A parameter port computed memorylessly from `u` closes a\ncycle as well, `K_int` and `Tt` included, which only the derivative reads.\n\nThe component publishes no saturation code. The gains are designed outside, from\n[`trim!`](@ref Redstone.trim!) and [`linearize`](@ref Redstone.linearize).\n\n`K_int` and the trims default to zero. `Tt`, `u_min` and `u_max` are each a real\nbroadcast to an `SVector{NU, Float64}`, or a vector of length `NU`. Integer\nentries qualify.\n\n# Keywords\n\n- `K_fbk`: the `NU × NX` feedback gain, any `AbstractMatrix` of reals stored as\n  an `SMatrix{NU, NX, Float64}`.\n- `K_fwd`: the `NU × NZ` feedforward gain, stored likewise.\n- `K_int`: the `NU × NZ` integral gain, stored likewise, zero for the tracker\n  without integral action.\n- `x_trim`: the plant state at trim, a vector of length `NX`.\n- `u_trim`: the control input at trim, a vector of length `NU`.\n- `z_trim`: the command variables at trim, a vector of length `NZ`.\n- `Tt`: the time constant of the correction per channel, `Inf` to switch it off.\n- `u_min`: the lower limit of `u` per channel.\n- `u_max`: the upper limit of `u` per channel.\n- `hold`: `true` to add the inputs `saturation` and `engaged`.\n- `tracking`: `true` to add the input `v`.\n\nSee also [`DiscreteLQRTracker`](@ref), [`AbstractLQRTracker`](@ref).\n",
+          "docstring": "    LQRTracker(; K_fbk, K_fwd, K_int = zero(SMatrix{NU, NZ, Float64}),\n               x_trim = zero(SVector{NX, Float64}), u_trim = zero(SVector{NU, Float64}),\n               z_trim = zero(SVector{NZ, Float64}), Tt = Inf, u_min = -Inf, u_max = Inf,\n               hold::Bool = false, tracking::Bool = false) -> LQRTracker\n    LQRTracker{NX, NU, NZ}(; K_fbk, K_fwd, K_int = zero(SMatrix{NU, NZ, Float64}),\n                           x_trim = zero(SVector{NX, Float64}), u_trim = zero(SVector{NU, Float64}),\n                           z_trim = zero(SVector{NZ, Float64}), Tt = Inf, u_min = -Inf, u_max = Inf,\n                           hold::Bool = false, tracking::Bool = false) -> LQRTracker{NX, NU, NZ}\n\nA continuous [primitive](@ref g-primitive) that runs an LQR tracker about a trim\npoint, with anti-windup.\n\nThe inputs are `x`, the plant state, `z`, the command variables, and `z_ref`,\ntheir reference. Two outputs come from [stage 2](@ref g-stage-function), `u_raw`\nand `u`, its clamp to `[u_min, u_max]` per channel:\n\n    u_raw = u_trim + K_fwd (z_ref - z_trim) - K_fbk (x - x_trim) + u_int\n\nThe [library component](@ref g-library-component) holds one continuous state,\nthe field `x`, written `u_int` below. It is the integral term in output units,\none channel per control input. One law moves it:\n\n    u̇_int = ε + (ref - u_raw) / Tt\n\nThe two anti-windup axes of [`PID`](@ref), each adding inputs, fill the slots\n`ε` and `ref` over the integrator input `e = K_int (z_ref - z)`. They fill them\nchannel by channel, by the table of [`AbstractAntiWindupController`](@ref).\n\n`hold = true` adds two inputs. `saturation`, a code per channel from the path\ndownstream, gates each channel whose code agrees with the sign of its integrator\ninput. `engaged`, a flag per channel that reads true in command, zeroes the\nintegrator input of a channel not engaged whatever its code. Without tracking, a\nchannel not engaged freezes, its own clamp's correction alone moving it.\n\n`tracking = true` adds the input `v` as the correction's reference in place of\nthe own `u`. With the hold, `v` is the reference in a channel only while it is\nlimited or not engaged. A channel not engaged therefore converges to `v` at rate\n`1/Tt` and engagement is bumpless. The own clamp is the correction's, and\n`Tt = Inf` switches it off.\n\nTracking with a `Tt` given as a value and infinite in any channel is refused as\nan `ArgumentError`, as for `PID`. A `u_min` above `u_max`, both given as values,\nis refused as an `ArgumentError`, and so is a `Tt` given as a value and not\npositive in every channel. The default `Tt = Inf` passes.\n\nThe [ports](@ref g-port) are each an `SVector` at every size. `x` is an\n`SVector{NX, Float64}`, `z` and `z_ref` are `SVector{NZ, Float64}`, and `u`,\n`u_raw` and `v` are `SVector{NU, Float64}`. `saturation` is an\n`SVector{NU, Int8}` and `engaged` an `SVector{NU, Bool}`.\n\nAny of the nine parameters may be an input port in place of a field, spelled\n`K_fbk = AsPort()` with [`AsPort`](@ref) and typed as the field would be, an\n`SMatrix{NU, NX, Float64, NU * NX}` for `K_fbk`. That is how a gain schedule\nreaches the component. Under a `Dual` [activation](@ref g-activation), the port\ncarries partials. A component tree that wants it frozen at its plain `Float64`\nvalue routes it through [`Freeze`](@ref).\n\nThe first form reads `NX`, `NU` and `NZ` off the values given, `K_fbk` first,\nthen `K_fwd`, `K_int` and the trims. The second, the explicit spelling, takes\nthe sizes and the same keywords. A matrix or a vector that does not fit the\nsizes read is refused as an `ArgumentError`. A size no value carries, every\ncarrier a port or left at its default, is refused likewise, naming the explicit\nspelling.\n\n`u` is a stage-2 output, so every input makes a\n[feedthrough](@ref g-feedthrough) edge, whether `y_feedthrough` reads it or\nnot. An `x` assembled from what the plant publishes from state, and a `z` selected from\nthe same, close no loop. A `z_ref` computed memorylessly from the component's\nown `u` closes an `AlgebraicCycle`, and the direct law reads it. A tracking\ninput wired from a memoryless clamp of `u` closes one too, though only the\nderivative reads it. A parameter port computed memorylessly from `u` closes a\ncycle as well, `K_int` and `Tt` included, which only the derivative reads.\n\nThe component publishes no saturation code. The gains are designed outside, from\n[`trim!`](@ref Redstone.trim!) and [`linearize`](@ref Redstone.linearize).\n\n`K_int` and the trims default to zero. `Tt`, `u_min` and `u_max` are each a real\nbroadcast to an `SVector{NU, Float64}`, or a vector of length `NU`. Integer\nentries qualify.\n\n# Keywords\n\n- `K_fbk`: the `NU × NX` feedback gain, any `AbstractMatrix` of reals stored as\n  an `SMatrix{NU, NX, Float64}`.\n- `K_fwd`: the `NU × NZ` feedforward gain, stored likewise.\n- `K_int`: the `NU × NZ` integral gain, stored likewise, zero for the tracker\n  without integral action.\n- `x_trim`: the plant state at trim, a vector of length `NX`.\n- `u_trim`: the control input at trim, a vector of length `NU`.\n- `z_trim`: the command variables at trim, a vector of length `NZ`.\n- `Tt`: the time constant of the correction per channel, `Inf` to switch it off.\n- `u_min`: the lower limit of `u` per channel.\n- `u_max`: the upper limit of `u` per channel.\n- `hold`: `true` to add the inputs `saturation` and `engaged`.\n- `tracking`: `true` to add the input `v`.\n\nSee also [`DiscreteLQRTracker`](@ref), [`AbstractLQRTracker`](@ref).\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
-              "line": 2749
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
+              "line": 2750
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
-              "line": 2753
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
+              "line": 2754
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
-              "line": 2917
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
+              "line": 2918
             }
           ]
         },
         {
           "name": "Redstone.Library.DiscreteLQRTracker",
-          "docstring": "    DiscreteLQRTracker(; K_fbk, K_fwd, K_int = zero(SMatrix{NU, NZ, Float64}),\n                       x_trim = zero(SVector{NX, Float64}), u_trim = zero(SVector{NU, Float64}),\n                       z_trim = zero(SVector{NZ, Float64}), Tt = Inf, u_min = -Inf, u_max = Inf,\n                       hold::Bool = false, tracking::Bool = false) -> DiscreteLQRTracker\n    DiscreteLQRTracker{NX, NU, NZ}(; K_fbk, K_fwd, K_int = zero(SMatrix{NU, NZ, Float64}),\n                                   x_trim = zero(SVector{NX, Float64}), u_trim = zero(SVector{NU, Float64}),\n                                   z_trim = zero(SVector{NZ, Float64}), Tt = Inf, u_min = -Inf, u_max = Inf,\n                                   hold::Bool = false, tracking::Bool = false) -> DiscreteLQRTracker{NX, NU, NZ}\n\nA discrete [primitive](@ref g-primitive) that runs an LQR tracker about a trim\npoint, with anti-windup.\n\nThe [library component](@ref g-library-component) takes the parameters,\ndefaults, [ports](@ref g-port), outputs and law of [`LQRTracker`](@ref) to the\ndiscrete [tier](@ref g-tier). A [store](@ref g-store) field `q` stands in for\nits continuous state, and a second, `saturated`, holds its code. `Δt` is the\n[component](@ref g-component)'s own period.\n\nThe inputs are `x`, `z` and `z_ref`. Two outputs come from\n[stage 2](@ref g-stage-function), `u_raw` and `u`, its clamp to\n`[u_min, u_max]` per channel:\n\n    u_raw = u_trim + K_fwd (z_ref - z_trim) - K_fbk (x - x_trim) + q\n\nEach [tick](@ref g-tick) moves the integral term by forward Euler and the\ncorrection's exact step:\n\n    q⁺ = q + Δt ε + β (ref - u_raw),    β = 1 - exp(-Δt / Tt)\n\nThe two anti-windup axes fill the slots `ε` and `ref` over the integrator input\n`e = K_int (z_ref - z)`. They fill them channel by channel, by the table of\n[`AbstractAntiWindupController`](@ref).\n\n`hold` adds the inputs `saturation` and `engaged`. A channel not engaged without\ntracking freezes. `tracking` adds the input `v`. With the hold, the reference\nfalls back to `u` in each channel that is free. All of this is as in\n`LQRTracker`.\n\n`tracking = true` with a `Tt` given infinite in any channel is refused as an\n`ArgumentError`, as in `LQRTracker`. So is a `u_min` above `u_max`, both given\nas values, and so is a `Tt` given as a value and negative in any channel.\n\nEvery `Tt` is stable. `Tt = Inf` switches the correction off. `Tt = 0` is legal\nand brings `u_raw` to the reference plus the tick's integral step `Δt ε` by the\nnext tick. A channel not engaged with tracking lands `u_raw` on the tick's `v`\none tick later, exact for a constant `v` while the direct terms hold.\n\nThe ports, the nine parameters and their types, the [`AsPort`](@ref) spelling,\nthe size inference and the explicit spelling, the second form, are those of\n`LQRTracker`, and so are the refusals.\n\nA third output, `saturated`, publishes the `Int8` code of the component's own\nclamp per channel at `SVector{NU, Int8}`. The code is `1` with `u_raw` at or\nabove `u_max`, `-1` at or below `u_min` and `0` between. The component stores\nthe code from `u_raw` at the tick and publishes it from stage 1 at the next. It\nis therefore one tick stale, and flips only on a tick\n[boundary](@ref g-boundary).\n\nThe code serves the hold of an outer controller in a cascade, wired to its input\n`saturation`, each channel reaching a scalar consumer through\n[`Unpack`](@ref)`{Int8, NU}`. The outer integrator takes one extra step before\nthe hold engages. As a stage-1 port the code closes no cycle through the outer\ncomponent's `u`.\n\n`u` is a stage-2 output, so every input makes a\n[feedthrough](@ref g-feedthrough) edge, as for `LQRTracker`. A `z_ref` or a\ntracking input computed memorylessly from the component's own `u` is refused as\nan `AlgebraicCycle`. `y_direct` reads `z_ref` and not `v`. A parameter port\ncomputed memorylessly from `u` closes a cycle likewise.\n\n# Keywords\n\n- `K_fbk`: the `NU × NX` feedback gain.\n- `K_fwd`: the `NU × NZ` feedforward gain.\n- `K_int`: the `NU × NZ` integral gain.\n- `x_trim`: the plant state at trim.\n- `u_trim`: the control input at trim.\n- `z_trim`: the command variables at trim.\n- `Tt`: the time constant of the correction per channel, `Inf` to switch it off\n  and `0` to correct within one tick.\n- `u_min`: the lower limit of `u` per channel.\n- `u_max`: the upper limit of `u` per channel.\n- `hold`: `true` to add the inputs `saturation` and `engaged`.\n- `tracking`: `true` to add the input `v`.\n\nSee also [`AbstractLQRTracker`](@ref), [`DiscretePID`](@ref).\n",
+          "docstring": "    DiscreteLQRTracker(; K_fbk, K_fwd, K_int = zero(SMatrix{NU, NZ, Float64}),\n                       x_trim = zero(SVector{NX, Float64}), u_trim = zero(SVector{NU, Float64}),\n                       z_trim = zero(SVector{NZ, Float64}), Tt = Inf, u_min = -Inf, u_max = Inf,\n                       hold::Bool = false, tracking::Bool = false) -> DiscreteLQRTracker\n    DiscreteLQRTracker{NX, NU, NZ}(; K_fbk, K_fwd, K_int = zero(SMatrix{NU, NZ, Float64}),\n                                   x_trim = zero(SVector{NX, Float64}), u_trim = zero(SVector{NU, Float64}),\n                                   z_trim = zero(SVector{NZ, Float64}), Tt = Inf, u_min = -Inf, u_max = Inf,\n                                   hold::Bool = false, tracking::Bool = false) -> DiscreteLQRTracker{NX, NU, NZ}\n\nA discrete [primitive](@ref g-primitive) that runs an LQR tracker about a trim\npoint, with anti-windup.\n\nThe [library component](@ref g-library-component) takes the parameters,\ndefaults, [ports](@ref g-port), outputs and law of [`LQRTracker`](@ref) to the\ndiscrete [tier](@ref g-tier). A [store](@ref g-store) field `u_int` stands in\nfor its continuous state, and a second, `saturated`, holds its code. `Δt` is\nthe [component](@ref g-component)'s own period.\n\nThe inputs are `x`, `z` and `z_ref`. Two outputs come from\n[stage 2](@ref g-stage-function), `u_raw` and `u`, its clamp to\n`[u_min, u_max]` per channel:\n\n    u_raw = u_trim + K_fwd (z_ref - z_trim) - K_fbk (x - x_trim) + u_int\n\nEach [tick](@ref g-tick) moves the integral term by forward Euler and the\ncorrection's exact step:\n\n    u_int⁺ = u_int + Δt ε + β (ref - u_raw),    β = 1 - exp(-Δt / Tt)\n\nThe two anti-windup axes fill the slots `ε` and `ref` over the integrator input\n`e = K_int (z_ref - z)`. They fill them channel by channel, by the table of\n[`AbstractAntiWindupController`](@ref).\n\n`hold` adds the inputs `saturation` and `engaged`. A channel not engaged without\ntracking freezes. `tracking` adds the input `v`. With the hold, the reference\nfalls back to `u` in each channel that is free. All of this is as in\n`LQRTracker`.\n\n`tracking = true` with a `Tt` given infinite in any channel is refused as an\n`ArgumentError`, as in `LQRTracker`. So is a `u_min` above `u_max`, both given\nas values, and so is a `Tt` given as a value and negative in any channel.\n\nEvery `Tt` is stable. `Tt = Inf` switches the correction off. `Tt = 0` is legal\nand brings `u_raw` to the reference plus the tick's integral step `Δt ε` by the\nnext tick. A channel not engaged with tracking lands `u_raw` on the tick's `v`\none tick later, exact for a constant `v` while the direct terms hold.\n\nThe ports, the nine parameters and their types, the [`AsPort`](@ref) spelling,\nthe size inference and the explicit spelling, the second form, are those of\n`LQRTracker`, and so are the refusals.\n\nA third output, `saturated`, publishes the `Int8` code of the component's own\nclamp per channel at `SVector{NU, Int8}`. The code is `1` with `u_raw` at or\nabove `u_max`, `-1` at or below `u_min` and `0` between. The component stores\nthe code from `u_raw` at the tick and publishes it from stage 1 at the next. It\nis therefore one tick stale, and flips only on a tick\n[boundary](@ref g-boundary).\n\nThe code serves the hold of an outer controller in a cascade, wired to its input\n`saturation`, each channel reaching a scalar consumer through\n[`Unpack`](@ref)`{Int8, NU}`. The outer integrator takes one extra step before\nthe hold engages. As a stage-1 port the code closes no cycle through the outer\ncomponent's `u`.\n\n`u` is a stage-2 output, so every input makes a\n[feedthrough](@ref g-feedthrough) edge, as for `LQRTracker`. A `z_ref` or a\ntracking input computed memorylessly from the component's own `u` is refused as\nan `AlgebraicCycle`. `y_feedthrough` reads `z_ref` and not `v`. A parameter port\ncomputed memorylessly from `u` closes a cycle likewise.\n\n# Keywords\n\n- `K_fbk`: the `NU × NX` feedback gain.\n- `K_fwd`: the `NU × NZ` feedforward gain.\n- `K_int`: the `NU × NZ` integral gain.\n- `x_trim`: the plant state at trim.\n- `u_trim`: the control input at trim.\n- `z_trim`: the command variables at trim.\n- `Tt`: the time constant of the correction per channel, `Inf` to switch it off\n  and `0` to correct within one tick.\n- `u_min`: the lower limit of `u` per channel.\n- `u_max`: the upper limit of `u` per channel.\n- `hold`: `true` to add the inputs `saturation` and `engaged`.\n- `tracking`: `true` to add the input `v`.\n\nSee also [`AbstractLQRTracker`](@ref), [`DiscretePID`](@ref).\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
-              "line": 2749
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
+              "line": 2750
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
-              "line": 3044
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
+              "line": 3045
             },
             {
               "function": "s_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
-              "line": 3042
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
+              "line": 3043
             }
           ]
         },
@@ -3458,17 +3458,17 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 168
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 169
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 167
             }
           ]
@@ -3479,17 +3479,17 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 230
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 231
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 229
             }
           ]
@@ -3500,17 +3500,17 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 317
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 319
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 316
             }
           ]
@@ -3521,22 +3521,22 @@
           "locations": [
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1720
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1718
             },
             {
               "function": "m_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1719
             },
             {
               "function": "state_events",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 1725
             }
           ]
@@ -3547,17 +3547,17 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 777
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 778
             },
             {
               "function": "s_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 776
             }
           ]
@@ -3568,27 +3568,27 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 2012
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 2013
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 2010
             },
             {
               "function": "m_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 2011
             },
             {
               "function": "state_events",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 2038
             }
           ]
@@ -3599,27 +3599,27 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 2245
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 2246
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 2243
             },
             {
               "function": "m_init",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 2244
             },
             {
               "function": "state_events",
-              "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+              "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
               "line": 2258
             }
           ]

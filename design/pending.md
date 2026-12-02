@@ -9,8 +9,8 @@ makes. `roadmap.md` holds the staging and each landed increment's facts.
 
 In working order, the first one next. Increments 1 to 11, 8b and 10b, the
 keyboard by family, the look pass, the example link with its fetch on
-mount, the tests' inline copies and the pin bump to the core's
-`8f25b20` have landed (`roadmap.md`).
+mount, the tests' inline copies and the pin bumps to the core's
+`8f25b20` and `ecf2bb7` have landed (`roadmap.md`).
 
 - **Cycle breaking that counts block pairs, not wires** (the user's look
   at `flight_modes` on 2026-12-02, after the pin bump to `8f25b20`).
@@ -82,9 +82,9 @@ mount, the tests' inline copies and the pin bump to the core's
   (`deployment_overlay.md` answer 2).
   - A `string` kind when a `String` port appears, and `min`/`max` on an
     integer marker if stage 4's widgets want bounds.
-  - Locations of the stage functions `y_state`, `y_direct`, `x_deriv` and
-    `s_update` and of each event's guard and handler, as one change. The
-    10b session of 2026-11-27 left the events' half out: the fields are
+  - Locations of the stage functions `y_state`, `y_feedthrough`, `x_deriv`
+    and `s_update` and of each event's guard and handler, as one change.
+    The 10b session of 2026-11-27 left the events' half out: the fields are
     additions, which a minor bump can carry after the release.
   - The call that builds an assembly, without which a loop's row links no
     hop that a core `Group` holds

@@ -2,7 +2,7 @@
 #   JULIA_LOAD_PATH="@" julia -t auto --startup-file=no --check-bounds=yes --warn-overwrite=yes --depwarn=yes --project=test test/runtests.jl
 
 using Test, RedstoneInspector, Redstone, JSON, JSONSchema
-import Redstone: AbstractComponent, x_init, s_init, u_types, y_types, y_state, y_direct,
+import Redstone: AbstractComponent, x_init, s_init, u_types, y_types, y_state, y_feedthrough,
     x_deriv, s_update, Absolute, Group, Build, Deployment, DiagnosticError, descriptor, build
 import RedstoneInspector: write_descriptor
 
@@ -18,7 +18,7 @@ u_types(::Plant) = Float64
 y_types(::Plant) = (y = Float64, power = Float64)
 
 y_state(::Plant, (; x)) = (y = x.q,)
-y_direct(::Plant, (; x, u)) = (power = u * x.v,)
+y_feedthrough(::Plant, (; x, u)) = (power = u * x.v,)
 x_deriv(p::Plant, (; x, u)) = (q = x.v, v = -p.ω^2 * x.q - 2p.ζ * p.ω * x.v + u)
 
 struct PI <: AbstractComponent
@@ -30,11 +30,11 @@ s_init(::PI) = 0.0
 u_types(::PI) = (ref = Float64, y = Float64)
 y_types(::PI) = Float64
 
-y_direct(c::PI, (; s, u)) = c.k_p * (u.ref - u.y) + s
+y_feedthrough(c::PI, (; s, u)) = c.k_p * (u.ref - u.y) + s
 s_update(c::PI, (; s, u, Δt)) = s + c.k_i * Δt * (u.ref - u.y)
 
 # The loop closed through `feedback`: `y` through the state, `power` through
-# the direct port, an algebraic cycle; `q` names no port, a structure failure.
+# the feedthrough port, an algebraic cycle; `q` names no port, a structure failure.
 loop(feedback) = Group((plant = Plant(2.0, 0.3), ctl = PI(3.0, 2.0));
     local_wires = ("ctl/y" => "plant/u", "plant/$feedback" => "ctl/y"),
     input_wires = "ref" => "ctl/ref",

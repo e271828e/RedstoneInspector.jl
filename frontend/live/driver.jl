@@ -8,7 +8,7 @@
 
 using Redstone, RedstoneInspector
 import RedstoneInspector: inspect, start!, stop!
-import Redstone: AbstractComponent, x_init, s_init, u_types, y_types, y_state, y_direct,
+import Redstone: AbstractComponent, x_init, s_init, u_types, y_types, y_state, y_feedthrough,
     x_deriv, s_update, Absolute, Group
 
 # The core README's quick start: a plant under a discrete PI controller.
@@ -22,7 +22,7 @@ u_types(::Plant) = Float64
 y_types(::Plant) = (y = Float64, power = Float64)
 
 y_state(::Plant, (; x)) = (y = x.q,)
-y_direct(::Plant, (; x, u)) = (power = u * x.v,)
+y_feedthrough(::Plant, (; x, u)) = (power = u * x.v,)
 x_deriv(p::Plant, (; x, u)) = (q = x.v, v = -p.ω^2 * x.q - 2p.ζ * p.ω * x.v + u)
 
 struct PI <: AbstractComponent
@@ -34,7 +34,7 @@ s_init(::PI) = 0.0
 u_types(::PI) = (ref = Float64, y = Float64)
 y_types(::PI) = Float64
 
-y_direct(c::PI, (; s, u)) = c.k_p * (u.ref - u.y) + s
+y_feedthrough(c::PI, (; s, u)) = c.k_p * (u.ref - u.y) + s
 s_update(c::PI, (; s, u, Δt)) = s + c.k_i * Δt * (u.ref - u.y)
 
 # `first` is the closed loop, `second` the plant alone: the second has no `ctl`.

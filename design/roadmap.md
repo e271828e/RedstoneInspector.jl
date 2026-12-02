@@ -798,6 +798,23 @@ deployment runs at `Δt_frame = 1//400` and `Δt_base = 1//200` on one
 anchor. v0.1.4 released it on 2026-12-02, at `baf4465` with the
 bot's `e761186`, and the hosted page reads 2.0 from then.*
 
+**The pin to the core's `ecf2bb7`, for its two renames.** Asked by the
+user on 2026-12-02, after the core renamed the stage `y_direct` to
+`y_feedthrough` (D-495) and the integral term `q` of `PID`,
+`DiscretePID` and `DiscreteLQRTracker` to `u_int`. The driver, the tests
+and `scripts/synthetic.jl` define their stages by the new name, and the
+drawer's comment and `pending.md`'s open format item follow. The
+descriptor's format carries no stage name and stays at 2.0. The
+fixtures were rebuilt: the depot paths and source lines, the controllers'
+docstrings, and the cycle's message, which the core's `18958a5e` reworded
+between the two pins. The pin was resolved and the fixtures built from
+the core's local checkout at the same revision, since the core's commits
+were not yet pushed. A checkout resolves the pin once the core is pushed,
+so the core is pushed first. *Landed on 2026-12-02 and not pushed. The
+gate stands as the last pin left it: 878 unit tests, 855 browser checks
+passed and 4 skipped, 2 checks in `npm run live` and 131 Julia tests. No
+release.*
+
 **Parallelism.** The Julia track runs beside the frontend track by
 default: different language, files and suite, no merge risk, and it fills
 the agents' time while the user looks. Inside the frontend the chain is 2,
