@@ -342,5 +342,15 @@ The reports, condensed: `reports/review_report.md` and
   remove`, with the branches `pin-8f25b20` and `pin-8f25b20-review`. The
   notes folders went by path, after their reports moved into `reports/`
   and the probes the record cites into `probes/`.
+- CI's run on `4405783` failed one browser check on Linux alone,
+  `zoom.spec.ts`'s "flight_modes's actuators: the icons drop with the
+  display names". The `-` key's factor of 1.25 is wider than the gap
+  between the face names' floor and the display names', so whether a
+  press stops between them depends on the fit, and CI's fonts gave
+  `actuators` a fit from which one press passed both floors. Probed at
+  six viewport widths, the old helper failed at two. The helper now zooms
+  with the wheel in 40 px notches, a factor of about 1.06, and both checks
+  keep their assertions. The mutant hiding the icons at the face names'
+  floor turns the check red. `../../rules.md` took the trap.
 - The release of 0.1.4 follows on the user's word, so that the hosted
   page reads 2.0.

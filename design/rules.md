@@ -486,6 +486,13 @@ full text stays.
   with no file with `index.html` and 200, where Pages answers 404. A
   check on a missing example routes the folder and answers 404 itself.
   Found 2026-11-30.
+- **A zoom step past two floors.** The `-` key's factor, 1.25, is wider
+  than the 1.17 between the face names' floor and the display names', so
+  whether a press stops between them depends on the fit, which the fonts
+  decide: `flight_modes`' `actuators` stopped there on a Mac and passed
+  both floors on CI's Linux. A check that stops between two floors zooms
+  with the wheel in 40 px notches, a factor of about 1.06. Found
+  2026-12-02.
 
 ## Pin traps
 

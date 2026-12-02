@@ -9,10 +9,23 @@ import { detailAt, FLOOR_FACES, FLOOR_NAMES, FLOOR_SEGMENTS } from "../src/canva
 const svg = (page: Page) => page.locator("svg.canvas");
 /** The scale, screen pixels per world unit: the svg's width over the viewBox's. */
 const scale = (page: Page) => svg(page).evaluate((s: SVGSVGElement) => s.clientWidth / s.viewBox.baseVal.width);
-/** `-` pressed until the scale is below the floor. */
+/**
+ * The wheel turned out in 40 px notches until the scale is below the floor. A
+ * notch is a factor of about 1.06, finer than the 1.17 between the face names'
+ * floor and the display names', where `-`'s 1.25 can pass both in one press,
+ * so the stop lands between two floors whatever the fit.
+ */
 async function zoomBelow(page: Page, floor: number) {
-  for (let i = 0; i < 40 && (await scale(page)) >= floor; i++) await press(page, "-");
+  const box = (await svg(page).boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  for (let i = 0; i < 80; i++) {
+    const before = await scale(page);
+    if (before < floor) break;
+    await page.mouse.wheel(0, 40);
+    await expect.poll(() => scale(page)).toBeLessThan(before);
+  }
   expect(await scale(page)).toBeLessThan(floor);
+  expect(await scale(page)).toBeGreaterThan(floor / 1.07);
 }
 /** Each element's computed `display` under the selector. */
 const displays = (page: Page, sel: string) => page.locator(`svg.canvas ${sel}`).evaluateAll((es) => es.map((e) => getComputedStyle(e).display));
