@@ -810,8 +810,8 @@ docstrings, and the cycle's message, which the core's `18958a5e` reworded
 between the two pins. The pin was resolved and the fixtures built from
 the core's local checkout at the same revision, since the core's commits
 were not yet pushed. A checkout resolves the pin once the core is pushed,
-so the core is pushed first. *Landed on 2026-12-02 and not pushed. The
-gate stands as the last pin left it: 878 unit tests, 855 browser checks
+so the core is pushed first. *Landed on 2026-12-02 at `f83a9af` and
+pushed. The gate stands as the last pin left it: 878 unit tests, 855 browser checks
 passed and 4 skipped, 2 checks in `npm run live` and 131 Julia tests. No
 release.*
 

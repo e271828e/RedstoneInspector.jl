@@ -287,8 +287,12 @@ The coordinator's adjudication, the user taking each recommendation:
   follows.
 - The work order's first bullet retired from `../../pending.md`, and
   `../../roadmap.md` took the entry.
-- Left for after the push: the worktrees `../RedstoneInspector.jl-cycles`,
-  branch `probe-cycle-breaking`, and `../RedstoneInspector.jl-review`,
-  detached, go by `git worktree remove` once their uncommitted scratch is
-  read; the record rests on nothing there.
+- The user pushed master on 2026-12-02, `f83a9af..f7a03d2`, the version
+  still 0.1.4, so the run released nothing.
+- The scratch is cleared. The prototype's worktree
+  `../RedstoneInspector.jl-cycles` held `c0bc829`'s tracked files and
+  untracked scratch alone: screenshots, logs, the `closed_loop` copies and
+  the probes copied into `probes/`. It went by `git worktree remove`, with
+  the branch `probe-cycle-breaking`; the review's, clean and detached,
+  went the same way.
 
