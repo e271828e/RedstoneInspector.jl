@@ -12,6 +12,27 @@ keyboard by family, the look pass, the example link with its fetch on
 mount, the tests' inline copies and the pin bump to the core's
 `8f25b20` have landed (`roadmap.md`).
 
+- **Cycle breaking that counts block pairs, not wires** (the user's look
+  at `flight_modes` on 2026-12-02, after the pin bump to `8f25b20`).
+  `GREEDY_MODEL_ORDER` reverses the fewest wires, model order only
+  breaking ties (`rules.md`, "ELK's cycle breaking"). In `closed_loop`
+  each controller and `selection` exchanged two wires each way, a tie, so
+  model order drew plant, sensing, the controllers, selection, actuators
+  from left to right. In `flight_modes` `selection` sends each controller
+  three, the two delayed commands and `engaged`, against two forward, so
+  ELK reverses the forward pair and draws `[selection, sensing]`,
+  `[cascade, tracker, actuators]`, `[plant]`, with `plant → sensing`'s
+  five wires backward (Chromium at 1600 px). The options, none probed:
+  decide the reversals on the block graph, one edge per direction of a
+  pair, and hand them to ELK; ELK's `SCC_CONNECTIVITY` or `SCC_NODE_TYPE`,
+  which apply model order within a strongly connected component alone, if
+  elkjs 0.12 has them; or each block's layer fixed by the page through a
+  layer constraint. The unit starts with a probe in a worktree over
+  `flight_modes`, a copy of `f52bba2`'s `closed_loop` at major 2,
+  `autopilot_deployment`, `large` and `library`, comparing layers,
+  crossings and bends (`rules.md`, "Frontend increments"). Browser checks
+  that read the current layout move with it, `keys.spec`'s `h` after a
+  `z` hold among them, and it closes with a look pass.
 - **After the core's first release.** The bundle's docs constant flips
   from `dev/` to `stable/` (`build_release.md` answer 7). The first pin
   bump to the registered core turns the root's `[sources]` revision into a
