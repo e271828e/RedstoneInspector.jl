@@ -286,3 +286,43 @@ drift line, which prints nothing once the commits land. It probes:
 - the amended answers against `../../rules.md`'s "Amending a record";
 - the CI run's screenshots, `diagnostics.png` without the chord and the
   members' modes, `hero.png` with `sensing`'s `γ`.
+
+## The review's record
+
+The cold review at `89a0eab`, by an independent high-tier agent in
+`~/.julia/dev/RedstoneInspector.jl-worktrees/pin_8f25b20_review`, found
+no defect in the page's or the scripts' behaviour. It ran the gate on the
+Julia floor, 1.13.3, with the counts of "The gate", and twenty mutants,
+each red but one. It found every replacement in "Where `closed_loop`'s
+pins went" checking the old property or a stronger one, and its own
+readings of the routes, the wire classes, the search counts and the
+chart rows agreeing with the tests. Its findings, each adjudicated by the
+coordinator and approved by the user:
+
+- **A, a lost pin.** `clocksBeneath` keyed by D alone survived the suite;
+  at `f52bba2` two `closed_loop` tests caught it, and `flight_modes` has
+  one anchor. No assembly below a root has clocks sharing a D, so a unit
+  test pins the count at the roots of `anchors`, `timing` and
+  `events_deployment`, and `events_deployment`'s root as mixed.
+- **B.** `Help.svelte` kept `--error` and `--dash`, read only by the
+  retired chord and cross samples; dropped.
+- **C.** `frontend/PROTOCOL.md`'s hello example said major 1; now 2.
+- **D, records.** `build_release.md` answer 3 named the fixtures and
+  constructors of before; amended, its opening sentence restated and
+  "sixteen in all" dropped, since the roster holds thirty files and the
+  answer never listed the later ones. `initial_design.md` answer 9 drops
+  "with dead hops marked". Two new notes rewrapped.
+  `descriptor_design.md` answer 1's `major: 1` example stays as history.
+  This record's `coarsestLine` row names the mutant's condition.
+
+The fixer landed them as `23f4aab`, with the gate on it: Julia 131,
+`npm test` 878, `npm run check` 0 errors, `npm run e2e` 855 passed and
+4 skipped, `npm run live` 2, the drift line empty. The reviewer's delta
+check of `89a0eab..23f4aab` verified each fix, m05 red on the new test
+alone, and judged the restated sentence and the dropped count of answer 3
+right. Its one note: answer 3 does not say that the deployments' roster
+is `deployment_overlay.md` answer 16's, a gap older than this unit, left
+to the user.
+
+The reports: `pin_8f25b20_review_notes/review_report.md` and
+`fix/fixer_report.md`.
