@@ -3,7 +3,7 @@ import type { AssemblyNode, PrimitiveNode } from "./descriptor";
 import { fixtureModel } from "./fixtures";
 import { regionsOf } from "./regions";
 import { labelledPorts } from "./wires";
-import { elkGraph, forwardRanks, inPinId, levelOf, outPinId, parsePortId, portId, type BlockSize, type Level } from "./level";
+import { elkGraph, forwardRanks, inPinId, levelOf, outPinId, parsePortId, portId, type Block, type BlockSize, type Level } from "./level";
 
 const level = (name: string, path = ""): Level => {
   const m = fixtureModel(name);
@@ -222,8 +222,8 @@ describe("elkGraph", () => {
     });
   });
 
-  it("hands each block an x in rank order: the input pins first, the children by forwardRanks, the output pins last", () => {
-    const f = level("flight_modes");
+  it("large's root: hands each block an x in rank order, the input pins first, the children by forwardRanks, the output pins last", () => {
+    const f = level("large");
     const fg = elkGraph(f, new Map(f.blocks.map((b): [string, BlockSize] => [b.id, { width: 80, height: 40, ports: [] }])));
     const x = new Map(fg.children!.map((c) => [c.id, c.x!]));
     const ranks = forwardRanks(f);
@@ -232,8 +232,9 @@ describe("elkGraph", () => {
     const outs = f.blocks.filter((b) => b.role === "out").map((b) => x.get(b.id)!);
     const xs = children.map((c) => x.get(c)!);
     expect(xs.every((v, i) => i === 0 || v > xs[i - 1])).toBe(true);
+    expect([ins.length, outs.length]).toEqual([4, 2]);
     expect(Math.max(...ins)).toBeLessThan(xs[0]);
-    expect(outs.every((v) => v > xs.at(-1)!)).toBe(true);
+    expect(Math.min(...outs)).toBeGreaterThan(xs.at(-1)!);
     expect(fg.children!.every((c) => c.y === 0)).toBe(true);
   });
 
@@ -292,6 +293,19 @@ describe("elkGraph's regions", () => {
       expect(node.x).toBe(Math.min(...r.members.map((p) => flat.get(p)!)));
       for (const k of node.children!) expect(node.x! + k.x!, k.id).toBe(flat.get(k.id));
     }
+  });
+
+  it("a region whose second-declared member ranks first sits at that member's x", () => {
+    const child = (id: string): Block => ({ id, role: "primitive", path: id, segment: id, displayName: "P", inputs: ["in"], outputs: ["out"] });
+    const l: Level = {
+      path: "", blocks: [child("r/a"), child("r/b")],
+      wires: [{ id: portId("r/a", "in", "in"), from: { block: "r/b", port: "out" }, to: { block: "r/a", port: "in" } }],
+    };
+    expect([...forwardRanks(l)]).toEqual([["r/b", 0], ["r/a", 1]]);
+    const flat = new Map(elkGraph(l, sized(l)).children!.map((c) => [c.id, c.x!]));
+    const node = elkGraph(l, sized(l), [{ path: "r", field: "r", members: ["r/a", "r/b"] }]).children![0];
+    expect(node.x).toBe(flat.get("r/b"));
+    expect(node.children!.map((k) => [k.id, node.x! + k.x!])).toEqual([["r/a", flat.get("r/a")], ["r/b", flat.get("r/b")]]);
   });
 
   it("flight_modes's root, with no region, builds the flat graph with increment 5's options and the ELK pass's thoroughness", () => {

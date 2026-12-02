@@ -7,7 +7,8 @@ takes two back, so ELK reversed the forward pair and drew `[selection,
 sensing]`, `[cascade, tracker, actuators]`, `[plant]`, with `plant →
 sensing`'s five wires backward (the user's look on 2026-12-02). The page
 now decides which wires run backward, by declaration order within each
-feedback loop, and hands ELK that choice. It meets the work order's first
+feedback loop, and hands ELK that choice; one region shape no fixture has
+departs from it (out of scope, below). It meets the work order's first
 bullet of `../../pending.md`, "Cycle breaking that counts block pairs, not
 wires".
 
@@ -29,9 +30,10 @@ The user's, on the probe's results.
    predecessors are placed. A pair's wire count never enters. Rejected,
    with the probe's evidence below: ELK's `SCC_CONNECTIVITY` and
    `SCC_NODE_TYPE`, which drew the same as the page wherever they
-   finished but never finish on `large`'s root, and ELK runs on the main
-   thread; `MODEL_ORDER`, which reverses pairs on no loop and worsens
-   `cascade` and `library`; `DEPTH_FIRST`, `DFS_NODE_ORDER` and
+   finished but ran past two minutes on `large`'s root, nine for
+   `SCC_CONNECTIVITY` in the review, and ELK runs on the main thread;
+   `MODEL_ORDER`, which reverses pairs on no loop and worsens `cascade`
+   and `library`; `DEPTH_FIRST`, `DFS_NODE_ORDER` and
    `BFS_NODE_ORDER`, which scramble the order left to right; the greedy
    heuristic of Eades, Lin and Smyth over pairs, which still starts
    `flight_modes` at `sensing`; per-edge `priority.direction`, which
@@ -120,10 +122,14 @@ both `cascade` levels and `library` keep theirs.
   rank's step, the input pins at 0 and the output pins past the last
   child, `y` 0; a region node sits at its first-ranked member's x and its
   members' x are relative to it. `ROOT_OPTIONS` and `REGION_OPTIONS`
-  carry `elk.layered.cycleBreaking.strategy: INTERACTIVE`. Whether ELK
-  reads the positions in any other phase is unverified: `closed_loop`,
-  `autopilot_deployment` and `library` draw the same crossings, bends and
-  orders as before, and the cold review checks every fixture.
+  carry `elk.layered.cycleBreaking.strategy: INTERACTIVE`. ELK reads the
+  positions for cycle breaking alone: the review laid out every fixture's
+  79 levels with no loop before and after, 6 of them with ranks out of
+  declaration order, and all 79 draw identically. `INTERACTIVE` compares
+  the blocks' centres, so a pin within a step of the children could fall
+  behind a wide block, and ELK then refuses the level: an output pin at
+  the last child's x throws "has its layer constraint set to
+  LAST_SEPARATE, but has at least one outgoing edge" (the review's F1).
 - `frontend/MAP.md`: `level.ts`'s row names `forwardRanks`.
 - `e2e/legend.spec.ts`: ruling 3's two checks.
 - `e2e/keys.spec.ts`, "zz centres ...": the check measures each target's
@@ -177,12 +183,14 @@ restored after, each red:
 | a region at x 0 | the same, and the inline region level |
 | the input pins last | the backward-wire pins; `containers`' layout pins |
 | every block at x 0 | the positions pin; the backward-wire pins |
+| the output pins at the last child's x (the review's F1) | the positions pin, on `large`'s root since the fix |
+| a region at its first-declared member's x (the review's F2) | the inline region whose second member ranks first, since the fix |
 
 ## Bookkeeping
 
 - `../../rules.md`, "ELK's cycle breaking": the page's ranks, and the
-  trap that `SCC_CONNECTIVITY` and `SCC_NODE_TYPE` never finish on
-  `large`'s root.
+  trap that `SCC_CONNECTIVITY` and `SCC_NODE_TYPE` run past two minutes
+  on `large`'s root.
 - `../../pending.md`: the work order's first bullet retires at the close.
 - `../../roadmap.md`: an entry at the close.
 - `../../rules.md`, "Frontend traps": a path's client box in Firefox.
@@ -201,7 +209,18 @@ restored after, each red:
 - The root input pins' order (ruling 2).
 - A switch among layout options (discussed, not ruled).
 - A wire from a child to itself, which no fixture has.
-- `large`'s root fitting smaller, its drawing wider and lower.
+- `large`'s root fitting smaller, its drawing wider and lower; and
+  `flight_modes`' root and its deployment's, whose rate-mode fit scale
+  falls from 0.966 to 0.729 with five or six layers where three or four
+  stood (the review's F4), for the look pass to judge.
+- A region whose members' ranks straddle an outside child on one loop,
+  region {`r/x`, `r/y`} and `m` declared between them with `r/x → m →
+  r/y → r/x` (the review's F3). The ranks reverse `r/y → r/x` alone; ELK
+  lays the region out as one node in its parent's layering, so the
+  region's loop with `m` reverses `m → r/y` too, two backward wires where
+  `f83a9af` drew one. The acyclic chain `r/x → m → r/y` draws `m → r/y`
+  backward too, against the ranks, as `f83a9af` did. No fixture has the
+  shape.
 
 ## The cold review's charter
 
@@ -223,3 +242,41 @@ drift line. It probes:
 - the time a layout takes on `large`'s root against `f83a9af`;
 - the amended `rules.md` bullet against `../../rules.md`'s "Amending a
   record".
+
+## The review's record
+
+One high-tier agent over `c0bc829`, in a detached worktree, its probes and
+scratch copies of both commits outside the tree. Its gate on Julia 1.13.3,
+the floor: Julia 131 of 131; the drift line empty; `npm test` 902 of 902;
+`npm run check` 0 and 0; `npm run e2e` 431 in Chromium, 424 and 4 skipped
+in Firefox; `npm run live` 2. Its third reading of ruling 1 agrees with
+`forwardRanks` on 91 levels; inline levels with a self-wire, pins alone,
+two joined loops and loops through regions match the ranks but for the
+straddling region of F3, which also draws an acyclic chain through `m`
+backward, as `f83a9af` did;
+every child wire on every fixture level runs backward exactly when its
+ranks say; the legend's margins hold in Firefox; a layout of `large`'s
+root takes 296 to 307 ms against 345 to 480 at `f83a9af`. Of its 18
+mutants 12 died, 3 survived as equivalent (the self-wire kept, Tarjan's
+`low[w]` variant, `<=` within a loop), 1 as an acceptable survivor
+(`RANK_STEP` 100, which changes ELK's input but draws every fixture
+alike, no block being near 100 units of half-width difference), and 2
+as missing tests, F1 and F2. The delta review on the fix commit found
+each fix meeting its finding, the 13 mutants of `probes/mutants.py`
+dead and `npm test` 903 of 903, and corrected this paragraph's wording.
+
+The coordinator's adjudication, the user taking each recommendation:
+
+- F1, the positions pin on `flight_modes`' root, which has no output
+  pins: the pin moves to `large`'s root, four input pins and two output
+  pins, and its mutant dies.
+- F2, no test telling the region's first-ranked member from its first
+  declared: an inline region whose second member ranks first, and its
+  mutant dies.
+- F3 and F4: recorded under "Out of scope".
+- F5, `../../rules.md`: the Firefox trap moves to the section's end with
+  its date; the cycle-breaking bullet dates only its new facts.
+- The notes' "never finish" reads "ran past two minutes, nine in the
+  review", in this file and in `../../rules.md`; the positions' reach
+  reads verified.
+

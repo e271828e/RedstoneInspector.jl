@@ -17,6 +17,8 @@ MUTANTS = {
     "a region at x 0": ("children.push({ id: regionNodeId(r.path), x, y: 0", "children.push({ id: regionNodeId(r.path), x: 0, y: 0"),
     "the input pins last": ('b.role === "in" ? 0 : b.role === "out" ? ranks.size + 1', 'b.role === "in" ? ranks.size + 2 : b.role === "out" ? ranks.size + 1'),
     "every block at x 0": ("id: b.id, x: xOf(b), y: 0", "id: b.id, x: 0, y: 0"),
+    "the output pins at the last child's x (the review's F1)": ('b.role === "out" ? ranks.size + 1', 'b.role === "out" ? ranks.size'),
+    "a region at its first-declared member's x (the review's F2)": ("const x = Math.min(...members.map((m) => m.x!));", "const x = members[0].x!;"),
 }
 orig = SRC.read_text()
 try:
