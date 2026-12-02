@@ -11,7 +11,7 @@ import type { FramesTable } from "./timing";
 import { buildResolution, type Face } from "./resolve";
 import { buildTree } from "./tree";
 
-const cl = fixtureModel("closed_loop");
+const cl = fixtureModel("flight_modes");
 const face = (path: string, side: "in" | "out", port: string): Face => ({ path, side, port });
 const by = (faces: FaceFacts[], name: string) => faces.find((f) => f.name === name)!;
 
@@ -113,25 +113,25 @@ describe("a primitive's timing (deployment_overlay.md answer 10)", () => {
   });
 });
 
-describe("closed_loop's elements", () => {
+describe("flight_modes's elements", () => {
   it("the root level's facts: label, display name, counts, the root inputs as faces, no outputs, no timing", () => {
     const l = levelFacts(cl, "") as LevelFacts;
-    expect([l.kind, l.path, l.segment, l.displayName, l.children, l.wires]).toEqual(["level", "", "closed_loop", "Group", 6, 30]);
-    expect(l.inputs.map((f) => f.name)).toEqual(["h_ref", "V_ref", "mode"]);
+    expect([l.kind, l.path, l.segment, l.displayName, l.children, l.wires]).toEqual(["level", "", "flight_modes", "Group", 6, 35]);
+    expect(l.inputs.map((f) => f.name)).toEqual(["h_ref", "V_ref", "δe_pilot", "δt_pilot", "mode"]);
     expect(l.outputs).toEqual([]);
-    expect(by(l.inputs, "mode").phrase).toBe("boolean");
+    expect(by(l.inputs, "mode").phrase).toBe("enum {MANUAL, CASCADE, TRACKER}");
     expect(l.timing).toBeUndefined();
   });
 
   it("the open level carries its node's facts as a closed assembly's: the root's docstring, locations, parameters and faces' consumers", () => {
     const l = levelFacts(cl, "") as LevelFacts;
     const { kind, ...rest } = l;
-    expect([kind, l.wires]).toEqual(["level", 30]);
+    expect([kind, l.wires]).toEqual(["level", 35]);
     expect(rest).toEqual({ ...nodeFacts(cl, ""), kind: undefined });
     expect([!!l.docstring, l.locations.length, l.parameters.length, l.type]).toEqual([true, 5, 4, "Redstone.Group"]);
-    expect(by(l.inputs, "h_ref").consumers).toEqual([face("pid_controller/h_ctl", "in", "r"), face("lqr_controller/z_ref_pack", "in", "in1")]);
-    const pid = levelFacts(cl, "pid_controller") as LevelFacts;
-    expect([pid.kind, pid.segment, pid.membership?.field]).toEqual(["level", "pid_controller", "children"]);
+    expect(by(l.inputs, "h_ref").consumers).toEqual([face("cascade/h_ctl", "in", "r"), face("tracker/z_ref_pack", "in", "in1")]);
+    const pid = levelFacts(cl, "cascade") as LevelFacts;
+    expect([pid.kind, pid.segment, pid.membership?.field]).toEqual(["level", "cascade", "children"]);
     expect(by(pid.inputs, "h_ref").producer).toEqual(face("", "in", "h_ref"));
   });
 
@@ -147,23 +147,23 @@ describe("closed_loop's elements", () => {
     expect(by(p.inputs, "δe").consumers).toBeUndefined();
     expect(p.outputs.map((f) => [f.name, f.type, f.phrase, f.stage])).toEqual(
       ["V", "γ", "θ", "q", "h", "α"].map((n) => [n, "Float64", "float", 1]));
-    expect(by(p.outputs, "h").consumers).toEqual([face("sensing/altimeter", "in", "in1"), face("lqr_controller/state_pack", "in", "in5")]);
+    expect(by(p.outputs, "h").consumers).toEqual([face("sensing/air_data/h_meas", "in", "truth")]);
     expect(by(p.outputs, "α").consumers).toEqual([]);
     expect(by(p.outputs, "h").producer).toBeUndefined();
   });
 
-  it("sensing/altimeter: the alias against the type", () => {
-    const a = nodeFacts(cl, "sensing/altimeter");
-    expect([a.alias, a.type, a.displayName]).toEqual(["Redstone.Library.SumJunction", "Redstone.Library.Junction", "SumJunction"]);
-    expect(by(a.inputs, "in1").producer).toEqual(face("plant", "out", "h"));
+  it("tracker/x_pack: the alias against the type", () => {
+    const a = nodeFacts(cl, "tracker/x_pack");
+    expect([a.alias, a.type, a.displayName]).toEqual(["Redstone.Library.Pack", "Redstone.Library.Junction", "Pack"]);
+    expect(by(a.inputs, "in5").producer).toEqual(face("sensing/air_data/h_meas", "out", "y"));
     expect(by(a.outputs, "y").stage).toBe(2);
   });
 
   it("sensing's facts as a closed assembly: its child and wire counts, no tier or timing, its faces typed through the resolution", () => {
     const s = nodeFacts(cl, "sensing");
-    expect([s.kind, s.displayName, s.children, s.wires, s.tier, s.timing]).toEqual(["assembly", "Group", 2, 3, undefined, undefined]);
-    expect(s.inputs.map((f) => [f.name, f.type, f.phrase])).toEqual([["h", "Float64", "float"]]);
-    expect(s.outputs.map((f) => [f.name, f.type, f.stage])).toEqual([["h_meas", "Float64", undefined]]);
+    expect([s.kind, s.displayName, s.children, s.wires, s.tier, s.timing]).toEqual(["assembly", "Group", 3, 10, undefined, undefined]);
+    expect(s.inputs.map((f) => [f.name, f.type, f.phrase])).toEqual(["q", "θ", "γ", "h", "V"].map((n) => [n, "Float64", "float"]));
+    expect(s.outputs.map((f) => [f.name, f.type, f.stage])).toEqual(["q_meas", "θ_meas", "γ_meas", "h_meas", "V_meas"].map((n) => [n, "Float64", undefined]));
     expect(by(s.inputs, "h").producer).toEqual(face("plant", "out", "h"));
   });
 
@@ -171,21 +171,21 @@ describe("closed_loop's elements", () => {
     const w = wireFacts(cl, "", "sensing|in|h")!;
     expect([w.from, w.to]).toEqual([{ path: "plant", port: "h" }, { path: "sensing", port: "h" }]);
     expect(w.producer).toEqual(face("plant", "out", "h"));
-    expect(w.consumers).toEqual([face("sensing/altimeter", "in", "in1")]);
+    expect(w.consumers).toEqual([face("sensing/air_data/h_meas", "in", "truth")]);
     expect([w.type, w.phrase, w.level]).toEqual(["Float64", "float", ""]);
   });
 
   it("a wire into a primitive names the primitive input as its terminal consumer", () => {
-    const w = wireFacts(cl, "sensing", "sensing/altimeter|in|in1")!;
-    expect(w.from).toEqual({ path: "sensing", port: "h" });
-    expect(w.consumers).toEqual([face("sensing/altimeter", "in", "in1")]);
+    const w = wireFacts(cl, "sensing/air_data", "sensing/air_data/h_meas|in|truth")!;
+    expect(w.from).toEqual({ path: "sensing/air_data", port: "h" });
+    expect(w.consumers).toEqual([face("sensing/air_data/h_meas", "in", "truth")]);
     expect(w.producer).toEqual(face("plant", "out", "h"));
   });
 
   it("the root input h_ref as a pin and as its port: type, phrase, pinned, its consumers, its root_inputs row, no producer", () => {
     const p = pinFacts(cl, "", "⟨in⟩h_ref")!;
     expect([p.kind, p.name, p.type, p.phrase, p.pinned]).toEqual(["pin", "h_ref", "Float64", "float", true]);
-    expect(p.consumers).toEqual([face("pid_controller/h_ctl", "in", "r"), face("lqr_controller/z_ref_pack", "in", "in1")]);
+    expect(p.consumers).toEqual([face("cascade/h_ctl", "in", "r"), face("tracker/z_ref_pack", "in", "in1")]);
     expect(p.rootInput?.name).toBe("h_ref");
     expect(p.producer).toBeUndefined();
     const q = portFacts(cl, "", "⟨in⟩h_ref|out|h_ref")!;
@@ -195,16 +195,16 @@ describe("closed_loop's elements", () => {
   it("the pinned flag on a primitive's own face and a root input, the root_inputs row's at a primitive root too; none on any assembly face", () => {
     const prim = fixtureModel("primitive");
     expect(levelFacts(prim, "").inputs.map((f) => f.pinned)).toEqual([false, false]);
-    expect(levelFacts(cl, "").inputs.map((f) => f.pinned)).toEqual([true, true, false]);
+    expect(levelFacts(cl, "").inputs.map((f) => f.pinned)).toEqual([true, true, false, false, false]);
     expect(pinFacts(cl, "", "⟨in⟩mode")!.pinned).toBe(false);
-    expect(portFacts(cl, "pid_controller", "pid_controller/free|out|y")!.pinned).toBe(true);
+    expect(portFacts(cl, "cascade", "cascade/free|out|y")!.pinned).toBe(true);
     expect(portFacts(cl, "", "plant|out|V")!.pinned).toBe(false);
     // an assembly's faces: a closed one's port, a level's pin, whether a root input or a pinned or unpinned output feeds it
     expect(portFacts(cl, "", "sensing|out|h_meas")!.pinned).toBeUndefined();
-    expect(portFacts(cl, "", "pid_controller|in|θ")!.pinned).toBeUndefined();
-    expect(portFacts(cl, "", "pid_controller|in|h_ref")!.pinned).toBeUndefined();
-    expect(pinFacts(cl, "pid_controller", "⟨in⟩h_ref")!.pinned).toBeUndefined();
-    expect(pinFacts(cl, "pid_controller", "⟨out⟩δe")!.pinned).toBeUndefined();
+    expect(portFacts(cl, "", "cascade|in|θ_meas")!.pinned).toBeUndefined();
+    expect(portFacts(cl, "", "cascade|in|h_ref")!.pinned).toBeUndefined();
+    expect(pinFacts(cl, "cascade", "⟨in⟩h_ref")!.pinned).toBeUndefined();
+    expect(pinFacts(cl, "cascade", "⟨out⟩δe")!.pinned).toBeUndefined();
     const kinds = fixtureModel("kinds");
     expect(levelFacts(kinds, "").outputs.map((f) => f.pinned)).toEqual(Array(9).fill(undefined));
     expect(pinFacts(kinds, "", "⟨out⟩i")!.pinned).toBeUndefined();
@@ -215,8 +215,8 @@ describe("closed_loop's elements", () => {
   });
 
   it("a primitive's input port names its producer", () => {
-    const q = portFacts(cl, "sensing", "sensing/altimeter|in|in1")!;
-    expect([q.face, q.producer, q.consumers]).toEqual([face("sensing/altimeter", "in", "in1"), face("plant", "out", "h"), undefined]);
+    const q = portFacts(cl, "sensing/air_data", "sensing/air_data/h_meas|in|truth")!;
+    expect([q.face, q.producer, q.consumers]).toEqual([face("sensing/air_data/h_meas", "in", "truth"), face("plant", "out", "h"), undefined]);
   });
 
   it("detailOf dispatches on the selection", () => {
@@ -234,8 +234,8 @@ describe("closed_loop's elements", () => {
   });
 
   it("a face is selected as its port on its node's level, a root face as its pin", () => {
-    expect(faceSelection(cl.tree!, face("sensing/altimeter", "in", "in1")))
-      .toEqual({ level: "sensing", target: { kind: "port", id: "sensing/altimeter|in|in1" } });
+    expect(faceSelection(cl.tree!, face("sensing/air_data/h_meas", "in", "truth")))
+      .toEqual({ level: "sensing/air_data", target: { kind: "port", id: "sensing/air_data/h_meas|in|truth" } });
     expect(faceSelection(cl.tree!, face("", "in", "h_ref"))).toEqual({ level: "", target: { kind: "block", id: "⟨in⟩h_ref" } });
   });
 });
@@ -299,7 +299,7 @@ describe("other fixtures", () => {
     const rates = fixtureModel("rates");
     expect([levelFacts(rates, "fast").children, levelFacts(rates, "fast").wires]).toEqual([2, 4]);
     expect([nodeFacts(rates, "fast").children, nodeFacts(rates, "fast").wires]).toEqual([2, 4]);
-    expect([levelFacts(cl, "").children, levelFacts(cl, "").wires]).toEqual([6, 30]);
+    expect([levelFacts(cl, "").children, levelFacts(cl, "").wires]).toEqual([6, 35]);
     expect([nodeFacts(cl, "plant").children, nodeFacts(cl, "plant").wires]).toEqual([undefined, undefined]);
   });
 

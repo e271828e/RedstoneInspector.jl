@@ -6,7 +6,7 @@ import type { Face } from "./resolve";
 
 // Counts from the oracles over the committed fixtures: `scratchpad/oracle/analysis.py`, and `stage2.py` for the two
 // groups and the badges.
-const cl = fixtureModel("closed_loop");
+const cl = fixtureModel("flight_modes");
 const rates = fixtureModel("rates");
 const lib = fixtureModel("library");
 const prim = fixtureModel("primitive");
@@ -19,8 +19,8 @@ const sizes = (m: Model) => {
 };
 
 describe("orderGroups", () => {
-  it("splits closed_loop's 24 into 13 with a stage 1 port and 16 with a stage 2 port, 5 in both, in outputs.order's order", () => {
-    expect(sizes(cl)).toEqual([24, 13, 16, 5]);
+  it("splits flight_modes's 35 into 18 with a stage 1 port and 22 with a stage 2 port, 5 in both, in outputs.order's order", () => {
+    expect(sizes(cl)).toEqual([35, 18, 22, 5]);
     const g = groups(cl);
     const order = cl.outputs!.order;
     for (const rows of [g.stage1, g.stage2]) {
@@ -30,29 +30,32 @@ describe("orderGroups", () => {
     expect(g.stage1[0]).toEqual({ kind: "order", stage: 1, path: "plant", ports: ["V", "γ", "θ", "q", "h", "α"] });
   });
 
-  it("numbers closed_loop's second group from 1 in outputs.order's order", () => {
+  it("numbers flight_modes's second group from 1 in outputs.order's order", () => {
     const g = groups(cl);
     expect(g.stage2.map((r) => r.path)).toEqual([
-      "sensing/altimeter", "pid_controller/V_ctl", "lqr_controller/state_pack", "lqr_controller/z_ref_pack",
-      "lqr_controller/command_pack", "lqr_controller/engaged", "pid_controller/h_ctl", "lqr_controller/z_pack",
-      "pid_controller/θ_ctl", "lqr_controller/tracker", "pid_controller/q_ctl", "lqr_controller/u_unpack",
-      "selection/select_δe", "selection/select_δt", "actuators/δe_limiter", "actuators/δt_limiter",
+      "sensing/imu/q_meas", "sensing/ins/θ_meas", "sensing/ins/γ_meas", "sensing/air_data/h_meas", "sensing/air_data/V_meas",
+      "tracker/z_ref_pack", "tracker/track_pack", "selection/cascade_engaged", "selection/tracker_engaged", "tracker/z_pack",
+      "tracker/x_pack", "cascade/V_ctl", "cascade/h_ctl", "tracker/engaged_pair", "cascade/θ_ctl", "tracker/lqr", "cascade/q_ctl",
+      "tracker/u_unpack", "selection/select_δt", "selection/select_δe", "actuators/δt_limiter", "actuators/δe_limiter",
     ]);
-    expect(g.stage2.map((r) => r.position)).toEqual(Array.from({ length: 16 }, (_, i) => i + 1));
+    expect(g.stage2.map((r) => r.position)).toEqual(Array.from({ length: 22 }, (_, i) => i + 1));
   });
 
-  it("shows a row in both groups with that group's ports alone: h_ctl's saturated first, its u and u_raw at 7", () => {
+  it("shows a row in both groups with that group's ports alone: h_ctl's saturated first, its u and u_raw at 13", () => {
     const g = groups(cl);
-    expect(g.stage1.find((r) => r.path === "pid_controller/h_ctl")).toEqual({ kind: "order", stage: 1, path: "pid_controller/h_ctl", ports: ["saturated"] });
-    expect(g.stage2.find((r) => r.path === "pid_controller/h_ctl")).toMatchObject({ position: 7, ports: ["u", "u_raw"] });
+    expect(g.stage1.find((r) => r.path === "cascade/h_ctl")).toEqual({ kind: "order", stage: 1, path: "cascade/h_ctl", ports: ["saturated"] });
+    expect(g.stage2.find((r) => r.path === "cascade/h_ctl")).toMatchObject({ position: 13, ports: ["u", "u_raw"] });
   });
 
-  it("puts closed_loop's 16 feedthrough edges under their consumers' stage 2 rows, five under the tracker's at 10", () => {
+  it("puts flight_modes's 32 feedthrough edges under their consumers' stage 2 rows, five under the tracker's at 16", () => {
     const rows = groups(cl).stage2;
-    expect(rows.flatMap((r) => r.edges)).toHaveLength(16);
-    const tracker = rows.find((r) => r.path === "lqr_controller/tracker")!;
-    expect([tracker.position, tracker.edges.length]).toEqual([10, 5]);
-    expect(rows[8].edges.map((e) => [text(e.from), text(e.to)])).toEqual([["pid_controller/h_ctl/u", "pid_controller/θ_ctl/r"]]);
+    expect(rows.flatMap((r) => r.edges)).toHaveLength(32);
+    const tracker = rows.find((r) => r.path === "tracker/lqr")!;
+    expect([tracker.position, tracker.edges.length]).toEqual([16, 5]);
+    expect(rows[14].edges.map((e) => [text(e.from), text(e.to)])).toEqual([
+      ["cascade/h_ctl/u", "cascade/θ_ctl/r"], ["sensing/ins/θ_meas/y", "cascade/θ_ctl/y"],
+      ["selection/cascade_engaged/y", "cascade/θ_ctl/engaged"], ["sensing/imu/q_meas/y", "cascade/θ_ctl/v"],
+    ]);
     // every edge ends at its row's primitive, in feedthroughEdges' order
     for (const r of rows) for (const e of r.edges) expect(e.to.path).toBe(r.path);
     expect(rows.flatMap((r) => r.edges).map((e) => [e.from, e.to])).toEqual(cl.feedthrough!.map((e) => [e.from, e.to]));
@@ -101,15 +104,15 @@ describe("orderBadge", () => {
     expect(ranges([3])).toBe("3");
   });
 
-  it("badges closed_loop's root assemblies by their stage 2 primitives' positions, and plant, with stage 1 alone, not at all", () => {
-    expect(Object.fromEntries(["sensing", "pid_controller", "lqr_controller", "selection", "actuators", "plant"].map((p) => [p, orderBadge(cl, p)]))).toEqual({
-      sensing: "1", pid_controller: "2, 7, 9, 11", lqr_controller: "3–6, 8, 10, 12", selection: "13–14", actuators: "15–16", plant: undefined,
+  it("badges flight_modes's root assemblies by their stage 2 primitives' positions, and plant, with stage 1 alone, not at all", () => {
+    expect(Object.fromEntries(["sensing", "cascade", "tracker", "selection", "actuators", "plant"].map((p) => [p, orderBadge(cl, p)]))).toEqual({
+      sensing: "1–5", cascade: "12–13, 15, 17", tracker: "6–7, 10–11, 14, 16, 18", selection: "8–9, 19–20", actuators: "21–22", plant: undefined,
     });
   });
 
-  it("badges pid_controller's primitives by their own positions and free, with stage 1 alone, not at all", () => {
-    expect(Object.fromEntries(["V_ctl", "h_ctl", "θ_ctl", "q_ctl", "free"].map((p) => [p, orderBadge(cl, `pid_controller/${p}`)]))).toEqual({
-      V_ctl: "2", h_ctl: "7", θ_ctl: "9", q_ctl: "11", free: undefined,
+  it("badges cascade's primitives by their own positions and free, with stage 1 alone, not at all", () => {
+    expect(Object.fromEntries(["V_ctl", "h_ctl", "θ_ctl", "q_ctl", "free"].map((p) => [p, orderBadge(cl, `cascade/${p}`)]))).toEqual({
+      V_ctl: "12", h_ctl: "13", θ_ctl: "15", q_ctl: "17", free: undefined,
     });
   });
 
@@ -127,16 +130,14 @@ describe("orderBadge", () => {
 });
 
 describe("rootInputRows", () => {
-  it("lists closed_loop's three with their kind phrases and terminal consumers", () => {
+  it("lists flight_modes's five with their kind phrases and terminal consumers", () => {
     const rows = rootInputRows(cl);
     expect(rows.map((r) => [r.name, r.type, r.phrase, r.consumers.length])).toEqual([
-      ["h_ref", "Float64", "float", 2], ["V_ref", "Float64", "float", 2], ["mode", "Bool", "boolean", 7],
+      ["h_ref", "Float64", "float", 2], ["V_ref", "Float64", "float", 2], ["δe_pilot", "Float64", "float", 1], ["δt_pilot", "Float64", "float", 1],
+      ["mode", "RedstoneExamples.FlightMode", "enum {MANUAL, CASCADE, TRACKER}", 1],
     ]);
-    expect(rows[0].consumers.map(text)).toEqual(["pid_controller/h_ctl/r", "lqr_controller/z_ref_pack/in1"]);
-    expect(new Set(rows[2].consumers.map(text))).toEqual(new Set([
-      "pid_controller/h_ctl/engaged", "pid_controller/θ_ctl/engaged", "pid_controller/q_ctl/engaged", "pid_controller/V_ctl/engaged",
-      "lqr_controller/engaged/in1", "selection/select_δe/select", "selection/select_δt/select",
-    ]));
+    expect(rows[0].consumers.map(text)).toEqual(["cascade/h_ctl/r", "tracker/z_ref_pack/in1"]);
+    expect(rows[4].consumers.map(text)).toEqual(["selection/latch/u"]);
   });
 
   it("gives kinds none and primitive two on its primitive, which consume nothing beyond it", () => {
@@ -144,13 +145,13 @@ describe("rootInputRows", () => {
     expect(rootInputRows(prim).map((r) => [r.name, r.consumers])).toEqual([["u", []], ["d", []]]);
   });
   // deployment_overlay.md answer 14, from the oracle's root inputs
-  it("closed_loop: h_ref and V_ref pinned by tier through their PID consumers, the LQR's not pinning; mode not pinned", () => {
+  it("flight_modes: h_ref and V_ref pinned by tier through their PID consumers, the LQR's not pinning; mode not pinned", () => {
     const rows = rootInputRows(cl);
-    expect(rows.map((r) => [r.name, r.pinned])).toEqual([["h_ref", true], ["V_ref", true], ["mode", false]]);
+    expect(rows.map((r) => [r.name, r.pinned])).toEqual([["h_ref", true], ["V_ref", true], ["δe_pilot", false], ["δt_pilot", false], ["mode", false]]);
     expect(rows[0].consumers.map((c) => [text(c), pinCause(rows[0], c)])).toEqual([
-      ["pid_controller/h_ctl/r", "tier"], ["lqr_controller/z_ref_pack/in1", undefined],
+      ["cascade/h_ctl/r", "tier"], ["tracker/z_ref_pack/in1", undefined],
     ]);
-    expect(rows[2].pins).toEqual([]);
+    expect(rows[4].pins).toEqual([]);
   });
 
   it("timing: u pinned by tier through five consumers, ref by declaration through its Pinned entry", () => {
@@ -168,16 +169,16 @@ describe("rootInputRows", () => {
 describe("rowTarget", () => {
   it("selects each row kind's element on its level, as a tree click does", () => {
     const g = groups(cl);
-    expect(rowTarget(cl, g.stage2[15])).toEqual({ level: "actuators", target: { kind: "block", id: "actuators/δt_limiter" } });
+    expect(rowTarget(cl, g.stage2[21])).toEqual({ level: "actuators", target: { kind: "block", id: "actuators/δe_limiter" } });
     expect(rowTarget(cl, g.stage1[0])).toEqual({ level: "", target: { kind: "block", id: "plant" } });
-    expect(rowTarget(cl, g.stage2[8].edges[0])).toEqual({ level: "pid_controller", target: { kind: "port", id: "pid_controller/θ_ctl|in|r" } });
+    expect(rowTarget(cl, g.stage2[14].edges[0])).toEqual({ level: "cascade", target: { kind: "port", id: "cascade/θ_ctl|in|r" } });
     expect(rowTarget(cl, rootInputRows(cl)[0])).toEqual({ level: "", target: { kind: "block", id: "⟨in⟩h_ref" } });
     expect(rowTarget(cl, { kind: "anchor" })).toBeUndefined();
     expect(rowTarget(cl, { kind: "anchor", scope: "sensing" })).toEqual({ level: "", target: { kind: "block", id: "sensing" } });
     expect(rowTarget(rates, { kind: "anchor", scope: "" })).toBeUndefined();
     expect(rowTarget(rates, { kind: "scope", path: "fast/outer" })).toEqual({ level: "fast", target: { kind: "block", id: "fast/outer" } });
     expect(rowTarget(rates, { kind: "scope", path: "" })).toBeUndefined();
-    expect(rowTarget(cl, { kind: "component", path: "sensing/noise" })).toEqual({ level: "sensing", target: { kind: "block", id: "sensing/noise" } });
+    expect(rowTarget(cl, { kind: "component", path: "sensing/imu/q_noise" })).toEqual({ level: "sensing/imu", target: { kind: "block", id: "sensing/imu/q_noise" } });
   });
 
   it("selects a primitive root on the root level, and its root input's tag there", () => {

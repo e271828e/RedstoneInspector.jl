@@ -5,12 +5,11 @@ import { allRows, ancestors, defaultExpansion, folderOf, foldersOf, outlineRows,
 // The oracle's rows, node and folder, in full and at load (the root and its folders expanded).
 const ROWS: [string, number, number][] = [
   ["aircraft", 2, 2],
-  ["closed_loop", 30, 7],
-  ["closed_loop_deployment", 30, 7],
+  ["flight_modes", 44, 7],
+  ["flight_modes_deployment", 44, 7],
   ["containers", 11, 9],
   ["descent", 4, 4],
   ["failure_cycle", 3, 3],
-  ["failure_dead", 4, 4],
   ["failure_nested", 4, 3],
   ["failure_probe", 5, 3],
   ["kinds", 10, 10],
@@ -35,7 +34,7 @@ describe("the outline of each fixture", () => {
   });
 
   it("nothing expanded shows the root row alone", () => {
-    const { tree, m } = rowsOf("closed_loop");
+    const { tree, m } = rowsOf("flight_modes");
     expect(outlineRows(tree, m.label, new Set()).map((r) => r.path)).toEqual([""]);
   });
 });
@@ -86,8 +85,8 @@ describe("depth and ancestors", () => {
     expect(ancestors(tree, "")).toEqual([]);
   });
 
-  it("closed_loop: assembly rows expand, primitive rows do not", () => {
-    const { all } = rowsOf("closed_loop");
+  it("flight_modes: assembly rows expand, primitive rows do not", () => {
+    const { all } = rowsOf("flight_modes");
     for (const r of all) expect(r.expandable).toBe(r.class === "assembly");
   });
 });
@@ -103,13 +102,13 @@ describe("the root row", () => {
   });
 
   it("a node row's label is its segment and its display name the type's last segment", () => {
-    const r = rowsOf("closed_loop").all.find((x) => x.path === "sensing/altimeter")!;
-    expect([r.label, r.segment, r.displayName, r.depth]).toEqual(["altimeter", "altimeter", "SumJunction", 2]);
+    const r = rowsOf("flight_modes").all.find((x) => x.path === "tracker/x_pack")!;
+    expect([r.label, r.segment, r.displayName, r.depth]).toEqual(["x_pack", "x_pack", "Pack", 2]);
   });
 });
 
 describe("treeStep, the tree's h j k l", () => {
-  const { m, tree } = rowsOf("closed_loop");
+  const { m, tree } = rowsOf("flight_modes");
   const at = (expanded: Set<string>) => outlineRows(tree, m.label, expanded);
   const path = (r: ReturnType<typeof treeStep>) => (r && "select" in r ? r.select.path : r);
   it("j and k move one visible row, the first with none selected, and stop at the ends", () => {
@@ -130,7 +129,7 @@ describe("treeStep, the tree's h j k l", () => {
   it("h collapses an expanded row, steps from a collapsed row or a primitive to its parent's row; the root has none", () => {
     const e = new Set(["", "sensing"]);
     expect(treeStep(at(e), "sensing", "h", e)).toEqual({ toggle: "sensing" });
-    expect(path(treeStep(at(e), "sensing/noise", "h", e))).toBe("sensing");
+    expect(path(treeStep(at(e), "sensing/imu", "h", e))).toBe("sensing");
     expect(path(treeStep(at(e), "plant", "h", e))).toBe("");
     const root = new Set<string>();
     expect(treeStep(at(root), "", "h", root)).toBeUndefined();

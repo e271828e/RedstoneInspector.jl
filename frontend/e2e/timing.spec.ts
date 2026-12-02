@@ -160,18 +160,23 @@ test("library: a build's A₀ rows in Δt_base, d_pid at 2·Δt_base and Δt_bas
   await shot(page, "library", "", "timing-tab");
 });
 
-test("library_deployment, rates, rates_deployment, closed_loop and closed_loop_deployment: the base grid's first line and the sentences, none where every factor is 1", async ({ page }) => {
+test("library_deployment, rates, rates_deployment, failure_cycle and fine_base_deployment: the base grid's first line and the sentences, none where every factor is 1; flight_modes, with no anchor but A₀, no section", async ({ page }) => {
   for (const [name, first, entries] of [
     ["library_deployment", "Δt_base: 1/100 s, coarsest admissible: 1/50 s", ["Δt(A₂) = 1/50 s (dss) makes the grid 5× finer."]],
     ["rates", "coarsest admissible Δt_base: 1/50 s", ["Δt(A₁) = 1/50 s (fast) makes the grid 5× finer."]],
     ["rates_deployment", "Δt_base: 1/200 s, coarsest admissible: 1/50 s", ["Δt(A₁) = 1/50 s (fast) makes the grid 5× finer."]],
-    ["closed_loop", "coarsest admissible Δt_base: 1/50 s", []],
-    ["closed_loop_deployment", "Δt_base: 1/100 s, coarsest admissible: 1/50 s", []],
+    ["failure_cycle", "coarsest admissible Δt_base: 1/50 s", []],
+    ["fine_base_deployment", "Δt_base: 1/100 s, coarsest admissible: 1/50 s", []],
   ] as const) {
     await timingOf(page, name);
     const lines = await baseGrid(page);
     expect(lines.slice(0, -3), name).toEqual([first, ...entries]);
     expect(lines.at(-3), name).toBe("Prime factors of the denominator, 50 = 2·5²");
+  }
+  for (const name of ["flight_modes", "flight_modes_deployment"]) {
+    await timingOf(page, name);
+    await expect(body(page).locator("table.anchors tr.anchor"), name).toHaveCount(1);
+    await expect(body(page).locator(".grid-report"), name).toHaveCount(0);
   }
 });
 
@@ -400,22 +405,23 @@ test("a given base tick on a continuous-only deployment (an inline copy of conti
   await shot(page, "continuous_deployment_dt_base", "", "timing-tab");
 });
 
-test("closed_loop_deployment: one chart row of ten swatches; a swatch toggles the legend's focus, a press in tier mode turning rate mode on, and the second press clears it; the row takes no click", async ({ page }) => {
-  await timingOf(page, "closed_loop_deployment");
-  await expect(rows(page)).toHaveCount(1);
-  await expect(rows(page).locator(".dphi")).toHaveText("D₀ 2 · Φ₀ 0");
-  await expect(rows(page).locator(".count")).toHaveText("10 primitives");
+test("flight_modes_deployment: three chart rows, D₀ 1, 4 and 20, of one swatch each; a swatch toggles the legend's focus, a press in tier mode turning rate mode on, and the second press clears it; the row takes no click", async ({ page }) => {
+  await timingOf(page, "flight_modes_deployment");
+  // the schedule's rows by (D₀, Φ₀): 8, 5 and 7 primitives, each row's on one triple of A₀
+  await expect(rows(page)).toHaveCount(3);
+  await expect(rows(page).locator(".dphi")).toHaveText(["D₀ 1 · Φ₀ 0", "D₀ 4 · Φ₀ 0", "D₀ 20 · Φ₀ 0"]);
+  await expect(rows(page).locator(".count")).toHaveText(["8 primitives", "5 primitives", "7 primitives"]);
   const swatches = rows(page).locator("button.swatch");
-  await expect(swatches).toHaveCount(10);
-  await shot(page, "closed_loop_deployment", "", "timing-tab");
+  expect(await swatches.evaluateAll((b) => b.map((e) => e.getAttribute("data-key")))).toEqual(["0,1,0", "0,4,0", "0,20,0"]);
+  await shot(page, "flight_modes_deployment", "", "timing-tab");
   const svg = page.locator("svg.canvas");
   await expect(svg).toHaveAttribute("data-mode", "tier");
-  const sw = rows(page).locator('button.swatch[data-key="1,1,0"]');
+  const sw = rows(page).locator('button.swatch[data-key="0,1,0"]');
   await expect(sw).toHaveAttribute("aria-pressed", "false");
   await sw.click();
   await expect(svg).toHaveAttribute("data-mode", "rate");
   await expect(svg).toHaveClass(/legend-focus/);
-  await expect(svg).toHaveAttribute("data-focus", "1,1,0");
+  await expect(svg).toHaveAttribute("data-focus", "0,1,0");
   await expect(sw).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator('div.legend button.line[aria-pressed="true"]')).toHaveCount(1);
   await sw.click();
@@ -428,8 +434,8 @@ test("closed_loop_deployment: one chart row of ten swatches; a swatch toggles th
   await page.locator('div.legend li[data-step="0"] button.line').click();
   await expect(sw).toHaveAttribute("aria-pressed", "false");
   // the row itself selects nothing and focuses nothing
-  await rows(page).locator(".count").click();
-  await rows(page).locator(".dphi").click();
+  await rows(page).first().locator(".count").click();
+  await rows(page).first().locator(".dphi").click();
   await expect(page.locator("svg.canvas .selected")).toHaveCount(0);
   await expect(svg).not.toHaveClass(/legend-focus/);
   // the press from the keyboard: Space on the focused swatch

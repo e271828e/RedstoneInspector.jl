@@ -21,8 +21,8 @@ async function wheelZoom(page: Page) {
   return viewBox(page);
 }
 
-test("closed_loop: the hash follows the open level, back and forward move between levels", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: the hash follows the open level, back and forward move between levels", async ({ page }) => {
+  await drop(page, "flight_modes");
   expect(await hash(page)).toBe("");
   await page.locator('g.block[data-id="sensing"]').dblclick();
   await page.locator(readyLevel("sensing")).waitFor();
@@ -50,8 +50,8 @@ test("rates: the hash names a level two deep", async ({ page }) => {
   expect(await hash(page)).toBe("#level=fast");
 });
 
-test("closed_loop: a revisited level keeps its view and is not laid out again", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: a revisited level keeps its view and is not laid out again", async ({ page }) => {
+  await drop(page, "flight_modes");
   await page.locator('g.block[data-id="sensing"]').dblclick();
   await page.locator(readyLevel("sensing")).waitFor();
   const zoomed = await wheelZoom(page);
@@ -72,8 +72,8 @@ test("closed_loop: a revisited level keeps its view and is not laid out again", 
   expect(await page.evaluate(() => (window as any).__layouts)).toBe(0);
 });
 
-test("closed_loop: a selection pushes no history entry", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: a selection pushes no history entry", async ({ page }) => {
+  await drop(page, "flight_modes");
   const before = await page.evaluate(() => history.length);
   for (const id of ["plant", "sensing", "⟨in⟩h_ref"]) {
     await page.locator(`g.block[data-id="${id}"]`).click();
@@ -83,8 +83,8 @@ test("closed_loop: a selection pushes no history entry", async ({ page }) => {
   expect(await hash(page)).toBe("");
 });
 
-test("closed_loop: a hash naming a level wins when the model arrives, fitted", async ({ page }) => {
-  await drop(page, "closed_loop", undefined, "/#level=sensing");
+test("flight_modes: a hash naming a level wins when the model arrives, fitted", async ({ page }) => {
+  await drop(page, "flight_modes", undefined, "/#level=sensing");
   await page.locator(readyLevel("sensing")).waitFor();
   await expect(levelPath(page)).toHaveAttribute("data-level-path", "sensing");
   const v = await viewBox(page);
@@ -92,11 +92,13 @@ test("closed_loop: a hash naming a level wins when the model arrives, fitted", a
   await expectView(page, v);
 });
 
-test("closed_loop: a drop over the model rekeys the session by path, the fallback note naming the path in code, a refusal unloads it", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: a drop over the model rekeys the session by path, the fallback note naming the path in code, a refusal unloads it", async ({ page }) => {
+  await drop(page, "flight_modes");
   await page.locator('g.block[data-id="sensing"]').dblclick();
   await page.locator(readyLevel("sensing")).waitFor();
-  await page.locator('g.block[data-id="sensing/noise"]').click();
+  await page.locator('g.block[data-id="sensing/imu"]').dblclick();
+  await page.locator(readyLevel("sensing/imu")).waitFor();
+  await page.locator('g.block[data-id="sensing/imu/q_noise"]').click();
   const zoomed = await wheelZoom(page);
   await page.locator('nav.tree .row[data-path="actuators"] button.chevron').click();
   await expect(page.locator('nav.tree .row.expanded[data-path="actuators"]')).toHaveCount(1);
@@ -104,10 +106,10 @@ test("closed_loop: a drop over the model rekeys the session by path, the fallbac
   await page.locator("input.query").fill("h");
   await page.locator(".viewport").focus();
 
-  await dropOver(page, "closed_loop_deployment");
-  await page.locator(readyLevel("sensing")).waitFor();
-  await expect(levelPath(page)).toHaveAttribute("data-level-path", "sensing");
-  await expect(page.locator('g.block.selected[data-id="sensing/noise"]')).toHaveCount(1);
+  await dropOver(page, "flight_modes_deployment");
+  await page.locator(readyLevel("sensing/imu")).waitFor();
+  await expect(levelPath(page)).toHaveAttribute("data-level-path", "sensing/imu");
+  await expect(page.locator('g.block.selected[data-id="sensing/imu/q_noise"]')).toHaveCount(1);
   await expectView(page, zoomed);
   await expect(page.locator('nav.tree .row.expanded[data-path="actuators"]')).toHaveCount(1);
   await expect(status(page)).toHaveAttribute("data-kind", "deployment");
@@ -121,11 +123,11 @@ test("closed_loop: a drop over the model rekeys the session by path, the fallbac
   await page.locator(readyLevel("")).waitFor();
   await expect(levelPath(page)).toHaveAttribute("data-level-path", "");
   const fallback = page.locator("footer.status .fallback");
-  await expect(fallback).toContainText("sensing");
+  await expect(fallback).toContainText("sensing/imu");
   await expect(fallback).toContainText("the root");
   // the backquoted path rendered as code, the title plain
-  await expect(fallback.locator("code")).toHaveText("sensing");
-  await expect(fallback).toHaveAttribute("title", "sensing is not in this model; showing the root");
+  await expect(fallback.locator("code")).toHaveText("sensing/imu");
+  await expect(fallback).toHaveAttribute("title", "sensing/imu is not in this model; showing the root");
   await expect(page.locator("svg.canvas .selected")).toHaveCount(0);
   // nothing selected: the detail shows the root level
   await expect(page.locator("aside.detail")).toHaveAttribute("data-kind", "level");
@@ -136,13 +138,13 @@ test("closed_loop: a drop over the model rekeys the session by path, the fallbac
   expect(await hash(page)).toBe("");
   await shot(page, "rates", "", "fallback");
 
-  const major2 = JSON.parse(fixtureText("descent"));
-  major2.format_version = { major: 2, minor: 0 };
-  await dropOver(page, "descent", JSON.stringify(major2));
-  await expect(page.locator(".landing pre.outcome")).toContainText("format 2.0");
+  const major1 = JSON.parse(fixtureText("descent"));
+  major1.format_version = { major: 1, minor: 0 };
+  await dropOver(page, "descent", JSON.stringify(major1));
+  await expect(page.locator(".landing pre.outcome")).toContainText("format 1.0");
   await expect(rows(page)).toHaveCount(0);
 
-  await dropOver(page, "closed_loop");
+  await dropOver(page, "flight_modes");
   await expect(levelPath(page)).toHaveAttribute("data-level-path", "");
   await expect(page.locator("footer.status .fallback")).toHaveCount(0);
   await expect(rows(page)).toHaveCount(7);

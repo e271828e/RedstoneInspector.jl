@@ -35,13 +35,13 @@ describe("the drawer's open rule on load", () => {
 
 describe("load: a replacement rekeys, a refusal unloads", () => {
   it("rekeys a second model, notes a fallen level and starts fresh after a refusal", () => {
-    load(fixtureModel("closed_loop"));
+    load(fixtureModel("flight_modes"));
     open("sensing");
-    select({ level: "sensing", target: { kind: "block", id: "sensing/noise" } });
+    select({ level: "sensing", target: { kind: "block", id: "sensing/imu" } });
     setQuery("h");
-    load(fixtureModel("closed_loop_deployment"));
+    load(fixtureModel("flight_modes_deployment"));
     expect(session.level).toBe("sensing");
-    expect(session.selection?.target.id).toBe("sensing/noise");
+    expect(session.selection?.target.id).toBe("sensing/imu");
     expect(session.note).toBeUndefined();
     load(fixtureModel("rates"));
     expect(session.level).toBe("");
@@ -50,7 +50,7 @@ describe("load: a replacement rekeys, a refusal unloads", () => {
     open("fast");
     expect(session.note).toBeUndefined();
     load(undefined);
-    load(fixtureModel("closed_loop"));
+    load(fixtureModel("flight_modes"));
     expect([session.level, session.query, session.note]).toEqual(["", "", undefined]);
     climb();
     expect(session.level).toBe("");
@@ -58,7 +58,7 @@ describe("load: a replacement rekeys, a refusal unloads", () => {
 
   it("the detail pane's sections: events, parameters and faces open at first, each state kept across selections, levels, a push and a refusal (workspace.md answer 9)", () => {
     expect([...session.sections]).toEqual(["events", "parameters", "faces"]);
-    load(fixtureModel("closed_loop"));
+    load(fixtureModel("flight_modes"));
     setSection("timing", true);
     setSection("faces", false);
     const open_ = () => [...session.sections].sort();
@@ -67,7 +67,7 @@ describe("load: a replacement rekeys, a refusal unloads", () => {
     select({ level: "", target: { kind: "block", id: "plant" } });
     open("sensing");
     expect(open_()).toEqual(["events", "parameters", "timing"]);
-    load(fixtureModel("closed_loop_deployment"));
+    load(fixtureModel("flight_modes_deployment"));
     expect(open_()).toEqual(["events", "parameters", "timing"]);
     load(undefined);
     load(fixtureModel("rates"));
@@ -78,7 +78,7 @@ describe("load: a replacement rekeys, a refusal unloads", () => {
   });
 
   it("Escape clears a standing query first, then the selection", () => {
-    load(fixtureModel("closed_loop"));
+    load(fixtureModel("flight_modes"));
     select({ level: "", target: { kind: "block", id: "plant" } });
     setQuery("h");
     escape();
@@ -88,7 +88,7 @@ describe("load: a replacement rekeys, a refusal unloads", () => {
   });
 
   it("Escape clears the legend's focus before the query and the selection; a second click on the line clears it too", () => {
-    load(fixtureModel("closed_loop"));
+    load(fixtureModel("flight_modes"));
     select({ level: "", target: { kind: "block", id: "plant" } });
     setQuery("h");
     toggleLegendFocus("0,1,0");
@@ -96,19 +96,19 @@ describe("load: a replacement rekeys, a refusal unloads", () => {
     escape();
     expect([session.legendFocus, session.query, session.selection?.target.id]).toEqual([undefined, "h", "plant"]);
     toggleLegendFocus("continuous");
-    toggleLegendFocus("4,1,0");
-    expect(session.legendFocus).toBe("4,1,0");
-    toggleLegendFocus("4,1,0");
+    toggleLegendFocus("0,4,0");
+    expect(session.legendFocus).toBe("0,4,0");
+    toggleLegendFocus("0,4,0");
     expect(session.legendFocus).toBeUndefined();
   });
 
   it("the legend's focus holds across levels and a push that keeps the triple, and goes with one that does not or a fresh load", () => {
-    load(fixtureModel("closed_loop"));
-    toggleLegendFocus("4,1,0");
-    open("pid_controller");
-    expect(session.legendFocus).toBe("4,1,0");
-    load(fixtureModel("closed_loop_deployment"));
-    expect(session.legendFocus).toBe("4,1,0");
+    load(fixtureModel("flight_modes"));
+    toggleLegendFocus("0,4,0");
+    open("cascade");
+    expect(session.legendFocus).toBe("0,4,0");
+    load(fixtureModel("flight_modes_deployment"));
+    expect(session.legendFocus).toBe("0,4,0");
     load(fixtureModel("rates"));
     expect(session.legendFocus).toBeUndefined();
     toggleLegendFocus("continuous");
@@ -164,7 +164,7 @@ describe("the standing route", () => {
   const plantV = { path: "plant", side: "out" as const, port: "V" };
 
   it("is set, cleared by the same trace, replaced by another and cleared", () => {
-    load(fixtureModel("closed_loop"));
+    load(fixtureModel("flight_modes"));
     expect(session.route).toBeUndefined();
     trace(hRef);
     expect(session.route).toEqual(hRef);
@@ -178,9 +178,9 @@ describe("the standing route", () => {
   });
 
   it("holds across a level change, a climb and a selection", () => {
-    load(fixtureModel("closed_loop"));
+    load(fixtureModel("flight_modes"));
     trace(hRef);
-    open("pid_controller");
+    open("cascade");
     climb();
     select({ level: "", target: { kind: "block", id: "plant" } });
     expect(session.route).toEqual(hRef);
@@ -188,27 +188,27 @@ describe("the standing route", () => {
 
   it("is kept across the deployment, dropped by rates and by a fresh load", () => {
     load(undefined);
-    load(fixtureModel("closed_loop"));
+    load(fixtureModel("flight_modes"));
     trace(hRef);
-    load(fixtureModel("closed_loop_deployment"));
+    load(fixtureModel("flight_modes_deployment"));
     expect([session.route, session.notice]).toEqual([hRef, undefined]);
     trace(hRef);
     trace(plantV);
-    load(fixtureModel("closed_loop_deployment"));
+    load(fixtureModel("flight_modes_deployment"));
     expect(session.route).toEqual(plantV);
     trace(hRef);
     load(fixtureModel("rates"));
     expect(session.route).toBeUndefined();
-    load(fixtureModel("closed_loop"));
+    load(fixtureModel("flight_modes"));
     trace(hRef);
     load(undefined);
-    load(fixtureModel("closed_loop"));
+    load(fixtureModel("flight_modes"));
     expect(session.route).toBeUndefined();
   });
 
   it("is cleared by a push whose model no longer declares its origin, with a notice a selection clears", () => {
     load(undefined);
-    load(fixtureModel("closed_loop"));
+    load(fixtureModel("flight_modes"));
     trace(hRef);
     load(fixtureModel("rates"));
     expect([session.route, session.notice]).toEqual([undefined, "the route from `h_ref` no longer resolves in this model; cleared"]);
@@ -255,7 +255,7 @@ describe("a folder under a non-root node (workspace.md answer 2 as amended by th
 
 describe("climbing", () => {
   it("a move to an ancestor of the level left selects the ancestor's child on the path, by climb, open and back", () => {
-    load(fixtureModel("closed_loop"));
+    load(fixtureModel("flight_modes"));
     open("sensing");
     expect(session.selection).toBeUndefined();
     climb();
@@ -292,15 +292,15 @@ describe("the hash", () => {
 
 describe("the help page", () => {
   it("opens, closes and toggles, the model and the level kept", () => {
-    load(fixtureModel("closed_loop"));
+    load(fixtureModel("flight_modes"));
     open("sensing");
-    select({ level: "sensing", target: { kind: "block", id: "sensing/noise" } });
+    select({ level: "sensing", target: { kind: "block", id: "sensing/imu" } });
     openHelp();
     expect(session.help).toBe(true);
     openHelp();
     expect(session.help).toBe(true);
     closeHelp();
-    expect([session.help, session.level, session.selection?.target.id]).toEqual([false, "sensing", "sensing/noise"]);
+    expect([session.help, session.level, session.selection?.target.id]).toEqual([false, "sensing", "sensing/imu"]);
     toggleHelp();
     expect(session.help).toBe(true);
     toggleHelp();
@@ -309,7 +309,7 @@ describe("the help page", () => {
   });
 
   it("is Escape's first step, before the route and the selection", () => {
-    load(fixtureModel("closed_loop"));
+    load(fixtureModel("flight_modes"));
     select({ level: "", target: { kind: "block", id: "plant" } });
     trace({ path: "", side: "in", port: "h_ref" });
     openHelp();
@@ -339,10 +339,10 @@ describe("the help page", () => {
   it("stands across a load under it, which rekeys the level as without it", () => {
     load(undefined);
     openHelp();
-    load(fixtureModel("closed_loop"));
+    load(fixtureModel("flight_modes"));
     expect([session.help, session.level]).toEqual([true, ""]);
     open("sensing");
-    load(fixtureModel("closed_loop_deployment"));
+    load(fixtureModel("flight_modes_deployment"));
     expect([session.help, session.level]).toEqual([true, "sensing"]);
     closeHelp();
     expect([session.help, session.level, session.model?.kind]).toEqual([false, "sensing", "deployment"]);

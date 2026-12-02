@@ -1,6 +1,6 @@
 {
   "format_version": {
-    "major": 1,
+    "major": 2,
     "minor": 0
   },
   "redstone_version": "0.1.0",
@@ -914,31 +914,31 @@
         "types": [
           {
             "name": "Redstone.Group",
-            "docstring": "    Group\n\nAn [assembly](@ref g-assembly) written as a value, the form an assembly takes\nunless domain code needs its type.\n\nA `Group` is an assembly that holds its children and its declarations as field\nvalues. The elements of its `children` field, a `NamedTuple` of\n[components](@ref g-component), are its children. Its [`local_wires`](@ref),\n[`input_wires`](@ref), [`output_wires`](@ref) and [`sample_times`](@ref) are\nordinary functions of the instance, which read its fields. A wire field holds\nthe [entries](@ref g-entry) or a function that computes them, as the\nconstructor states.\n\nThe one declaration it adds is [`transparent_container`](@ref). `children` is\n[name-transparent](@ref g-container-children), so its elements go by bare key\neverywhere a child name appears. That is `\"ctl/out\" => \"plant/u\"` for a wire,\n`(ctl = Relative(2),)` for a rate, `at(\"ctl\", …)` for a\n[condition](@ref g-condition) prefix and `\"plant\"` for a read path, as in\n`port(sim, \"plant\", :y)`. A `Group`'s declarations are then textually identical\nto a named assembly's. The rate declaration's field-name sugar, keying on the\nfield rather than on a path segment, keeps working as\n`(children = Relative(2),)` for the uniform case.\n",
+            "docstring": "    Group\n\nAn [assembly](@ref g-assembly) written as a value, the form an assembly takes\nunless domain code needs its type.\n\nA `Group` is an assembly that holds its children and its declarations as field\nvalues. The elements of its `children` field, a `NamedTuple` of\n[components](@ref g-component), are its children. Its [`local_wires`](@ref),\n[`input_wires`](@ref), [`output_wires`](@ref) and [`sample_times`](@ref) are\nordinary functions of the instance, which read its fields. A wire field holds\nthe [entries](@ref g-entry) or a function that computes them, as the\nconstructor states.\n\nThe one declaration it adds is [`transparent_container`](@ref). `children` is\n[name-transparent](@ref g-container-children), so its elements go by bare key\neverywhere a child name appears. That is `\"ctl/out\" => \"plant/u\"` for a wire,\n`(ctl = Relative(2),)` for a rate, `at(\"ctl\", …)` for a\n[condition](@ref g-condition) prefix and `\"plant\"` for a read path, as in\n`signal(sim, \"plant\", :y)`. A `Group`'s declarations are then textually identical\nto a named assembly's. The rate declaration's field-name sugar, keying on the\nfield rather than on a path segment, keeps working as\n`(children = Relative(2),)` for the uniform case.\n",
             "locations": [
               {
                 "function": "sample_times",
-                "file": "<depot>/packages/Redstone/U4bOV/src/assembly.jl",
+                "file": "<depot>/packages/Redstone/Esqea/src/assembly.jl",
                 "line": 990
               },
               {
                 "function": "local_wires",
-                "file": "<depot>/packages/Redstone/U4bOV/src/assembly.jl",
+                "file": "<depot>/packages/Redstone/Esqea/src/assembly.jl",
                 "line": 987
               },
               {
                 "function": "input_wires",
-                "file": "<depot>/packages/Redstone/U4bOV/src/assembly.jl",
+                "file": "<depot>/packages/Redstone/Esqea/src/assembly.jl",
                 "line": 988
               },
               {
                 "function": "output_wires",
-                "file": "<depot>/packages/Redstone/U4bOV/src/assembly.jl",
+                "file": "<depot>/packages/Redstone/Esqea/src/assembly.jl",
                 "line": 989
               },
               {
                 "function": "transparent_container",
-                "file": "<depot>/packages/Redstone/U4bOV/src/assembly.jl",
+                "file": "<depot>/packages/Redstone/Esqea/src/assembly.jl",
                 "line": 991
               }
             ]
@@ -971,17 +971,17 @@
               {
                 "function": "u_types",
                 "file": "<repo>/scripts/synthetic.jl",
-                "line": 375
+                "line": 361
               },
               {
                 "function": "y_types",
                 "file": "<repo>/scripts/synthetic.jl",
-                "line": 376
+                "line": 362
               },
               {
                 "function": "x_init",
                 "file": "<repo>/scripts/synthetic.jl",
-                "line": 374
+                "line": 360
               }
             ]
           }

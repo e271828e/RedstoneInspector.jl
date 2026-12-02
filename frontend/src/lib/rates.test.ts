@@ -8,7 +8,7 @@ import { buildTree } from "./tree";
 import { blockTriple, clockCount, clocksBeneath, CONTINUOUS, fromRootInput, legend, mixed, ratePill, stepsOf, tripleKey, tripleOrder, wireTriple, type Triple } from "./rates";
 import { legendText } from "./timing";
 
-const cl = fixtureModel("closed_loop");
+const cl = fixtureModel("flight_modes");
 const rates = fixtureModel("rates");
 /** A level's legend lines as the canvas prints them: the step and the pair with the anchor, or the continuous line's word. */
 const line = (m: Model, t: Triple) => {
@@ -16,15 +16,20 @@ const line = (m: Model, t: Triple) => {
   return `${period} · ${phase} ${anchor}`;
 };
 const texts = (m: Model, level: string) => legend(m, level).map((l) => [l.step, l.triple ? line(m, l.triple) : CONTINUOUS]);
-const clLine = (a: number) => `1/50 s · τ 0 A${[...String(a)].map((c) => "₀₁₂₃₄₅₆₇₈₉"[+c]).join("")}`;
+/** flight_modes's three lines on the base grid, by D: 1, 4 and 20. */
+const BASE = ["Δt_base · τ 0 A₀", "4·Δt_base · τ 0 A₀", "20·Δt_base · τ 0 A₀"];
 const step = (m: Model, path: string) => stepsOf(m).get(tripleKey(blockTriple(m, path)!));
 const wire = (m: Model, level: string, id: string) => levelOf(m.tree!, m.resolution!, level).wires.find((w) => w.id === id)!;
 
 describe("tripleOrder", () => {
-  it("orders closed_loop's 10 triples by anchor, no block on the base grid, anchors 9 and 10 extra", () => {
-    const order = tripleOrder(cl);
-    expect(order).toEqual<Triple[]>(Array.from({ length: 10 }, (_, i): Triple => [i + 1, 1, 0]));
-    expect(order.slice(8).map((t) => t[0])).toEqual([9, 10]);
+  it("orders flight_modes's three triples on the base grid by period, D 1, 4 and 20", () => {
+    expect(tripleOrder(cl)).toEqual<Triple[]>([[0, 1, 0], [0, 4, 0], [0, 20, 0]]);
+  });
+
+  it("orders large's 43 triples by anchor, anchors 9 and 10 the first extras", () => {
+    const order = tripleOrder(fixtureModel("large"));
+    expect(order).toHaveLength(43);
+    expect(order.slice(8, 10)).toEqual<Triple[]>([[9, 1, 0], [10, 1, 0]]);
   });
 
   it("sorts rates' triples by period: anchor 1, anchor 1 × 2, then anchor 2 at 1/10 s", () => {
@@ -45,7 +50,7 @@ describe("tripleOrder", () => {
   });
 
   it("keeps the build's palette order under a deployment: each deployment's steps are its build's (deployment_overlay.md answer 13)", () => {
-    for (const f of ["closed_loop", "library", "rates", "timing"]) expect([...stepsOf(fixtureModel(`${f}_deployment`))], f).toEqual([...stepsOf(fixtureModel(f))]);
+    for (const f of ["flight_modes", "library", "rates", "timing"]) expect([...stepsOf(fixtureModel(`${f}_deployment`))], f).toEqual([...stepsOf(fixtureModel(f))]);
   });
 
   it("gives kinds one triple, the base grid, with s at step 0; aircraft and containers none", () => {
@@ -59,35 +64,35 @@ describe("tripleOrder", () => {
 });
 
 describe("blockTriple and the badge", () => {
-  it("gives a closed_loop assembly the one triple its primitives share, none when they tick on several, and counts the clocks on each", () => {
-    expect(blockTriple(cl, "sensing")).toEqual([1, 1, 0]);
-    expect(blockTriple(cl, "lqr_controller")).toEqual([6, 1, 0]);
-    for (const a of ["pid_controller", "selection", "actuators"]) {
+  it("gives a flight_modes assembly the one triple its primitives share, none when they tick on several, and counts the clocks on each", () => {
+    for (const p of ["sensing/imu", "tracker", "actuators"]) expect(blockTriple(cl, p), p).toEqual([0, 1, 0]);
+    expect(blockTriple(cl, "sensing/ins")).toEqual([0, 4, 0]);
+    for (const a of ["sensing", "cascade", "selection"]) {
       expect(blockTriple(cl, a), a).toBeUndefined();
       expect(mixed(cl, a), a).toBe(true);
     }
-    for (const p of ["sensing", "lqr_controller", "plant"]) expect(mixed(cl, p), p).toBe(false);
-    expect(["sensing", "pid_controller", "lqr_controller", "selection", "actuators"].map((p) => [p, clockCount(cl, p)]))
-      .toEqual([["sensing", 1], ["pid_controller", 4], ["lqr_controller", 1], ["selection", 2], ["actuators", 2]]);
-    expect(clocksBeneath(cl, "sensing")).toEqual([[1, 1, 0]]);
+    for (const p of ["sensing/imu", "tracker", "actuators", "plant"]) expect(mixed(cl, p), p).toBe(false);
+    expect(["sensing", "cascade", "tracker", "selection", "actuators"].map((p) => [p, clockCount(cl, p)]))
+      .toEqual([["sensing", 3], ["cascade", 3], ["tracker", 1], ["selection", 2], ["actuators", 1]]);
+    expect(clocksBeneath(cl, "sensing")).toEqual([[0, 1, 0], [0, 4, 0], [0, 20, 0]]);
     expect(blockTriple(cl, "plant")).toBeUndefined();
   });
 
-  it("reads closed_loop's root legend as the continuous line, then the two colored assemblies' steps and those its wires carry", () => {
-    expect(legend(cl, "")[1]).toEqual({ key: "1,1,0", triple: [1, 1, 0], step: 0 });
-    expect(legendText(cl, [1, 1, 0])).toEqual({ period: "1/50 s", phase: "τ 0", dt: "1/50 s", anchor: "A₁", title: "noise at sensing; Dₐ 1 · Φₐ 0" });
-    expect(texts(cl, "")).toEqual([[undefined, "continuous"], ...[1, 4, 5, 6, 7, 8].map((a) => [a - 1, clLine(a)])]);
+  it("reads flight_modes's root legend as the continuous line, then the three base-grid lines its blocks and wires carry", () => {
+    expect(legend(cl, "")[1]).toEqual({ key: "0,1,0", triple: [0, 1, 0], step: 0 });
+    expect(legendText(cl, [0, 4, 0])).toEqual({ period: "4·Δt_base", phase: "τ 0", dt: "4·Δt_base", anchor: "A₀", title: "the base grid; Dₐ 4 · Φₐ 0" });
+    expect(texts(cl, "")).toEqual([[undefined, "continuous"], ...BASE.map((l, i) => [i, l])]);
   });
 
-  it("lists pid_controller's four controllers at steps 1 to 4 and selection's delays on its wires, the constant continuous", () => {
-    expect(texts(cl, "pid_controller")).toEqual([[undefined, "continuous"], ...[2, 3, 4, 5, 7, 8].map((a) => [a - 1, clLine(a)])]);
-    expect(blockTriple(cl, "pid_controller/free")).toBeUndefined();
+  it("lists cascade's controllers on all three lines, the constant continuous", () => {
+    expect(texts(cl, "cascade")).toEqual([[undefined, "continuous"], ...BASE.map((l, i) => [i, l])]);
+    expect(blockTriple(cl, "cascade/free")).toBeUndefined();
   });
 
-  it("colors selection's command_δt at step 7 and numbers actuators' two limiters 9 and 10", () => {
-    expect(texts(cl, "selection")).toEqual([[undefined, "continuous"], ...[4, 5, 7, 8].map((a) => [a - 1, clLine(a)])]);
-    expect(step(cl, "selection/command_δt")).toBe(7);
-    expect([step(cl, "actuators/δe_limiter")! + 1, step(cl, "actuators/δt_limiter")! + 1]).toEqual([9, 10]);
+  it("colors selection's command_δt at step 0 and its latch at step 2, no line for the INS rate; actuators' limiters both step 0", () => {
+    expect(texts(cl, "selection")).toEqual([[undefined, "continuous"], [0, BASE[0]], [2, BASE[2]]]);
+    expect([step(cl, "selection/command_δt"), step(cl, "selection/latch")]).toEqual([0, 2]);
+    expect([step(cl, "actuators/δe_limiter"), step(cl, "actuators/δt_limiter")]).toEqual([0, 0]);
     expect(blockTriple(cl, "actuators/δe_lag")).toBeUndefined();
   });
 
@@ -173,35 +178,35 @@ describe("the continuous line", () => {
     }
   });
 
-  it("shows on every level of closed_loop, as the oracle reads it, and on a primitive root", () => {
-    for (const lv of ["", "sensing", "pid_controller", "lqr_controller", "selection", "actuators"]) expect(legend(cl, lv)[0].key, lv).toBe(CONTINUOUS);
+  it("shows on every level of flight_modes, as the oracle reads it, and on a primitive root", () => {
+    for (const lv of ["", "sensing", "cascade", "tracker", "selection", "actuators"]) expect(legend(cl, lv)[0].key, lv).toBe(CONTINUOUS);
     expect(texts(fixtureModel("primitive"), "")).toEqual([[undefined, "continuous"]]);
   });
 });
 
 describe("wireTriple", () => {
-  it("gives closed_loop's root wire into sensing from plant, continuous, no triple", () => {
+  it("gives flight_modes's root wire into sensing from plant, continuous, no triple", () => {
     const w = wire(cl, "", "sensing|in|h");
     expect([wireTriple(cl, "", w), fromRootInput(cl, "", w)]).toEqual([undefined, false]);
   });
 
-  it("gives pid_controller's wire out of h_ctl anchor 2", () => {
-    expect(wireTriple(cl, "pid_controller", wire(cl, "pid_controller", "pid_controller/θ_ctl|in|r"))).toEqual([2, 1, 0]);
+  it("gives cascade's wire out of h_ctl its D 20 on the base grid", () => {
+    expect(wireTriple(cl, "cascade", wire(cl, "cascade", "cascade/θ_ctl|in|r"))).toEqual([0, 20, 0]);
   });
 
   it("gives a root input's wire no triple and marks it from a root input", () => {
-    const w = wire(cl, "", "pid_controller|in|V_ref");
+    const w = wire(cl, "", "cascade|in|V_ref");
     expect([wireTriple(cl, "", w), fromRootInput(cl, "", w)]).toEqual([undefined, true]);
   });
 });
 
 describe("ratePill", () => {
-  it("rates: an assembly's clock count, one clock or multi-rate; a continuous primitive none; closed_loop: an extra's legend number past the eight colors; approach_deployment: vehicle's three clocks", () => {
+  it("rates: an assembly's clock count, one clock or multi-rate; a continuous primitive none; large: an extra's legend number past the eight colors; approach_deployment: vehicle's three clocks", () => {
     const r = fixtureModel("rates");
     expect(ratePill(r, "fast")).toEqual({ text: "2 clocks", title: "Multi-rate: the discrete primitives inside tick on 2 clocks; open it to see which." });
     expect(ratePill(r, "slow")).toEqual({ text: "1 clock", title: "Every discrete primitive inside ticks on this one clock." });
     expect(ratePill(r, "src")).toBeUndefined();
-    expect(ratePill(cl, "actuators/δe_limiter")).toEqual({ text: "#9", title: "Rate 9 of the legend, past the palette's 8 colors." });
+    expect(ratePill(fixtureModel("large"), "b022")).toEqual({ text: "#9", title: "Rate 9 of the legend, past the palette's 8 colors." });
     expect(ratePill(fixtureModel("approach_deployment"), "vehicle")?.text).toBe("3 clocks");
   });
 });

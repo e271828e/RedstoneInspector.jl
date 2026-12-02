@@ -46,19 +46,17 @@ describe("iconOf", () => {
   });
 
   it("keys on the alias before the type, and gives a user type or an unaliased Junction none", () => {
-    expect(iconOf(node("closed_loop", "sensing/altimeter"))?.id).toBe("sum");
-    expect(node("closed_loop", "sensing/altimeter").type).toBe(`${B}Junction`);
-    expect(iconOf(node("closed_loop", "lqr_controller/engaged"))).toBeUndefined();
-    expect(iconOf(node("closed_loop", "lqr_controller/state_pack"))?.id).toBe("pack");
-    expect(iconOf(node("closed_loop", "plant"))).toBeUndefined();
+    expect(iconOf(node("flight_modes", "tracker/x_pack"))?.id).toBe("pack");
+    expect(node("flight_modes", "tracker/x_pack").type).toBe(`${B}Junction`);
+    expect(iconOf(node("flight_modes", "plant"))).toBeUndefined();
     expect(iconOf(primitive(`${B}Group`))).toBeUndefined();
     expect(iconOf(primitive("Main.Synthetic.Pack"))).toBeUndefined();
     expect(iconOf(node("library", "fn"))).toBeUndefined();
   });
 
   it("writes a Constant's value, its opened entries joined, and a frame glyph for an opaque output", () => {
-    expect(iconOf(node("closed_loop", "pid_controller/free"))).toMatchObject({ id: "constant", kind: "text", text: "0" });
-    expect(iconOf(node("closed_loop", "lqr_controller/free_pair"))?.text).toBe("Int8[0, 0]");
+    expect(iconOf(node("flight_modes", "cascade/free"))).toMatchObject({ id: "constant", kind: "text", text: "0" });
+    expect(iconOf(node("flight_modes", "tracker/free"))?.text).toBe("Int8[0, 0]");
     expect(iconOf(node("kinds", "nt"))?.text).toBe("a=1.0, b=2.0");
     expect(iconOf(node("kinds", "fn"))).toMatchObject({ id: "constant-opaque", kind: "glyph" });
     expect(iconOf(node("kinds", "fn"))?.text).toBeUndefined();

@@ -9,7 +9,7 @@ import { CONTINUOUS } from "./rates";
 import { buildResolution } from "./resolve";
 import { buildTree } from "./tree";
 
-const cl = fixtureModel("closed_loop");
+const cl = fixtureModel("flight_modes");
 const rates = fixtureModel("rates");
 const lit = (m: Model, level: string, key: string) => {
   const l = legendLit(m, level, key);
@@ -17,15 +17,21 @@ const lit = (m: Model, level: string, key: string) => {
 };
 
 describe("legendLit", () => {
-  it("lights each of closed_loop's two single-clock assemblies by its triple at the root, no wire, no pin", () => {
-    expect(lit(cl, "", "1,1,0")).toEqual({ blocks: ["sensing"], wires: [] });
-    expect(lit(cl, "", "6,1,0")).toEqual({ blocks: ["lqr_controller"], wires: [] });
+  it("lights the mixed sensing and cascade by the INS rate beneath at the root, with the wires its tint draws, no pin", () => {
+    expect(lit(cl, "", "0,4,0")).toEqual({ blocks: ["cascade", "sensing"], wires: ["cascade|in|θ_meas", "tracker|in|γ_meas", "tracker|in|θ_meas"] });
+    expect(lit(cl, "sensing", "0,4,0")).toEqual({ blocks: ["sensing/ins"], wires: ["⟨out⟩γ_meas|in|γ_meas", "⟨out⟩θ_meas|in|θ_meas"] });
+    expect(lit(cl, "tracker", "0,4,0")).toEqual({ blocks: [], wires: ["tracker/x_pack|in|in2", "tracker/x_pack|in|in3"] });
   });
 
-  it("lights an assembly with a primitive of anchor 4 beneath and the wire its tint draws", () => {
-    expect(lit(cl, "", "4,1,0")).toEqual({ blocks: ["pid_controller"], wires: ["selection|in|δe_pid"] });
-    expect(lit(cl, "pid_controller", "4,1,0")).toEqual({ blocks: ["pid_controller/q_ctl"], wires: ["pid_controller/θ_ctl|in|saturation", "⟨out⟩δe|in|δe"] });
-    expect(lit(cl, "selection", "4,1,0")).toEqual({ blocks: [], wires: ["selection/select_δe|in|in1"] });
+  it("lights an assembly with a primitive of D 1 beneath and the wires its tint draws", () => {
+    expect(lit(cl, "cascade", "0,1,0")).toEqual({
+      blocks: ["cascade/q_ctl"],
+      wires: ["cascade/V_ctl|in|v", "cascade/q_ctl|in|v", "cascade/q_ctl|in|y", "cascade/θ_ctl|in|saturation", "cascade/θ_ctl|in|v", "⟨out⟩δe|in|δe"],
+    });
+    expect(lit(cl, "selection", "0,1,0")).toEqual({
+      blocks: ["selection/command_δe", "selection/command_δt"],
+      wires: ["selection/select_δe|in|CASCADE", "⟨out⟩δe_prev|in|δe_prev", "⟨out⟩δt_prev|in|δt_prev"],
+    });
   });
 
   it("lights timing's fast by the triple of hold beneath, which has a phase, and by none without it", () => {
@@ -34,17 +40,19 @@ describe("legendLit", () => {
     expect(lit(timing, "", "2,6,0").blocks).toEqual([]);
   });
 
-  it("lights an extra's limiter and actuators above it", () => {
-    expect(lit(cl, "", "9,1,0")).toEqual({ blocks: ["actuators"], wires: [] });
-    expect(lit(cl, "actuators", "9,1,0")).toEqual({ blocks: ["actuators/δe_limiter"], wires: ["actuators/δe_lag|in|u"] });
+  it("lights the limiters and actuators above them, a single clock beside continuous lags", () => {
+    expect(lit(cl, "", "0,1,0").blocks).toEqual(["actuators", "cascade", "selection", "sensing", "tracker"]);
+    expect(lit(cl, "actuators", "0,1,0")).toEqual({
+      blocks: ["actuators/δe_limiter", "actuators/δt_limiter"], wires: ["actuators/δe_lag|in|u", "actuators/δt_lag|in|u"],
+    });
   });
 
-  it("lights the continuous color: plant, every assembly with a continuous primitive beneath, the 17 wires plant tints", () => {
+  it("lights the continuous color: plant, every assembly with a continuous primitive beneath, the 13 wires continuous producers tint", () => {
     const l = lit(cl, "", CONTINUOUS);
-    expect(l.blocks).toEqual(["actuators", "lqr_controller", "pid_controller", "plant", "selection", "sensing"]);
-    expect(l.wires).toHaveLength(17);
+    expect(l.blocks).toEqual(["actuators", "cascade", "plant", "selection", "tracker"]);
+    expect(l.wires).toHaveLength(13);
     expect(l.wires).toContain("sensing|in|h");
-    expect(l.wires).not.toContain("pid_controller|in|V_ref");
+    expect(l.wires).not.toContain("cascade|in|V_ref");
     expect(lit(cl, "actuators", CONTINUOUS)).toEqual({
       blocks: ["actuators/δe_lag", "actuators/δt_lag"],
       wires: ["actuators/δe_limiter|in|u", "actuators/δt_limiter|in|u", "⟨out⟩δe|in|δe", "⟨out⟩δt|in|δt"],
@@ -63,10 +71,13 @@ describe("legendLit", () => {
 
 describe("legendMarks", () => {
   it("marks the rows whose dot takes the color", () => {
-    expect([...legendMarks(cl, "1,1,0")].sort()).toEqual(["sensing", "sensing/noise"]);
-    expect([...legendMarks(cl, "4,1,0")]).toEqual(["pid_controller/q_ctl"]);
+    expect([...legendMarks(cl, "0,4,0")].sort()).toEqual([
+      "cascade/θ_ctl", "sensing/ins", "sensing/ins/γ_meas", "sensing/ins/γ_noise", "sensing/ins/θ_meas", "sensing/ins/θ_noise",
+    ]);
+    expect(legendMarks(cl, "0,1,0").has("tracker")).toBe(true);
+    expect(legendMarks(cl, "0,1,0").has("cascade")).toBe(false);
     expect([...legendMarks(rates, "1,1,0")]).toEqual(["fast/inner"]);
-    expect(legendMarks(cl, CONTINUOUS).size).toBe(14);
+    expect(legendMarks(cl, CONTINUOUS).size).toBe(15);
     expect(legendMarks(cl, CONTINUOUS).has("plant")).toBe(true);
     expect(legendMarks(cl, CONTINUOUS).has("sensing")).toBe(false);
     expect([...legendMarks(rates, "1,2,0")].sort()).toEqual(["fast/outer", "fast/outer/hold"]);
@@ -75,11 +86,11 @@ describe("legendMarks", () => {
 });
 
 describe("rekeyFocus", () => {
-  it("keeps a triple and the continuous color across closed_loop_deployment, drops a triple rates lacks", () => {
-    const dep = fixtureModel("closed_loop_deployment");
-    expect(rekeyFocus("4,1,0", cl, dep)).toBe("4,1,0");
+  it("keeps a triple and the continuous color across flight_modes_deployment, drops a triple rates lacks", () => {
+    const dep = fixtureModel("flight_modes_deployment");
+    expect(rekeyFocus("0,4,0", cl, dep)).toBe("0,4,0");
     expect(rekeyFocus(CONTINUOUS, cl, dep)).toBe(CONTINUOUS);
-    expect(rekeyFocus("9,1,0", cl, rates)).toBeUndefined();
+    expect(rekeyFocus("0,4,0", cl, rates)).toBeUndefined();
     // a triple with a phase keeps it
     expect(rekeyFocus("2,6,3", fixtureModel("timing"), fixtureModel("timing_deployment"))).toBe("2,6,3");
   });

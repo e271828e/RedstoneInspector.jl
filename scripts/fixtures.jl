@@ -22,7 +22,7 @@ end
 
 using Redstone, RedstoneExamples, RedstoneInspector
 import Redstone: Simulation, Deployment, DiagnosticError, build, trim!, linearize, set
-import RedstoneExamples: aircraft, level_flight, longitudinal_taps, lqr_gains, closed_loop, approach, autopilot
+import RedstoneExamples: level_flight, longitudinal_taps, flight_modes, approach, autopilot
 import RedstoneInspector: write_descriptor
 include("synthetic.jl")
 
@@ -52,9 +52,12 @@ function write_failure_fixture(base_name, root)
     error("the build of `$base_name` succeeded")
 end
 
-# The aircraft with the ground and a stop request. The core's examples dropped
-# this model, so the script builds it (deployment_overlay.md answer 16). The
-# types stay qualified: a name imported here would print bare in `signature`.
+# The core's examples dropped these two models, so the script builds them
+# (deployment_overlay.md answer 16). The types stay qualified: a name imported
+# here would print bare in `signature`. The aircraft behind the root's two
+# controls, the smallest group over a real model, written without a name.
+aircraft() = Redstone.Group((; plant = RedstoneExamples.Longitudinal()); input_wires = ("δe" => "plant/δe", "δt" => "plant/δt"))
+# The aircraft with the ground and a stop request.
 descent() = Redstone.Group((; plant = RedstoneExamples.Longitudinal(), gear = RedstoneExamples.GroundContact(),
                               stop = Redstone.Library.StopRequest(reason = "touchdown"));
                            input_wires = ("δe" => "plant/δe", "δt" => "plant/δt"),
@@ -66,15 +69,16 @@ keyed_descent(sample_time) = Redstone.Group((; craft = descent()); input_wires =
 mkpath(FIXTURE_DIR)
 mkpath(SCHEMA_DIR)
 
-sim = Simulation(aircraft(); Δt_frame = 1//100)
+# The trim and the linearization of the core's tutorial, as its examples' tests make them.
+sim = Simulation(RedstoneExamples.Longitudinal(); Δt_frame = 1//100)
 report = trim!(sim, level_flight(); baseline = set(u = (δe = 0.0, δt = 0.5)))
-gains = lqr_gains(linearize(sim, longitudinal_taps()))
-closed = closed_loop(report.solution, gains)
+modes = flight_modes(report.solution, linearize(sim, longitudinal_taps()))
 
 write_fixture("aircraft", aircraft(); name = nothing)
 write_fixture("descent", descent())
-write_fixture("closed_loop", closed)
-write_fixture("closed_loop_deployment", Deployment(build(closed); Δt_frame = 1//100, Δt_base = 1//100))
+write_fixture("flight_modes", modes)
+# The tutorial's deployment of the model, its `loop_deployment` (the core's examples/test/test_longitudinal.jl).
+write_fixture("flight_modes_deployment", Deployment(build(modes); Δt_frame = 1//400, Δt_base = 1//200))
 
 for base_name in ("large", "containers", "primitive", "kinds", "rates", "library", "warning", "timing", "anchors")
     write_fixture(base_name, getfield(Synthetic, Symbol(base_name))())
@@ -98,7 +102,9 @@ write_fixture("anchored_continuous_deployment", Deployment(build(keyed_descent(R
 write_fixture("whole_seconds_deployment", Deployment(build(Synthetic.whole_seconds()); Δt_frame = 1//100, Δt_base = 1//1))
 write_fixture("discrete_root_deployment", Deployment(build(Synthetic.ZOH()); Δt_frame = 1//100, Δt_base = 1//150))
 write_fixture("event_root", Synthetic.Bouncer(0.8))
-for base_name in ("failure_cycle", "failure_structure", "failure_nested", "failure_dead", "failure_probe", "failure_user_types")
+# The pin to 8f25b20's rulings 7 and 12: a Δt_base finer than the coarsest admissible, every factor 1.
+write_fixture("fine_base_deployment", Deployment(build(Synthetic.fine_base()); Δt_frame = 1//100, Δt_base = 1//100))
+for base_name in ("failure_cycle", "failure_structure", "failure_nested", "failure_probe", "failure_user_types")
     write_failure_fixture(base_name, getfield(Synthetic, Symbol(base_name))())
 end
 

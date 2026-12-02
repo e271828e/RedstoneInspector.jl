@@ -3,8 +3,8 @@
   // only when a diagnostic exists. The diagnostics tab lists every diagnostic and
   // warning with a text filter, a row's click focusing it and selecting what it
   // names, its location link under its message; a loop's row lists its wires,
-  // each linked to the declaration of the assembly holding it, and its members,
-  // one traced structurally presumed. The other four tabs are components of
+  // each linked to the declaration of the assembly holding it, and its members.
+  // The other four tabs are components of
   // their own, a row's click selecting what it names.
   import { tick } from "svelte";
   import { palette } from "../canvas/palette";
@@ -108,7 +108,6 @@
   /** A face as a loop's wire spells it, `path/port`. */
   const faceText = (f: { path: string; port: string }) => `${f.path}/${f.port}`;
   const hopText = (from: Face, to: Face) => `${faceText(from)} → ${faceText(to)}`;
-  const PRESUMED = "Traced structurally: no tracer value reaches this member, so every input is presumed to reach every output.";
 </script>
 
 {#snippet locationLink(file: string, line: number, title: string, cls = "location")}
@@ -169,7 +168,7 @@
                         {/each}
                       </ul>
                       <p class="members">
-                        members{#each loop.members as m (m.path)}{" "}<span class="member" data-path={m.path} data-mode={m.mode}><code>{m.path}</code>{#if m.presumed}{" "}<span class="presumed" title={PRESUMED}>presumed</span>{/if}</span>{/each}
+                        members{#each loop.members as m (m)}{" "}<span class="member" data-path={m}><code>{m}</code></span>{/each}
                       </p>
                     </div>
                   {/if}
@@ -223,7 +222,6 @@
   .declaration { margin-left: 6px; }
   .members { margin: 2px 0 0; color: var(--text-light); }
   .member { margin-left: 6px; }
-  .presumed { font-style: italic; }
   .diagnostic + .diagnostic { margin-top: 4px; }
   .diagnostic[data-severity="error"] { --hue: var(--error); }
   .diagnostic[data-severity="warning"] { --hue: var(--warning); }

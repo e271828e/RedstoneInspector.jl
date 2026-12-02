@@ -89,8 +89,8 @@ describe("the grid report (answers 6 and 9)", () => {
     ]);
     for (const m of [fixtureModel("rates"), fixtureModel("rates_deployment")]) expect(gridReport(m)!.entries).toEqual(["Δt(A₁) = 1/50 s (fast) makes the grid 5× finer."]);
   });
-  it("closed_loop: ten factors of 1, no sentence", () => {
-    for (const name of ["closed_loop", "closed_loop_deployment"] as const) {
+  it("large and anchored_continuous_deployment: every factor 1, no sentence", () => {
+    for (const name of ["large", "anchored_continuous_deployment"] as const) {
       expect(gridReport(fixtureModel(name))!.entries).toEqual([]);
       expect(gridReport(fixtureModel(name))!.primes).toBe("Prime factors of the denominator, 50 = 2·5²");
     }
@@ -160,9 +160,9 @@ describe("the components and scopes tables (answers 3, 5 and 9)", () => {
     ]);
   });
   it("names an anchor's declaring key and scope in its tooltip, the base grid for A₀", () => {
-    const cl = fixtureModel("closed_loop").structure!;
-    expect([anchorTitle(cl, 0), anchorTitle(cl, 1), anchorTitle(timingDep.structure!, 2)]).toEqual([
-      "the base grid", "noise at sensing", "fast at the root",
+    const ev = fixtureModel("events_deployment").structure!;
+    expect([anchorTitle(ev, 0), anchorTitle(ev, 1), anchorTitle(timingDep.structure!, 2)]).toEqual([
+      "the base grid", "hold at pods/a", "fast at the root",
     ]);
   });
   it("joins the rows and the scope rows by path and key, relying on neither order", () => {
@@ -173,8 +173,8 @@ describe("the components and scopes tables (answers 3, 5 and 9)", () => {
     expect(componentTable(reversed)).toEqual(componentTable(timingDep));
     expect(scopeTable(reversed)).toEqual(scopeTable(timingDep));
   });
-  it("sample_times keys something where a primitive's chain holds a link: closed_loop's primitive keys, rates' scopes; not kinds' bare discrete primitive, aircraft or a structureless failure", () => {
-    expect(["closed_loop", "rates", "timing_deployment", "kinds", "aircraft", "failure_structure"].map((f) => sampleTimesKeyed(fixtureModel(f))))
+  it("sample_times keys something where a primitive's chain holds a link: flight_modes's primitive keys, rates' scopes; not kinds' bare discrete primitive, aircraft or a structureless failure", () => {
+    expect(["flight_modes", "rates", "timing_deployment", "kinds", "aircraft", "failure_structure"].map((f) => sampleTimesKeyed(fixtureModel(f))))
       .toEqual([true, true, true, false, false, false]);
   });
 });
@@ -316,10 +316,10 @@ describe("the frame lines and the chart's rows (answer 11)", () => {
     ]);
     expect(chartRows(libDep)[1].swatches.map((s) => s.step)).toEqual([1, 3]);
   });
-  it("closed_loop_deployment: one row of ten swatches; timing_deployment's staggered row splits frames", () => {
-    const one = chartRows(fixtureModel("closed_loop_deployment"));
-    expect(one).toHaveLength(1);
-    expect([one[0].label, one[0].swatches.length, one[0].count]).toEqual(["D₀ 2 · Φ₀ 0", 10, 10]);
+  it("flight_modes_deployment: a row per D₀ on the base anchor, one swatch each; timing_deployment's staggered row splits frames", () => {
+    expect(chartRows(fixtureModel("flight_modes_deployment")).map((r) => [r.label, r.swatches.length, r.count])).toEqual([
+      ["D₀ 1 · Φ₀ 0", 1, 8], ["D₀ 4 · Φ₀ 0", 1, 5], ["D₀ 20 · Φ₀ 0", 1, 7],
+    ]);
     expect(chartRows(timingDep).map((r) => [r.label, r.splits])).toEqual([
       ["D₀ 6 · Φ₀ 0", false], ["D₀ 12 · Φ₀ 6", false], ["D₀ 24 · Φ₀ 18", false], ["D₀ 30 · Φ₀ 1", true], ["D₀ 36 · Φ₀ 18", false],
     ]);
@@ -501,7 +501,7 @@ describe("the legend's line (answer 13)", () => {
     expect(legendText(timingDep, [2, 6, 3])).toEqual({ period: "D₀ 36", phase: "Φ₀ 18", dt: "3/25 s", anchor: "A₂", title: "fast at the root; Dₐ 6 · Φₐ 3 · τ 3/50 s" });
   });
   it("a deployment's pair is its chart row's label, for every swatch of every deployment fixture (answer 11)", () => {
-    for (const m of [libDep, timingDep, fixtureModel("rates_deployment"), fixtureModel("closed_loop_deployment")]) {
+    for (const m of [libDep, timingDep, fixtureModel("rates_deployment"), fixtureModel("flight_modes_deployment")]) {
       for (const r of chartRows(m)) for (const w of r.swatches) {
         const t = legendText(m, w.triple);
         expect(`${t.period} · ${t.phase}`).toBe(r.label);

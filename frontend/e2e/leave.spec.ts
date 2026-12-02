@@ -10,21 +10,21 @@ const BEFORE = "data:text/html,before";
 
 test("a dropped model asks before a back past the first entry, and stays when the prompt is dismissed", async ({ page }) => {
   await page.goto(BEFORE);
-  await drop(page, "closed_loop");
+  await drop(page, "flight_modes");
   const dialogs: string[] = [];
   page.on("dialog", (d) => { dialogs.push(d.type()); d.dismiss(); });
   await page.locator('g.block[data-id="plant"]').click();
   await page.goBack({ timeout: 2000 }).catch(() => undefined);
   await expect.poll(() => dialogs).toEqual(["beforeunload"]);
   await expect(page.locator(readyLevel(""))).toHaveCount(1);
-  await expect(page).toHaveTitle("closed_loop – Redstone inspector");
+  await expect(page).toHaveTitle("flight_modes – Redstone inspector");
 });
 
 test("a pushed model leaves without asking", async ({ page }) => {
   await page.goto(BEFORE);
   const mock = await live(page, "/");
   await expect.poll(() => mock.sent.length).toBe(1);
-  mock.send(fixtureText("closed_loop"));
+  mock.send(fixtureText("flight_modes"));
   await page.locator(readyLevel("")).waitFor();
   const dialogs: string[] = [];
   page.on("dialog", (d) => { dialogs.push(d.type()); d.dismiss(); });

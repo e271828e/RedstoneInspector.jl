@@ -11,12 +11,15 @@ const row = (blocks: number, wires: number, inPins: number, outPins: number, clo
 
 // From the per-level oracle over the committed fixtures; blocks count pins plus children, the pinned marks a pinned
 // root input's tag with a primitive's pinned faces (deployment_overlay.md answer 14).
-const CLOSED_LOOP: Record<string, Pins> = {
-  "": row(9, 30, 3, 0, 5, 6, 2),
-  sensing: row(4, 3, 1, 1, 0, 1, 0),
-  pid_controller: row(16, 22, 9, 2, 0, 5, 1),
-  lqr_controller: row(21, 21, 11, 2, 0, 2, 1),
-  selection: row(13, 12, 5, 4, 0, 2, 0),
+const FLIGHT_MODES: Record<string, Pins> = {
+  "": row(11, 35, 5, 0, 5, 6, 2),
+  sensing: row(13, 10, 5, 5, 3, 0, 0),
+  "sensing/imu": row(4, 3, 1, 1, 0, 1, 0),
+  "sensing/ins": row(8, 6, 2, 2, 0, 2, 0),
+  "sensing/air_data": row(8, 6, 2, 2, 0, 2, 0),
+  cascade: row(16, 22, 9, 2, 0, 5, 1),
+  tracker: row(20, 21, 10, 2, 0, 2, 1),
+  selection: row(20, 19, 7, 6, 0, 3, 0),
   actuators: row(8, 6, 2, 2, 0, 2, 0),
 };
 // large's root draws its two output pins in reverse declaration order. Increment 6's ELK pass found one option
@@ -43,8 +46,8 @@ const TABLE: Record<string, Record<string, Pins>> = {
   descent: { "": row(5, 4, 2, 0, 0, 7, 0) },
   continuous_deployment: KEYED_DESCENT,
   anchored_continuous_deployment: KEYED_DESCENT,
-  closed_loop: CLOSED_LOOP,
-  closed_loop_deployment: CLOSED_LOOP,
+  flight_modes: FLIGHT_MODES,
+  flight_modes_deployment: FLIGHT_MODES,
   containers: { "": row(8, 7, 1, 1, 1, 0, 0), scale: row(3, 2, 1, 1, 0, 0, 0) },
   primitive: { "": row(5, 4, 2, 2, 0, 1, 0) },
   kinds: { "": row(18, 10, 0, 9, 0, 9, 6) },
@@ -58,22 +61,22 @@ const TABLE: Record<string, Record<string, Pins>> = {
   timing_deployment: TIMING,
   approach_deployment: {
     "": row(8, 7, 5, 0, 1, 1, 2),
-    vehicle: row(11, 23, 5, 1, 4, 6, 0),
+    vehicle: row(11, 24, 5, 1, 4, 6, 0),
     "vehicle/actuators": row(8, 6, 2, 2, 0, 2, 0),
     "vehicle/cascade": row(16, 22, 9, 2, 0, 5, 1),
     "vehicle/selection": row(15, 14, 5, 5, 0, 3, 0),
-    "vehicle/sensing": row(11, 8, 4, 4, 3, 0, 0),
+    "vehicle/sensing": row(13, 10, 5, 5, 3, 0, 0),
     "vehicle/sensing/imu": row(4, 3, 1, 1, 0, 1, 0),
-    "vehicle/sensing/ins": row(4, 3, 1, 1, 0, 1, 0),
+    "vehicle/sensing/ins": row(8, 6, 2, 2, 0, 2, 0),
     "vehicle/sensing/air_data": row(8, 6, 2, 2, 0, 2, 0),
   },
   autopilot_deployment: {
-    "": row(7, 15, 2, 0, 3, 7, 3),
+    "": row(7, 16, 2, 0, 3, 7, 3),
     actuators: row(8, 6, 2, 2, 0, 2, 0),
     cascade: row(14, 18, 7, 2, 0, 5, 1),
-    sensing: row(11, 8, 4, 4, 3, 0, 0),
+    sensing: row(13, 10, 5, 5, 3, 0, 0),
     "sensing/imu": row(4, 3, 1, 1, 0, 1, 0),
-    "sensing/ins": row(4, 3, 1, 1, 0, 1, 0),
+    "sensing/ins": row(8, 6, 2, 2, 0, 2, 0),
     "sensing/air_data": row(8, 6, 2, 2, 0, 2, 0),
   },
   events_deployment: {
@@ -84,7 +87,6 @@ const TABLE: Record<string, Record<string, Pins>> = {
     "nest/deep": row(2, 1, 0, 1, 0, 1, 0),
   },
   failure_nested: { "": row(5, 5, 2, 1, 1, 0, 1), ctl: row(4, 3, 2, 1, 0, 0, 0) },
-  failure_dead: { "": row(5, 5, 2, 0, 0, 0, 0) },
   failure_probe: { "": row(3, 1, 1, 0, 1, 0, 0), s: row(4, 3, 1, 1, 0, 0, 0) },
   warning: { "": row(4, 3, 1, 1, 0, 0, 0) },
   anchors: {
@@ -93,6 +95,7 @@ const TABLE: Record<string, Record<string, Pins>> = {
   whole_seconds_deployment: { "": row(13, 12, 1, 6, 0, 0, 1) },
   discrete_root_deployment: { "": row(3, 2, 1, 1, 0, 0, 1) },
   event_root: { "": row(2, 1, 0, 1, 0, 1, 0) },
+  fine_base_deployment: { "": row(3, 2, 1, 1, 0, 0, 1) },
   failure_user_types: { "": row(5, 5, 2, 1, 1, 0, 1), ctl: row(4, 3, 2, 1, 0, 0, 0) },
 };
 

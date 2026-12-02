@@ -163,7 +163,7 @@ describe("eventHead", () => {
     const values = (n: string) => eventHead(models.get(n)!)!.map((h) => `${h.label}=${h.values.join()}`);
     expect(values("approach_deployment")).toEqual(["firing_budget=4", "localization_tol=1e-6 × Δt_frame", "localization_budget=8"]);
     expect(values("events_deployment")).toEqual(["firing_budget=2", "localization_tol=2.5e-5 × Δt_frame", "localization_budget=16"]);
-    expect(eventHead(models.get("closed_loop_deployment")!)).toEqual([]);
+    expect(eventHead(models.get("flight_modes_deployment")!)).toEqual([]);
   });
 
   it("events_deployment with every policy non_localized: firing_budget alone", () => {

@@ -10,11 +10,11 @@ const row = (page: Page, path: string) => page.locator(`nav.tree .row[data-path=
 const levelPath = (page: Page) => page.locator("nav.breadcrumb");
 const pane = (page: Page) => page.locator("aside.detail");
 
-test("closed_loop: seven rows with the root open; a click selects without opening, the chevron expands and collapses, a deeper row shows its parent's level, its block and row classed primitive, a block click selects its row, a double-click opens", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: seven rows with the root open; a click selects without opening, the chevron expands and collapses, a deeper row shows its parent's level, its block and row classed primitive, a block click selects its row, a double-click opens", async ({ page }) => {
+  await drop(page, "flight_modes");
   await expect(rows(page)).toHaveCount(7);
   await expect(row(page, "")).toHaveClass(/\bopen\b/);
-  await expect(row(page, "").locator(".segment")).toHaveText("closed_loop");
+  await expect(row(page, "").locator(".segment")).toHaveText("flight_modes");
   await expect(row(page, "").locator(".name")).toHaveCount(0);
   await expect(page.locator("nav.tree .row.selected")).toHaveCount(0);
 
@@ -26,26 +26,27 @@ test("closed_loop: seven rows with the root open; a click selects without openin
   await expect(pane(page).locator("button.open-level")).toHaveCount(0);
 
   // the chevron expands and leaves the level alone
-  await row(page, "sensing").locator("button.chevron").click();
-  await expect(row(page, "sensing")).toHaveClass(/\bexpanded\b/);
-  await expect(rows(page)).toHaveCount(9);
+  await row(page, "cascade").locator("button.chevron").click();
+  await expect(row(page, "cascade")).toHaveClass(/\bexpanded\b/);
+  // cascade's five primitives; sensing's children are assemblies
+  await expect(rows(page)).toHaveCount(12);
   await expect(levelPath(page)).toHaveAttribute("data-level-path", "");
-  await shot(page, "closed_loop", "", "tree");
+  await shot(page, "flight_modes", "", "tree");
 
   // a click selects a closed assembly without opening it
-  await row(page, "sensing").click();
-  await expect(row(page, "sensing")).toHaveClass(/\bselected\b/);
+  await row(page, "cascade").click();
+  await expect(row(page, "cascade")).toHaveClass(/\bselected\b/);
   await expect(levelPath(page)).toHaveAttribute("data-level-path", "");
   await expect(pane(page)).toHaveAttribute("data-kind", "assembly");
 
   // a click on a deeper row shows its parent's level with its block selected
-  await row(page, "sensing/noise").click();
-  await page.locator(readyLevel("sensing")).waitFor();
-  await expect(page.locator('g.block.selected[data-id="sensing/noise"]')).toHaveCount(1);
-  await expect(row(page, "sensing/noise")).toHaveClass(/\bselected\b/);
+  await row(page, "cascade/q_ctl").click();
+  await page.locator(readyLevel("cascade")).waitFor();
+  await expect(page.locator('g.block.selected[data-id="cascade/q_ctl"]')).toHaveCount(1);
+  await expect(row(page, "cascade/q_ctl")).toHaveClass(/\bselected\b/);
   await expect(pane(page)).toHaveAttribute("data-kind", "primitive");
-  await expect(row(page, "sensing/noise")).toHaveClass(/\bprimitive\b/);
-  await expect(page.locator('g.block[data-id="sensing/noise"]')).toHaveClass(/\bprimitive\b/);
+  await expect(row(page, "cascade/q_ctl")).toHaveClass(/\bprimitive\b/);
+  await expect(page.locator('g.block[data-id="cascade/q_ctl"]')).toHaveClass(/\bprimitive\b/);
 
   // a block click selects its row
   await page.keyboard.press("Backspace");
@@ -62,12 +63,12 @@ test("closed_loop: seven rows with the root open; a click selects without openin
   await expect(row(page, "")).not.toHaveClass(/\bopen\b/);
   await expect(page.locator("nav.tree .row.open")).toHaveCount(1);
 
-  // the chevron collapses sensing: its two rows go
+  // the chevron collapses cascade: its five rows go
   const before = await rows(page).count();
-  await row(page, "sensing").locator("button.chevron").click();
-  await expect(row(page, "sensing")).not.toHaveClass(/\bexpanded\b/);
-  await expect(rows(page)).toHaveCount(before - 2);
-  await expect(row(page, "sensing/noise")).toHaveCount(0);
+  await row(page, "cascade").locator("button.chevron").click();
+  await expect(row(page, "cascade")).not.toHaveClass(/\bexpanded\b/);
+  await expect(rows(page)).toHaveCount(before - 5);
+  await expect(row(page, "cascade/q_ctl")).toHaveCount(0);
 });
 
 test("containers: the folder rows and the keyed rows under them", async ({ page }) => {
@@ -135,8 +136,8 @@ test("large: a selection made while the tree pane is collapsed scrolls its row i
   expect(r.y + r.height).toBeLessThanOrEqual(b.y + b.height);
 });
 
-test("closed_loop: the chevron is drawn, at least 10 px tall, a quarter turn on an expanded row, with no glyph in the row's text", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: the chevron is drawn, at least 10 px tall, a quarter turn on an expanded row, with no glyph in the row's text", async ({ page }) => {
+  await drop(page, "flight_modes");
   const chevron = (path: string) => row(page, path).locator("button.chevron svg");
   const box = (await chevron("sensing").boundingBox())!;
   expect(box.height).toBeGreaterThanOrEqual(10);
@@ -145,7 +146,7 @@ test("closed_loop: the chevron is drawn, at least 10 px tall, a quarter turn on 
   const turn = (path: string) => row(page, path).locator("button.chevron").evaluate((b) => getComputedStyle(b).transform);
   expect(await turn("sensing")).toBe("none");
   await expect.poll(() => turn("")).toMatch(/^matrix\(0, 1, -1, 0|^matrix\(6\.\d+e-17, 1, -1, 6\.\d+e-17/);
-  await shot(page, "closed_loop", "", "chevron");
+  await shot(page, "flight_modes", "", "chevron");
 });
 
 test("rates: opening and selecting on the canvas expands, selects and marks the rows", async ({ page }) => {
@@ -193,13 +194,13 @@ test("large: 151 rows at load, and a block click scrolls its row into view", asy
   expect(r.y + r.height).toBeLessThanOrEqual(b.y + b.height);
 });
 
-test("closed_loop: with the tree focused, j k l h walk, expand and collapse rows, Shift-j and Enter open", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: with the tree focused, j k l h walk, expand and collapse rows, Shift-j and Enter open", async ({ page }) => {
+  await drop(page, "flight_modes");
   const paths = () => rows(page).evaluateAll((els) => els.map((e) => e.getAttribute("data-path")!));
   const selectedRow = page.locator("nav.tree .row.selected");
   await row(page, "").click();
   const at = await paths();
-  const i = at.indexOf("sensing");
+  const i = at.indexOf("cascade");
   // j and k: the next and previous visible row, selected as a click selects it
   await press(page, "j");
   await expect(selectedRow).toHaveAttribute("data-path", at[1]);
@@ -208,23 +209,23 @@ test("closed_loop: with the tree focused, j k l h walk, expand and collapse rows
   await press(page, "k");
   await expect(selectedRow).toHaveAttribute("data-path", at[i - 1]);
   await press(page, "j");
-  await expect(selectedRow).toHaveAttribute("data-path", "sensing");
-  // l on a collapsed assembly expands it, the level and the selection unchanged: the canvas's l stays out
+  await expect(selectedRow).toHaveAttribute("data-path", "cascade");
+  // cascade, whose children are primitives; l on a collapsed assembly expands it, the level and the selection unchanged: the canvas's l stays out
   await press(page, "l");
-  await expect(row(page, "sensing")).toHaveClass(/\bexpanded\b/);
-  await expect(rows(page)).toHaveCount(at.length + 2);
-  await expect(selectedRow).toHaveAttribute("data-path", "sensing");
+  await expect(row(page, "cascade")).toHaveClass(/\bexpanded\b/);
+  await expect(rows(page)).toHaveCount(at.length + 5);
+  await expect(selectedRow).toHaveAttribute("data-path", "cascade");
   await expect(levelPath(page)).toHaveAttribute("data-level-path", "");
   // l on an expanded row steps to its first child, which shows its level as a click does
   await press(page, "l");
   const child = (await paths())[i + 1];
   await expect(selectedRow).toHaveAttribute("data-path", child);
-  await expect(levelPath(page)).toHaveAttribute("data-level-path", "sensing");
+  await expect(levelPath(page)).toHaveAttribute("data-level-path", "cascade");
   // h on a primitive steps to its parent's row; on an expanded row it collapses; then to the root's row
   await press(page, "h");
-  await expect(selectedRow).toHaveAttribute("data-path", "sensing");
+  await expect(selectedRow).toHaveAttribute("data-path", "cascade");
   await press(page, "h");
-  await expect(row(page, "sensing")).not.toHaveClass(/\bexpanded\b/);
+  await expect(row(page, "cascade")).not.toHaveClass(/\bexpanded\b/);
   await expect(rows(page)).toHaveCount(at.length);
   await press(page, "h");
   await expect(selectedRow).toHaveAttribute("data-path", "");
@@ -238,7 +239,7 @@ test("closed_loop: with the tree focused, j k l h walk, expand and collapse rows
   // Shift-j opens the selected assembly, Enter too
   for (let k = 1; k <= i; k++) await press(page, "j");
   await press(page, "Shift+J");
-  await expect(levelPath(page)).toHaveAttribute("data-level-path", "sensing");
+  await expect(levelPath(page)).toHaveAttribute("data-level-path", "cascade");
   await row(page, "actuators").click();
   await press(page, "Enter");
   await expect(levelPath(page)).toHaveAttribute("data-level-path", "actuators");
@@ -257,10 +258,10 @@ test("large: j walking the tree scrolls the selected row into view", async ({ pa
   expect(r.y + r.height).toBeLessThanOrEqual(b.y + b.height);
 });
 
-test("closed_loop: with the tree focused the arrows do what h j k l do, Down from no selection the first row, the view never panned", async ({ page }) => {
+test("flight_modes: with the tree focused the arrows do what h j k l do, Down from no selection the first row, the view never panned", async ({ page }) => {
   /** The tree's state after each key: the selected row, the visible rows, the level, the view. */
   const walk = async (keys: string[]) => {
-    await drop(page, "closed_loop");
+    await drop(page, "flight_modes");
     await press(page, "Tab");
     await expect(page.locator("nav.tree.focused")).toHaveCount(1);
     const out = [];
@@ -288,9 +289,9 @@ test("closed_loop: with the tree focused the arrows do what h j k l do, Down fro
   for (const s of atRoot) expect(s.view, s.key).toEqual(atRoot[0].view);
 });
 
-test("closed_loop: entered by a row's click, h h or Left Left collapsing the root keep the tree focused with its ring, and l then expands the root, the canvas untouched", async ({ page }) => {
+test("flight_modes: entered by a row's click, h h or Left Left collapsing the root keep the tree focused with its ring, and l then expands the root, the canvas untouched", async ({ page }) => {
   for (const back of ["h", "ArrowLeft"]) {
-    await drop(page, "closed_loop");
+    await drop(page, "flight_modes");
     const all = await rows(page).count();
     await row(page, "sensing").locator(".segment").click();
     await press(page, back);
@@ -305,8 +306,8 @@ test("closed_loop: entered by a row's click, h h or Left Left collapsing the roo
   }
 });
 
-test("closed_loop: after a row's click and j j no row draws a ring of its own, the tree's pane draws its ring", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: after a row's click and j j no row draws a ring of its own, the tree's pane draws its ring", async ({ page }) => {
+  await drop(page, "flight_modes");
   await row(page, "plant").locator(".segment").click();
   await press(page, "j");
   await press(page, "j");

@@ -1,6 +1,6 @@
 // The help page (workspace.md answers 11 and 10; initial_design.md answer 15;
 // build_release.md answers 7 and 8): reached from the landing's link, `?` and the
-// status bar's link; its five sections with the lead paragraph, the legend's sixteen
+// status bar's link; its five sections with the lead paragraph, the legend's fifteen
 // drawn terms, the timing notation and the root inputs' type rule (deployment_overlay.md
 // answers 3 and 14), the vocabulary of look_inspector_08.md's 7.2, the keyboard table as
 // long as the map's with the search's prefixes under it, both Vimium patterns, the privacy statement and the versions;
@@ -26,7 +26,7 @@ const help = (page: Page) => page.locator("article.help");
 const under = (page: Page) => page.locator("main > div.under");
 /** The legend's terms in their order, each with its drawing. */
 const TERM_KEYS = [
-  "component", "face", "wire", "badge", "casing", "chord", "dim", "display-name", "events", "halo", "hue", "legend", "pin", "modes", "region", "tag",
+  "component", "face", "wire", "badge", "casing", "dim", "display-name", "events", "halo", "hue", "legend", "pin", "modes", "region", "tag",
 ];
 /** The root tag's outline at width 80, as the canvas's `tagD` draws it. */
 const TAG_D = "M20,0 L71,0 L80,11 L71,22 L20,22 A11,11 0 0 1 20,0 Z";
@@ -44,7 +44,7 @@ async function dropUnder(page: Page, name: string) {
   await expect(page).toHaveTitle(`${name} – Redstone inspector`);
 }
 
-test("before a drop: the landing's link opens five sections over the inert landing, the lead, sixteen drawn terms, nineteen Simulink rows and the map's keys; the close button the landing again", async ({ page }) => {
+test("before a drop: the landing's link opens five sections over the inert landing, the lead, fifteen drawn terms, nineteen Simulink rows and the map's keys; the close button the landing again", async ({ page }) => {
   await page.goto("/");
   await page.locator(".landing a.help").click();
   await expect(help(page)).toHaveCount(1);
@@ -65,19 +65,13 @@ test("before a drop: the landing's link opens five sections over the inert landi
   await expect(h.locator("p.lead")).toContainText("Double-click a closed assembly to open its level.");
   await expect(h.locator("p.lead")).toContainText("The layout is computed on every load.");
   await expect(h.locator("p.lead")).not.toContainText("drag");
-  // sixteen terms in their order, each with its drawing
+  // fifteen terms in their order, each with its drawing
   expect(await h.locator("ul.terms li[data-term]").evaluateAll((l) => l.map((e) => (e as HTMLElement).dataset.term))).toEqual(TERM_KEYS);
-  await expect(h.locator("ul.terms li[data-term] > svg.sample")).toHaveCount(16);
+  await expect(h.locator("ul.terms li[data-term] > svg.sample")).toHaveCount(15);
   for (const t of ["level", "semantic-zoom", "triple", "block"]) await expect(h.locator(`li[data-term="${t}"]`)).toHaveCount(0);
   await expect(h.locator('li[data-term="component"] .term')).toHaveText("component");
   // the tag's outline is the canvas's own
   await expect(h.locator('svg.sample[data-sample="tag"] path')).toHaveAttribute("d", TAG_D);
-  // the dead hop's cross is the canvas's, four units each way (the look pass, 7.1)
-  const cross = await h.locator('svg.sample[data-sample="chord"] path.cross').evaluate((p: SVGPathElement) => {
-    const b = p.getBBox();
-    return { width: b.width, height: b.height };
-  });
-  expect([cross.width, cross.height]).toEqual([8, 8]);
   // the badge's clock pill straddles the assembly's top edge at its left, as the canvas draws it
   const pill = await h.locator('svg.sample[data-sample="badge"]').evaluate((svg) => {
     const [box, pill] = [svg.querySelector("rect")!, svg.querySelector("rect.pill")!].map((r) => (r as SVGRectElement).getBBox());
@@ -123,7 +117,7 @@ test("before a drop: the landing's link opens five sections over the inert landi
   await expect(h.locator("p.privacy")).toContainText("The page loads nothing from any other site.");
   const about = h.locator("dl.about");
   await expect(about.locator("dd").nth(0)).toHaveText(VERSION);
-  await expect(about.locator("dd").nth(1)).toHaveText("major 1");
+  await expect(about.locator("dd").nth(1)).toHaveText("major 2");
   await expect(about.locator('a[target="_blank"][rel="noopener"]')).toHaveCount(3);
   await expect(about.locator("a").nth(0)).toHaveAttribute("href", "https://github.com/e271828e/RedstoneInspector.jl");
   await expect(about.locator("a").nth(1)).toHaveAttribute("href", "https://e271828e.github.io/RedstoneInspector.jl/");
@@ -209,13 +203,13 @@ test("kinds: the wire term says a double line for a struct, and its sample draws
   expect(await struct('svg.sample[data-sample="wire"]', "line")).toEqual(canvas);
 });
 
-test("closed_loop at pid_controller: ? and Escape, ? twice, ? and back, a push under it, the status bar's link", async ({ page }) => {
-  await drop(page, "closed_loop");
-  await openPath(page, "pid_controller");
+test("flight_modes at cascade: ? and Escape, ? twice, ? and back, a push under it, the status bar's link", async ({ page }) => {
+  await drop(page, "flight_modes");
+  await openPath(page, "cascade");
   const atLevel = async () => {
-    await page.locator(readyLevel("pid_controller")).waitFor();
+    await page.locator(readyLevel("cascade")).waitFor();
     await expect(help(page)).toHaveCount(0);
-    expect(await hash(page)).toBe("#level=pid_controller");
+    expect(await hash(page)).toBe("#level=cascade");
   };
   await press(page, "?");
   await expect(help(page)).toHaveCount(1);
@@ -236,7 +230,7 @@ test("closed_loop at pid_controller: ? and Escape, ? twice, ? and back, a push u
   await atLevel();
 
   await press(page, "?");
-  await dropUnder(page, "closed_loop_deployment");
+  await dropUnder(page, "flight_modes_deployment");
   await expect(help(page)).toHaveCount(1);
   expect(await hash(page)).toBe("#help");
   await help(page).locator("button.close").click();
@@ -255,8 +249,8 @@ test("closed_loop at pid_controller: ? and Escape, ? twice, ? and back, a push u
   await expect(selected(page)).toHaveCount(0);
 });
 
-test("closed_loop, at pid_controller with a primitive selected and at the root with an assembly: under the help page the frame's keys do nothing, the drawer, the modes, the badges, the labels, the selection and the level as before", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes, at cascade with a primitive selected and at the root with an assembly: under the help page the frame's keys do nothing, the drawer, the modes, the badges, the labels, the selection and the level as before", async ({ page }) => {
+  await drop(page, "flight_modes");
   /** The six states a leaked key would change. */
   const state = () => page.evaluate(() => {
     const svg = document.querySelector("svg.canvas")!;
@@ -270,8 +264,8 @@ test("closed_loop, at pid_controller with a primitive selected and at the root w
       collapsed: [...document.querySelectorAll(".pane.side.collapsed")].map((p) => p.getAttribute("data-pane")),
     };
   });
-  // Backspace would climb from pid_controller; Enter would open sensing; j and k would move from either.
-  for (const [level, id] of [["pid_controller", "pid_controller/θ_ctl"], ["", "sensing"]]) {
+  // Backspace would climb from cascade; Enter would open sensing; j and k would move from either.
+  for (const [level, id] of [["cascade", "cascade/θ_ctl"], ["", "sensing"]]) {
     if (level) await openPath(page, level);
     else await page.locator('nav.breadcrumb a[data-path=""]').click();
     await page.locator(readyLevel(level)).waitFor();
@@ -305,7 +299,7 @@ test("a load at #help with no model shows the help page over the inert landing, 
 
 test("a model dropped under a page loaded at #help: the help page stands over the inert frame, its close the root", async ({ page }) => {
   await page.goto("/#help");
-  await dropUnder(page, "closed_loop");
+  await dropUnder(page, "flight_modes");
   await expect(help(page)).toHaveCount(1);
   await expect(under(page).locator(".frame")).toHaveCount(1);
   await expect(under(page)).toHaveAttribute("inert", "");
@@ -324,7 +318,7 @@ test("a page opened by the landing's link or the status bar's closes by going ba
   await page.goForward();
   await expect(help(page)).toHaveCount(1);
 
-  await drop(page, "closed_loop");
+  await drop(page, "flight_modes");
   await status(page).locator("a.help").click();
   await expect(help(page)).toHaveCount(1);
   await help(page).locator("button.close").click();
@@ -335,17 +329,17 @@ test("a page opened by the landing's link or the status bar's closes by going ba
   await expect(help(page)).toHaveCount(1);
 });
 
-test("a level hash typed on a loaded closed_loop is this load's entry: Shift-h returns to the root", async ({ page }) => {
-  await drop(page, "closed_loop");
-  await page.evaluate(() => { location.hash = "#level=pid_controller"; });
-  await page.locator(readyLevel("pid_controller")).waitFor();
+test("a level hash typed on a loaded flight_modes is this load's entry: Shift-h returns to the root", async ({ page }) => {
+  await drop(page, "flight_modes");
+  await page.evaluate(() => { location.hash = "#level=cascade"; });
+  await page.locator(readyLevel("cascade")).waitFor();
   await press(page, "Shift+H");
   await page.locator(readyLevel("")).waitFor();
   expect(await hash(page)).toBe("");
 });
 
-test("closed_loop: focus in the tree, from a row's click, comes back to the tree whichever way the page closes, and j then walks the tree", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: focus in the tree, from a row's click, comes back to the tree whichever way the page closes, and j then walks the tree", async ({ page }) => {
+  await drop(page, "flight_modes");
   const row = 'nav.tree .row[data-path="sensing"]';
   await page.locator(row).click();
   // the very element, marked, so a remounted tree would not pass for it; a row takes no focus of its own
@@ -405,8 +399,8 @@ const readerTexts = (page: Page) => page.evaluate(() => {
   return out;
 });
 
-test("closed_loop: no text a reader sees says block or leaf, over each drawer tab, rate mode, the badges, a primitive's pane and the help page", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: no text a reader sees says block or leaf, over each drawer tab, rate mode, the badges, a primitive's pane and the help page", async ({ page }) => {
+  await drop(page, "flight_modes");
   await press(page, "c");
   await press(page, "o");
   await press(page, "y");
@@ -419,8 +413,8 @@ test("closed_loop: no text a reader sees says block or leaf, over each drawer ta
   await page.locator('g.block[data-id="plant"]').click();
   await expect(page.locator("aside.detail")).toHaveAttribute("data-kind", "primitive");
   seen.push(...await readerTexts(page));
-  await openPath(page, "pid_controller");
-  await page.locator('g.block[data-id="pid_controller/h_ctl"]').click();
+  await openPath(page, "cascade");
+  await page.locator('g.block[data-id="cascade/h_ctl"]').click();
   seen.push(...await readerTexts(page));
   await press(page, "?");
   await expect(help(page)).toHaveCount(1);
@@ -429,8 +423,8 @@ test("closed_loop: no text a reader sees says block or leaf, over each drawer ta
   expect(seen.filter((t) => RETIRED.test(t))).toEqual([]);
 });
 
-test("closed_loop: on the help page j and k scroll it by the step, d and u by half its height, gg and G to its ends; Escape cancels a pending g first, z waits for nothing", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: on the help page j and k scroll it by the step, d and u by half its height, gg and G to its ends; Escape cancels a pending g first, z waits for nothing", async ({ page }) => {
+  await drop(page, "flight_modes");
   await press(page, "?");
   await expect(help(page)).toHaveCount(1);
   const top = () => help(page).evaluate((e) => e.scrollTop);
@@ -461,7 +455,7 @@ test("closed_loop: on the help page j and k scroll it by the step, d and u by ha
 });
 
 test("a prefix pending as the help page opens by its link does not outlive the opening", async ({ page }) => {
-  await drop(page, "closed_loop");
+  await drop(page, "flight_modes");
   await press(page, "z");
   await expect(status(page).locator("span.prefix")).toHaveCount(1);
   await status(page).locator("a.help").click();
@@ -473,7 +467,7 @@ test("a prefix pending as the help page opens by its link does not outlive the o
   await expect(status(page).locator("span.prefix")).toHaveCount(0);
 });
 
-test("closed_loop: the search field's title names the prefixes", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: the search field's title names the prefixes", async ({ page }) => {
+  await drop(page, "flight_modes");
   for (const prefix of ["path:", "type:", "face:"]) await expect(page.locator("input.query")).toHaveAttribute("title", new RegExp(prefix));
 });

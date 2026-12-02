@@ -53,8 +53,8 @@ function expectPlace(id: string, block: Box, pill: Box, edge: "top" | "bottom") 
   expect(Math.abs(pill.y + pill.height / 2 - (edge === "top" ? block.y : block.y + block.height)), `${id} ${edge}`).toBeLessThanOrEqual(1);
 }
 
-test("closed_loop: o shows the badges at the root and inside pid_controller, on the bottom edge at the left, the rate pill on the top edge, kept across a reload and a drop", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: o shows the badges at the root and inside cascade, on the bottom edge at the left, the rate pill on the top edge, kept across a reload and a drop", async ({ page }) => {
+  await drop(page, "flight_modes");
   await expect(badges(page)).toHaveCount(0);
   await expect(svg(page)).not.toHaveAttribute("data-order");
   await expect(toggle(page)).toHaveAttribute("aria-pressed", "false");
@@ -66,13 +66,13 @@ test("closed_loop: o shows the badges at the root and inside pid_controller, on 
   await expect(toggle(page)).toHaveAttribute("aria-pressed", "true");
   // the positions among the stage 2 rows; plant, with stage 1 outputs alone, carries none
   const texts = {
-    sensing: "1", pid_controller: "2, 7, 9, 11", lqr_controller: "3–6, 8, 10, 12", selection: "13–14", actuators: "15–16",
+    sensing: "1–5", cascade: "12–13, 15, 17", tracker: "6–7, 10–11, 14, 16, 18", selection: "8–9, 19–20", actuators: "21–22",
   };
   for (const [id, text] of Object.entries(texts)) await expect(badge(page, id), id).toHaveText(text);
   await expect(badges(page)).toHaveCount(5);
   await expect(page.locator('g.order-badge[data-id="plant"]')).toHaveCount(0);
   await expect(page.locator('svg.canvas g.order-badge[data-id^="⟨"]')).toHaveCount(0);
-  await expect(page.locator('g.order-badge[data-id="pid_controller"] > title')).toHaveText("Stage 2 positions 2, 7, 9, 11 in the execution order: the primitives inside");
+  await expect(page.locator('g.order-badge[data-id="cascade"] > title')).toHaveText("Stage 2 positions 12–13, 15, 17 in the execution order: the primitives inside");
   // the badge straddles the block's bottom edge, its left edge by the block's
   for (const b of await boxes(page)) {
     expect(b.order.top, b.id).toBeLessThan(b.block.bottom);
@@ -100,10 +100,10 @@ test("closed_loop: o shows the badges at the root and inside pid_controller, on 
   // in rate mode each assembly's rate pill straddles the top edge at the left and its order badge the bottom edge
   await press(page, "c");
   const withPills = (await boxes(page)).filter((b) => b.pill);
-  expect(withPills.map((b) => b.id).sort()).toEqual(["actuators", "lqr_controller", "pid_controller", "selection", "sensing"]);
+  expect(withPills.map((b) => b.id).sort()).toEqual(["actuators", "cascade", "selection", "sensing", "tracker"]);
   for (const b of withPills) expect(overlaps(b.order, b.pill!), b.id).toBe(false);
   const on = await pills(page);
-  await shot(page, "closed_loop", "", "order");
+  await shot(page, "flight_modes", "", "order");
   expect(Object.keys(on).sort()).toEqual(withPills.map((b) => b.id).sort());
   for (const [id, { block, pill, order }] of Object.entries(on)) {
     expectPlace(id, block, pill!, "top");
@@ -120,34 +120,34 @@ test("closed_loop: o shows the badges at the root and inside pid_controller, on 
   await press(page, "o");
   await press(page, "c");
 
-  await openPath(page, "pid_controller");
+  await openPath(page, "cascade");
   await expect(svg(page)).toHaveAttribute("data-order", "");
-  await expect(badge(page, "pid_controller/h_ctl")).toHaveText("7");
-  await expect(badge(page, "pid_controller/V_ctl")).toHaveText("2");
-  await expect(page.locator('g.order-badge[data-id="pid_controller/free"]')).toHaveCount(0);
+  await expect(badge(page, "cascade/h_ctl")).toHaveText("13");
+  await expect(badge(page, "cascade/V_ctl")).toHaveText("12");
+  await expect(page.locator('g.order-badge[data-id="cascade/free"]')).toHaveCount(0);
   await expect(page.locator('svg.canvas g.order-badge[data-id^="⟨"]')).toHaveCount(0);
-  await expect(page.locator('g.order-badge[data-id="pid_controller/h_ctl"] > title')).toHaveText("Stage 2 position 7 in the execution order");
+  await expect(page.locator('g.order-badge[data-id="cascade/h_ctl"] > title')).toHaveText("Stage 2 position 13 in the execution order");
   for (const [id, { block, order }] of Object.entries(await pills(page))) expectPlace(id, block, order!, "bottom");
-  await shot(page, "closed_loop", "pid_controller", "order");
+  await shot(page, "flight_modes", "cascade", "order");
 
   await page.reload();
-  await dropOver(page, "closed_loop");
+  await dropOver(page, "flight_modes");
   await expect(svg(page)).toHaveAttribute("data-order", "");
   await expect(toggle(page)).toHaveAttribute("aria-pressed", "true");
   // the hash keeps the level across the reload
-  await expect(badge(page, "pid_controller/h_ctl")).toHaveText("7");
+  await expect(badge(page, "cascade/h_ctl")).toHaveText("13");
 
   await toggle(page).click();
   await expect(toggle(page)).toHaveAttribute("aria-pressed", "false");
   await expect(svg(page)).not.toHaveAttribute("data-order");
   await expect(badges(page)).toHaveCount(0);
   await press(page, "o");
-  await expect(badge(page, "pid_controller/V_ctl")).toHaveText("2");
+  await expect(badge(page, "cascade/V_ctl")).toHaveText("12");
 
-  await dropOver(page, "closed_loop_deployment");
+  await dropOver(page, "flight_modes_deployment");
   await expect(svg(page)).toHaveAttribute("data-order", "");
   await expect(toggle(page)).toHaveAttribute("aria-pressed", "true");
-  await expect(badge(page, "pid_controller/h_ctl")).toHaveText("7");
+  await expect(badge(page, "cascade/h_ctl")).toHaveText("13");
 });
 
 test("primitive, rates and failure_cycle: the root's own primitive badged, the scopes' ranges, no badge without an order", async ({ page }) => {
@@ -174,8 +174,8 @@ test("primitive, rates and failure_cycle: the root's own primitive badged, the s
   await expect(badges(page)).toHaveCount(0);
 });
 
-test("closed_loop: under a search and under a route's focus the badge dims with its block, a hit's or a lit block's stays full", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: under a search and under a route's focus the badge dims with its block, a hit's or a lit block's stays full", async ({ page }) => {
+  await drop(page, "flight_modes");
   await press(page, "o");
   await press(page, "/");
   await page.locator("input.query").fill("actuators");
@@ -193,7 +193,7 @@ test("closed_loop: under a search and under a route's focus the badge dims with 
   const dim = await effectiveOpacity(page, 'g.block[data-id="sensing"] > .shape');
   expect(dim).toBeLessThan(1);
   expect(await badgeOf("sensing")).toBeCloseTo(dim, 5);
-  expect(await badgeOf("pid_controller")).toBe(1);
+  expect(await badgeOf("cascade")).toBe(1);
 });
 
 test("large: with o, no badge anywhere, every primitive having stage 1 outputs alone", async ({ page }) => {

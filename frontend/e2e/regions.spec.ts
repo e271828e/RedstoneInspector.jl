@@ -70,7 +70,7 @@ test("containers: the folder selected from the tree and from the region's captio
   await expect(page.locator("svg.canvas .selected")).toHaveCount(0);
 });
 
-test("closed_loop: a level with no keyed container draws no region", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: a level with no keyed container draws no region", async ({ page }) => {
+  await drop(page, "flight_modes");
   await expect(page.locator("g.region")).toHaveCount(0);
 });

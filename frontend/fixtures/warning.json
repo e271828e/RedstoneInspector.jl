@@ -1,6 +1,6 @@
 {
   "format_version": {
-    "major": 1,
+    "major": 2,
     "minor": 0
   },
   "redstone_version": "0.1.0",
@@ -164,17 +164,17 @@
             {
               "function": "local_wires",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 339
+              "line": 325
             },
             {
               "function": "input_wires",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 340
+              "line": 326
             },
             {
               "function": "output_wires",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 341
+              "line": 327
             }
           ]
         },

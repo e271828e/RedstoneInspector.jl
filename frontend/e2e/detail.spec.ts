@@ -1,5 +1,5 @@
 // The detail pane (workspace.md answer 4): each layout read field by field on
-// closed_loop, the labelled facts with their titles, the open button beside the copy
+// flight_modes, the labelled facts with their titles, the open button beside the copy
 // button, the links and face rows that select, the copy button; the six collapsible
 // sections, their order, headings, states and keys (increment 10's look, 8.1); rates'
 // TIMING, containers' folder keys and keyed member; the narrow pane's stacked rows;
@@ -37,23 +37,23 @@ async function expectLabels(page: Page, labels: string[]) {
   for (const t of await dts.evaluateAll((els) => els.map((e) => e.getAttribute("title") ?? ""))) expect(t).toMatch(/^[A-Z].+\.$/);
 }
 
-test.describe("closed_loop", () => {
+test.describe("flight_modes", () => {
   test.beforeEach(async ({ page }) => {
-    await drop(page, "closed_loop");
+    await drop(page, "flight_modes");
   });
 
   test("at load the pane shows the root level: its label, display name, path, the open level's mark, its counts and the root inputs as faces", async ({ page }) => {
     await expect(pane(page)).toHaveAttribute("data-kind", "level");
     await expect(pane(page)).toHaveAttribute("data-id", "");
-    await expect(pane(page).locator("h2 .segment")).toHaveText("closed_loop");
+    await expect(pane(page).locator("h2 .segment")).toHaveText("flight_modes");
     await expect(pane(page).locator("h2 .name")).toHaveText("Group");
     await expect(pane(page).locator(".path")).toHaveText("/");
     await expect(pane(page).locator(".path-line button.copy + span.level-mark")).toHaveText("open level");
     await expect(pane(page).locator("p.facts")).toHaveCount(0);
     await expect(pane(page).locator('dl.facts dd[data-fact="children"] ~ dd[data-fact="wires"]')).toHaveCount(1);
     await expect(fact(page, "children")).toHaveText("6");
-    await expect(fact(page, "wires")).toHaveText("30");
-    await expect(pane(page).locator("table.faces tr.in .face-name")).toHaveText(["h_ref", "V_ref", "mode"]);
+    await expect(fact(page, "wires")).toHaveText("35");
+    await expect(pane(page).locator("table.faces tr.in .face-name")).toHaveText(["h_ref", "V_ref", "δe_pilot", "δt_pilot", "mode"]);
     await expect(pane(page).locator("table.faces tr.out")).toHaveCount(0);
   });
 
@@ -67,7 +67,7 @@ test.describe("closed_loop", () => {
     await expect(fact(page, "type").locator(".type")).toHaveText("Redstone.Group");
     await expect(fact(page, "class")).toHaveText("assembly");
     await expect(fact(page, "children")).toHaveText("6");
-    await expect(fact(page, "wires")).toHaveText("30");
+    await expect(fact(page, "wires")).toHaveText("35");
     await expect(section(page, "signature").locator("code")).toHaveCount(1);
     await openSection(page, "docstring");
     await expect(section(page, "docstring").locator("div.docstring")).toBeVisible();
@@ -81,21 +81,21 @@ test.describe("closed_loop", () => {
     expect(order.every((i) => i >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
     // the faces carry the assembly layout's links column; a root input has no producer to name
-    await expect(pane(page).locator("table.faces td.links")).toHaveCount(3);
+    await expect(pane(page).locator("table.faces td.links")).toHaveCount(5);
     await expect(pane(page).locator("table.faces a.producer")).toHaveCount(0);
-    await shot(page, "closed_loop", "", "detail-level");
+    await shot(page, "flight_modes", "", "detail-level");
   });
 
-  test("inside pid_controller with nothing selected, a face row selects the level's pin and the row links its producer", async ({ page }) => {
-    await openPath(page, "pid_controller");
+  test("inside cascade with nothing selected, a face row selects the level's pin and the row links its producer", async ({ page }) => {
+    await openPath(page, "cascade");
     await expect(pane(page)).toHaveAttribute("data-kind", "level");
-    await expect(pane(page)).toHaveAttribute("data-id", "pid_controller");
-    await expect(pane(page).locator("h2 .segment")).toHaveText("pid_controller");
-    await expect(fact(page, "member")).toHaveText("transparent container children, key pid_controller");
-    await expect(faceRow(page, "pid_controller|in|h_ref").locator('a.producer[data-path=""][data-port="h_ref"]')).toHaveCount(1);
-    await faceRow(page, "pid_controller|in|h_ref").locator(".face-name").click();
+    await expect(pane(page)).toHaveAttribute("data-id", "cascade");
+    await expect(pane(page).locator("h2 .segment")).toHaveText("cascade");
+    await expect(fact(page, "member")).toHaveText("transparent container children, key cascade");
+    await expect(faceRow(page, "cascade|in|h_ref").locator('a.producer[data-path=""][data-port="h_ref"]')).toHaveCount(1);
+    await faceRow(page, "cascade|in|h_ref").locator(".face-name").click();
     await expect(page.locator('svg.canvas g.block.selected[data-id="⟨in⟩h_ref"]')).toHaveCount(1);
-    await expect(page.locator(readyLevel("pid_controller"))).toHaveCount(1);
+    await expect(page.locator(readyLevel("cascade"))).toHaveCount(1);
     await expect(pane(page)).toHaveAttribute("data-kind", "pin");
   });
 
@@ -135,12 +135,12 @@ test.describe("closed_loop", () => {
     await expect(faceRow(page, "plant|in|δe").locator("a.producer")).toHaveCount(1);
     await expect(link(page, "producer", "actuators/δe_lag", "y")).toHaveCount(1);
     await expect(link(page, "producer", "actuators/δt_lag", "y")).toHaveCount(1);
+    // h's one terminal consumer, two levels down; the root input h_ref's pane holds a face with two
     const h = faceRow(page, "plant|out|h").locator("a.consumer");
-    await expect(h).toHaveCount(2);
-    await expect(faceRow(page, "plant|out|h").locator('a.consumer[data-path="sensing/altimeter"][data-port="in1"]')).toHaveCount(1);
-    await expect(faceRow(page, "plant|out|h").locator('a.consumer[data-path="lqr_controller/state_pack"][data-port="in5"]')).toHaveCount(1);
+    await expect(h).toHaveCount(1);
+    await expect(faceRow(page, "plant|out|h").locator('a.consumer[data-path="sensing/air_data/h_meas"][data-port="truth"]')).toHaveCount(1);
     await expect(faceRow(page, "plant|out|α").locator("a.consumer")).toHaveCount(0);
-    await shot(page, "closed_loop", "", "detail-primitive");
+    await shot(page, "flight_modes", "", "detail-primitive");
     await expect(docstring.locator("div.docstring")).toBeHidden();
     await docstring.locator("summary").click();
     await expect(docstring).toHaveAttribute("open");
@@ -149,17 +149,17 @@ test.describe("closed_loop", () => {
 
   test("a consumer link selects that port on its level", async ({ page }) => {
     await page.locator('g.block[data-id="plant"]').click();
-    await link(page, "consumer", "sensing/altimeter", "in1").click();
-    await page.locator(readyLevel("sensing")).waitFor();
-    await expect(page.locator('rect.port.selected[data-port="sensing/altimeter|in|in1"]')).toHaveCount(1);
+    await link(page, "consumer", "sensing/air_data/h_meas", "truth").click();
+    await page.locator(readyLevel("sensing/air_data")).waitFor();
+    await expect(page.locator('rect.port.selected[data-port="sensing/air_data/h_meas|in|truth"]')).toHaveCount(1);
     await expect(page.locator("svg.canvas .selected")).toHaveCount(1);
     await expect(pane(page)).toHaveAttribute("data-kind", "port");
     await expect(link(page, "producer", "plant", "h")).toHaveCount(1);
   });
 
   test("a producer link selects that port on its level", async ({ page }) => {
-    await openPath(page, "sensing");
-    await page.locator('g.block[data-id="sensing/altimeter"]').click();
+    await openPath(page, "sensing/air_data");
+    await page.locator('g.block[data-id="sensing/air_data/h_meas"]').click();
     await link(page, "producer", "plant", "h").click();
     await page.locator(readyLevel("")).waitFor();
     await expect(page.locator('rect.port.selected[data-port="plant|out|h"]')).toHaveCount(1);
@@ -167,11 +167,11 @@ test.describe("closed_loop", () => {
     await expect(pane(page)).toHaveAttribute("data-kind", "port");
   });
 
-  test("sensing/altimeter: the alias against the type", async ({ page }) => {
-    await openPath(page, "sensing");
-    await page.locator('g.block[data-id="sensing/altimeter"]').click();
-    await expect(pane(page).locator("h2 .name")).toHaveText("SumJunction");
-    await expect(fact(page, "type").locator(".alias")).toHaveText("Redstone.Library.SumJunction");
+  test("tracker/x_pack: the alias against the type", async ({ page }) => {
+    await openPath(page, "tracker");
+    await page.locator('g.block[data-id="tracker/x_pack"]').click();
+    await expect(pane(page).locator("h2 .name")).toHaveText("Pack");
+    await expect(fact(page, "type").locator(".alias")).toHaveText("Redstone.Library.Pack");
     await expect(fact(page, "type").locator(".type")).toHaveText("Redstone.Library.Junction");
     const signature = section(page, "signature");
     await expect(signature).not.toHaveAttribute("open");
@@ -184,8 +184,8 @@ test.describe("closed_loop", () => {
     expect([...order].sort((a, b) => a - b)).toEqual(order);
     await openSection(page, "signature");
     await expect(signature.locator("code")).toBeVisible();
-    await expect(signature.locator("code")).toHaveText("Redstone.Library.Junction{Float64, Float64, 2, typeof(+)}");
-    await expect(faceRow(page, "sensing/altimeter|in|in1").locator('a.producer[data-path="plant"][data-port="h"]')).toHaveCount(1);
+    await expect(signature.locator("code")).toHaveText("Redstone.Library.Junction{Float64, StaticArraysCore.SVector{5, Float64}, 5, typeof(Redstone.Library.pack)}");
+    await expect(faceRow(page, "tracker/x_pack|in|in5").locator('a.producer[data-path="sensing/air_data/h_meas"][data-port="y"]')).toHaveCount(1);
   });
 
   test("sensing: the closed assembly layout and its open button", async ({ page }) => {
@@ -197,29 +197,18 @@ test.describe("closed_loop", () => {
     await expect(pane(page).locator("h2 .name")).toHaveText("Group");
     await expectLabels(page, ["type", "class", "children", "wires", "member"]);
     await expect(fact(page, "class")).toHaveText("assembly");
-    await expect(fact(page, "children")).toHaveText("2");
-    await expect(fact(page, "wires")).toHaveText("3");
+    await expect(fact(page, "children")).toHaveText("3");
+    await expect(fact(page, "wires")).toHaveText("10");
     await expect(pane(page).locator('dl.facts dt:text-is("wires")')).toHaveAttribute("title", "How many wires the assembly declares on its own level.");
     // the open button stands beside the copy button on the path line, and no mark
     await expect(pane(page).locator(".path-line button.copy + button.open-level")).toHaveCount(1);
     await expect(pane(page).locator("span.level-mark")).toHaveCount(0);
-    await expect(pane(page).locator("table.faces tr.in .face-name")).toHaveText(["h"]);
-    await expect(pane(page).locator("table.faces tr.out .face-name")).toHaveText(["h_meas"]);
+    await expect(pane(page).locator("table.faces tr.in .face-name")).toHaveText(["q", "θ", "γ", "h", "V"]);
+    await expect(pane(page).locator("table.faces tr.out .face-name")).toHaveText(["q_meas", "θ_meas", "γ_meas", "h_meas", "V_meas"]);
     await expect(pane(page).locator("table.faces .stage")).toHaveCount(0);
     await pane(page).locator("button.open-level").click();
     await page.locator(readyLevel("sensing")).waitFor();
     await expect(pane(page)).toHaveAttribute("data-kind", "level");
-  });
-
-  test("pid_controller/q_ctl: a discrete primitive's TIMING is its frames table, with no scope row on its own anchor A₄, a build's two frames, and its chain line", async ({ page }) => {
-    await openPath(page, "pid_controller");
-    await page.locator('g.block[data-id="pid_controller/q_ctl"]').click();
-    await expectLabels(page, ["type", "class", "member"]);
-    await expect(fact(page, "class")).toHaveText("primitive, discrete");
-    await openSection(page, "timing");
-    await expect(framesRows(page)).toHaveText([/^anchor\s*A₄ \(q_ctl\)\s*Dₐ = 1\s*Φₐ = 0\s*ticks of A₄$/, /^seconds\s*Δt = 1\/50 s\s*τ = 0$/]);
-    await expect(section(page, "timing").locator('tr[data-frame="anchor"] .name')).toHaveAttribute("title", "q_ctl at pid_controller");
-    await expect(section(page, "timing").locator("p.chain")).toHaveText("q_ctl = Absolute(1//50, 0//1)");
   });
 
   test("the root wire into sensing|in|h: the wire layout", async ({ page }) => {
@@ -231,15 +220,15 @@ test.describe("closed_loop", () => {
     await expect(pane(page).locator("a.producer")).toHaveCount(1);
     await expect(link(page, "producer", "plant", "h")).toHaveCount(1);
     await expect(pane(page).locator("a.consumer")).toHaveCount(1);
-    await expect(link(page, "consumer", "sensing/altimeter", "in1")).toHaveCount(1);
+    await expect(link(page, "consumer", "sensing/air_data/h_meas", "truth")).toHaveCount(1);
     await expect(pane(page).locator(".type")).toContainText("Float64");
     await expect(pane(page).locator(".type")).toContainText("float");
     await expect(pane(page).locator(".facts")).toContainText("level /");
-    await shot(page, "closed_loop", "", "detail-wire");
+    await shot(page, "flight_modes", "", "detail-wire");
   });
 
-  test("pinning on a primitive's own face and a root input: the root's faces mark h_ref and V_ref, as their tags do, and the pin h_ref says pinned, mode not; the port θ on pid_controller and the pin h_ref inside it say nothing; free's y and plant's V say so", async ({ page }) => {
-    await expect(pane(page).locator("table.faces tr.in td.pinned")).toHaveText(["◆", "◆", ""]);
+  test("pinning on a primitive's own face and a root input: the root's faces mark h_ref and V_ref, as their tags do, and the pin h_ref says pinned, mode not; the port θ_meas on cascade and the pin h_ref inside it say nothing; free's y and plant's V say so", async ({ page }) => {
+    await expect(pane(page).locator("table.faces tr.in td.pinned")).toHaveText(["◆", "◆", "", "", ""]);
     await expect(page.locator('.pinned[data-port="⟨in⟩h_ref|out|h_ref"] title')).toHaveText("h_ref pinned");
     await expect(page.locator('.pinned[data-port="⟨in⟩V_ref|out|V_ref"]')).toHaveCount(1);
     await expect(page.locator('.pinned[data-port="⟨in⟩mode|out|mode"]')).toHaveCount(0);
@@ -252,23 +241,23 @@ test.describe("closed_loop", () => {
     await expect(pane(page).locator("p.facts")).toHaveText("pinned");
     await expect(pane(page).locator(".root-input")).toHaveText("root input: h_ref Float64");
     await expect(pane(page).locator("a.consumer")).toHaveCount(2);
-    await expect(link(page, "consumer", "pid_controller/h_ctl", "r")).toHaveCount(1);
-    await expect(link(page, "consumer", "lqr_controller/z_ref_pack", "in1")).toHaveCount(1);
-    // a closed assembly's port, fed by plant's output
-    await page.locator('rect.port[data-port="pid_controller|in|θ"]').click();
+    await expect(link(page, "consumer", "cascade/h_ctl", "r")).toHaveCount(1);
+    await expect(link(page, "consumer", "tracker/z_ref_pack", "in1")).toHaveCount(1);
+    // a closed assembly's port, fed by sensing's output
+    await page.locator('rect.port[data-port="cascade|in|θ_meas"]').click();
     await expect(pane(page)).toHaveAttribute("data-kind", "port");
-    await expect(pane(page)).toHaveAttribute("data-id", "pid_controller|in|θ");
+    await expect(pane(page)).toHaveAttribute("data-id", "cascade|in|θ_meas");
     await expect(pane(page).locator("p.facts")).toHaveCount(0);
     await expect(pane(page)).not.toContainText(/pinned/i);
     // the level's pin inside it, fed by the root input
-    await openPath(page, "pid_controller");
+    await openPath(page, "cascade");
     await page.locator('g.block[data-id="⟨in⟩h_ref"]').click();
     await expect(pane(page)).toHaveAttribute("data-kind", "pin");
     await expect(pane(page)).toHaveAttribute("data-id", "⟨in⟩h_ref");
     await expect(pane(page).locator("p.facts")).toHaveCount(0);
     await expect(pane(page)).not.toContainText(/pinned/i);
     // a primitive's own output, pinned, with its stage and no kind word
-    await page.locator('rect.port[data-port="pid_controller/free|out|y"]').click();
+    await page.locator('rect.port[data-port="cascade/free|out|y"]').click();
     await expect(pane(page)).toHaveAttribute("data-kind", "port");
     await expect(pane(page).locator("p.facts")).toHaveText("stage 1 · pinned");
   });
@@ -306,10 +295,10 @@ test.describe("closed_loop", () => {
     expect(text).toContain(label);
   });
 
-  test("lqr_controller/tracker: the long face types wrap, the pane does not scroll sideways", async ({ page }) => {
-    await openPath(page, "lqr_controller");
-    await page.locator('g.block[data-id="lqr_controller/tracker"]').click();
-    await expect(pane(page)).toHaveAttribute("data-id", "lqr_controller/tracker");
+  test("tracker/lqr: the long face types wrap, the pane does not scroll sideways", async ({ page }) => {
+    await openPath(page, "tracker");
+    await page.locator('g.block[data-id="tracker/lqr"]').click();
+    await expect(pane(page)).toHaveAttribute("data-id", "tracker/lqr");
     const body = page.locator('.pane[data-pane="detail"] .body');
     const widths = () => body.evaluate((e) => ({ scroll: e.scrollWidth, client: e.clientWidth }));
     const wide = await widths();
@@ -317,17 +306,30 @@ test.describe("closed_loop", () => {
     // The same at the pane's narrowest width, through the stored prefs, so the fonts of the machine decide nothing.
     await page.evaluate(() => localStorage.setItem("redstone-inspector/prefs",
       JSON.stringify({ version: 1, sizes: { tree: 280, detail: 240, drawer: 200 }, collapsed: { tree: false, detail: false } })));
-    await drop(page, "closed_loop");
-    await openPath(page, "lqr_controller");
-    await page.locator('g.block[data-id="lqr_controller/tracker"]').click();
-    await expect(pane(page)).toHaveAttribute("data-id", "lqr_controller/tracker");
+    await drop(page, "flight_modes");
+    await openPath(page, "tracker");
+    await page.locator('g.block[data-id="tracker/lqr"]').click();
+    await expect(pane(page)).toHaveAttribute("data-id", "tracker/lqr");
     const narrow = await widths();
     expect(narrow.client).toBeLessThan(wide.client);
     expect(narrow.scroll).toBe(narrow.client);
   });
 });
 
-for (const [fixture, long] of [["closed_loop", "lqr_controller/command_pack"], ["approach_deployment", "vehicle/selection/command_δe"]] as const) {
+// flight_modes declares no anchor but A₀; failure_nested's ctl/pi keys its own, Absolute(1//50), in ctl
+test("failure_nested's ctl/pi: a discrete primitive's TIMING is its frames table, with no scope row on its own anchor A₁, a build's two frames, and its chain line", async ({ page }) => {
+  await drop(page, "failure_nested");
+  await openPath(page, "ctl");
+  await page.locator('g.block[data-id="ctl/pi"]').click();
+  await expectLabels(page, ["type", "class", "member"]);
+  await expect(fact(page, "class")).toHaveText("primitive, discrete");
+  await openSection(page, "timing");
+  await expect(framesRows(page)).toHaveText([/^anchor\s*A₁ \(pi\)\s*Dₐ = 1\s*Φₐ = 0\s*ticks of A₁$/, /^seconds\s*Δt = 1\/50 s\s*τ = 0$/]);
+  await expect(section(page, "timing").locator('tr[data-frame="anchor"] .name')).toHaveAttribute("title", "pi at ctl");
+  await expect(section(page, "timing").locator("p.chain")).toHaveText("pi = Absolute(1//50, 0//1)");
+});
+
+for (const [fixture, long] of [["flight_modes", "selection/tracker_engaged"], ["approach_deployment", "vehicle/selection/command_δe"]] as const) {
   test(`${fixture} at the narrowest pane, 240 px: every node's and every port's header breaks its path after a slash and the pane never scrolls sideways (the look pass, 1.1)`, async ({ page }) => {
     test.setTimeout(120_000);
     await page.goto("/");
@@ -393,9 +395,9 @@ async function expectOpen(page: Page, open: string[]) {
   }
 }
 
-test("closed_loop's pid_controller/h_ctl: the six sections in order under one heading style, a pin's headings' own, the first four collapsed; a heading's click opens and closes it", async ({ page }) => {
-  await drop(page, "closed_loop");
-  await openPath(page, "pid_controller");
+test("flight_modes's cascade/h_ctl: the six sections in order under one heading style, a pin's headings' own, the first four collapsed; a heading's click opens and closes it", async ({ page }) => {
+  await drop(page, "flight_modes");
+  await openPath(page, "cascade");
   /** A heading's look: its case, size, weight, spacing and color. */
   const look = (h: ReturnType<Page["locator"]>) => h.evaluateAll((hs) => hs.map((e) => {
     const c = getComputedStyle(e);
@@ -407,7 +409,7 @@ test("closed_loop's pid_controller/h_ctl: the six sections in order under one he
   const fixed = await look(pane(page).locator("h3"));
   expect(new Set(fixed).size).toBe(1);
   expect(fixed[0]).toContain("uppercase");
-  await page.locator('g.block[data-id="pid_controller/h_ctl"]').click();
+  await page.locator('g.block[data-id="cascade/h_ctl"]').click();
   expect(await sectionNames(page)).toEqual(["signature", "docstring", "locations", "timing", "parameters", "faces"]);
   // after the facts, the six alone
   expect(await pane(page).locator("dl.facts ~ *").evaluateAll((es) => es.map((e) => e.className.split(" ")[0]))).toEqual(Array(6).fill("section"));
@@ -422,22 +424,22 @@ test("closed_loop's pid_controller/h_ctl: the six sections in order under one he
   await expectOpen(page, FIRST);
   for (const n of ["signature", "docstring", "locations", "timing"]) await section(page, n).locator("summary").click();
   await expectOpen(page, ["signature", "docstring", "locations", "timing", "parameters", "faces"]);
-  await shot(page, "closed_loop", "pid_controller", "detail-sections");
+  await shot(page, "flight_modes", "cascade", "detail-sections");
   for (const n of ["docstring", "parameters", "faces"]) await section(page, n).locator("summary").click();
   await expectOpen(page, ["signature", "locations", "timing"]);
 });
 
-test("closed_loop: a section's state is every node's, kept across selections, levels, a climb, a pin's pane between and a drop over the model", async ({ page }) => {
-  await drop(page, "closed_loop");
-  await openPath(page, "pid_controller");
-  await page.locator('g.block[data-id="pid_controller/h_ctl"]').click();
+test("flight_modes: a section's state is every node's, kept across selections, levels, a climb, a pin's pane between and a drop over the model", async ({ page }) => {
+  await drop(page, "flight_modes");
+  await openPath(page, "cascade");
+  await page.locator('g.block[data-id="cascade/h_ctl"]').click();
   await section(page, "docstring").locator("summary").click();
   await section(page, "timing").locator("summary").click();
   await section(page, "parameters").locator("summary").click();
   const open = ["docstring", "timing", "faces"];
   await expectOpen(page, open);
-  await page.locator('g.block[data-id="pid_controller/θ_ctl"]').click();
-  await expect(pane(page)).toHaveAttribute("data-id", "pid_controller/θ_ctl");
+  await page.locator('g.block[data-id="cascade/θ_ctl"]').click();
+  await expect(pane(page)).toHaveAttribute("data-id", "cascade/θ_ctl");
   await expectOpen(page, open);
   // the docstring and the table are the new selection's
   await expect(section(page, "timing").locator("p.chain")).toHaveText(/^θ_ctl = /);
@@ -450,11 +452,11 @@ test("closed_loop: a section's state is every node's, kept across selections, le
   await page.locator(readyLevel("")).waitFor();
   await page.locator('g.block[data-id="plant"]').click();
   await expectOpen(page, ["docstring", "faces"]);
-  await openPath(page, "sensing");
-  await page.locator('g.block[data-id="sensing/noise"]').click();
+  await openPath(page, "sensing/imu");
+  await page.locator('g.block[data-id="sensing/imu/q_noise"]').click();
   await expectOpen(page, open);
-  await dropOver(page, "closed_loop_deployment");
-  await expect(pane(page)).toHaveAttribute("data-id", "sensing/noise");
+  await dropOver(page, "flight_modes_deployment");
+  await expect(pane(page)).toHaveAttribute("data-id", "sensing/imu/q_noise");
   await expect(section(page, "timing").locator('tr[data-frame="base grid"]')).toHaveCount(1);
   await expectOpen(page, open);
 });
@@ -570,12 +572,12 @@ const cells = (page: Page, row: string, classes: string[]) => pane(page).locator
     const r = tr.querySelector(`.${c}`)!.getBoundingClientRect();
     return [c, { left: r.left, top: r.top, bottom: r.bottom, width: r.width }];
   })), classes);
-/** Stores the detail pane's width in the prefs and drops closed_loop with plant selected. */
+/** Stores the detail pane's width in the prefs and drops flight_modes with plant selected. */
 async function plantAt(page: Page, detail: number) {
-  await drop(page, "closed_loop");
+  await drop(page, "flight_modes");
   await page.evaluate((detail) => localStorage.setItem("redstone-inspector/prefs",
     JSON.stringify({ version: 1, sizes: { tree: 280, detail, drawer: 200 }, collapsed: { tree: false, detail: false } })), detail);
-  await drop(page, "closed_loop");
+  await drop(page, "flight_modes");
   await page.locator('g.block[data-id="plant"]').click();
   await expect(pane(page)).toHaveAttribute("data-id", "plant");
 }
@@ -632,7 +634,7 @@ test("a narrow pane stacks each parameter's summary under its name and each face
   for (const c of ["stage", "links"]) expect(f[c].top, c).toBeGreaterThanOrEqual(f["face-type"].bottom - 1);
   await expect(pane(page).locator("table.faces thead")).toBeHidden();
   await expect(pane(page).locator(".parameters tr")).toHaveCount(14);
-  await shot(page, "closed_loop", "", "detail-narrow");
+  await shot(page, "flight_modes", "", "detail-narrow");
 
   await plantAt(page, 600);
   const q = await cells(page, "table.parameters tr", ["param-name", "param-value"]);
@@ -643,7 +645,7 @@ test("a narrow pane stacks each parameter's summary under its name and each face
   await expect(pane(page).locator("table.faces thead")).toBeVisible();
   await expect(pane(page).locator("table.faces thead th")).toHaveText(["", "face", "type", "kind", "", "stage", "from / to"]);
   await expect(pane(page).locator('table.faces thead th:text-is("stage")')).toHaveAttribute("title", "the output's stage");
-  await shot(page, "closed_loop", "", "detail-wide");
+  await shot(page, "flight_modes", "", "detail-wide");
 });
 
 test("the level's facts count its children and wires: aircraft's one child and two wires, kinds' nine and ten", async ({ page }) => {
@@ -668,12 +670,12 @@ test("kinds: the root's output faces, fed by pinned primitives, carry no pinned 
   await expect(pane(page).locator("p.facts")).toHaveText(/^stage \d · pinned$/);
 });
 
-test("closed_loop: a location's file name stays on one line with its line number at pane widths 240, 360, 380 and 420", async ({ page }) => {
+test("flight_modes: a location's file name stays on one line with its line number at pane widths 240, 360, 380 and 420", async ({ page }) => {
   for (const detail of [240, 360, 380, 420]) {
-    await drop(page, "closed_loop");
+    await drop(page, "flight_modes");
     await page.evaluate((detail) => localStorage.setItem("redstone-inspector/prefs",
       JSON.stringify({ version: 1, sizes: { tree: 280, detail, drawer: 200 }, collapsed: { tree: false, detail: false } })), detail);
-    await drop(page, "closed_loop");
+    await drop(page, "flight_modes");
     await openSection(page, "locations");
     await expect(pane(page).locator(".locations li")).toHaveCount(5);
     // the tops of the characters from the last slash's successor to the line number's end, read from each one's rect
@@ -756,8 +758,8 @@ test("large: with the detail pane focused, z with j k scrolls its body by the st
   expect(await state()).toEqual(before);
 });
 
-test("closed_loop: a producer link's click re-renders the pane, which keeps the focus and its ring; j then takes its first stop, the selection unchanged", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: a producer link's click re-renders the pane, which keeps the focus and its ring; j then takes its first stop, the selection unchanged", async ({ page }) => {
+  await drop(page, "flight_modes");
   await page.locator('g.block[data-id="plant"]').click();
   await pane(page).locator("table.faces a.producer").first().click();
   await expect(pane(page)).toHaveAttribute("data-kind", "port");
@@ -787,11 +789,11 @@ test("primitive: with nothing selected the pane takes the open level's mark wher
 });
 
 // deployment_overlay.md answer 15: the page reads a link's target; no fixture has a rewritten link, so a copy
-test("a copy of closed_loop with a rewritten link in Longitudinal's docstring: the target under Redstone. linked, a foreign one and a bare one text", async ({ page }) => {
-  const d = JSON.parse(fixtureText("closed_loop"));
+test("a copy of flight_modes with a rewritten link in Longitudinal's docstring: the target under Redstone. linked, a foreign one and a bare one text", async ({ page }) => {
+  const d = JSON.parse(fixtureText("flight_modes"));
   const row = d.build.structure.types.find((t: { name: string }) => t.name === "RedstoneExamples.Longitudinal");
   row.docstring += "\n\nWraps [`Pinned`](@ref Redstone.Pinned), not [`helper`](@ref RedstoneExamples.helper) nor [`init!`](@ref).";
-  await drop(page, "closed_loop", JSON.stringify(d));
+  await drop(page, "flight_modes", JSON.stringify(d));
   await page.locator('g.block[data-id="plant"]').click();
   const docstring = section(page, "docstring");
   await docstring.locator("summary").click();

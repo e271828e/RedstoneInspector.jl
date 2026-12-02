@@ -118,14 +118,14 @@ test("a file dropped over the example asks before the page unloads", async ({ pa
   await examples(page);
   await page.goto("/?example=autopilot_deployment");
   await page.locator(readyLevel("")).waitFor();
-  await dropOver(page, "closed_loop");
-  await expect(page).toHaveTitle("closed_loop – Redstone inspector");
+  await dropOver(page, "flight_modes");
+  await expect(page).toHaveTitle("flight_modes – Redstone inspector");
   const dialogs: string[] = [];
   page.on("dialog", (d) => { dialogs.push(d.type()); d.dismiss(); });
   await page.locator('g.block[data-id="plant"]').click();
   await page.goBack({ timeout: 2000 }).catch(() => undefined);
   await expect.poll(() => dialogs).toEqual(["beforeunload"]);
-  await expect(page).toHaveTitle("closed_loop – Redstone inspector");
+  await expect(page).toHaveTitle("flight_modes – Redstone inspector");
 });
 
 /**
@@ -169,9 +169,9 @@ for (const [status, how] of [[200, "arrives"], [404, "is refused"]] as const) {
   test(`a file dropped while the example loads stays when the example ${how}, and still asks before the page unloads`, async ({ page }) => {
     await page.goto(BEFORE);
     const release = await heldExample(page, status);
-    await dropOver(page, "closed_loop");
+    await dropOver(page, "flight_modes");
     await release();
-    await expect(page).toHaveTitle("closed_loop – Redstone inspector");
+    await expect(page).toHaveTitle("flight_modes – Redstone inspector");
     await expect(page.locator("pre.outcome")).toHaveCount(0);
     const dialogs: string[] = [];
     page.on("dialog", (d) => { dialogs.push(d.type()); d.dismiss(); });
@@ -207,9 +207,9 @@ test("a live tab shows the refusal for a name its server has no file for, and a 
   await expect.poll(() => mock.sent.length).toBe(1);
   await expect(page.locator("pre.outcome")).toHaveText('This page serves no example named "nothing".');
   expect(asked).toEqual(["/examples/nothing.json"]);
-  mock.send(fixtureText("closed_loop"));
+  mock.send(fixtureText("flight_modes"));
   await page.locator(readyLevel("")).waitFor();
-  await expect(page).toHaveTitle("closed_loop – Redstone inspector");
+  await expect(page).toHaveTitle("flight_modes – Redstone inspector");
   await expect(page.locator("pre.outcome")).toHaveCount(0);
 });
 
@@ -219,7 +219,7 @@ test("on a live tab whose folder holds the example it draws, and a push replaces
   await expect.poll(() => mock.sent.length).toBe(1);
   await expect(page).toHaveTitle("autopilot_deployment – Redstone inspector");
   await expect(page.locator("button.download")).toHaveCount(0);
-  mock.send(fixtureText("closed_loop"));
-  await expect(page).toHaveTitle("closed_loop – Redstone inspector");
+  mock.send(fixtureText("flight_modes"));
+  await expect(page).toHaveTitle("flight_modes – Redstone inspector");
   await expect(page.locator("button.download")).toHaveCount(1);
 });

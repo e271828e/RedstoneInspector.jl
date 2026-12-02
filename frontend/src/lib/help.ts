@@ -35,10 +35,6 @@ export const TERMS: Term[] = [
   },
   { key: "casing", term: "casing", sample: "casing", line: "The highlight of a line: a wider translucent band under a wire in the highlight hue." },
   {
-    key: "chord", term: "chord", sample: "chord",
-    line: "A dead hop drawn inside its member, a dashed line from an input square to an output square with a cross at its middle.",
-  },
-  {
     key: "dim", term: "dim", sample: "dim",
     line: "The opacity state of everything uninvolved while a diagnostic, a route or a search is focused; never a color change.",
   },

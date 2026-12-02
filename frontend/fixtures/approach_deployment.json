@@ -1,6 +1,6 @@
 {
   "format_version": {
-    "major": 1,
+    "major": 2,
     "minor": 0
   },
   "redstone_version": "0.1.0",
@@ -14,7 +14,7 @@
             "path": "",
             "class": "assembly",
             "type": "Redstone.Group",
-            "signature": "Redstone.Group{@NamedTuple{vehicle::Redstone.Group{@NamedTuple{plant::RedstoneExamples.Longitudinal, sensing::Redstone.Group{@NamedTuple{imu::Redstone.Group{@NamedTuple{q_noise::Redstone.Library.GaussianWhiteNoise{Float64}, q_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, ins::Redstone.Group{@NamedTuple{θ_noise::Redstone.Library.GaussianWhiteNoise{Float64}, θ_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, air_data::Redstone.Group{@NamedTuple{h_noise::Redstone.Library.GaussianWhiteNoise{Float64}, h_meas::RedstoneExamples.Measurement, V_noise::Redstone.Library.GaussianWhiteNoise{Float64}, V_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{}}}, Tuple{}, NTuple{4, Pair{String, String}}, NTuple{4, Pair{String, String}}, @NamedTuple{imu::Redstone.Relative, ins::Redstone.Relative, air_data::Redstone.Relative}}, cascade::Redstone.Group{@NamedTuple{h_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, θ_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, q_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, V_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, free::Redstone.Library.Constant{Int8}}, NTuple{6, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}, Pair{String, Tuple{String, String}}, Pair{String, Tuple{String, String}}, Pair{String, String}, Pair{String, String}, Pair{String, NTuple{4, String}}, Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{h_ctl::Redstone.Relative, θ_ctl::Redstone.Relative, q_ctl::Redstone.Relative, V_ctl::Redstone.Relative}}, selection::Redstone.Group{@NamedTuple{latch::Redstone.Library.UnitDelay{Bool}, select_δe::Redstone.Library.Switch{Float64}, select_δt::Redstone.Library.Switch{Float64}, command_δe::Redstone.Library.UnitDelay{Float64}, command_δt::Redstone.Library.UnitDelay{Float64}}, NTuple{4, Pair{String, String}}, NTuple{5, Pair{String, String}}, NTuple{5, Pair{String, String}}, @NamedTuple{latch::Redstone.Relative}}, actuators::Redstone.Group{@NamedTuple{δe_limiter::Redstone.Library.RateLimiter{Float64}, δe_lag::Redstone.Library.FirstOrderLag{Float64}, δt_limiter::Redstone.Library.RateLimiter{Float64}, δt_lag::Redstone.Library.FirstOrderLag{Float64}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{}}}, NTuple{17, Pair{String, String}}, NTuple{5, Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, gear::RedstoneExamples.GroundContact, stop::Redstone.Library.StopRequest}, Tuple{Pair{String, String}, Pair{String, String}}, RedstoneExamples.var\"#20#21\", Tuple{}, @NamedTuple{}}",
+            "signature": "Redstone.Group{@NamedTuple{vehicle::Redstone.Group{@NamedTuple{plant::RedstoneExamples.Longitudinal, sensing::Redstone.Group{@NamedTuple{imu::Redstone.Group{@NamedTuple{q_noise::Redstone.Library.GaussianWhiteNoise{Float64}, q_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, ins::Redstone.Group{@NamedTuple{θ_noise::Redstone.Library.GaussianWhiteNoise{Float64}, θ_meas::RedstoneExamples.Measurement, γ_noise::Redstone.Library.GaussianWhiteNoise{Float64}, γ_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{}}, air_data::Redstone.Group{@NamedTuple{h_noise::Redstone.Library.GaussianWhiteNoise{Float64}, h_meas::RedstoneExamples.Measurement, V_noise::Redstone.Library.GaussianWhiteNoise{Float64}, V_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{}}}, Tuple{}, NTuple{5, Pair{String, String}}, NTuple{5, Pair{String, String}}, @NamedTuple{imu::Redstone.Relative, ins::Redstone.Relative, air_data::Redstone.Relative}}, cascade::Redstone.Group{@NamedTuple{h_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, θ_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, q_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, V_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, free::Redstone.Library.Constant{Int8}}, NTuple{6, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}, Pair{String, Tuple{String, String}}, Pair{String, Tuple{String, String}}, Pair{String, String}, Pair{String, String}, Pair{String, NTuple{4, String}}, Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{h_ctl::Redstone.Relative, θ_ctl::Redstone.Relative, q_ctl::Redstone.Relative, V_ctl::Redstone.Relative}}, selection::Redstone.Group{@NamedTuple{latch::Redstone.Library.UnitDelay{Bool}, select_δe::Redstone.Library.Switch{Float64}, select_δt::Redstone.Library.Switch{Float64}, command_δe::Redstone.Library.UnitDelay{Float64}, command_δt::Redstone.Library.UnitDelay{Float64}}, NTuple{4, Pair{String, String}}, NTuple{5, Pair{String, String}}, NTuple{5, Pair{String, String}}, @NamedTuple{latch::Redstone.Relative}}, actuators::Redstone.Group{@NamedTuple{δe_limiter::Redstone.Library.RateLimiter{Float64}, δe_lag::Redstone.Library.FirstOrderLag{Float64}, δt_limiter::Redstone.Library.RateLimiter{Float64}, δt_lag::Redstone.Library.FirstOrderLag{Float64}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{}}}, NTuple{18, Pair{String, String}}, NTuple{5, Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, gear::RedstoneExamples.GroundContact, stop::Redstone.Library.StopRequest}, Tuple{Pair{String, String}, Pair{String, String}}, RedstoneExamples.var\"#20#21\", Tuple{}, @NamedTuple{}}",
             "inputs": [
               {
                 "name": "h_ref"
@@ -130,7 +130,7 @@
             "key": "vehicle",
             "class": "assembly",
             "type": "Redstone.Group",
-            "signature": "Redstone.Group{@NamedTuple{plant::RedstoneExamples.Longitudinal, sensing::Redstone.Group{@NamedTuple{imu::Redstone.Group{@NamedTuple{q_noise::Redstone.Library.GaussianWhiteNoise{Float64}, q_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, ins::Redstone.Group{@NamedTuple{θ_noise::Redstone.Library.GaussianWhiteNoise{Float64}, θ_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, air_data::Redstone.Group{@NamedTuple{h_noise::Redstone.Library.GaussianWhiteNoise{Float64}, h_meas::RedstoneExamples.Measurement, V_noise::Redstone.Library.GaussianWhiteNoise{Float64}, V_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{}}}, Tuple{}, NTuple{4, Pair{String, String}}, NTuple{4, Pair{String, String}}, @NamedTuple{imu::Redstone.Relative, ins::Redstone.Relative, air_data::Redstone.Relative}}, cascade::Redstone.Group{@NamedTuple{h_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, θ_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, q_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, V_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, free::Redstone.Library.Constant{Int8}}, NTuple{6, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}, Pair{String, Tuple{String, String}}, Pair{String, Tuple{String, String}}, Pair{String, String}, Pair{String, String}, Pair{String, NTuple{4, String}}, Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{h_ctl::Redstone.Relative, θ_ctl::Redstone.Relative, q_ctl::Redstone.Relative, V_ctl::Redstone.Relative}}, selection::Redstone.Group{@NamedTuple{latch::Redstone.Library.UnitDelay{Bool}, select_δe::Redstone.Library.Switch{Float64}, select_δt::Redstone.Library.Switch{Float64}, command_δe::Redstone.Library.UnitDelay{Float64}, command_δt::Redstone.Library.UnitDelay{Float64}}, NTuple{4, Pair{String, String}}, NTuple{5, Pair{String, String}}, NTuple{5, Pair{String, String}}, @NamedTuple{latch::Redstone.Relative}}, actuators::Redstone.Group{@NamedTuple{δe_limiter::Redstone.Library.RateLimiter{Float64}, δe_lag::Redstone.Library.FirstOrderLag{Float64}, δt_limiter::Redstone.Library.RateLimiter{Float64}, δt_lag::Redstone.Library.FirstOrderLag{Float64}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{}}}, NTuple{17, Pair{String, String}}, NTuple{5, Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}",
+            "signature": "Redstone.Group{@NamedTuple{plant::RedstoneExamples.Longitudinal, sensing::Redstone.Group{@NamedTuple{imu::Redstone.Group{@NamedTuple{q_noise::Redstone.Library.GaussianWhiteNoise{Float64}, q_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, ins::Redstone.Group{@NamedTuple{θ_noise::Redstone.Library.GaussianWhiteNoise{Float64}, θ_meas::RedstoneExamples.Measurement, γ_noise::Redstone.Library.GaussianWhiteNoise{Float64}, γ_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{}}, air_data::Redstone.Group{@NamedTuple{h_noise::Redstone.Library.GaussianWhiteNoise{Float64}, h_meas::RedstoneExamples.Measurement, V_noise::Redstone.Library.GaussianWhiteNoise{Float64}, V_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{}}}, Tuple{}, NTuple{5, Pair{String, String}}, NTuple{5, Pair{String, String}}, @NamedTuple{imu::Redstone.Relative, ins::Redstone.Relative, air_data::Redstone.Relative}}, cascade::Redstone.Group{@NamedTuple{h_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, θ_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, q_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, V_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, free::Redstone.Library.Constant{Int8}}, NTuple{6, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}, Pair{String, Tuple{String, String}}, Pair{String, Tuple{String, String}}, Pair{String, String}, Pair{String, String}, Pair{String, NTuple{4, String}}, Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{h_ctl::Redstone.Relative, θ_ctl::Redstone.Relative, q_ctl::Redstone.Relative, V_ctl::Redstone.Relative}}, selection::Redstone.Group{@NamedTuple{latch::Redstone.Library.UnitDelay{Bool}, select_δe::Redstone.Library.Switch{Float64}, select_δt::Redstone.Library.Switch{Float64}, command_δe::Redstone.Library.UnitDelay{Float64}, command_δt::Redstone.Library.UnitDelay{Float64}}, NTuple{4, Pair{String, String}}, NTuple{5, Pair{String, String}}, NTuple{5, Pair{String, String}}, @NamedTuple{latch::Redstone.Relative}}, actuators::Redstone.Group{@NamedTuple{δe_limiter::Redstone.Library.RateLimiter{Float64}, δe_lag::Redstone.Library.FirstOrderLag{Float64}, δt_limiter::Redstone.Library.RateLimiter{Float64}, δt_lag::Redstone.Library.FirstOrderLag{Float64}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{}}}, NTuple{18, Pair{String, String}}, NTuple{5, Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}",
             "inputs": [
               {
                 "name": "h_ref"
@@ -172,6 +172,16 @@
                 "to": {
                   "path": "vehicle/sensing",
                   "port": "θ"
+                }
+              },
+              {
+                "from": {
+                  "path": "vehicle/plant",
+                  "port": "γ"
+                },
+                "to": {
+                  "path": "vehicle/sensing",
+                  "port": "γ"
                 }
               },
               {
@@ -388,7 +398,7 @@
             "parameters": [
               {
                 "name": "local_wires",
-                "value": "(\"plant/q\"=>\"sensing/q\", \"plant/θ\"=>\"sensing/θ\", \"plant/h\"=>\"sensing/h\", \"plant/…"
+                "value": "(\"plant/q\"=>\"sensing/q\", \"plant/θ\"=>\"sensing/θ\", \"plant/γ\"=>\"sensing/γ\", \"plant/…"
               },
               {
                 "name": "input_wires",
@@ -551,13 +561,16 @@
             "key": "sensing",
             "class": "assembly",
             "type": "Redstone.Group",
-            "signature": "Redstone.Group{@NamedTuple{imu::Redstone.Group{@NamedTuple{q_noise::Redstone.Library.GaussianWhiteNoise{Float64}, q_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, ins::Redstone.Group{@NamedTuple{θ_noise::Redstone.Library.GaussianWhiteNoise{Float64}, θ_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, air_data::Redstone.Group{@NamedTuple{h_noise::Redstone.Library.GaussianWhiteNoise{Float64}, h_meas::RedstoneExamples.Measurement, V_noise::Redstone.Library.GaussianWhiteNoise{Float64}, V_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{}}}, Tuple{}, NTuple{4, Pair{String, String}}, NTuple{4, Pair{String, String}}, @NamedTuple{imu::Redstone.Relative, ins::Redstone.Relative, air_data::Redstone.Relative}}",
+            "signature": "Redstone.Group{@NamedTuple{imu::Redstone.Group{@NamedTuple{q_noise::Redstone.Library.GaussianWhiteNoise{Float64}, q_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, ins::Redstone.Group{@NamedTuple{θ_noise::Redstone.Library.GaussianWhiteNoise{Float64}, θ_meas::RedstoneExamples.Measurement, γ_noise::Redstone.Library.GaussianWhiteNoise{Float64}, γ_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{}}, air_data::Redstone.Group{@NamedTuple{h_noise::Redstone.Library.GaussianWhiteNoise{Float64}, h_meas::RedstoneExamples.Measurement, V_noise::Redstone.Library.GaussianWhiteNoise{Float64}, V_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{}}}, Tuple{}, NTuple{5, Pair{String, String}}, NTuple{5, Pair{String, String}}, @NamedTuple{imu::Redstone.Relative, ins::Redstone.Relative, air_data::Redstone.Relative}}",
             "inputs": [
               {
                 "name": "q"
               },
               {
                 "name": "θ"
+              },
+              {
+                "name": "γ"
               },
               {
                 "name": "h"
@@ -572,6 +585,9 @@
               },
               {
                 "name": "θ_meas"
+              },
+              {
+                "name": "γ_meas"
               },
               {
                 "name": "h_meas"
@@ -604,6 +620,16 @@
               {
                 "from": {
                   "path": "vehicle/sensing",
+                  "port": "γ"
+                },
+                "to": {
+                  "path": "vehicle/sensing/ins",
+                  "port": "γ"
+                }
+              },
+              {
+                "from": {
+                  "path": "vehicle/sensing",
                   "port": "h"
                 },
                 "to": {
@@ -643,6 +669,16 @@
               },
               {
                 "from": {
+                  "path": "vehicle/sensing/ins",
+                  "port": "γ_meas"
+                },
+                "to": {
+                  "path": "vehicle/sensing",
+                  "port": "γ_meas"
+                }
+              },
+              {
+                "from": {
                   "path": "vehicle/sensing/air_data",
                   "port": "h_meas"
                 },
@@ -669,11 +705,11 @@
               },
               {
                 "name": "input_wires",
-                "value": "(\"q\"=>\"imu/q\", \"θ\"=>\"ins/θ\", \"h\"=>\"air_data/h\", \"V\"=>\"air_data/V\")"
+                "value": "(\"q\"=>\"imu/q\", \"θ\"=>\"ins/θ\", \"γ\"=>\"ins/γ\", \"h\"=>\"air_data/h\", \"V\"=>\"air_data/V\")"
               },
               {
                 "name": "output_wires",
-                "value": "(\"imu/q_meas\"=>\"q_meas\", \"ins/θ_meas\"=>\"θ_meas\", \"air_data/h_meas\"=>\"h_meas\", \"a…"
+                "value": "(\"imu/q_meas\"=>\"q_meas\", \"ins/θ_meas\"=>\"θ_meas\", \"ins/γ_meas\"=>\"γ_meas\", \"air_da…"
               },
               {
                 "name": "sample_times.imu",
@@ -724,7 +760,7 @@
                 },
                 "to": {
                   "path": "vehicle/sensing/imu/q_meas",
-                  "port": "signal"
+                  "port": "truth"
                 }
               },
               {
@@ -745,7 +781,7 @@
               },
               {
                 "name": "input_wires",
-                "value": "(\"q\"=>\"q_meas/signal\",)"
+                "value": "(\"q\"=>\"q_meas/truth\",)"
               },
               {
                 "name": "output_wires",
@@ -831,7 +867,7 @@
             "signature": "RedstoneExamples.Measurement",
             "inputs": [
               {
-                "name": "signal",
+                "name": "truth",
                 "type": "Float64",
                 "kind": {
                   "kind": "float"
@@ -865,15 +901,21 @@
             "key": "ins",
             "class": "assembly",
             "type": "Redstone.Group",
-            "signature": "Redstone.Group{@NamedTuple{θ_noise::Redstone.Library.GaussianWhiteNoise{Float64}, θ_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}",
+            "signature": "Redstone.Group{@NamedTuple{θ_noise::Redstone.Library.GaussianWhiteNoise{Float64}, θ_meas::RedstoneExamples.Measurement, γ_noise::Redstone.Library.GaussianWhiteNoise{Float64}, γ_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{}}",
             "inputs": [
               {
                 "name": "θ"
+              },
+              {
+                "name": "γ"
               }
             ],
             "outputs": [
               {
                 "name": "θ_meas"
+              },
+              {
+                "name": "γ_meas"
               }
             ],
             "wires": [
@@ -889,12 +931,32 @@
               },
               {
                 "from": {
+                  "path": "vehicle/sensing/ins/γ_noise",
+                  "port": "y"
+                },
+                "to": {
+                  "path": "vehicle/sensing/ins/γ_meas",
+                  "port": "noise"
+                }
+              },
+              {
+                "from": {
                   "path": "vehicle/sensing/ins",
                   "port": "θ"
                 },
                 "to": {
                   "path": "vehicle/sensing/ins/θ_meas",
-                  "port": "signal"
+                  "port": "truth"
+                }
+              },
+              {
+                "from": {
+                  "path": "vehicle/sensing/ins",
+                  "port": "γ"
+                },
+                "to": {
+                  "path": "vehicle/sensing/ins/γ_meas",
+                  "port": "truth"
                 }
               },
               {
@@ -906,20 +968,30 @@
                   "path": "vehicle/sensing/ins",
                   "port": "θ_meas"
                 }
+              },
+              {
+                "from": {
+                  "path": "vehicle/sensing/ins/γ_meas",
+                  "port": "y"
+                },
+                "to": {
+                  "path": "vehicle/sensing/ins",
+                  "port": "γ_meas"
+                }
               }
             ],
             "parameters": [
               {
                 "name": "local_wires",
-                "value": "(\"θ_noise/y\"=>\"θ_meas/noise\",)"
+                "value": "(\"θ_noise/y\"=>\"θ_meas/noise\", \"γ_noise/y\"=>\"γ_meas/noise\")"
               },
               {
                 "name": "input_wires",
-                "value": "(\"θ\"=>\"θ_meas/signal\",)"
+                "value": "(\"θ\"=>\"θ_meas/truth\", \"γ\"=>\"γ_meas/truth\")"
               },
               {
                 "name": "output_wires",
-                "value": "(\"θ_meas/y\"=>\"θ_meas\",)"
+                "value": "(\"θ_meas/y\"=>\"θ_meas\", \"γ_meas/y\"=>\"γ_meas\")"
               },
               {
                 "name": "sample_times",
@@ -1001,7 +1073,109 @@
             "signature": "RedstoneExamples.Measurement",
             "inputs": [
               {
-                "name": "signal",
+                "name": "truth",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              },
+              {
+                "name": "noise",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              }
+            ],
+            "outputs": [
+              {
+                "name": "y",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              }
+            ],
+            "parameters": []
+          },
+          {
+            "path": "vehicle/sensing/ins/γ_noise",
+            "field": "children",
+            "key": "γ_noise",
+            "class": "primitive",
+            "tier": "discrete",
+            "timing": {
+              "anchor": 0,
+              "D": 4,
+              "phi": 0
+            },
+            "rates": [
+              {
+                "scope": "vehicle/sensing",
+                "key": "ins",
+                "D": 4,
+                "phi": 0
+              }
+            ],
+            "type": "Redstone.Library.GaussianWhiteNoise",
+            "signature": "Redstone.Library.GaussianWhiteNoise{Float64}",
+            "inputs": [],
+            "outputs": [
+              {
+                "name": "y",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              }
+            ],
+            "parameters": [
+              {
+                "name": "seed",
+                "value": "0x000000000000000d"
+              },
+              {
+                "name": "μ",
+                "value": "0.0"
+              },
+              {
+                "name": "σ",
+                "value": "7.07107e-5"
+              },
+              {
+                "name": "density",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "path": "vehicle/sensing/ins/γ_meas",
+            "field": "children",
+            "key": "γ_meas",
+            "class": "primitive",
+            "tier": "discrete",
+            "timing": {
+              "anchor": 0,
+              "D": 4,
+              "phi": 0
+            },
+            "rates": [
+              {
+                "scope": "vehicle/sensing",
+                "key": "ins",
+                "D": 4,
+                "phi": 0
+              }
+            ],
+            "type": "RedstoneExamples.Measurement",
+            "signature": "RedstoneExamples.Measurement",
+            "inputs": [
+              {
+                "name": "truth",
                 "type": "Float64",
                 "kind": {
                   "kind": "float"
@@ -1080,7 +1254,7 @@
                 },
                 "to": {
                   "path": "vehicle/sensing/air_data/h_meas",
-                  "port": "signal"
+                  "port": "truth"
                 }
               },
               {
@@ -1090,7 +1264,7 @@
                 },
                 "to": {
                   "path": "vehicle/sensing/air_data/V_meas",
-                  "port": "signal"
+                  "port": "truth"
                 }
               },
               {
@@ -1121,7 +1295,7 @@
               },
               {
                 "name": "input_wires",
-                "value": "(\"h\"=>\"h_meas/signal\", \"V\"=>\"V_meas/signal\")"
+                "value": "(\"h\"=>\"h_meas/truth\", \"V\"=>\"V_meas/truth\")"
               },
               {
                 "name": "output_wires",
@@ -1207,7 +1381,7 @@
             "signature": "RedstoneExamples.Measurement",
             "inputs": [
               {
-                "name": "signal",
+                "name": "truth",
                 "type": "Float64",
                 "kind": {
                   "kind": "float"
@@ -1309,7 +1483,7 @@
             "signature": "RedstoneExamples.Measurement",
             "inputs": [
               {
-                "name": "signal",
+                "name": "truth",
                 "type": "Float64",
                 "kind": {
                   "kind": "float"
@@ -3087,31 +3261,31 @@
         "types": [
           {
             "name": "Redstone.Group",
-            "docstring": "    Group\n\nAn [assembly](@ref g-assembly) written as a value, the form an assembly takes\nunless domain code needs its type.\n\nA `Group` is an assembly that holds its children and its declarations as field\nvalues. The elements of its `children` field, a `NamedTuple` of\n[components](@ref g-component), are its children. Its [`local_wires`](@ref),\n[`input_wires`](@ref), [`output_wires`](@ref) and [`sample_times`](@ref) are\nordinary functions of the instance, which read its fields. A wire field holds\nthe [entries](@ref g-entry) or a function that computes them, as the\nconstructor states.\n\nThe one declaration it adds is [`transparent_container`](@ref). `children` is\n[name-transparent](@ref g-container-children), so its elements go by bare key\neverywhere a child name appears. That is `\"ctl/out\" => \"plant/u\"` for a wire,\n`(ctl = Relative(2),)` for a rate, `at(\"ctl\", …)` for a\n[condition](@ref g-condition) prefix and `\"plant\"` for a read path, as in\n`port(sim, \"plant\", :y)`. A `Group`'s declarations are then textually identical\nto a named assembly's. The rate declaration's field-name sugar, keying on the\nfield rather than on a path segment, keeps working as\n`(children = Relative(2),)` for the uniform case.\n",
+            "docstring": "    Group\n\nAn [assembly](@ref g-assembly) written as a value, the form an assembly takes\nunless domain code needs its type.\n\nA `Group` is an assembly that holds its children and its declarations as field\nvalues. The elements of its `children` field, a `NamedTuple` of\n[components](@ref g-component), are its children. Its [`local_wires`](@ref),\n[`input_wires`](@ref), [`output_wires`](@ref) and [`sample_times`](@ref) are\nordinary functions of the instance, which read its fields. A wire field holds\nthe [entries](@ref g-entry) or a function that computes them, as the\nconstructor states.\n\nThe one declaration it adds is [`transparent_container`](@ref). `children` is\n[name-transparent](@ref g-container-children), so its elements go by bare key\neverywhere a child name appears. That is `\"ctl/out\" => \"plant/u\"` for a wire,\n`(ctl = Relative(2),)` for a rate, `at(\"ctl\", …)` for a\n[condition](@ref g-condition) prefix and `\"plant\"` for a read path, as in\n`signal(sim, \"plant\", :y)`. A `Group`'s declarations are then textually identical\nto a named assembly's. The rate declaration's field-name sugar, keying on the\nfield rather than on a path segment, keeps working as\n`(children = Relative(2),)` for the uniform case.\n",
             "locations": [
               {
                 "function": "sample_times",
-                "file": "<depot>/packages/Redstone/U4bOV/src/assembly.jl",
+                "file": "<depot>/packages/Redstone/Esqea/src/assembly.jl",
                 "line": 990
               },
               {
                 "function": "local_wires",
-                "file": "<depot>/packages/Redstone/U4bOV/src/assembly.jl",
+                "file": "<depot>/packages/Redstone/Esqea/src/assembly.jl",
                 "line": 987
               },
               {
                 "function": "input_wires",
-                "file": "<depot>/packages/Redstone/U4bOV/src/assembly.jl",
+                "file": "<depot>/packages/Redstone/Esqea/src/assembly.jl",
                 "line": 988
               },
               {
                 "function": "output_wires",
-                "file": "<depot>/packages/Redstone/U4bOV/src/assembly.jl",
+                "file": "<depot>/packages/Redstone/Esqea/src/assembly.jl",
                 "line": 989
               },
               {
                 "function": "transparent_container",
-                "file": "<depot>/packages/Redstone/U4bOV/src/assembly.jl",
+                "file": "<depot>/packages/Redstone/Esqea/src/assembly.jl",
                 "line": 991
               }
             ]
@@ -3122,17 +3296,17 @@
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/RedstoneExamples/GdO0E/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/NSU2m/src/longitudinal.jl",
                 "line": 52
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/RedstoneExamples/GdO0E/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/NSU2m/src/longitudinal.jl",
                 "line": 53
               },
               {
                 "function": "x_init",
-                "file": "<depot>/packages/RedstoneExamples/GdO0E/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/NSU2m/src/longitudinal.jl",
                 "line": 51
               }
             ]
@@ -3143,55 +3317,55 @@
             "locations": [
               {
                 "function": "y_types",
-                "file": "<depot>/packages/Redstone/U4bOV/src/library.jl",
+                "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
                 "line": 858
               },
               {
                 "function": "s_init",
-                "file": "<depot>/packages/Redstone/U4bOV/src/library.jl",
+                "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
                 "line": 857
               }
             ]
           },
           {
             "name": "RedstoneExamples.Measurement",
-            "docstring": "    Measurement()\n\nA sensor's measurement: the measured `signal` plus the sensor's error `noise`,\npublished as the bare output `y`. A stateless discrete leaf, so it computes its\noutput only at its ticks and holds it in between (§3.2): beside a noise at the\nsensor's rate, the whole measurement is sampled and held there, as a sensor\ndelivers it.\n",
+            "docstring": "    Measurement()\n\nA sensor's measurement: the measured `truth` plus the sensor's error `noise`,\npublished as the bare output `y`. A stateless discrete leaf, so it computes its\noutput only at its ticks and holds it in between (§3.2): beside a noise at the\nsensor's rate, the whole measurement is sampled and held there, as a sensor\ndelivers it.\n",
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/RedstoneExamples/GdO0E/src/longitudinal.jl",
-                "line": 198
+                "file": "<depot>/packages/RedstoneExamples/NSU2m/src/longitudinal.jl",
+                "line": 187
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/RedstoneExamples/GdO0E/src/longitudinal.jl",
-                "line": 199
+                "file": "<depot>/packages/RedstoneExamples/NSU2m/src/longitudinal.jl",
+                "line": 188
               },
               {
                 "function": "s_init",
-                "file": "<depot>/packages/RedstoneExamples/GdO0E/src/longitudinal.jl",
-                "line": 197
+                "file": "<depot>/packages/RedstoneExamples/NSU2m/src/longitudinal.jl",
+                "line": 186
               }
             ]
           },
           {
             "name": "Redstone.Library.DiscretePID",
-            "docstring": "    DiscretePID(; Kp, Ki = 0.0, Kd = 0.0, τd = 0.1, Tt = Inf, u_min = -Inf, u_max = Inf,\n                  b = 1.0, c = 0.0, hold::Bool = false, tracking::Bool = false) -> DiscretePID\n\nA discrete [primitive](@ref g-primitive) that runs a PID controller with\nanti-windup.\n\nThe [library component](@ref g-library-component) takes the parameters,\ndefaults, [ports](@ref g-port) and law of [`PID`](@ref) to the discrete\n[tier](@ref g-tier). Two [store](@ref g-store) fields stand in for its\ncontinuous states. `q` is the integral term, and `yf` is the weighted\nmeasurement `w = y - c r` through a lag. A third, `saturated`, holds its code.\n`Δt` is the [component](@ref g-component)'s own period.\n\nThe inputs are `r` and `y`, with the error `e = r - y`. Two outputs come from\n[stage 2](@ref g-stage-function), `u_raw` and `u`, its clamp to\n`[u_min, u_max]`:\n\n    u_raw = Kp (b r - y) + q - Kd (w - yf) / (τd + Δt)\n\nEach [tick](@ref g-tick) moves the lag by backward Euler,\n`yf⁺ = yf + Δt (w - yf) / (τd + Δt)`. It moves the integral term by forward\nEuler and the correction's exact step:\n\n    q⁺ = q + Δt Ki ε + β (ref - u_raw),    β = 1 - exp(-Δt / Tt)\n\nThe two anti-windup axes fill the slots `ε` and `ref` by the table of\n[`AbstractAntiWindupController`](@ref).\n\n`hold` adds the inputs `saturation` and `engaged`. A component not engaged\nwithout tracking freezes. `tracking` adds the input `v`. With the hold, the\nreference falls back to `u` while the component is free. All of this is as in\n`PID`. The setpoint weights `b` and `c` multiply `r` alone, as in `PID`, and the\nintegral's error stays `e`.\n\n`tracking = true` with a `Tt` given infinite in any channel is refused as an\n`ArgumentError`, as in `PID`. So is a `u_min` above `u_max`, both given as\nvalues, and so is a `τd` or a `Tt` given as a value and negative in any channel.\nEither may be zero.\n\nThe parameters, the inputs `r`, `y` and `v`, the outputs `u` and `u_raw` and the\nstore fields `q` and `yf` share one type, the parameter `V`, `Float64` or an\n`SArray` of `Float64`. Over an `SArray` the law is componentwise, as in `PID`.\nThe nine keywords given as values broadcast to one `V` by the rule of `PID`. A\nscalar therefore pairs with a vector, and a uniform vector gain spells one\nkeyword as a vector, `Kp = @SVector fill(2.0, 3)`.\n\nAny parameter may be an input port, spelled `Kp = AsPort()` with\n[`AsPort`](@ref), typed `V` and outside the shape. Under a `Dual`\n[activation](@ref g-activation) the discrete tier does not run and holds its\n`Float64` values, so a linearization sees no coupling through the port and a\n[`Freeze`](@ref) on it changes nothing.\n\nThe backward Euler lag is stable at every period, and `τd = 0` is legal. `yf` is\nthen the previous weighted measurement, and the D term the backward difference\n`(w - yf) / Δt`.\n\n`β` is the exact step of the correction's relaxation over one period, so every\n`Tt` is stable. `Tt = Inf` switches the correction off. `Tt = 0` is legal and\nbrings `u_raw` to the reference plus the tick's integral step `Δt Ki ε` by the\nnext tick, the clamping scheme as the limit of tracking. Not engaged with\ntracking, `Tt = 0` lands `u_raw` on the tick's `v` one tick later, exact for a\nconstant `v` while `r` and `y` hold.\n\nA third output, `saturated`, publishes the `Int8` code of the component's own\nclamp, an `SArray` of `Int8` of `V`'s shape over an array. The code is `1` with\n`u_raw` at or above `u_max`, `-1` at or below `u_min` and `0` between. The\ncomponent stores the code from `u_raw` at the tick and publishes it from stage 1\nat the next. It is therefore one tick stale, and flips only on a tick\n[boundary](@ref g-boundary).\n\nThe code serves the hold of an outer controller in a cascade, wired to its input\n`saturation`. The outer controller's integrator takes one extra step before the\nhold engages. As a stage-1 port the code closes no cycle through the outer\ncontroller's `u`.\n\nA tracking input wired from a memoryless clamp of the component's own `u` is\nrefused as an `AlgebraicCycle`, as for `PID`, but classified real. A parameter\nport computed memorylessly from `u` closes a cycle likewise.\n\n# Keywords\n\n- `Kp`: the proportional gain.\n- `Ki`: the integral gain, inside the integral.\n- `Kd`: the derivative gain.\n- `τd`: the time constant of the derivative's lag, `0` for the backward\n  difference.\n- `Tt`: the time constant of the correction, `Inf` to switch it off and `0` to\n  correct within one tick.\n- `u_min`: the lower limit of `u`.\n- `u_max`: the upper limit of `u`.\n- `b`: the setpoint weight in the proportional term.\n- `c`: the setpoint weight in the derivative's weighted measurement.\n- `hold`: `true` to add the inputs `saturation` and `engaged`.\n- `tracking`: `true` to add the input `v`.\n\nSee also [`AbstractPID`](@ref), [`DiscreteLQRTracker`](@ref).\n",
+            "docstring": "    DiscretePID(; Kp, Ki = 0.0, Kd = 0.0, τd = 0.1, Tt = Inf, u_min = -Inf, u_max = Inf,\n                  b = 1.0, c = 0.0, hold::Bool = false, tracking::Bool = false) -> DiscretePID\n\nA discrete [primitive](@ref g-primitive) that runs a PID controller with\nanti-windup.\n\nThe [library component](@ref g-library-component) takes the parameters,\ndefaults, [ports](@ref g-port) and law of [`PID`](@ref) to the discrete\n[tier](@ref g-tier). Two [store](@ref g-store) fields stand in for its\ncontinuous states. `q` is the integral term, and `yf` is the weighted\nmeasurement `w = y - c r` through a lag. A third, `saturated`, holds its code.\n`Δt` is the [component](@ref g-component)'s own period.\n\nThe inputs are `r` and `y`, with the error `e = r - y`. Two outputs come from\n[stage 2](@ref g-stage-function), `u_raw` and `u`, its clamp to\n`[u_min, u_max]`:\n\n    u_raw = Kp (b r - y) + q - Kd (w - yf) / (τd + Δt)\n\nEach [tick](@ref g-tick) moves the lag by backward Euler,\n`yf⁺ = yf + Δt (w - yf) / (τd + Δt)`. It moves the integral term by forward\nEuler and the correction's exact step:\n\n    q⁺ = q + Δt Ki ε + β (ref - u_raw),    β = 1 - exp(-Δt / Tt)\n\nThe two anti-windup axes fill the slots `ε` and `ref` by the table of\n[`AbstractAntiWindupController`](@ref).\n\n`hold` adds the inputs `saturation` and `engaged`. A component not engaged\nwithout tracking freezes. `tracking` adds the input `v`. With the hold, the\nreference falls back to `u` while the component is free. All of this is as in\n`PID`. The setpoint weights `b` and `c` multiply `r` alone, as in `PID`, and the\nintegral's error stays `e`.\n\n`tracking = true` with a `Tt` given infinite in any channel is refused as an\n`ArgumentError`, as in `PID`. So is a `u_min` above `u_max`, both given as\nvalues, and so is a `τd` or a `Tt` given as a value and negative in any channel.\nEither may be zero.\n\nThe parameters, the inputs `r`, `y` and `v`, the outputs `u` and `u_raw` and the\nstore fields `q` and `yf` share one type, the parameter `V`, `Float64` or an\n`SArray` of `Float64`. Over an `SArray` the law is componentwise, as in `PID`.\nThe nine keywords given as values broadcast to one `V` by the rule of `PID`. A\nscalar therefore pairs with a vector, and a uniform vector gain spells one\nkeyword as a vector, `Kp = @SVector fill(2.0, 3)`.\n\nAny parameter may be an input port, spelled `Kp = AsPort()` with\n[`AsPort`](@ref), typed `V` and outside the shape. Under a `Dual`\n[activation](@ref g-activation) the discrete tier does not run and holds its\n`Float64` values, so a linearization sees no coupling through the port and a\n[`Freeze`](@ref) on it changes nothing.\n\nThe backward Euler lag is stable at every period, and `τd = 0` is legal. `yf` is\nthen the previous weighted measurement, and the D term the backward difference\n`(w - yf) / Δt`.\n\n`β` is the exact step of the correction's relaxation over one period, so every\n`Tt` is stable. `Tt = Inf` switches the correction off. `Tt = 0` is legal and\nbrings `u_raw` to the reference plus the tick's integral step `Δt Ki ε` by the\nnext tick, the clamping scheme as the limit of tracking. Not engaged with\ntracking, `Tt = 0` lands `u_raw` on the tick's `v` one tick later, exact for a\nconstant `v` while `r` and `y` hold.\n\nA third output, `saturated`, publishes the `Int8` code of the component's own\nclamp, an `SArray` of `Int8` of `V`'s shape over an array. The code is `1` with\n`u_raw` at or above `u_max`, `-1` at or below `u_min` and `0` between. The\ncomponent stores the code from `u_raw` at the tick and publishes it from stage 1\nat the next. It is therefore one tick stale, and flips only on a tick\n[boundary](@ref g-boundary).\n\nThe code serves the hold of an outer controller in a cascade, wired to its input\n`saturation`. The outer controller's integrator takes one extra step before the\nhold engages. As a stage-1 port the code closes no cycle through the outer\ncontroller's `u`.\n\nA tracking input wired from a memoryless clamp of the component's own `u` is\nrefused as an `AlgebraicCycle`, as for `PID`, though `y_direct` does not read\n`v`. A parameter port computed memorylessly from `u` closes a cycle likewise.\n\n# Keywords\n\n- `Kp`: the proportional gain.\n- `Ki`: the integral gain, inside the integral.\n- `Kd`: the derivative gain.\n- `τd`: the time constant of the derivative's lag, `0` for the backward\n  difference.\n- `Tt`: the time constant of the correction, `Inf` to switch it off and `0` to\n  correct within one tick.\n- `u_min`: the lower limit of `u`.\n- `u_max`: the upper limit of `u`.\n- `b`: the setpoint weight in the proportional term.\n- `c`: the setpoint weight in the derivative's weighted measurement.\n- `hold`: `true` to add the inputs `saturation` and `engaged`.\n- `tracking`: `true` to add the input `v`.\n\nSee also [`AbstractPID`](@ref), [`DiscreteLQRTracker`](@ref).\n",
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/Redstone/U4bOV/src/library.jl",
+                "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
                 "line": 2381
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/Redstone/U4bOV/src/library.jl",
-                "line": 2694
+                "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+                "line": 2692
               },
               {
                 "function": "s_init",
-                "file": "<depot>/packages/Redstone/U4bOV/src/library.jl",
-                "line": 2693
+                "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
+                "line": 2691
               }
             ]
           },
@@ -3201,12 +3375,12 @@
             "locations": [
               {
                 "function": "y_types",
-                "file": "<depot>/packages/Redstone/U4bOV/src/library.jl",
+                "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
                 "line": 350
               },
               {
                 "function": "x_init",
-                "file": "<depot>/packages/Redstone/U4bOV/src/library.jl",
+                "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
                 "line": 349
               }
             ]
@@ -3217,17 +3391,17 @@
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/Redstone/U4bOV/src/library.jl",
+                "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
                 "line": 381
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/Redstone/U4bOV/src/library.jl",
+                "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
                 "line": 382
               },
               {
                 "function": "s_init",
-                "file": "<depot>/packages/Redstone/U4bOV/src/library.jl",
+                "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
                 "line": 380
               }
             ]
@@ -3238,17 +3412,17 @@
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/Redstone/U4bOV/src/library.jl",
+                "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
                 "line": 261
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/Redstone/U4bOV/src/library.jl",
+                "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
                 "line": 262
               },
               {
                 "function": "x_init",
-                "file": "<depot>/packages/Redstone/U4bOV/src/library.jl",
+                "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
                 "line": 260
               }
             ]
@@ -3259,17 +3433,17 @@
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/Redstone/U4bOV/src/library.jl",
+                "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
                 "line": 725
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/Redstone/U4bOV/src/library.jl",
+                "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
                 "line": 726
               },
               {
                 "function": "s_init",
-                "file": "<depot>/packages/Redstone/U4bOV/src/library.jl",
+                "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
                 "line": 724
               }
             ]
@@ -3280,17 +3454,17 @@
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/Redstone/U4bOV/src/library.jl",
+                "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
                 "line": 1011
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/Redstone/U4bOV/src/library.jl",
+                "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
                 "line": 1012
               },
               {
                 "function": "x_init",
-                "file": "<depot>/packages/Redstone/U4bOV/src/library.jl",
+                "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
                 "line": 1010
               }
             ]
@@ -3301,27 +3475,27 @@
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/RedstoneExamples/GdO0E/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/NSU2m/src/longitudinal.jl",
                 "line": 90
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/RedstoneExamples/GdO0E/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/NSU2m/src/longitudinal.jl",
                 "line": 91
               },
               {
                 "function": "x_init",
-                "file": "<depot>/packages/RedstoneExamples/GdO0E/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/NSU2m/src/longitudinal.jl",
                 "line": 88
               },
               {
                 "function": "m_init",
-                "file": "<depot>/packages/RedstoneExamples/GdO0E/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/NSU2m/src/longitudinal.jl",
                 "line": 89
               },
               {
                 "function": "state_events",
-                "file": "<depot>/packages/RedstoneExamples/GdO0E/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/NSU2m/src/longitudinal.jl",
                 "line": 95
               }
             ]
@@ -3332,22 +3506,22 @@
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/Redstone/U4bOV/src/library.jl",
+                "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
                 "line": 439
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/Redstone/U4bOV/src/library.jl",
+                "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
                 "line": 440
               },
               {
                 "function": "x_init",
-                "file": "<depot>/packages/Redstone/U4bOV/src/library.jl",
+                "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
                 "line": 438
               },
               {
                 "function": "stop_reason",
-                "file": "<depot>/packages/Redstone/U4bOV/src/library.jl",
+                "file": "<depot>/packages/Redstone/Esqea/src/library.jl",
                 "line": 442
               }
             ]
@@ -3361,6 +3535,8 @@
           "vehicle/sensing/imu/q_meas",
           "vehicle/sensing/ins/θ_noise",
           "vehicle/sensing/ins/θ_meas",
+          "vehicle/sensing/ins/γ_noise",
+          "vehicle/sensing/ins/γ_meas",
           "vehicle/sensing/air_data/h_noise",
           "vehicle/sensing/air_data/h_meas",
           "vehicle/sensing/air_data/V_noise",
@@ -3418,6 +3594,20 @@
           },
           {
             "path": "vehicle/sensing/ins/θ_meas",
+            "stage1": [],
+            "stage2": [
+              "y"
+            ]
+          },
+          {
+            "path": "vehicle/sensing/ins/γ_noise",
+            "stage1": [
+              "y"
+            ],
+            "stage2": []
+          },
+          {
+            "path": "vehicle/sensing/ins/γ_meas",
             "stage1": [],
             "stage2": [
               "y"
@@ -3605,6 +3795,16 @@
             "bundle": []
           },
           {
+            "path": "vehicle/sensing/ins/γ_noise",
+            "events": [],
+            "bundle": []
+          },
+          {
+            "path": "vehicle/sensing/ins/γ_meas",
+            "events": [],
+            "bundle": []
+          },
+          {
             "path": "vehicle/sensing/air_data/h_noise",
             "events": [],
             "bundle": []
@@ -3758,6 +3958,16 @@
         },
         {
           "path": "vehicle/sensing/ins/θ_meas",
+          "D": 4,
+          "phi": 0
+        },
+        {
+          "path": "vehicle/sensing/ins/γ_noise",
+          "D": 4,
+          "phi": 0
+        },
+        {
+          "path": "vehicle/sensing/ins/γ_meas",
           "D": 4,
           "phi": 0
         },

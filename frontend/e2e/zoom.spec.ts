@@ -27,8 +27,8 @@ const allHidden = async (page: Page, sel: string) => {
   expect(d.every((x) => x === "none"), `${sel} hidden`).toBe(true);
 };
 
-test("closed_loop: the three floors drop the face names, then the display names and icons, then the segments", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: the three floors drop the face names, then the display names and icons, then the segments", async ({ page }) => {
+  await drop(page, "flight_modes");
   await expect(svg(page)).toHaveAttribute("data-detail", "full");
   expect(await scale(page)).toBeGreaterThanOrEqual(FLOOR_FACES);
   const wires = await page.locator("path.wire").count(), ports = await page.locator("rect.port").count();
@@ -51,16 +51,18 @@ test("closed_loop: the three floors drop the face names, then the display names 
   await expect(page.locator("path.wire")).toHaveCount(wires);
   await expect(page.locator("rect.port")).toHaveCount(ports);
   for (const sel of ["path.wire", "rect.port", "g.block.pin text"]) await allShown(page, sel);
-  await shot(page, "closed_loop", "", "zoom");
+  await shot(page, "flight_modes", "", "zoom");
 
   await press(page, "0");
   await expect(svg(page)).toHaveAttribute("data-detail", "full");
   await allShown(page, "text.face");
 });
 
-test("closed_loop's sensing: the icons drop with the display names and stay dropped at frames", async ({ page }) => {
-  await drop(page, "closed_loop");
-  await openPath(page, "sensing");
+test("flight_modes's actuators: the icons drop with the display names and stay dropped at frames", async ({ page }) => {
+  await drop(page, "flight_modes");
+  // actuators' four icons, its level fitted at the full detail; sensing's children are assemblies, with none
+  await openPath(page, "actuators");
+  await expect(page.locator("g.icon")).toHaveCount(4);
   await allShown(page, "g.icon");
   await zoomBelow(page, FLOOR_FACES);
   await allShown(page, "g.icon");

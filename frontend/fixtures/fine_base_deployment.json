@@ -1,0 +1,297 @@
+{
+  "format_version": {
+    "major": 2,
+    "minor": 0
+  },
+  "redstone_version": "0.1.0",
+  "kind": "deployment",
+  "name": "fine_base_deployment",
+  "deployment": {
+    "build": {
+      "structure": {
+        "nodes": [
+          {
+            "path": "",
+            "class": "assembly",
+            "type": "Redstone.Group",
+            "signature": "Redstone.Group{@NamedTuple{hold::Main.Synthetic.ZOH}, Tuple{}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{hold::Redstone.Absolute}}",
+            "inputs": [
+              {
+                "name": "in"
+              }
+            ],
+            "outputs": [
+              {
+                "name": "out"
+              }
+            ],
+            "wires": [
+              {
+                "from": {
+                  "path": "",
+                  "port": "in"
+                },
+                "to": {
+                  "path": "hold",
+                  "port": "in"
+                }
+              },
+              {
+                "from": {
+                  "path": "hold",
+                  "port": "out"
+                },
+                "to": {
+                  "path": "",
+                  "port": "out"
+                }
+              }
+            ],
+            "parameters": [
+              {
+                "name": "local_wires",
+                "value": "()"
+              },
+              {
+                "name": "input_wires",
+                "value": "(\"in\"=>\"hold/in\",)"
+              },
+              {
+                "name": "output_wires",
+                "value": "(\"hold/out\"=>\"out\",)"
+              },
+              {
+                "name": "sample_times.hold",
+                "value": "Absolute(1//50, 0//1)"
+              }
+            ]
+          },
+          {
+            "path": "hold",
+            "field": "children",
+            "key": "hold",
+            "class": "primitive",
+            "tier": "discrete",
+            "timing": {
+              "anchor": 1,
+              "D": 1,
+              "phi": 0
+            },
+            "rates": [
+              {
+                "scope": "",
+                "key": "hold",
+                "dt": {
+                  "num": 1,
+                  "den": 50
+                },
+                "tau": {
+                  "num": 0,
+                  "den": 1
+                }
+              }
+            ],
+            "type": "Main.Synthetic.ZOH",
+            "signature": "Main.Synthetic.ZOH",
+            "inputs": [
+              {
+                "name": "in",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              }
+            ],
+            "outputs": [
+              {
+                "name": "out",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              }
+            ],
+            "parameters": []
+          }
+        ],
+        "root_inputs": [
+          {
+            "name": "in",
+            "type": "Float64",
+            "kind": {
+              "kind": "float"
+            },
+            "pinned": true,
+            "pinned_by": [
+              {
+                "path": "hold",
+                "port": "in"
+              }
+            ]
+          }
+        ],
+        "anchors": [
+          {
+            "dt": {
+              "num": 1,
+              "den": 50
+            },
+            "tau": {
+              "num": 0,
+              "den": 1
+            },
+            "scope": "",
+            "key": "hold"
+          }
+        ],
+        "scopes": [],
+        "grid": {
+          "admissible": {
+            "num": 1,
+            "den": 50
+          },
+          "pool": [
+            {
+              "anchor": 1,
+              "kind": "period",
+              "factor": 1
+            }
+          ],
+          "primes": [
+            {
+              "prime": 2,
+              "power": 1,
+              "suppliers": [
+                1
+              ]
+            },
+            {
+              "prime": 5,
+              "power": 2,
+              "suppliers": [
+                1
+              ]
+            }
+          ]
+        },
+        "types": [
+          {
+            "name": "Redstone.Group",
+            "docstring": "    Group\n\nAn [assembly](@ref g-assembly) written as a value, the form an assembly takes\nunless domain code needs its type.\n\nA `Group` is an assembly that holds its children and its declarations as field\nvalues. The elements of its `children` field, a `NamedTuple` of\n[components](@ref g-component), are its children. Its [`local_wires`](@ref),\n[`input_wires`](@ref), [`output_wires`](@ref) and [`sample_times`](@ref) are\nordinary functions of the instance, which read its fields. A wire field holds\nthe [entries](@ref g-entry) or a function that computes them, as the\nconstructor states.\n\nThe one declaration it adds is [`transparent_container`](@ref). `children` is\n[name-transparent](@ref g-container-children), so its elements go by bare key\neverywhere a child name appears. That is `\"ctl/out\" => \"plant/u\"` for a wire,\n`(ctl = Relative(2),)` for a rate, `at(\"ctl\", …)` for a\n[condition](@ref g-condition) prefix and `\"plant\"` for a read path, as in\n`signal(sim, \"plant\", :y)`. A `Group`'s declarations are then textually identical\nto a named assembly's. The rate declaration's field-name sugar, keying on the\nfield rather than on a path segment, keeps working as\n`(children = Relative(2),)` for the uniform case.\n",
+            "locations": [
+              {
+                "function": "sample_times",
+                "file": "<depot>/packages/Redstone/Esqea/src/assembly.jl",
+                "line": 990
+              },
+              {
+                "function": "local_wires",
+                "file": "<depot>/packages/Redstone/Esqea/src/assembly.jl",
+                "line": 987
+              },
+              {
+                "function": "input_wires",
+                "file": "<depot>/packages/Redstone/Esqea/src/assembly.jl",
+                "line": 988
+              },
+              {
+                "function": "output_wires",
+                "file": "<depot>/packages/Redstone/Esqea/src/assembly.jl",
+                "line": 989
+              },
+              {
+                "function": "transparent_container",
+                "file": "<depot>/packages/Redstone/Esqea/src/assembly.jl",
+                "line": 991
+              }
+            ]
+          },
+          {
+            "name": "Main.Synthetic.ZOH",
+            "docstring": "A sample-and-hold, discrete and stateless.",
+            "locations": [
+              {
+                "function": "u_types",
+                "file": "<repo>/scripts/synthetic.jl",
+                "line": 199
+              },
+              {
+                "function": "y_types",
+                "file": "<repo>/scripts/synthetic.jl",
+                "line": 200
+              },
+              {
+                "function": "s_init",
+                "file": "<repo>/scripts/synthetic.jl",
+                "line": 198
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": {
+        "order": [
+          "hold"
+        ],
+        "components": [
+          {
+            "path": "hold",
+            "stage1": [],
+            "stage2": [
+              "out"
+            ]
+          }
+        ]
+      },
+      "events": {
+        "components": [
+          {
+            "path": "hold",
+            "events": [],
+            "bundle": []
+          }
+        ]
+      },
+      "warnings": []
+    },
+    "dt_frame": {
+      "num": 1,
+      "den": 100
+    },
+    "dt_base": {
+      "num": 1,
+      "den": 100
+    },
+    "h_max": {
+      "num": 1,
+      "den": 100
+    },
+    "algorithm": {
+      "text": "RK4()",
+      "proposes": false
+    },
+    "firing_budget": 4,
+    "localization_tol": 1.0e-6,
+    "localization_budget": 8,
+    "attempt_budget": 7,
+    "schedule": {
+      "anchors": [
+        {
+          "D": 2,
+          "phi": 0
+        }
+      ],
+      "rows": [
+        {
+          "path": "hold",
+          "D": 2,
+          "phi": 0
+        }
+      ],
+      "scopes": []
+    },
+    "warnings": []
+  }
+}

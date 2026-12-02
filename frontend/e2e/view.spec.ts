@@ -1,4 +1,4 @@
-// Pan, zoom and fit (workspace.md answer 3) on closed_loop's root, read through
+// Pan, zoom and fit (workspace.md answer 3) on flight_modes's root, read through
 // the SVG's own coordinate transform.
 import { test, type Page } from "@playwright/test";
 import { blockBoxes, drop, expect, openPath, shot, viewBox } from "./fixtures";
@@ -25,13 +25,13 @@ const expectContains = (outer: Box, boxes: (Box & { id?: string })[]) => {
   }
 };
 
-test("closed_loop: fit contains every block, the wheel zooms about the pointer, a drag pans, the button fits", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: fit contains every block, the wheel zooms about the pointer, a drag pans, the button fits", async ({ page }) => {
+  await drop(page, "flight_modes");
   const fitted = await viewBox(page);
 
   // every block's box, in world units, inside the fitted viewBox
   const boxes = await blockBoxes(page);
-  expect(boxes).toHaveLength(9);
+  expect(boxes).toHaveLength(11);
   expectContains(fitted, boxes);
 
   // the wheel: the world point under the pointer stays within 1 px of the pointer
@@ -57,7 +57,7 @@ test("closed_loop: fit contains every block, the wheel zooms about the pointer, 
   expect(Math.abs(panned.x - (zoomed.x - 120 / scale))).toBeLessThan(1 / scale);
   expect(Math.abs(panned.y - (zoomed.y - 80 / scale))).toBeLessThan(1 / scale);
   expect(panned.width).toBeCloseTo(zoomed.width, 6);
-  await shot(page, "closed_loop", "", "view");
+  await shot(page, "flight_modes", "", "view");
 
   // the fit button restores the fitted viewBox
   await page.locator("button.fit").click();
@@ -65,13 +65,13 @@ test("closed_loop: fit contains every block, the wheel zooms about the pointer, 
   for (const k of ["x", "y", "width", "height"] as const) expect(Math.abs(refit[k] - fitted[k]), k).toBeLessThan(1);
 });
 
-test("closed_loop: opening lqr_controller fits it", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: opening tracker fits it", async ({ page }) => {
+  await drop(page, "flight_modes");
   const root = await viewBox(page);
-  await openPath(page, "lqr_controller");
+  await openPath(page, "tracker");
   const fitted = await viewBox(page);
   const boxes = await blockBoxes(page);
-  expect(boxes).toHaveLength(21);
+  expect(boxes).toHaveLength(20);
   expectContains(fitted, boxes);
   // the level's own fit, not the root's
   expect(fitted).not.toEqual(root);

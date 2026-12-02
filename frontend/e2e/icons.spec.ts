@@ -36,29 +36,28 @@ async function ruleWidth(page: Page, fixture: string, path: string, segment: str
 }
 const shapeWidth = async (page: Page, path: string) => Number(await page.locator(`g.block[data-id="${path}"] > rect.shape`).getAttribute("width"));
 
-test("closed_loop: the icons of lqr_controller and sensing, by alias before type, sized by the icon's width", async ({ page }) => {
-  await drop(page, "closed_loop");
-  await openPath(page, "lqr_controller");
-  for (const [id, n] of [["pack", 4], ["unpack", 1], ["lqr", 1], ["constant", 1]] as const)
+test("flight_modes: the icons of tracker and sensing/imu, by alias before type, sized by the icon's width", async ({ page }) => {
+  await drop(page, "flight_modes");
+  await openPath(page, "tracker");
+  for (const [id, n] of [["pack", 4], ["unpack", 1], ["lqr", 1], ["constant", 1], ["fn", 1]] as const)
     await expect(page.locator(`g.icon[data-icon="${id}"]`), id).toHaveCount(n);
-  await expect(page.locator("g.icon")).toHaveCount(7);
+  await expect(page.locator("g.icon")).toHaveCount(8);
   // whole on a Mac (49 px); CI's wider Linux fonts may cut it, so the pin reads whole or cut, the title whole
-  expect(wholeOrCut(await iconText(page, "lqr_controller/free_pair"), "Int8[0, 0]")).toBe(true);
-  await expect(icon(page, "lqr_controller/free_pair").locator("title")).toContainText("Int8[0, 0]");
-  // a Junction with no alias keeps its display name
-  await expect(icon(page, "lqr_controller/engaged")).toHaveCount(0);
-  await expect(page.locator('g.block[data-id="lqr_controller/engaged"] text.display')).toHaveText("Junction");
+  expect(wholeOrCut(await iconText(page, "tracker/free"), "Int8[0, 0]")).toBe(true);
+  await expect(icon(page, "tracker/free").locator("title")).toContainText("Int8[0, 0]");
+  // a Junction keyed by its alias, Pack: the alias in the block's title
+  await expect(page.locator('g.block[data-id="tracker/x_pack"] > title')).toContainText("Redstone.Library.Pack");
   // a block with an icon draws no display name
-  await expect(page.locator('g.block[data-id="lqr_controller/state_pack"] text.display')).toHaveCount(0);
+  await expect(page.locator('g.block[data-id="tracker/x_pack"] text.display')).toHaveCount(0);
   // the icon's fixed width stands in for the display name's in the head term
-  expect(await shapeWidth(page, "lqr_controller/state_pack")).toBe(await ruleWidth(page, "closed_loop", "lqr_controller/state_pack", "state_pack", ICON_WIDTH));
-  await shot(page, "closed_loop", "lqr_controller", "icons");
+  expect(await shapeWidth(page, "tracker/x_pack")).toBe(await ruleWidth(page, "flight_modes", "tracker/x_pack", "x_pack", ICON_WIDTH));
+  await shot(page, "flight_modes", "tracker", "icons");
 
-  await page.locator("nav.breadcrumb").getByText("closed_loop").click();
-  await openPath(page, "sensing");
-  await expect(icon(page, "sensing/altimeter")).toHaveAttribute("data-icon", "sum");
-  await expect(page.locator('g.block[data-id="sensing/altimeter"] > title')).toContainText("Redstone.Library.SumJunction");
-  await expect(icon(page, "sensing/noise")).toHaveAttribute("data-icon", "noise");
+  await page.locator("nav.breadcrumb").getByText("flight_modes").click();
+  await openPath(page, "sensing/imu");
+  await expect(icon(page, "sensing/imu/q_noise")).toHaveAttribute("data-icon", "noise");
+  // a user type draws its display name
+  await expect(icon(page, "sensing/imu/q_meas")).toHaveCount(0);
 });
 
 test("kinds and descent: the Constant's value, its opaque frame glyph, the stop request", async ({ page }) => {
@@ -100,7 +99,9 @@ test("library: every roster id drawn, Delay's K from its signature, a long displ
   expect(await page.locator("g.icon").evaluateAll((es) => es.filter((e) => getComputedStyle(e).display === "none").length)).toBe(0);
   for (const id of LIBRARY_IDS) await expect(page.locator(`g.icon[data-icon="${id}"]`), id).not.toHaveCount(0);
   await expect(page.locator("g.icon")).toHaveCount(40);
+  // a Junction with no alias keeps its display name (flight_modes has none)
   await expect(icon(page, "fn")).toHaveCount(0);
+  await expect(page.locator('g.block[data-id="fn"] text.display')).toHaveText("Junction");
   expect(await iconText(page, "delay")).toBe("z⁻³");
   // every glyph id the page draws has its symbol
   for (const id of await page.locator("g.icon use").evaluateAll((us) => us.map((u) => u.getAttribute("href")!)))

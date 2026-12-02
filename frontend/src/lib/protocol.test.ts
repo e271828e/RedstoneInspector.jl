@@ -4,10 +4,10 @@ import { backoff, classifyFrame, downloadName, helloMessage, openLocationMessage
 
 describe("helloMessage", () => {
   it("names the tab parameter's channel and the major", () => {
-    expect(helloMessage("?tab=loop")).toBe('{"type":"hello","channel":"loop","major":1}');
+    expect(helloMessage("?tab=loop")).toBe('{"type":"hello","channel":"loop","major":2}');
   });
   it("names the default channel without one", () => {
-    expect(helloMessage("")).toBe('{"type":"hello","channel":"","major":1}');
+    expect(helloMessage("")).toBe('{"type":"hello","channel":"","major":2}');
   });
 });
 
@@ -19,7 +19,7 @@ describe("openLocationMessage", () => {
 
 describe("classifyFrame", () => {
   it("reads a fixture's text as a descriptor", () => {
-    expect(classifyFrame(fixtureText("closed_loop"))).toBe("descriptor");
+    expect(classifyFrame(fixtureText("flight_modes"))).toBe("descriptor");
   });
   it("reads a hello as control", () => {
     expect(classifyFrame(helloMessage("?tab=loop"))).toBe("control");
@@ -41,6 +41,6 @@ describe("backoff", () => {
 
 describe("downloadName", () => {
   it("is the label with .json", () => {
-    expect(downloadName("closed_loop")).toBe("closed_loop.json");
+    expect(downloadName("flight_modes")).toBe("flight_modes.json");
   });
 });

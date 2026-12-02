@@ -29,15 +29,15 @@ function tally(r: Resolution): Record<string, number> {
 }
 
 describe("the resolution", () => {
-  it("closed_loop: 42 assembly faces and every primitive input resolve", () => {
-    expect(tally(res("closed_loop"))).toEqual({
-      "root-input-face": 3,
-      "asm-out->primitive-output": 11,
-      "asm-in->primitive-output": 21,
+  it("flight_modes: 65 assembly faces and every primitive input resolve", () => {
+    expect(tally(res("flight_modes"))).toEqual({
+      "root-input-face": 5,
+      "asm-out->primitive-output": 22,
+      "asm-in->primitive-output": 31,
       "asm-in->root-input": 7,
-      "primitive-in->primitive-output": 44,
-      "primitive-in->root-input": 11,
-      deepest: 3,
+      "primitive-in->primitive-output": 61,
+      "primitive-in->root-input": 7,
+      deepest: 4,
     });
   });
 
@@ -86,10 +86,10 @@ describe("the resolution", () => {
 });
 
 describe("faceInfo", () => {
-  const r = res("closed_loop");
-  const altimeter = r.tree.byPath.get("sensing/altimeter") as PrimitiveNode;
-  it("types an assembly output face from the primitive output behind it", () => {
-    const primitiveFace = altimeter.outputs.find((f) => f.name === "y")!;
+  const r = res("flight_modes");
+  const measurement = r.tree.byPath.get("sensing/air_data/h_meas") as PrimitiveNode;
+  it("types an assembly output face from the primitive output behind it, two levels down", () => {
+    const primitiveFace = measurement.outputs.find((f) => f.name === "y")!;
     expect(faceInfo(r, "sensing", "out", "h_meas")).toEqual(primitiveFace);
     expect(primitiveFace).toMatchObject({ type: "Float64", kind: { kind: "float" } });
   });
@@ -98,11 +98,11 @@ describe("faceInfo", () => {
     expect(faceInfo(r, "sensing", "in", "h")).toEqual(plant.outputs.find((f) => f.name === "h"));
   });
   it("types a root input from root_inputs", () => {
-    expect(faceInfo(r, "", "in", "mode")).toEqual(r.structure.root_inputs[2]);
-    expect(faceInfo(r, "", "in", "mode")).toMatchObject({ name: "mode", kind: { kind: "boolean" } });
+    expect(faceInfo(r, "", "in", "mode")).toEqual(r.structure.root_inputs[4]);
+    expect(faceInfo(r, "", "in", "mode")).toMatchObject({ name: "mode", kind: { kind: "enum" } });
   });
   it("types a primitive's face from its own entry", () => {
-    expect(faceInfo(r, "sensing/altimeter", "in", "in1")).toEqual(altimeter.inputs.find((f) => f.name === "in1"));
+    expect(faceInfo(r, "sensing/air_data/h_meas", "in", "truth")).toEqual(measurement.inputs.find((f) => f.name === "truth"));
   });
 });
 
@@ -120,24 +120,24 @@ const rootInputConsumers = (r: Resolution) =>
 describe("routes", () => {
   // Every terminal consumer is reached once, from its one terminal producer.
   it.each([
-    ["aircraft", 2], ["descent", 4], ["closed_loop", 55], ["closed_loop_deployment", 55], ["containers", 7],
+    ["aircraft", 2], ["descent", 4], ["flight_modes", 68], ["flight_modes_deployment", 68], ["containers", 7],
     ["primitive", 0], ["kinds", 10], ["rates", 6], ["large", 333], ["failure_cycle", 5], ["library", 48],
-    ["failure_nested", 5], ["failure_dead", 5], ["failure_probe", 2], ["warning", 3],
+    ["failure_nested", 5], ["failure_probe", 2], ["warning", 3],
   ] as const)("%s: the producers' routes reach %i consumers", (name, n) => {
     expect(producerRoutes(res(name)).reduce((sum, rt) => sum + rt.consumers.length, 0)).toBe(n);
   });
 
-  it("closed_loop: the root inputs reach 11 consumers, the largest fan-out is 7", () => {
-    const r = res("closed_loop");
-    expect(rootInputConsumers(r)).toBe(11);
-    expect(Math.max(...producerRoutes(r).map((rt) => rt.consumers.length))).toBe(7);
+  it("flight_modes: the root inputs reach 7 consumers, the largest fan-out is 4", () => {
+    const r = res("flight_modes");
+    expect(rootInputConsumers(r)).toBe(7);
+    expect(Math.max(...producerRoutes(r).map((rt) => rt.consumers.length))).toBe(4);
   });
 
-  it("closed_loop: plant's h reaches two consumers across three levels", () => {
-    const rt = route(res("closed_loop"), "plant", "out", "h")!;
-    expect(rt.consumers).toEqual([face("sensing/altimeter", "in", "in1"), face("lqr_controller/state_pack", "in", "in5")]);
-    expect(rt.wires.map((w) => w.level)).toEqual(["", "sensing", "", "lqr_controller"]);
-    expect(rt.levels).toEqual(new Set(["", "sensing", "lqr_controller"]));
+  it("flight_modes: the measured h reaches three consumers across five levels, up two levels and down into two", () => {
+    const rt = route(res("flight_modes"), "sensing/air_data/h_meas", "out", "y")!;
+    expect(rt.consumers).toEqual([face("cascade/h_ctl", "in", "y"), face("tracker/x_pack", "in", "in5"), face("tracker/z_pack", "in", "in1")]);
+    expect(rt.wires.map((w) => w.level)).toEqual(["sensing/air_data", "sensing", "", "cascade", "", "tracker", "tracker"]);
+    expect(rt.levels).toEqual(new Set(["sensing/air_data", "sensing", "", "cascade", "tracker"]));
   });
 
   it("containers: u reaches one consumer, the root output's route ends at one primitive output", () => {
@@ -173,7 +173,7 @@ describe("routes", () => {
     expect(rt.levels.size).toBe(4);
   });
 
-  it.each(["closed_loop", "rates", "containers"])("%s: a wire's route is its producer face's, and its consumer's", (name) => {
+  it.each(["flight_modes", "rates", "containers"])("%s: a wire's route is its producer face's, and its consumer's", (name) => {
     const r = res(name);
     for (const a of assemblies(r)) {
       for (const w of a.wires) {

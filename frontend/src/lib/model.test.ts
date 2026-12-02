@@ -5,13 +5,13 @@ import { loadModel } from "./model";
 
 describe("the model", () => {
   it("builds the tree, the resolution and the feedthrough edges once", () => {
-    const m = fixtureModel("closed_loop_deployment");
-    expect(m).toMatchObject({ label: "closed_loop_deployment", kind: "deployment", note: undefined });
-    expect(m.structure!.nodes).toHaveLength(30);
+    const m = fixtureModel("flight_modes_deployment");
+    expect(m).toMatchObject({ label: "flight_modes_deployment", kind: "deployment", note: undefined });
+    expect(m.structure!.nodes).toHaveLength(44);
     expect(m.outputs!.order.length).toBeGreaterThan(0);
-    expect(m.tree!.byPath.size).toBe(30);
+    expect(m.tree!.byPath.size).toBe(44);
     expect(m.resolution!.tree).toBe(m.tree);
-    expect(m.feedthrough).toHaveLength(16);
+    expect(m.feedthrough).toHaveLength(32);
   });
 
   it("leaves a structureless failure's sections undefined", () => {

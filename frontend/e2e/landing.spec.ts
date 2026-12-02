@@ -5,9 +5,9 @@
 import { test, type Page } from "@playwright/test";
 import { drop, expect, fixtureText, press, readyLevel, rows, shot, status } from "./fixtures";
 
-const major2 = () => {
+const major1 = () => {
   const d = JSON.parse(fixtureText("descent"));
-  d.format_version = { major: 2, minor: 0 };
+  d.format_version = { major: 1, minor: 0 };
   return JSON.stringify(d);
 };
 
@@ -28,49 +28,28 @@ test("before a drop: the privacy statement, the open control, the help link, no 
   await shot(page, "none", "", "landing");
 });
 
-test("a major 2 copy of descent is refused on the landing, with no frame", async ({ page }) => {
-  await drop(page, "descent", major2());
-  await expect(page.locator(".landing pre.outcome")).toContainText("format 2.0");
+test("a major 1 copy of descent is refused on the landing, with no frame", async ({ page }) => {
+  await drop(page, "descent", major1());
+  await expect(page.locator(".landing pre.outcome")).toContainText("format 1.0");
   await expect(page.locator(".frame")).toHaveCount(0);
   await expect(page).toHaveTitle("Redstone inspector");
   await shot(page, "descent", "", "landing");
 });
 
-// deployment_overlay.md answer 2: a file an older core wrote, told by its structure
-const OLDER = "an older Redstone wrote it. Write the file again with the current Redstone.";
-test("a copy of descent without grid is refused on the landing, naming the key and the older Redstone", async ({ page }) => {
-  const d = JSON.parse(fixtureText("descent"));
-  delete d.build.structure.grid;
-  await drop(page, "descent", JSON.stringify(d));
-  await expect(page.locator(".landing pre.outcome")).toHaveText(`This build descriptor has no build.structure.grid: ${OLDER}`);
-  await expect(page.locator(".frame")).toHaveCount(0);
-});
-
-test("a copy of timing_deployment without schedule is refused on the landing; one of failure_cycle without grid too", async ({ page }) => {
-  const d = JSON.parse(fixtureText("timing_deployment"));
-  delete d.deployment.schedule;
-  await drop(page, "timing_deployment", JSON.stringify(d));
-  await expect(page.locator(".landing pre.outcome")).toHaveText(`This deployment descriptor has no deployment.schedule: ${OLDER}`);
-  const f = JSON.parse(fixtureText("failure_cycle"));
-  delete f.failure.structure.grid;
-  await drop(page, "failure_cycle", JSON.stringify(f));
-  await expect(page.locator(".landing pre.outcome")).toHaveText(`This failure descriptor has no failure.structure.grid: ${OLDER}`);
-});
-
-test("closed_loop: the landing gives way to the frame and the title names the label", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: the landing gives way to the frame and the title names the label", async ({ page }) => {
+  await drop(page, "flight_modes");
   await expect(page.locator(".landing")).toHaveCount(0);
   await expect(page.locator(".frame")).toHaveCount(1);
-  await expect(page).toHaveTitle("closed_loop – Redstone inspector");
+  await expect(page).toHaveTitle("flight_modes – Redstone inspector");
 });
 
 test("the landing's open control picks a file", async ({ page }) => {
   await page.goto("/");
   await page.locator(".landing input[type=file]").setInputFiles({
-    name: "closed_loop.json", mimeType: "application/json", buffer: Buffer.from(fixtureText("closed_loop")),
+    name: "flight_modes.json", mimeType: "application/json", buffer: Buffer.from(fixtureText("flight_modes")),
   });
   await page.locator(readyLevel("")).waitFor();
-  await expect(page).toHaveTitle("closed_loop – Redstone inspector");
+  await expect(page).toHaveTitle("flight_modes – Redstone inspector");
 });
 
 test("failure_structure: the frame, an empty tree, the sentence and the drawer on its diagnostics", async ({ page }) => {
@@ -114,11 +93,11 @@ test("Cmd-O and Ctrl-O raise the file chooser on the landing, with a model, from
     await chooser!.setFiles(fileOf(name));
     await expect(page, `${key} ${where}`).toHaveTitle(`${name} – Redstone inspector`);
   };
-  await pick("Meta+o", "closed_loop", "on the landing");
+  await pick("Meta+o", "flight_modes", "on the landing");
   await page.locator(readyLevel("")).waitFor();
   await pick("Control+o", "descent", "with a model");
   await page.locator("input.query").focus();
-  await pick("Meta+o", "closed_loop", "from the search field");
+  await pick("Meta+o", "flight_modes", "from the search field");
   await expect(page.locator("input.query")).toBeFocused();
   await press(page, "Escape");
   await press(page, "?");

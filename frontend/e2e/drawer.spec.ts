@@ -5,7 +5,7 @@
 // the focus. Counts from the oracle (`overlay.py`). The drawer's view keys,
 // z with h j k l, and Shift-s closing it with the focus; its cursor is cursor.spec.ts's.
 // The polish batch: the location under the message, a loop's wires linked to their
-// declarations and its presumed members (the oracle `loop_row.py`), and a focused
+// declarations and its members (the oracle `loop_row.py`), and a focused
 // diagnostic with nothing on the level dimming nothing.
 import { test, type Page } from "@playwright/test";
 import { drop, dropOver, expect, expectScrollKeys, fixtureText, press, readyLevel, shot, viewBox, widen } from "./fixtures";
@@ -91,7 +91,7 @@ test("failure_nested: the loop's row carries no location and selects its first m
   await expect(row(page, 0).locator(".path")).toHaveText("plant");
 });
 
-test("failure_nested: the loop's row lists each wire under its message, each declared wire linked to its holder's declaration, the structural member presumed", async ({ page }) => {
+test("failure_nested: the loop's row lists each wire under its message, each declared wire linked to its holder's declaration, its members plain", async ({ page }) => {
   await drop(page, "failure_nested");
   const r = row(page, 0);
   const wires = r.locator(".under.loop ul.loop-wires > li.loop-wire");
@@ -106,11 +106,11 @@ test("failure_nested: the loop's row lists each wire under its message, each dec
     [["", "local_wires", undefined], ["ctl", "input_wires", undefined]],
     [["ctl", "output_wires", undefined], ["", "local_wires", undefined]],
   ]);
-  // the members: plant traced globally, ctl/pi structurally and so presumed
-  expect(await r.locator("p.members span.member").evaluateAll((ms) => ms.map((m) => [m.getAttribute("data-path"), m.getAttribute("data-mode"), !!m.querySelector(".presumed")]))).toEqual([
-    ["plant", "global", false], ["ctl/pi", "structural", true],
+  // the members, plain: the cycle's, in its order, no tracing mode and no mark
+  expect(await r.locator("p.members span.member").evaluateAll((ms) => ms.map((m) => [m.getAttribute("data-path"), m.hasAttribute("data-mode"), m.textContent]))).toEqual([
+    ["plant", false, "plant"], ["ctl/pi", false, "ctl/pi"],
   ]);
-  await expect(r.locator(".presumed")).toHaveAttribute("title", /^Traced structurally/);
+  await expect(r.locator(".presumed")).toHaveCount(0);
   // under the message, outside the row's button, and no type location
   await expect(r.locator("a.location")).toHaveCount(0);
   await expect(r.locator("button.row .loop-wires")).toHaveCount(0);
@@ -131,8 +131,8 @@ test("failure_probe: a row's location link sits under its message, left-aligned 
 test("failure_user_types: each hop linked to its holder's declaring method, the root's local_wires and ctl's input_wires and output_wires", async ({ page }) => {
   await drop(page, "failure_user_types");
   await expect(row(page, 0).locator("a.declaration")).toHaveCount(4);
-  await expect(row(page, 0).locator('li.hop[data-level="ctl"][data-declaration="output_wires"] a.declaration')).toHaveText("<repo>/scripts/synthetic.jl:506");
-  await expect(row(page, 0).locator('li.hop[data-level=""] a.declaration')).toHaveText(["<repo>/scripts/synthetic.jl:514", "<repo>/scripts/synthetic.jl:514"]);
+  await expect(row(page, 0).locator('li.hop[data-level="ctl"][data-declaration="output_wires"] a.declaration')).toHaveText("<repo>/scripts/synthetic.jl:492");
+  await expect(row(page, 0).locator('li.hop[data-level=""] a.declaration')).toHaveText(["<repo>/scripts/synthetic.jl:500", "<repo>/scripts/synthetic.jl:500"]);
 });
 
 test("failure_user_types: a click on a declaration copies its file label, and leaves the row unfocused", async ({ page, context, browserName }) => {
@@ -177,8 +177,8 @@ test("failure_structure: two rows with no canvas, a click focusing the row alone
   await expect(svg(page)).toHaveCount(0);
 });
 
-test("closed_loop: the tab opened by its button says it is empty", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: the tab opened by its button says it is empty", async ({ page }) => {
+  await drop(page, "flight_modes");
   await expect(drawer(page)).toHaveAttribute("data-open", "false");
   await drawer(page).locator('button.tab[data-tab="diagnostics"]').click();
   await expect(drawer(page).locator("p.empty")).toHaveText("No diagnostics or warnings.");
@@ -210,7 +210,7 @@ test("a push drops the focused diagnostic and keeps the drawer open on diagnosti
   await drop(page, "failure_probe");
   await row(page, 0).click();
   await expect(row(page, 0)).toHaveClass(/\bcurrent\b/);
-  await dropOver(page, "closed_loop");
+  await dropOver(page, "flight_modes");
   await expect(drawer(page).locator("li.current")).toHaveCount(0);
   await expect(svg(page)).not.toHaveClass(/diagnostic-focus/);
   await expect(drawer(page)).toHaveAttribute("data-open", "true");

@@ -18,8 +18,8 @@ describe("regionsOf", () => {
     expect(tree.children.get("")).toEqual(["gains/a", "gains/b", "pair/1", "s1", "s2", "scale"]);
   });
 
-  it("closed_loop's root has none", () => {
-    expect(regionsOf(fixtureModel("closed_loop").tree!, "")).toEqual([]);
+  it("flight_modes's root has none", () => {
+    expect(regionsOf(fixtureModel("flight_modes").tree!, "")).toEqual([]);
   });
 
   it("under a non-root node, the region's path is parent/field, the members by key", () => {
@@ -38,7 +38,7 @@ describe("regionsOf", () => {
     const m = fixtureModel("primitive");
     expect(m.tree!.segment.get("") ?? "").toBe("");
     expect(label(m.tree!, "", m.label)).toBe("primitive");
-    const c = fixtureModel("closed_loop").tree!;
-    expect(c.children.get("")!.map((p) => label(c, p, "closed_loop"))).toEqual(c.children.get("")!.map((p) => c.segment.get(p)));
+    const c = fixtureModel("flight_modes").tree!;
+    expect(c.children.get("")!.map((p) => label(c, p, "flight_modes"))).toEqual(c.children.get("")!.map((p) => c.segment.get(p)));
   });
 });

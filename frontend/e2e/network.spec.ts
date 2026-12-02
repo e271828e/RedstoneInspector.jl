@@ -1,5 +1,5 @@
 // The no-CDN rule (build_release.md answer 5): every request the page makes
-// while loading, dropping closed_loop, opening sensing and showing the help page
+// while loading, dropping flight_modes, opening sensing and showing the help page
 // has the page's origin; the page makes exactly one WebSocket attempt, to its own
 // host at `/ws`, which the preview server refuses. The favicon, the loop icon,
 // loads relatively with no failed request (the polish batch). Under a base path,
@@ -13,10 +13,10 @@ test("every request goes to the preview server's origin, the help page's include
   const sockets: string[] = [];
   page.on("request", (r) => urls.push(r.url()));
   page.on("websocket", (w) => sockets.push(w.url()));
-  await drop(page, "closed_loop");
+  await drop(page, "flight_modes");
   await page.locator('g.block[data-id="sensing"]').dblclick();
   await page.locator(readyLevel("sensing")).waitFor();
-  await shot(page, "closed_loop", "sensing", "network");
+  await shot(page, "flight_modes", "sensing", "network");
   await page.keyboard.press("?");
   await page.locator("article.help svg.sample").first().waitFor();
   expect(urls.length).toBeGreaterThan(0);
@@ -28,7 +28,7 @@ test("every request goes to the preview server's origin, the help page's include
 test("the favicon: a relative link to the loop icon, which the server serves as SVG, and no failed request on load", async ({ page }) => {
   const failed: string[] = [];
   page.on("response", (r) => { if (r.status() >= 400) failed.push(`${r.status()} ${r.url()}`); });
-  await drop(page, "closed_loop");
+  await drop(page, "flight_modes");
   const link = page.locator('head link[rel="icon"]');
   await expect(link).toHaveAttribute("href", "icon.svg");
   const icon = await page.evaluate(async () => {
@@ -55,7 +55,7 @@ test("under a base path, as the hosted copy is served, every file loads relative
     url.pathname = url.pathname.slice("/hosted".length);
     await route.fulfill({ response: await route.fetch({ url: url.href }) });
   });
-  await drop(page, "closed_loop", undefined, "/hosted/");
+  await drop(page, "flight_modes", undefined, "/hosted/");
   await expect(page.locator('head link[rel="icon"]')).toHaveAttribute("href", "icon.svg");
   expect(await page.evaluate(() => getComputedStyle(document.body).margin)).toBe("0px");
   expect(outside).toEqual([]);

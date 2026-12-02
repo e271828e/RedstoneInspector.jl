@@ -52,7 +52,7 @@ describe("layoutLevel with regions", () => {
 });
 
 describe("layoutLevel's type labels", () => {
-  it.each(["closed_loop", "containers"])("%s's root: one box per labelled port, its size, placed from the port's point beside and below it", async (name) => {
+  it.each(["flight_modes", "containers"])("%s's root: one box per labelled port, its size, placed from the port's point beside and below it", async (name) => {
     const m = fixtureModel(name);
     const l = levelOf(m.tree!, m.resolution!, "");
     const sizes = flatSizes(l);
@@ -70,7 +70,7 @@ describe("layoutLevel's type labels", () => {
   });
 
   it("no labels given, none laid out", async () => {
-    const m = fixtureModel("closed_loop");
+    const m = fixtureModel("flight_modes");
     const l = levelOf(m.tree!, m.resolution!, "");
     expect((await layoutLevel(l, flatSizes(l))).labels.size).toBe(0);
   });

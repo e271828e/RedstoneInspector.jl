@@ -316,20 +316,6 @@ failure_nested() = Group((plant = Plant(2.0, 0.3),
                          input_wires = ("ref" => "ctl/ref", "d" => "plant/d"),
                          output_wires = "plant/y" => "y")
 
-"A primitive whose `F` reads `v` and `f` directly and whose state integrates `g`."
-struct Piecewise <: AbstractComponent end
-
-x_init(::Piecewise) = (q = 0.0,)
-u_types(::Piecewise) = (v = Float64, f = Float64, g = Float64)
-y_types(::Piecewise) = (F = Float64,)
-y_direct(::Piecewise, (; u)) = (F = u.v > 0 ? u.f + u.v : -u.f,)
-x_deriv(::Piecewise, (; u)) = (q = u.g,)
-
-"An artificial loop through `m` and `g2`: the hop from `m/g` to `m/F` is dead."
-failure_dead() = Group((m = Piecewise(), g1 = Gain(1.0), g2 = Gain(1.0));
-                       local_wires = ("m/F" => "g2/e", "g2/out" => "m/g", "g1/out" => "m/v"),
-                       input_wires = ("r" => "g1/e", "f" => "m/f"))
-
 "A gain whose input passthrough selects nothing: an `EmptyFaceSelection` warning, and a sound model."
 struct SelectedNothing <: AbstractComponent
     g::Gain
@@ -516,5 +502,11 @@ input_wires(::Loop) = ("ref" => "ctl/ref", "d" => "plant/d")
 output_wires(::Loop) = ("plant/y" => "y",)
 
 failure_user_types() = Loop(Plant(2.0, 0.3), Ctl(PI(3.0, 2.0)))
+
+# --- fine_base: a base tick finer than the coarsest admissible (the pin to 8f25b20's ruling 12) --------
+
+"A hold at 1/50 s, the one anchor, so the coarsest admissible base tick is 1/50 s."
+fine_base() = Group((; hold = ZOH()); input_wires = ("in" => "hold/in",), output_wires = ("hold/out" => "out",),
+                    sample_times = (hold = Absolute(1//50),))
 
 end # module Synthetic

@@ -3,11 +3,10 @@
 // The type labels ignore the pointer (the polish batch).
 import { test, type Page } from "@playwright/test";
 import { shortType } from "../src/lib/wires";
-import { clickWire, drop, dropOver, expect, fixtureText, press, shot } from "./fixtures";
+import { clickWire, drop, dropOver, expect, fixtureText, openPath, press, shot } from "./fixtures";
 
 type End = { path: string; port: string };
 type Wire = { from: End; to: End };
-/** A fixture's root wires in declaration order, each with its id and its producer's port id. */
 /** A root producer's full type from the fixture: a root input's, a primitive output's, an assembly output's through its output wire. */
 function producerType(fixture: string, path: string, port: string): string | undefined {
   const s = JSON.parse(fixtureText(fixture)).build.structure;
@@ -21,12 +20,13 @@ function producerType(fixture: string, path: string, port: string): string | und
   return path === "" ? s.root_inputs.find((r: any) => r.name === port)?.type : walk(path, port);
 }
 
-function rootWires(fixture: string): { id: string; port: string; from: End; to: End }[] {
-  const root = JSON.parse(fixtureText(fixture)).build.structure.nodes.find((n: { path: string }) => n.path === "");
-  return root.wires.map((w: Wire) => ({
+/** A fixture's wires on the level at `path`, the root by default, in declaration order, each with its id and its producer's port id. */
+function levelWires(fixture: string, path = ""): { id: string; port: string; from: End; to: End }[] {
+  const node = JSON.parse(fixtureText(fixture)).build.structure.nodes.find((n: { path: string }) => n.path === path);
+  return node.wires.map((w: Wire) => ({
     ...w,
-    id: w.to.path === "" ? `⟨out⟩${w.to.port}|in|${w.to.port}` : `${w.to.path}|in|${w.to.port}`,
-    port: w.from.path === "" ? `⟨in⟩${w.from.port}|out|${w.from.port}` : `${w.from.path}|out|${w.from.port}`,
+    id: w.to.path === path ? `⟨out⟩${w.to.port}|in|${w.to.port}` : `${w.to.path}|in|${w.to.port}`,
+    port: w.from.path === path ? `⟨in⟩${w.from.port}|out|${w.from.port}` : `${w.from.path}|out|${w.from.port}`,
   }));
 }
 /** A path's points from its `d`, `M x,y L x,y ...`. */
@@ -62,7 +62,7 @@ const transforms = (page: Page) => page.evaluate(() =>
  */
 async function expectLabels(page: Page, fixture: string): Promise<Map<string, string>> {
   const byPort = new Map<string, string[]>();
-  for (const w of rootWires(fixture)) byPort.set(w.port, [...(byPort.get(w.port) ?? []), w.id]);
+  for (const w of levelWires(fixture)) byPort.set(w.port, [...(byPort.get(w.port) ?? []), w.id]);
   const drawn = await page.evaluate((ports) => {
     const out: Record<string, unknown> = {};
     for (const [port, ids] of ports) {
@@ -179,27 +179,28 @@ test("kinds: one wire of every class, each drawn by its kind; the type labels by
   await expect(labelButton(page)).toHaveAttribute("aria-pressed", "false");
 });
 
-test("closed_loop: the labels by their ports; mode's trunk dots on its branches", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: the labels by their ports, mode's enum by its short name; cascade's engaged, its four wires' trunk dots on its branches", async ({ page }) => {
+  await drop(page, "flight_modes");
   const placed = await transforms(page);
   await press(page, "y");
   expect(await transforms(page)).toEqual(placed);
-  const wires = rootWires("closed_loop");
-  // 19 producer ports, each labelled; mode's Bool on the first of its three wires
-  expect(new Set(wires.map((w) => w.port)).size).toBe(19);
-  const labels = await expectLabels(page, "closed_loop");
-  expect(labels.get("⟨in⟩mode|out|mode")).toBe("Bool");
+  const wires = levelWires("flight_modes");
+  // 27 producer ports, each labelled; mode's RedstoneExamples.FlightMode by its last segment
+  expect(new Set(wires.map((w) => w.port)).size).toBe(27);
+  const labels = await expectLabels(page, "flight_modes");
+  expect(labels.get("⟨in⟩mode|out|mode")).toBe("FlightMode");
   await press(page, "y");
 
-  // mode's three wires share one trunk: one or two dots, each on at least two of the three
-  const mode = wires.filter((w) => w.port === "⟨in⟩mode|out|mode").map((w) => w.id);
-  expect(mode).toHaveLength(3);
+  // engaged's four wires share one trunk: one to three dots, each on at least two of the four (no root port has three)
+  await openPath(page, "cascade");
+  const engaged = levelWires("flight_modes", "cascade").filter((w) => w.port === "⟨in⟩engaged|out|engaged").map((w) => w.id);
+  expect(engaged).toHaveLength(4);
   const paths = new Map<string, [number, number][]>();
-  for (const id of mode) paths.set(id, pointsOf((await page.locator(`path.wire[data-wire="${id}"]`).getAttribute("d"))!));
-  const modeDots = (await dots(page)).filter((d) => mode.includes(d.wire));
-  expect(modeDots.length).toBeGreaterThanOrEqual(1);
-  expect(modeDots.length).toBeLessThanOrEqual(2);
-  for (const d of modeDots) expect([...paths.values()].filter((p) => onPolyline([d.x, d.y], p)).length, `${d.wire} ${d.x},${d.y}`).toBeGreaterThanOrEqual(2);
+  for (const id of engaged) paths.set(id, pointsOf((await page.locator(`path.wire[data-wire="${id}"]`).getAttribute("d"))!));
+  const engagedDots = (await dots(page)).filter((d) => engaged.includes(d.wire));
+  expect(engagedDots.length).toBeGreaterThanOrEqual(1);
+  expect(engagedDots.length).toBeLessThanOrEqual(3);
+  for (const d of engagedDots) expect([...paths.values()].filter((p) => onPolyline([d.x, d.y], p)).length, `${d.wire} ${d.x},${d.y}`).toBeGreaterThanOrEqual(2);
 });
 
 test("kinds: a type label ignores the pointer, the element under it the same with the labels hidden", async ({ page }) => {

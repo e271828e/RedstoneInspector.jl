@@ -26,58 +26,58 @@ const browserMenu = (page: Page, sel: string) => page.locator(sel).first().evalu
   return e.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: r.x + r.width / 2, clientY: r.y + r.height / 2, button: 2 }));
 });
 
-test("closed_loop: h_ref traced by t, drawn across its levels by the badges, kept by selection, cleared by t, the pane and the clear control", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: h_ref traced by t, drawn across its levels by the badges, kept by selection, cleared by t, the pane and the clear control", async ({ page }) => {
+  await drop(page, "flight_modes");
   await tag(page, "⟨in⟩h_ref").click();
   await press(page, "t");
   await expect(svg(page)).toHaveClass(/\broute-focus\b/);
   await expect(page.locator("g.block.route-origin")).toHaveCount(1);
   await expect(tag(page, "⟨in⟩h_ref")).toHaveClass(/\broute-origin\b/);
   // the tag is selected too; the origin's halo stands without the selection, below
-  expect(await casings(page)).toEqual(["lqr_controller|in|h_ref", "pid_controller|in|h_ref"]);
+  expect(await casings(page)).toEqual(["cascade|in|h_ref", "tracker|in|h_ref"]);
   // the casings opaque in a group faded once, so a shared trunk reads as the branches do
-  expect(await opacity(page, 'path.casing.route[data-wire="pid_controller|in|h_ref"]')).toBe("1");
-  expect(await effectiveOpacity(page, 'path.casing.route[data-wire="pid_controller|in|h_ref"]')).toBe(0.4);
+  expect(await opacity(page, 'path.casing.route[data-wire="cascade|in|h_ref"]')).toBe("1");
+  expect(await effectiveOpacity(page, 'path.casing.route[data-wire="cascade|in|h_ref"]')).toBe(0.4);
   await expect(page.locator('g.badge[data-role="route"]')).toHaveCount(2);
-  for (const id of ["pid_controller", "lqr_controller"]) await expect(routeBadge(page, id).locator("text.badge-text")).toHaveText("route");
+  for (const id of ["cascade", "tracker"]) await expect(routeBadge(page, id).locator("text.badge-text")).toHaveText("route");
   await expect(page.locator('rect.port.route-terminal')).toHaveCount(1);
   await expect(page.locator('rect.port.route-terminal[data-port="⟨in⟩h_ref|out|h_ref"]')).toHaveCount(1);
   expect(await opacity(page, 'g.block[data-id="plant"] > .shape')).toBe("0.35");
-  expect(await opacity(page, 'g.block[data-id="pid_controller"] > .shape')).toBe("1");
-  expect(await opacity(page, 'path.wire[data-wire="pid_controller|in|h_ref"]')).toBe("1");
+  expect(await opacity(page, 'g.block[data-id="cascade"] > .shape')).toBe("1");
+  expect(await opacity(page, 'path.wire[data-wire="cascade|in|h_ref"]')).toBe("1");
   expect(await opacity(page, 'path.wire[data-wire="sensing|in|h"]')).toBe("0.35");
-  expect(await effectiveOpacity(page, 'g.badge[data-id="pid_controller"]')).toBe(1);
+  expect(await effectiveOpacity(page, 'g.badge[data-id="cascade"]')).toBe(1);
   await expect(statusRoute(page)).toContainText(plain("tracing `h_ref`: 2 consumers across 3 levels"));
   await expect(statusRoute(page).locator("code")).toHaveText("h_ref");
   await expect(statusRoute(page).locator("button.clear-route")).toHaveText("clear");
   // a child's badge straddles its bottom edge at the right
-  expect(Object.keys(await expectPillRows(page)).sort()).toEqual(["lqr_controller", "pid_controller"]);
+  expect(Object.keys(await expectPillRows(page)).sort()).toEqual(["cascade", "tracker"]);
   await expect(pane(page).locator("button.trace")).toHaveAttribute("aria-pressed", "true");
   await expect(pane(page).locator("button.trace")).toHaveAttribute("title", "Clear the route");
   // the tree's blue marks on the levels it crosses, the root's included
-  expect(await routeRows(page)).toEqual(["", "lqr_controller", "pid_controller"]);
+  expect(await routeRows(page)).toEqual(["", "cascade", "tracker"]);
   await expect(page.locator('nav.tree .row[data-path="sensing"] span.mark')).toHaveCount(0);
-  await expect(page.locator('nav.tree .row[data-path="pid_controller"] span.mark[data-mark="route"]')).toHaveAttribute("title", "on the route");
-  await shot(page, "closed_loop", "", "routes");
+  await expect(page.locator('nav.tree .row[data-path="cascade"] span.mark[data-mark="route"]')).toHaveAttribute("title", "on the route");
+  await shot(page, "flight_modes", "", "routes");
 
-  // pid_controller's badge opens it: one casing, the terminal, the pin badged on its bottom edge at the inner end
-  await routeBadge(page, "pid_controller").click();
-  await page.locator(readyLevel("pid_controller")).waitFor();
-  expect(await casings(page)).toEqual(["pid_controller/h_ctl|in|r"]);
-  await expect(page.locator('rect.port.route-terminal[data-port="pid_controller/h_ctl|in|r"]')).toHaveCount(1);
+  // cascade's badge opens it: one casing, the terminal, the pin badged on its bottom edge at the inner end
+  await routeBadge(page, "cascade").click();
+  await page.locator(readyLevel("cascade")).waitFor();
+  expect(await casings(page)).toEqual(["cascade/h_ctl|in|r"]);
+  await expect(page.locator('rect.port.route-terminal[data-port="cascade/h_ctl|in|r"]')).toHaveCount(1);
   await expect(page.locator('g.badge[data-role="route"]')).toHaveCount(1);
   await expect(routeBadge(page, "⟨in⟩h_ref").locator("text.badge-text")).toHaveText("route");
   await expect(routeBadge(page, "⟨in⟩h_ref").locator("title")).toHaveText("The route leaves this level here; go to the parent to follow it.");
   expect((await expectPillRows(page))["⟨in⟩h_ref"].kind).toBe("in");
   await expect(page.locator("g.block.route-origin")).toHaveCount(0);
   await expect(statusRoute(page)).toContainText(plain("tracing `h_ref`: 2 consumers across 3 levels"));
-  await shot(page, "closed_loop", "pid_controller", "routes");
+  await shot(page, "flight_modes", "cascade", "routes");
 
   // the pin's badge climbs, the child left selected, the route still drawn
   await routeBadge(page, "⟨in⟩h_ref").click();
   await page.locator(readyLevel("")).waitFor();
-  await expect(page.locator('g.block.selected[data-id="pid_controller"]')).toHaveCount(1);
-  expect(await casings(page)).toEqual(["lqr_controller|in|h_ref", "pid_controller|in|h_ref"]);
+  await expect(page.locator('g.block.selected[data-id="cascade"]')).toHaveCount(1);
+  expect(await casings(page)).toEqual(["cascade|in|h_ref", "tracker|in|h_ref"]);
   await expect(tag(page, "⟨in⟩h_ref")).not.toHaveClass(/\bselected\b/);
   expect(Number(await opacity(page, 'g.block[data-id="⟨in⟩h_ref"] > .halo'))).toBeGreaterThan(0);
 
@@ -109,8 +109,8 @@ test("closed_loop: h_ref traced by t, drawn across its levels by the badges, kep
   await expect(pane(page).locator("button.trace")).toHaveAttribute("aria-pressed", "false");
 });
 
-test("closed_loop: the right-click menu traces a port square and a wire, on those targets alone; Escape clears the route, then the selection", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: the right-click menu traces a port square and a wire, on those targets alone; Escape clears the route, then the selection", async ({ page }) => {
+  await drop(page, "flight_modes");
   await tag(page, "plant").click();
   // the browser's menu stays on the background and a block, and is prevented on a port square
   expect(await browserMenu(page, 'g.block[data-id="plant"] > .shape')).toBe(true);
@@ -131,12 +131,13 @@ test("closed_loop: the right-click menu traces a port square and a wire, on thos
   await page.locator('rect.port[data-port="plant|out|V"]').click({ button: "right" });
   await page.locator(".viewport div.menu button.trace").click();
   await expect(page.locator(".viewport div.menu")).toHaveCount(0);
-  await expect(statusRoute(page)).toContainText(plain("tracing `plant/V`: 3 consumers across 3 levels"));
+  // V's one terminal consumer, V_meas's truth, two levels down
+  await expect(statusRoute(page)).toContainText(plain("tracing `plant/V`: 1 consumer across 3 levels"));
   await expect(page.locator('rect.port.route-origin[data-port="plant|out|V"]')).toHaveCount(1);
   await expect(page.locator("rect.port.route-origin")).toHaveCount(1);
   await expect(page.locator("g.block.route-origin")).toHaveCount(0);
   expect(await page.locator('rect.port[data-port="plant|out|V"]').evaluate((r) => r.previousElementSibling!.classList.contains("on"))).toBe(true);
-  expect(await casings(page)).toEqual(["lqr_controller|in|V", "pid_controller|in|V"]);
+  expect(await casings(page)).toEqual(["sensing|in|V"]);
   await expect(page.locator('g.block.selected[data-id="plant"]')).toHaveCount(1);
 
   // a wire's menu traces its producer face, replacing the route
@@ -167,15 +168,15 @@ test("closed_loop: the right-click menu traces a port square and a wire, on thos
 });
 
 test("a push keeps a route whose origin the new model declares, recomputed, and drops one it does not", async ({ page }) => {
-  await drop(page, "closed_loop");
+  await drop(page, "flight_modes");
   await tag(page, "⟨in⟩h_ref").click();
   await press(page, "t");
   await expect(statusRoute(page)).toContainText(plain("tracing `h_ref`: 2 consumers across 3 levels"));
-  await dropOver(page, "closed_loop_deployment");
+  await dropOver(page, "flight_modes_deployment");
   await expect(statusRoute(page)).toContainText(plain("tracing `h_ref`: 2 consumers across 3 levels"));
   await expect(svg(page)).toHaveClass(/\broute-focus\b/);
-  expect(await casings(page)).toEqual(["lqr_controller|in|h_ref", "pid_controller|in|h_ref"]);
-  expect(await routeRows(page)).toEqual(["", "lqr_controller", "pid_controller"]);
+  expect(await casings(page)).toEqual(["cascade|in|h_ref", "tracker|in|h_ref"]);
+  expect(await routeRows(page)).toEqual(["", "cascade", "tracker"]);
   await dropOver(page, "rates");
   await page.locator(readyLevel("")).waitFor();
   await expect(statusRoute(page)).toHaveCount(0);
@@ -190,15 +191,15 @@ test("a push keeps a route whose origin the new model declares, recomputed, and 
   await expect(notice(page)).toHaveCount(0);
 });
 
-test("closed_loop: an output face, its own producer, reads itself on the pane's fed-by line", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: an output face, its own producer, reads itself on the pane's fed-by line", async ({ page }) => {
+  await drop(page, "flight_modes");
   await page.locator('rect.port[data-port="plant|out|h"]').click();
   await expect(pane(page)).toHaveAttribute("data-id", "plant|out|h");
   await expect(pane(page).locator('h3:text-is("Fed by") + p')).toHaveText("itself");
 });
 
-test("closed_loop: on a level the route does not cross nothing dims, the status bar saying why; the levels it crosses dim", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: on a level the route does not cross nothing dims, the status bar saying why; the levels it crosses dim", async ({ page }) => {
+  await drop(page, "flight_modes");
   await tag(page, "⟨in⟩h_ref").click();
   await press(page, "t");
   await expect(svg(page)).toHaveClass(/\broute-focus\b/);
@@ -206,10 +207,10 @@ test("closed_loop: on a level the route does not cross nothing dims, the status 
   await expect(svg(page)).not.toHaveClass(/route-focus/);
   await expect(svg(page)).not.toHaveAttribute("data-focus");
   await expect(page.locator("svg.canvas .lit")).toHaveCount(0);
-  for (const id of ["sensing/noise", "sensing/altimeter"]) expect(await effectiveOpacity(page, `g.block[data-id="${id}"] > .shape`)).toBe(1);
+  for (const id of ["sensing/imu", "sensing/ins", "sensing/air_data"]) expect(await effectiveOpacity(page, `g.block[data-id="${id}"] > .shape`)).toBe(1);
   await expect(statusRoute(page)).toContainText(plain("tracing `h_ref`"));
   await expect(page.locator("footer.status span.focus-note")).toHaveText("the route does not cross this level, so nothing dims");
-  await shot(page, "closed_loop", "sensing", "route-not-here");
+  await shot(page, "flight_modes", "sensing", "route-not-here");
   await press(page, "Backspace");
   await page.locator(readyLevel("")).waitFor();
   await expect(svg(page)).toHaveClass(/\broute-focus\b/);
@@ -266,13 +267,13 @@ test("primitive: the u tag traced reads 0 consumers across 0 levels, the tag the
   await expect(page.locator('g.badge[data-role="route"]')).toHaveCount(0);
 });
 
-test("closed_loop: a route inside pid_controller marks its row and the root's as its ancestor", async ({ page }) => {
-  await drop(page, "closed_loop");
-  await openPath(page, "pid_controller");
-  await page.locator('rect.port[data-port="pid_controller/h_ctl|out|u"]').click({ button: "right" });
+test("flight_modes: a route inside cascade marks its row and the root's as its ancestor", async ({ page }) => {
+  await drop(page, "flight_modes");
+  await openPath(page, "cascade");
+  await page.locator('rect.port[data-port="cascade/h_ctl|out|u"]').click({ button: "right" });
   await page.locator(".viewport div.menu button.trace").click();
-  await expect(statusRoute(page)).toContainText(plain("tracing `pid_controller/h_ctl/u`: 1 consumer across 1 level"));
-  expect(await routeRows(page)).toEqual(["", "pid_controller"]);
-  await expect(page.locator('nav.tree .row[data-path="pid_controller"] span.mark[data-mark="route"]')).toHaveAttribute("title", "on the route");
+  await expect(statusRoute(page)).toContainText(plain("tracing `cascade/h_ctl/u`: 1 consumer across 1 level"));
+  expect(await routeRows(page)).toEqual(["", "cascade"]);
+  await expect(page.locator('nav.tree .row[data-path="cascade"] span.mark[data-mark="route"]')).toHaveAttribute("title", "on the route");
   await expect(page.locator('nav.tree .row[data-path=""] span.mark[data-mark="route"]')).toHaveAttribute("title", "on the route, beneath");
 });

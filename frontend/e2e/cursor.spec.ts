@@ -33,7 +33,7 @@ const offMiddle = (page: Page, sel: string, region: "tree" | "detail" | "drawer"
 }, [sel, region === "drawer" ? "section.drawer .tab-body" : `.pane[data-pane="${region}"] .body`] as const);
 
 test("the detail pane's stops are an outline: j and k walk them, the first taken when none is focused; l opens a heading, steps in and along a row's links; h comes back out and collapses; the arrows do the same, with Shift too", async ({ page }) => {
-  await drop(page, "closed_loop");
+  await drop(page, "flight_modes");
   await pickBlock(page, "plant");
   for (const first of ["j", "k", "ArrowDown", "ArrowUp"]) {
     await pane(page).focus();
@@ -72,8 +72,9 @@ test("the detail pane's stops are an outline: j and k walk them, the first taken
 });
 
 test("a face's links are apart from the walk: l and h move along them and stop at the last and at the row; j and k from a link go on from its row", async ({ page }) => {
-  await drop(page, "closed_loop");
-  await pickBlock(page, "plant");
+  await drop(page, "flight_modes");
+  // plant's faces have one consumer each; sensing's q_meas, a middle row, has three
+  await pickBlock(page, "sensing");
   const rows = await pane(page).locator("table.faces tbody tr").evaluateAll((trs) => trs.map((tr) => ({
     name: tr.querySelector(".face-name")!.textContent!, links: [...tr.querySelectorAll("td.links a")].map((a) => a.textContent!),
   })));
@@ -109,11 +110,11 @@ test("a docstring's links are stops in reading order (ruling 10); a frames table
 });
 
 test("a wire's, a pin's and a folder's panes hold flat stops, l and h moving nothing there", async ({ page }) => {
-  await drop(page, "closed_loop");
+  await drop(page, "flight_modes");
   await clickWire(page, "sensing|in|h");
   await pane(page).focus();
   expect(await walk(page, "j", "j", "j", "j", "l", "h")).toEqual([
-    "button.trace Trace", "a.producer plant/h", ...Array(4).fill("a.consumer sensing/altimeter/in1"),
+    "button.trace Trace", "a.producer plant/h", ...Array(4).fill("a.consumer sensing/air_data/h_meas/truth"),
   ]);
   await drop(page, "containers");
   await page.locator("nav.tree .row.folder").first().click();
@@ -124,7 +125,7 @@ test("a wire's, a pin's and a folder's panes hold flat stops, l and h moving not
 });
 
 test("Enter presses the focused stop and never opens the selected assembly, which Shift-j does; with no stop focused Enter opens it", async ({ page }) => {
-  await drop(page, "closed_loop");
+  await drop(page, "flight_modes");
   const level = page.locator("svg.canvas");
   await pickBlock(page, "sensing");
   await pane(page).focus();
@@ -162,7 +163,7 @@ test("Enter presses the focused stop and never opens the selected assembly, whic
 });
 
 test("the cursor stays on its heading, the very element, through Shift-j, Shift-k, Escape, a new selection and a push (ruling 25), and falls to the pane where the new pane has no such stop", async ({ page }) => {
-  await drop(page, "closed_loop");
+  await drop(page, "flight_modes");
   await pickBlock(page, "sensing");
   const heading = section(page, "locations").locator("summary");
   await heading.focus();
@@ -182,7 +183,7 @@ test("the cursor stays on its heading, the very element, through Shift-j, Shift-
   await page.evaluate(() => document.querySelector('svg.canvas g.block[data-id="plant"]')!.dispatchEvent(new MouseEvent("click", { bubbles: true })));
   await expect(pane(page)).toHaveAttribute("data-kind", "primitive");
   await kept("a primitive selected");
-  await dropOver(page, "closed_loop_deployment");
+  await dropOver(page, "flight_modes_deployment");
   await expect(status(page)).toHaveAttribute("data-kind", "deployment");
   await expect(pane(page)).toHaveAttribute("data-id", "plant");
   await kept("a push");
@@ -193,26 +194,27 @@ test("the cursor stays on its heading, the very element, through Shift-j, Shift-
 });
 
 test("a face's row keeps the cursor through n to a node holding the face in another order, and through a push that reorders the faces; the focus stays in the pane", async ({ page }) => {
-  await drop(page, "closed_loop");
+  await drop(page, "flight_modes");
   await press(page, "/");
-  await page.keyboard.type("path:_controller type:group");
+  // cascade then tracker, h_ref their first input and their sixth
+  await page.keyboard.type("path:c type:group");
   await press(page, "Enter");
-  await expect(pane(page)).toHaveAttribute("data-id", "pid_controller");
+  await expect(pane(page)).toHaveAttribute("data-id", "cascade");
   await press(page, "e");
   for (let i = 0; i < 30 && (await cursor(page)) !== "button.row h_ref"; i++) await press(page, "j");
   expect(await cursor(page)).toBe("button.row h_ref");
   const order = () => pane(page).locator("td.face-name button.row").allTextContents();
   const before = await order();
   await press(page, "n");
-  await expect(pane(page)).toHaveAttribute("data-id", "lqr_controller");
+  await expect(pane(page)).toHaveAttribute("data-id", "tracker");
   expect((await order()).indexOf("h_ref"), "the face moved").not.toBe(before.indexOf("h_ref"));
   expect(await cursor(page)).toBe("button.row h_ref");
   await expect(page.locator("aside.detail.focused")).toHaveCount(1);
-  // a push with lqr_controller's inputs reversed
-  const d = JSON.parse(fixtureText("closed_loop"));
-  d.build.structure.nodes.find((n: { path: string }) => n.path === "lqr_controller").inputs.reverse();
+  // a push with tracker's inputs reversed
+  const d = JSON.parse(fixtureText("flight_modes"));
+  d.build.structure.nodes.find((n: { path: string }) => n.path === "tracker").inputs.reverse();
   const reordered = await order();
-  await dropOver(page, "closed_loop", JSON.stringify(d));
+  await dropOver(page, "flight_modes", JSON.stringify(d));
   await expect.poll(async () => (await order()).indexOf("h_ref")).not.toBe(reordered.indexOf("h_ref"));
   expect(await cursor(page)).toBe("button.row h_ref");
   await expect(page.locator("aside.detail.focused")).toHaveCount(1);
@@ -260,7 +262,7 @@ test("the drawer's stops: j and k walk the rows, h and l the controls on one, a 
 
 test("a click puts the cursor on the stop, and on a row's stop when it lands elsewhere on the row; the stop then shows the ring, as it does for a key (ruling 24)", async ({ page }) => {
   const ring = () => page.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle + " " + getComputedStyle(document.activeElement!).outlineColor);
-  await drop(page, "closed_loop");
+  await drop(page, "flight_modes");
   await pickBlock(page, "plant");
   const hue = await page.locator("aside.detail").evaluate((e) => {
     const s = document.createElement("i");
@@ -275,7 +277,7 @@ test("a click puts the cursor on the stop, and on a row's stop when it lands els
   await openSection(page, "locations");
   await section(page, "locations").locator("summary").click();
   expect([await cursor(page), await ring()]).toEqual(["locations", hue]);
-  await shot(page, "closed_loop", "", "cursor-heading");
+  await shot(page, "flight_modes", "", "cursor-heading");
   await press(page, "j");
   expect([await cursor(page), await ring()]).toEqual(["parameters", hue]);
   // the location's button is block-wide; a click on its text
@@ -286,10 +288,10 @@ test("a click puts the cursor on the stop, and on a row's stop when it lands els
   await openTab(page, "root-inputs");
   await page.locator('tr.root-input[data-name="mode"] td.kind').click();
   expect([await cursor(page), await ring()]).toEqual(["button.row mode", hue]);
-  await shot(page, "closed_loop", "", "cursor-row");
+  await shot(page, "flight_modes", "", "cursor-row");
   await expect(page.locator('g.block.selected[data-id="⟨in⟩mode"]')).toHaveCount(1);
   await press(page, "k");
-  expect(await cursor(page)).toBe("button.row V_ref");
+  expect(await cursor(page)).toBe("button.row δt_pilot");
   await openTab(page, "order");
   await page.locator("section.order-group li.step li.port").first().click();
   const first = await page.locator("section.order-group li.step button.row").first().evaluate((e) => e.textContent!.trim());
@@ -320,7 +322,7 @@ test("a click puts the cursor on the stop, and on a row's stop when it lands els
 });
 
 test("a click on a face's row elsewhere than its name selects the face, the cursor falling to the pane its row leaves", async ({ page }) => {
-  await drop(page, "closed_loop");
+  await drop(page, "flight_modes");
   await pickBlock(page, "plant");
   await pane(page).locator("table.faces tr .face-type").first().click();
   await expect(pane(page)).toHaveAttribute("data-kind", "port");
@@ -333,10 +335,11 @@ test("a click on a face's row elsewhere than its name selects the face, the curs
 });
 
 test("a chart swatch's ring lies outside the pressed swatch's, so both show", async ({ page }) => {
-  await drop(page, "closed_loop_deployment");
+  // flight_modes_deployment's rows hold one swatch each; library_deployment's second row holds two
+  await drop(page, "library_deployment");
   await openTab(page, "timing");
-  await pressAll(page, "j", " ", "l");
-  const style = (n: number) => page.locator("button.swatch").nth(n).evaluate((e) => {
+  await pressAll(page, "j", "j", " ", "l");
+  const style = (n: number) => page.locator(".chart-row").nth(1).locator("button.swatch").nth(n).evaluate((e) => {
     const s = getComputedStyle(e);
     return { pressed: s.boxShadow !== "none", ring: s.outlineStyle, offset: s.outlineOffset };
   });
@@ -344,7 +347,7 @@ test("a chart swatch's ring lies outside the pressed swatch's, so both show", as
   expect(await style(1)).toEqual({ pressed: false, ring: "solid", offset: "3px" });
   await press(page, "h");
   expect(await style(0)).toEqual({ pressed: true, ring: "solid", offset: "3px" });
-  await shot(page, "closed_loop_deployment", "", "cursor-swatch");
+  await shot(page, "library_deployment", "", "cursor-swatch");
 });
 
 test("a stop scrolled to by the cursor lies whole in its pane, its ring included", async ({ page }) => {
@@ -364,7 +367,7 @@ test("a stop scrolled to by the cursor lies whole in its pane, its ring included
 });
 
 test("q w e s focus the tree, the canvas, the detail pane and the drawer from any region, a collapsed pane expanding and a closed drawer opening first; a cursor already there stays", async ({ page }) => {
-  await drop(page, "closed_loop");
+  await drop(page, "flight_modes");
   const roots: [string, string][] = [["q", "tree"], ["w", "canvas"], ["e", "detail"], ["s", "drawer"]];
   for (const [from] of roots) {
     for (const [key, where] of roots) {
@@ -395,7 +398,7 @@ test("q w e s focus the tree, the canvas, the detail pane and the drawer from an
 });
 
 test("gg and G reach the tree's first and last visible row, a pane's first and last stop, and nothing on the canvas", async ({ page }) => {
-  await drop(page, "closed_loop");
+  await drop(page, "flight_modes");
   await pickBlock(page, "sensing");
   const view = await viewBox(page);
   await pressAll(page, "Shift+G", "g", "g");
@@ -443,7 +446,7 @@ test("gg and G scroll the tree's first and last row into view when it is already
 });
 
 test("gt and gT step the drawer's tabs, wrapping, from any region, the focus staying; a closed drawer opens on its current tab; a stop the switch removes gives the focus to the drawer", async ({ page }) => {
-  await drop(page, "closed_loop");
+  await drop(page, "flight_modes");
   await press(page, "q");
   const tabs = ["diagnostics", "root-inputs", "timing", "order", "events"];
   await expect(drawer(page)).toHaveAttribute("data-open", "false");
@@ -545,7 +548,7 @@ test("/ in the drawer on its diagnostics tab goes to the filter, its text select
   await openTab(page, "timing");
   await press(page, "/");
   expect(await on("input.query")).toBe(true);
-  await drop(page, "closed_loop");
+  await drop(page, "flight_modes");
   await openTab(page, "diagnostics");
   await press(page, "/");
   expect(await on("input.query"), "no diagnostics, no filter").toBe(true);
@@ -587,18 +590,18 @@ test("a row the filter removes under the cursor gives the focus to the drawer, a
 });
 
 test("a push keeps a drawer's row that survives under the cursor", async ({ page }) => {
-  await drop(page, "closed_loop");
+  await drop(page, "flight_modes");
   await openTab(page, "order");
   await pressAll(page, "j", "j", "j");
   const at = await cursor(page);
-  await dropOver(page, "closed_loop_deployment");
+  await dropOver(page, "flight_modes_deployment");
   await expect(status(page)).toHaveAttribute("data-kind", "deployment");
   expect(await cursor(page)).toBe(at);
   await expect(page.locator("section.drawer.focused")).toHaveCount(1);
 });
 
 test("the right-click menu's entry takes the focus when the menu opens, Enter presses it, and Escape gives the focus back; the entry's focus leaving for another element closes it, the window's blur does not", async ({ page }) => {
-  await drop(page, "closed_loop");
+  await drop(page, "flight_modes");
   const entry = ".viewport div.menu button.trace";
   const on = () => page.locator(entry).evaluate((e) => e === document.activeElement);
   // an assembly selected, which Enter would open
@@ -646,15 +649,15 @@ test("the right-click menu's entry takes the focus when the menu opens, Enter pr
 });
 
 test("the keys of the level and of go act from a stop as from anywhere: Shift-h back while the cursor stays in the drawer (ruling 13)", async ({ page }) => {
-  await drop(page, "closed_loop");
-  await openPath(page, "pid_controller");
+  await drop(page, "flight_modes");
+  await openPath(page, "cascade");
   await openTab(page, "order");
   const at = (await walk(page, "j"))[0];
   await press(page, "Shift+H");
   await page.locator(readyLevel("")).waitFor();
   expect(await cursor(page)).toBe(at);
   await press(page, "Shift+L");
-  await page.locator(readyLevel("pid_controller")).waitFor();
+  await page.locator(readyLevel("cascade")).waitFor();
   await press(page, "Backspace");
   await page.locator(readyLevel("")).waitFor();
   expect(await cursor(page)).toBe(at);
@@ -663,5 +666,5 @@ test("the keys of the level and of go act from a stop as from anywhere: Shift-h 
 test("failure_user_types: a loop's declaration link is a control of its row", async ({ page }) => {
   await drop(page, "failure_user_types");
   await drawer(page).focus();
-  expect((await walk(page, "j", "l", "h"))).toEqual([expect.stringContaining("button.row "), "a.declaration <repo>/scripts/synthetic.jl:514", expect.stringContaining("button.row ")]);
+  expect((await walk(page, "j", "l", "h"))).toEqual([expect.stringContaining("button.row "), "a.declaration <repo>/scripts/synthetic.jl:500", expect.stringContaining("button.row ")]);
 });

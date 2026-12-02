@@ -1,6 +1,6 @@
 {
   "format_version": {
-    "major": 1,
+    "major": 2,
     "minor": 0
   },
   "redstone_version": "0.1.0",
@@ -287,17 +287,17 @@
             {
               "function": "local_wires",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 514
+              "line": 500
             },
             {
               "function": "input_wires",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 515
+              "line": 501
             },
             {
               "function": "output_wires",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 516
+              "line": 502
             }
           ]
         },
@@ -329,17 +329,17 @@
             {
               "function": "local_wires",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 504
+              "line": 490
             },
             {
               "function": "input_wires",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 505
+              "line": 491
             },
             {
               "function": "output_wires",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 506
+              "line": 492
             }
           ]
         },
@@ -371,7 +371,7 @@
         "kind": "AlgebraicCycle",
         "severity": "error",
         "path": "plant",
-        "message": "algebraic loop among `plant`, `ctl/pi`: plant/power → ctl/pi/y, ctl/pi/y → plant/u — real: direct dependencies run all the way around it (`ctl/pi` assumed from its declarations, the rest checked exactly from their code); break it with a state, a `y_state` port, or a `UnitDelay`, which makes the signal discrete, sampled every base tick and held in between (§5.5)",
+        "message": "algebraic loop among `plant`, `ctl/pi`: plant/power → ctl/pi/y, ctl/pi/y → plant/u — break it with a state, a `y_state` port, or a `UnitDelay`, which makes the signal discrete, sampled every base tick and held in between (§5.5); if a member's stage 2 does not route its input on the loop to its output on the loop, narrow that member's contract or split it (§5.4)",
         "cycle": {
           "members": [
             "plant",
@@ -397,18 +397,6 @@
                 "path": "plant",
                 "port": "u"
               }
-            }
-          ],
-          "classification": "real",
-          "dead": [],
-          "traced": [
-            {
-              "path": "plant",
-              "mode": "global"
-            },
-            {
-              "path": "ctl/pi",
-              "mode": "structural"
             }
           ]
         }

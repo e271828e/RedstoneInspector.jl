@@ -8,8 +8,8 @@ const tree = (name: string): Tree => fixtureModel(name).tree!;
 const TABLE: [string, number, number, number, [number, number, number]][] = [
   ["aircraft", 2, 1, 1, [0, 0, 1]],
   ["descent", 4, 1, 3, [0, 0, 3]],
-  ["closed_loop", 30, 6, 6, [0, 0, 29]],
-  ["closed_loop_deployment", 30, 6, 6, [0, 0, 29]],
+  ["flight_modes", 44, 9, 6, [0, 0, 43]],
+  ["flight_modes_deployment", 44, 9, 6, [0, 0, 43]],
   ["containers", 8, 2, 6, [1, 4, 2]],
   ["primitive", 1, 0, 0, [0, 0, 0]],
   ["kinds", 10, 1, 9, [0, 0, 9]],
@@ -17,7 +17,6 @@ const TABLE: [string, number, number, number, [number, number, number]][] = [
   ["large", 171, 11, 150, [0, 0, 170]],
   ["failure_cycle", 3, 1, 2, [0, 0, 2]],
   ["failure_nested", 4, 2, 2, [0, 0, 3]],
-  ["failure_dead", 4, 1, 3, [0, 0, 3]],
   ["failure_probe", 5, 2, 2, [2, 0, 2]],
   ["library", 42, 1, 41, [0, 0, 41]],
   ["warning", 3, 1, 2, [2, 0, 0]],
@@ -93,8 +92,8 @@ describe("memberships", () => {
 
 describe("display names", () => {
   it("prefers the alias's last segment, else the type's", () => {
-    const tr = tree("closed_loop");
-    expect(displayName(tr.byPath.get("sensing/altimeter")!)).toBe("SumJunction");
+    const tr = tree("flight_modes");
+    expect(displayName(tr.byPath.get("tracker/x_pack")!)).toBe("Pack");
     expect(displayName(tr.byPath.get("plant")!)).toBe("Longitudinal");
     expect(displayName(tr.root)).toBe("Group");
   });

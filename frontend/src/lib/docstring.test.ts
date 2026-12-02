@@ -55,12 +55,12 @@ describe("refLink reads the target", () => {
     expect(hrefs(html)).toEqual([`${DOCS_URL}api/#Redstone.Pinned`]);
     expect(html).toContain("<code>helper</code>; see entry and <code>init!</code>.");
   });
-  it("library: 260 glossary links, 101 joined and 2 targets read, as the oracle classes them", () => {
+  it("library: 258 glossary links, 101 joined and 2 targets read, as the oracle classes them", () => {
     const all = lib.structure!.types.flatMap((t) => hrefs(renderDocstring(t.docstring ?? "", t.name)));
-    expect(all.filter((h) => h.startsWith(`${DOCS_URL}glossary/`))).toHaveLength(260);
+    expect(all.filter((h) => h.startsWith(`${DOCS_URL}glossary/`))).toHaveLength(258);
     expect(all.filter((h) => h.startsWith(`${DOCS_URL}api/`))).toHaveLength(103);
     expect(all.filter((h) => h === `${DOCS_URL}api/#Redstone.trim!` || h === `${DOCS_URL}api/#Redstone.linearize`)).toHaveLength(2);
-    expect(all).toHaveLength(363);
+    expect(all).toHaveLength(361);
   });
 });
 
@@ -91,8 +91,8 @@ describe("rewriteRefs", () => {
 });
 
 describe("renderDocstring", () => {
-  it("renders closed_loop's Longitudinal row without a link", () => {
-    const r = row(fixtureModel("closed_loop"), "RedstoneExamples.Longitudinal");
+  it("renders flight_modes's Longitudinal row without a link", () => {
+    const r = row(fixtureModel("flight_modes"), "RedstoneExamples.Longitudinal");
     const html = renderDocstring(r.docstring!, r.name);
     expect(html).not.toContain("<a");
     expect(html).toContain("<pre><code>");

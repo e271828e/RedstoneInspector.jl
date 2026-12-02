@@ -13,12 +13,12 @@ const tab = (page: Page, t: string) => drawer(page).locator(`button.tab[data-tab
 const treePane = (page: Page) => page.locator('.pane[data-pane="tree"]');
 const detailPane = (page: Page) => page.locator('.pane[data-pane="detail"]');
 
-test("closed_loop: the status bar reads the kind and the model's totals, the help link at its right end", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: the status bar reads the kind and the model's totals, the help link at its right end", async ({ page }) => {
+  await drop(page, "flight_modes");
   await expect(status(page)).toHaveAttribute("data-kind", "build");
   await expect(status(page)).toContainText("build");
   const counts = status(page).locator(".counts");
-  for (const t of ["24 primitives", "6 assemblies", "94 wires"]) await expect(counts).toContainText(t);
+  for (const t of ["35 primitives", "9 assemblies", "128 wires"]) await expect(counts).toContainText(t);
   await expect(status(page).locator(".note")).toHaveCount(0);
   const link = status(page).locator('a.help[href="#help"]');
   await expect(link).toHaveText("?");
@@ -27,24 +27,24 @@ test("closed_loop: the status bar reads the kind and the model's totals, the hel
   expect(bar.x + bar.width - (box.x + box.width)).toBeLessThanOrEqual(10);
 });
 
-test("closed_loop: the drawer stays closed with its counts readable, and a tab opens and closes it", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: the drawer stays closed with its counts readable, and a tab opens and closes it", async ({ page }) => {
+  await drop(page, "flight_modes");
   await expect(drawer(page)).toHaveAttribute("data-open", "false");
-  await expect(tab(page, "root-inputs").locator(".count")).toHaveText("3");
-  await expect(tab(page, "order").locator(".count")).toHaveText("24");
+  await expect(tab(page, "root-inputs").locator(".count")).toHaveText("5");
+  await expect(tab(page, "order").locator(".count")).toHaveText("35");
   await expect(tab(page, "diagnostics").locator(".count")).toHaveText("0");
   await expect(tab(page, "timing").locator(".count")).toHaveCount(0);
   await expect(drawer(page).locator(".tab-body")).toHaveCount(0);
   await tab(page, "root-inputs").click();
   await expect(drawer(page)).toHaveAttribute("data-open", "true");
   await expect(drawer(page)).toHaveAttribute("data-tab", "root-inputs");
-  await expect(drawer(page).locator(".tab-body table.root-inputs tr.root-input")).toHaveCount(3);
+  await expect(drawer(page).locator(".tab-body table.root-inputs tr.root-input")).toHaveCount(5);
   await tab(page, "root-inputs").click();
   await expect(drawer(page)).toHaveAttribute("data-open", "false");
 });
 
-test("closed_loop: the tree splitter's drag is kept across a reload and a new drop", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: the tree splitter's drag is kept across a reload and a new drop", async ({ page }) => {
+  await drop(page, "flight_modes");
   const before = (await treePane(page).boundingBox())!.width;
   const s = (await page.locator('.splitter[data-pane="tree"]').boundingBox())!;
   const y = s.y + s.height / 2, x = s.x + s.width / 2;
@@ -60,8 +60,8 @@ test("closed_loop: the tree splitter's drag is kept across a reload and a new dr
   expect(Math.abs((await treePane(page).boundingBox())!.width - after)).toBeLessThanOrEqual(1);
 });
 
-test("closed_loop: the drawer splitter's drag is kept across a reload", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: the drawer splitter's drag is kept across a reload", async ({ page }) => {
+  await drop(page, "flight_modes");
   await tab(page, "order").click();
   const drawerPane = page.locator('.pane[data-pane="drawer"]');
   const before = (await drawerPane.boundingBox())!.height;
@@ -75,28 +75,28 @@ test("closed_loop: the drawer splitter's drag is kept across a reload", async ({
   const after = (await drawerPane.boundingBox())!.height;
   expect(Math.abs(after - before - 150)).toBeLessThanOrEqual(2);
   await page.reload();
-  await drop(page, "closed_loop");
+  await drop(page, "flight_modes");
   await tab(page, "order").click();
   expect(Math.abs((await drawerPane.boundingBox())!.height - after)).toBeLessThanOrEqual(2);
 });
 
-test("closed_loop: the detail pane collapses to its strip, kept across a reload, and expands", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: the detail pane collapses to its strip, kept across a reload, and expands", async ({ page }) => {
+  await drop(page, "flight_modes");
   await expect(detailPane(page)).not.toHaveClass(/\bcollapsed\b/);
   await page.locator('button.collapse[data-pane="detail"]').click();
   await expect(detailPane(page)).toHaveClass(/\bcollapsed\b/);
   await expect(page.locator("aside.detail")).toHaveCount(0);
   await page.reload();
-  await drop(page, "closed_loop");
+  await drop(page, "flight_modes");
   await expect(detailPane(page)).toHaveClass(/\bcollapsed\b/);
-  await shot(page, "closed_loop", "", "frame-collapsed");
+  await shot(page, "flight_modes", "", "frame-collapsed");
   await page.locator('button.collapse[data-pane="detail"]').click();
   await expect(detailPane(page)).not.toHaveClass(/\bcollapsed\b/);
   await expect(page.locator("aside.detail")).toHaveCount(1);
 });
 
-test("closed_loop_deployment reads deployment", async ({ page }) => {
-  await drop(page, "closed_loop_deployment");
+test("flight_modes_deployment reads deployment", async ({ page }) => {
+  await drop(page, "flight_modes_deployment");
   await expect(status(page)).toHaveAttribute("data-kind", "deployment");
   await expect(status(page)).toContainText("deployment");
 });
@@ -112,13 +112,13 @@ test("failure_cycle reads failure and opens the drawer on its one diagnostic", a
 
 test("a minor 1 copy of descent shows the note in the status bar", async ({ page }) => {
   const d = JSON.parse(fixtureText("descent"));
-  d.format_version = { major: 1, minor: 1 };
+  d.format_version = { major: 2, minor: 1 };
   await drop(page, "descent", JSON.stringify(d));
-  await expect(status(page).locator(".note")).toContainText("format 1.1");
+  await expect(status(page).locator(".note")).toContainText("format 2.1");
 });
 
-test("closed_loop: Shift-q and Shift-e collapse and expand the tree and the detail pane, kept across a reload; collapsing the pane holding the focus moves it to the canvas; the retired m and i do nothing", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: Shift-q and Shift-e collapse and expand the tree and the detail pane, kept across a reload; collapsing the pane holding the focus moves it to the canvas; the retired m and i do nothing", async ({ page }) => {
+  await drop(page, "flight_modes");
   const collapsed = /\bcollapsed\b/;
   const stored = () => page.evaluate(() => JSON.parse(localStorage.getItem("redstone-inspector/prefs") ?? "null")?.collapsed);
   const onCanvas = async (what: string) => {
@@ -141,10 +141,10 @@ test("closed_loop: Shift-q and Shift-e collapse and expand the tree and the deta
   await expect(page.locator("aside.detail")).toHaveCount(0);
   await onCanvas("Shift-e with the detail pane focused");
   expect(await stored()).toEqual({ tree: true, detail: true });
-  await shot(page, "closed_loop", "", "frame-collapsed-keys");
+  await shot(page, "flight_modes", "", "frame-collapsed-keys");
 
   await page.reload();
-  await drop(page, "closed_loop");
+  await drop(page, "flight_modes");
   await expect(treePane(page)).toHaveClass(collapsed);
   await expect(detailPane(page)).toHaveClass(collapsed);
   // expanding leaves the focus where it was
@@ -163,8 +163,8 @@ test("closed_loop: Shift-q and Shift-e collapse and expand the tree and the deta
   await expect(page.locator("aside.detail.focused")).toHaveCount(1);
 });
 
-test("closed_loop: < and > shrink and grow the focused tree, detail pane and open drawer by 40 px within the splitter's bounds, kept across a reload; with the canvas or a closed drawer focused they resize nothing and the status bar says so", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: < and > shrink and grow the focused tree, detail pane and open drawer by 40 px within the splitter's bounds, kept across a reload; with the canvas or a closed drawer focused they resize nothing and the status bar says so", async ({ page }) => {
+  await drop(page, "flight_modes");
   const drawerPane = page.locator('.pane[data-pane="drawer"]');
   const width = async (pane: ReturnType<typeof treePane>) => (await pane.boundingBox())!.width;
   const sizes = () => page.evaluate(() => JSON.parse(localStorage.getItem("redstone-inspector/prefs") ?? "null")?.sizes);
@@ -206,7 +206,7 @@ test("closed_loop: < and > shrink and grow the focused tree, detail pane and ope
   expect(await sizes()).toEqual({ tree: 160, detail: 400, drawer: 240 });
 
   await page.reload();
-  await drop(page, "closed_loop");
+  await drop(page, "flight_modes");
   expect(await width(detailPane(page))).toBeCloseTo(detail + 40, 0);
 });
 
@@ -234,9 +234,9 @@ test("large: the ring stays on the pane's box while its body scrolls, for the tr
   }
 });
 
-test("closed_loop at a narrow width: the route line ends in an ellipsis, its whole text the title under the pointer, the clear control at its right inside the bar; the counts and a notice end in an ellipsis, titled whole", async ({ page }) => {
+test("flight_modes at a narrow width: the route line ends in an ellipsis, its whole text the title under the pointer, the clear control at its right inside the bar; the counts and a notice end in an ellipsis, titled whole", async ({ page }) => {
   await page.setViewportSize({ width: 1000, height: 700 });
-  await drop(page, "closed_loop");
+  await drop(page, "flight_modes");
   await page.locator('g.block[data-id="⟨in⟩h_ref"]').click();
   await press(page, "t");
   const line = status(page).locator("span.route > .line");
@@ -251,7 +251,7 @@ test("closed_loop at a narrow width: the route line ends in an ellipsis, its who
   expect(clear.x).toBeGreaterThanOrEqual(look.right - 0.5);
   expect(clear.x + clear.width).toBeLessThanOrEqual(bar.x + bar.width);
   expect(help.x + help.width).toBeLessThanOrEqual(bar.x + bar.width);
-  await shot(page, "closed_loop", "", "status-narrow");
+  await shot(page, "flight_modes", "", "status-narrow");
   await status(page).locator("button.clear-route").click();
   await expect(status(page).locator("span.route")).toHaveCount(0);
 

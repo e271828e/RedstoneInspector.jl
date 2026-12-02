@@ -2,7 +2,7 @@
 // answers 2 and 6): the drawer's rows, a loop's chain of declared wires by the
 // resolution in reverse, what each level draws, the tree's propagated marks,
 // where a row's click goes and what a focused diagnostic lights.
-import type { BuildBody, Cycle, Diagnostic, Endpoint, FailureBody, Location, TracedMember, Wire } from "./descriptor";
+import type { BuildBody, Cycle, Diagnostic, Endpoint, FailureBody, Location, Wire } from "./descriptor";
 import type { Selection } from "./detail";
 import type { Lit } from "./focus";
 import { inPinId, outPinId, portId } from "./level";
@@ -68,11 +68,10 @@ export interface DeclaredHop extends Hop {
   declaration: Declaration;
   location?: Location;
 }
-/** The drawer's loop row: each terminal pair with its declared wires producer first, each member with its tracing mode. */
+/** The drawer's loop row: each terminal pair with its declared wires producer first, and the members. */
 export interface LoopFacts {
   wires: { from: Endpoint; to: Endpoint; hops: DeclaredHop[] }[];
-  /** Each member with its mode, none when `traced` omits it; `presumed` when traced structurally, every input taken to reach every output. */
-  members: { path: string; mode?: TracedMember["mode"]; presumed: boolean }[];
+  members: string[];
 }
 
 /** Whether a type is the core's own, `Redstone` or a module under it: its methods lie in the core's source, which the user does not edit. */
@@ -80,7 +79,7 @@ export const isCoreType = (name: string | undefined): boolean => !!name && (name
 
 /**
  * The loop row's facts: each pair's declared wires located by their holder's `types` row, none for a holder of the
- * core's own type, such as a `Group`, whose declaring methods are the core's accessors; each member's mode.
+ * core's own type, such as a `Group`, whose declaring methods are the core's accessors; the members as listed.
  */
 export function loopFacts(model: Model, cycle: Cycle): LoopFacts {
   const s = model.structure;
@@ -90,10 +89,9 @@ export function loopFacts(model: Model, cycle: Cycle): LoopFacts {
     const location = isCoreType(type) ? undefined : s?.types.find((t) => t.name === type)?.locations.find((l) => l.function === declaration);
     return { ...h, declaration, location };
   };
-  const mode = new Map(cycle.traced.map((t) => [t.path, t.mode]));
   return {
     wires: cycle.wires.map((w) => ({ from: w.from, to: w.to, hops: pairChain(model, w).reverse().map(located) })),
-    members: cycle.members.map((path) => ({ path, mode: mode.get(path), presumed: mode.get(path) === "structural" })),
+    members: cycle.members,
   };
 }
 
@@ -104,19 +102,11 @@ export interface Badge {
   index: number;
   severity: Severity;
 }
-/** A dead hop drawn across its member, from its input square to its output square, by port id. */
-export interface Chord {
-  block: string;
-  from: string;
-  to: string;
-  severity: Severity;
-}
 /** What a level draws for every diagnostic and warning together, the error winning where both land. */
 export interface Overlay {
   blocks: Map<string, { severity: Severity; badge?: Badge }>;
   ports: Map<string, Severity>;
   wires: Map<string, Severity>;
-  chords: Chord[];
   /** A closed child the chain continues inside, with the loop's index. */
   continues: Map<string, { severity: Severity; index: number }>;
   /** A pin of the level's own the chain leaves the level through, off the root, with the loop's index. */
@@ -129,7 +119,6 @@ interface LevelMarks {
   badge?: string;
   ports: string[];
   wires: string[];
-  chords: { block: string; from: string; to: string }[];
   continues: string[];
   /** The level's own pins the chain runs to or from. */
   pins: string[];
@@ -163,7 +152,7 @@ function wireMark(model: Model, w: Wire): { level: string; id: string } | undefi
 
 function marksOn(model: Model, level: string, d: Diagnostic): LevelMarks {
   const tree = model.tree!;
-  const out: LevelMarks = { blocks: [], ports: [], wires: [], chords: [], continues: [], pins: [] };
+  const out: LevelMarks = { blocks: [], ports: [], wires: [], continues: [], pins: [] };
   const onLevel = (p: string) => p !== "" && tree.parent.get(p) === level;
   const closed = (p: string) => onLevel(p) && tree.byPath.get(p)?.class === "assembly";
   if (d.cycle) {
@@ -176,9 +165,6 @@ function marksOn(model: Model, level: string, d: Diagnostic): LevelMarks {
       }
       if (h.from.path === level) out.pins.push(inPinId(h.from.port));
       if (h.to.path === level) out.pins.push(outPinId(h.to.port));
-    }
-    for (const x of d.cycle.dead) {
-      if (onLevel(x.path)) out.chords.push({ block: x.path, from: portId(x.path, "in", x.input), to: portId(x.path, "out", x.output) });
     }
   } else if (onLevel(d.path) && tree.byPath.has(d.path)) {
     out.blocks.push(d.path);
@@ -201,7 +187,7 @@ const keep = (a: Badge | undefined, b: Badge | undefined) => (!a ? b : !b ? a : 
 
 /** What a level draws: every diagnostic's and warning's marks on it, merged. Nothing for a structureless model. */
 export function overlayOf(model: Model, level: string): Overlay {
-  const o: Overlay = { blocks: new Map(), ports: new Map(), wires: new Map(), chords: [], continues: new Map(), leaves: new Map() };
+  const o: Overlay = { blocks: new Map(), ports: new Map(), wires: new Map(), continues: new Map(), leaves: new Map() };
   if (!model.tree) return o;
   for (const d of diagnosticsOf(model)) {
     const s = d.severity, m = marksOn(model, level, d);
@@ -213,7 +199,6 @@ export function overlayOf(model: Model, level: string): Overlay {
     }
     for (const p of m.ports) o.ports.set(p, worse(o.ports.get(p), s));
     for (const w of m.wires) o.wires.set(w, worse(o.wires.get(w), s));
-    for (const c of m.chords) o.chords.push({ ...c, severity: s });
     for (const [list, into] of [[m.continues, o.continues], [level === "" ? [] : m.pins, o.leaves]] as const) {
       for (const c of list) {
         const was = into.get(c);

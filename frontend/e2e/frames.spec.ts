@@ -190,7 +190,7 @@ for (const [name, key] of [["continuous_deployment", "Relative(2, 1)"], ["anchor
 test("the narrowest pane, 240 px: staggered, fast/outer and library's d_pid with a build's seconds, every section open and every one collapsed, fit without a sideways scroll", async ({ page }) => {
   for (const [name, level, id] of [
     ["timing_deployment", "", "staggered"], ["timing_deployment", "fast", "fast/outer"], ["timing_deployment", "fast/outer/deep", "fast/outer/deep/hold"],
-    ["library", "", "d_pid"], ["closed_loop", "pid_controller", "pid_controller/h_ctl"],
+    ["library", "", "d_pid"], ["flight_modes", "cascade", "cascade/h_ctl"],
   ]) {
     await drop(page, name);
     await paneWidth(page, 240);
@@ -207,5 +207,5 @@ test("the narrowest pane, 240 px: staggered, fast/outer and library's d_pid with
     await expect(pane(page).locator("details.section:not([open])")).toHaveCount(0);
     expect(await over(page), `${id} open`).toBeLessThanOrEqual(0);
   }
-  await shot(page, "closed_loop", "pid_controller", "frames-narrow");
+  await shot(page, "flight_modes", "cascade", "frames-narrow");
 });

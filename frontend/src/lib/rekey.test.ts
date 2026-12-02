@@ -6,25 +6,25 @@ import { rekey, sameBlocks, type PerTab } from "./rekey";
 import { buildResolution } from "./resolve";
 import { buildTree } from "./tree";
 
-const deployment = fixtureModel("closed_loop_deployment");
+const deployment = fixtureModel("flight_modes_deployment");
 const rates = fixtureModel("rates");
 const view = { x: 10, y: 20, scale: 1.5 };
 
-/** closed_loop's state at `sensing`, `sensing/noise` selected, `actuators` expanded, a view at `sensing`. */
+/** flight_modes's state at `sensing`, `sensing/imu` selected, `actuators` expanded, a view at `sensing`. */
 const atSensing = (selection: PerTab["selection"]): PerTab => ({
   level: "sensing", selection, expanded: new Set(["", "sensing", "actuators"]),
   views: new Map([["", view], ["sensing", view]]), query: "h",
 });
-const noise = { level: "sensing", target: { kind: "block" as const, id: "sensing/noise" } };
+const imu = { level: "sensing", target: { kind: "block" as const, id: "sensing/imu" } };
 
 describe("rekey", () => {
   it("keeps everything against the deployment of the same structure, with no note", () => {
-    const r = rekey(atSensing(noise), deployment);
-    expect(r).toEqual({ ...atSensing(noise), note: undefined });
+    const r = rekey(atSensing(imu), deployment);
+    expect(r).toEqual({ ...atSensing(imu), note: undefined });
   });
 
   it("falls back to the root against rates, noting sensing, dropping the selection and the sensing view", () => {
-    const r = rekey(atSensing(noise), rates);
+    const r = rekey(atSensing(imu), rates);
     expect(r.level).toBe("");
     expect(r.note).toBe("`sensing` is not in this model; showing the root");
     expect(r.selection).toBeUndefined();
@@ -46,11 +46,11 @@ describe("rekey", () => {
   });
 
   it("keeps a wire and a port by their keys against the deployment", () => {
-    const wire = { level: "sensing", target: { kind: "wire" as const, id: "sensing/altimeter|in|in1" } };
+    const wire = { level: "sensing", target: { kind: "wire" as const, id: "sensing/air_data|in|h" } };
     expect(rekey(atSensing(wire), deployment).selection).toEqual(wire);
-    const port = { level: "sensing", target: { kind: "port" as const, id: "sensing/altimeter|in|in1" } };
+    const port = { level: "sensing", target: { kind: "port" as const, id: "sensing/air_data|in|h" } };
     expect(rekey(atSensing(port), deployment).selection).toEqual(port);
-    const gone = { level: "sensing", target: { kind: "wire" as const, id: "sensing/altimeter|in|nowhere" } };
+    const gone = { level: "sensing", target: { kind: "wire" as const, id: "sensing/air_data|in|nowhere" } };
     expect(rekey(atSensing(gone), deployment).selection).toBeUndefined();
   });
 
@@ -80,15 +80,15 @@ describe("rekey", () => {
 });
 
 describe("a view kept only for an unchanged level", () => {
-  const closedLoop = fixtureModel("closed_loop");
-  it("sameBlocks: the deployment's levels draw closed_loop's blocks; descent's root is not aircraft's", () => {
-    expect(sameBlocks(closedLoop, deployment, "")).toBe(true);
-    expect(sameBlocks(closedLoop, deployment, "sensing")).toBe(true);
+  const modes = fixtureModel("flight_modes");
+  it("sameBlocks: the deployment's levels draw flight_modes's blocks; descent's root is not aircraft's", () => {
+    expect(sameBlocks(modes, deployment, "")).toBe(true);
+    expect(sameBlocks(modes, deployment, "sensing")).toBe(true);
     expect(sameBlocks(fixtureModel("aircraft"), fixtureModel("descent"), "")).toBe(false);
-    expect(sameBlocks(closedLoop, rates, "")).toBe(false);
+    expect(sameBlocks(modes, rates, "")).toBe(false);
   });
   it("rekey given the previous model keeps the deployment's views and drops a changed root's", () => {
-    expect(rekey(atSensing(noise), deployment, closedLoop).views).toEqual(new Map([["", view], ["sensing", view]]));
+    expect(rekey(atSensing(imu), deployment, modes).views).toEqual(new Map([["", view], ["sensing", view]]));
     const r = rekey({ ...atSensing(undefined), level: "" }, fixtureModel("descent"), fixtureModel("aircraft"));
     expect(r.views.has("")).toBe(false);
   });

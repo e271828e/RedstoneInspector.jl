@@ -7,7 +7,7 @@
   // It scrolls on its own, focused on mount so the browser's keys scroll it.
   import { GLYPHS, tagD } from "../canvas/glyphs";
   import { palette, stepPair } from "../canvas/palette";
-  import { BADGE_FONT, BADGE_HEIGHT, BADGE_INSET, BADGE_PAD, BADGE_TOP, CROSS, FACE_FONT, LABEL_FONT, NAME_FONT, PAD, PIN_FONT, PIN_HEIGHT, POINT, PORT, SEGMENT_FONT, SLOT, textWidth } from "../canvas/size";
+  import { BADGE_FONT, BADGE_HEIGHT, BADGE_INSET, BADGE_PAD, BADGE_TOP, FACE_FONT, LABEL_FONT, NAME_FONT, PAD, PIN_FONT, PIN_HEIGHT, POINT, PORT, SEGMENT_FONT, SLOT, textWidth } from "../canvas/size";
   import { EQUATIONS, KEYS, KEYS_NOTE, LAW_LEAD, LEAD, LINKS, NOTATION, NOTATION_LEAD, PRIVACY, SEARCH_LEAD, SEARCH_PREFIXES, TERMS, TYPE_RULE, VIMIUM, VIMIUM_PATTERNS, VOCABULARY } from "../lib/help";
   import { onMount } from "svelte";
 
@@ -128,12 +128,6 @@
       <path class="casing" d="M6,12 H58 V36 H106" />
       <path class="wire" d="M6,12 H58 V36 H106" />
       <path class="head" d={head(114, 36)} />
-    {:else if key === "chord"}
-      <rect x="12" y="4" width="96" height="40" rx="4" fill={palette.discrete.fill} stroke={palette.discrete.stroke} />
-      <path class="chord" d="M12,16 L108,32" />
-      <path class="cross" d="M{60 - CROSS},{24 - CROSS} L{60 + CROSS},{24 + CROSS} M{60 - CROSS},{24 + CROSS} L{60 + CROSS},{24 - CROSS}" />
-      <rect class="port" {...sq(12, 16)} />
-      <rect class="port" {...sq(108, 32)} />
     {:else if key === "dim"}
       <rect x="4" y="8" width="52" height="32" rx="4" fill={palette.discrete.fill} stroke={palette.discrete.stroke} />
       <text x="12" y="28" style="font:{SEGMENT_FONT}">lit</text>
@@ -310,7 +304,5 @@
   .sample .legend { fill: var(--bg); stroke: var(--wire); }
   .sample .halo { fill: none; stroke: var(--highlight); stroke-width: 5; opacity: 0.5; }
   .sample .casing { fill: none; stroke: var(--highlight); stroke-width: 7; opacity: 0.4; stroke-linejoin: round; }
-  .sample .chord { fill: none; stroke: var(--error); stroke-width: 1.5; stroke-dasharray: var(--dash); }
-  .sample .cross { fill: none; stroke: var(--error); stroke-width: 1.5; }
   .sample .dimmed { opacity: var(--dim); }
 </style>

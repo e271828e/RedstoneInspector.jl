@@ -1,20 +1,20 @@
 // Single selection and hover (workspace.md answer 4, visual_grammar.md answer 9)
-// on closed_loop's root.
+// on flight_modes's root.
 import { test } from "@playwright/test";
 import { clickWire, drop, expect, selected, shot, wirePoint } from "./fixtures";
 
 test.beforeEach(async ({ page }) => {
-  await drop(page, "closed_loop");
+  await drop(page, "flight_modes");
 });
 
 test("a block alone is selected, its incident wires cased", async ({ page }) => {
   await page.locator('g.block[data-id="plant"]').click();
   await expect(page.locator('g.block.selected[data-id="plant"]')).toHaveCount(1);
   await expect(selected(page)).toHaveCount(1);
-  // the oracle's 11 wires at plant, and no casing on any other
-  await expect(page.locator("path.casing.incident")).toHaveCount(11);
-  await expect(page.locator("path.casing")).toHaveCount(11);
-  await shot(page, "closed_loop", "", "select");
+  // the 7 wires at plant, five to sensing and two from actuators, and no casing on any other
+  await expect(page.locator("path.casing.incident")).toHaveCount(7);
+  await expect(page.locator("path.casing")).toHaveCount(7);
+  await shot(page, "flight_modes", "", "select");
 });
 
 test("a wire is selected and its two port squares marked", async ({ page }) => {
@@ -44,7 +44,7 @@ test("Escape and a background click clear the selection", async ({ page }) => {
   await expect(selected(page)).toHaveCount(0);
   // the pointer still rests on plant, whose wires keep only hover's half-strength casing
   await expect(page.locator("path.casing.incident")).toHaveCount(0);
-  await expect(page.locator("path.casing.incident-hover")).toHaveCount(11);
+  await expect(page.locator("path.casing.incident-hover")).toHaveCount(7);
 
   await page.locator('g.block[data-id="plant"]').click();
   await expect(selected(page)).toHaveCount(1);

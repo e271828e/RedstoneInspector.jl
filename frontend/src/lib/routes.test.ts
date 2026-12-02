@@ -20,12 +20,12 @@ const drawing = (name: string, r: Traced, level: string) => {
 };
 
 describe("originOf", () => {
-  const m = fixtureModel("closed_loop");
+  const m = fixtureModel("flight_modes");
   it("a pin's and a port's own face, a wire's producer face, none for a block or a folder", () => {
     expect(originOf(m, { level: "", target: { kind: "block", id: "⟨in⟩h_ref" } })).toEqual(face("", "in", "h_ref"));
     expect(originOf(m, { level: "", target: { kind: "port", id: "⟨in⟩h_ref|out|h_ref" } })).toEqual(face("", "in", "h_ref"));
     expect(originOf(m, { level: "", target: { kind: "port", id: "plant|out|V" } })).toEqual(face("plant", "out", "V"));
-    expect(originOf(m, { level: "pid_controller", target: { kind: "block", id: "⟨in⟩h_ref" } })).toEqual(face("pid_controller", "in", "h_ref"));
+    expect(originOf(m, { level: "cascade", target: { kind: "block", id: "⟨in⟩h_ref" } })).toEqual(face("cascade", "in", "h_ref"));
     expect(originOf(m, { level: "", target: { kind: "wire", id: "sensing|in|h" } })).toEqual(face("plant", "out", "h"));
     expect(originOf(m, { level: "", target: { kind: "block", id: "plant" } })).toBeUndefined();
     expect(originOf(m, undefined)).toBeUndefined();
@@ -36,61 +36,69 @@ describe("originOf", () => {
   });
 });
 
-describe("closed_loop's routes", () => {
+describe("flight_modes's routes", () => {
   it("h_ref: 2 consumers across 3 levels, both controllers entered, the tag the origin", () => {
-    const r = traced("closed_loop", face("", "in", "h_ref"));
+    const r = traced("flight_modes", face("", "in", "h_ref"));
     expect(routeStatus(r.origin, r)).toBe("tracing `h_ref`: 2 consumers across 3 levels");
-    expect(marks("closed_loop", r)).toEqual({ "": true, lqr_controller: true, pid_controller: true });
-    expect(drawing("closed_loop", r, "")).toEqual({
-      wires: ["lqr_controller|in|h_ref", "pid_controller|in|h_ref"], entered: ["lqr_controller", "pid_controller"],
+    expect(marks("flight_modes", r)).toEqual({ "": true, cascade: true, tracker: true });
+    expect(drawing("flight_modes", r, "")).toEqual({
+      wires: ["cascade|in|h_ref", "tracker|in|h_ref"], entered: ["cascade", "tracker"],
       pins: ["⟨in⟩h_ref"], terminals: ["⟨in⟩h_ref|out|h_ref"], origin: "⟨in⟩h_ref|out|h_ref",
     });
-    expect(drawing("closed_loop", r, "pid_controller")).toEqual({
-      wires: ["pid_controller/h_ctl|in|r"], entered: [], pins: ["⟨in⟩h_ref"], terminals: ["pid_controller/h_ctl|in|r"], origin: undefined,
+    expect(drawing("flight_modes", r, "cascade")).toEqual({
+      wires: ["cascade/h_ctl|in|r"], entered: [], pins: ["⟨in⟩h_ref"], terminals: ["cascade/h_ctl|in|r"], origin: undefined,
     });
-    expect(drawing("closed_loop", r, "sensing")).toEqual({ wires: [], entered: [], pins: [], terminals: [], origin: undefined });
+    expect(drawing("flight_modes", r, "tracker")).toEqual({
+      wires: ["tracker/z_ref_pack|in|in1"], entered: [], pins: ["⟨in⟩h_ref"], terminals: ["tracker/z_ref_pack|in|in1"], origin: undefined,
+    });
+    expect(drawing("flight_modes", r, "sensing")).toEqual({ wires: [], entered: [], pins: [], terminals: [], origin: undefined });
   });
-  it("mode: 7 consumers across 4 levels", () => {
-    const r = traced("closed_loop", face("", "in", "mode"));
-    expect(routeStatus(r.origin, r)).toBe("tracing `mode`: 7 consumers across 4 levels");
-    expect(marks("closed_loop", r)).toEqual({ "": true, lqr_controller: true, pid_controller: true, selection: true });
-    expect(drawing("closed_loop", r, "").entered).toEqual(["lqr_controller", "pid_controller", "selection"]);
-    expect(drawing("closed_loop", r, "pid_controller").terminals).toEqual([
-      "pid_controller/V_ctl|in|engaged", "pid_controller/h_ctl|in|engaged", "pid_controller/q_ctl|in|engaged", "pid_controller/θ_ctl|in|engaged",
+  it("mode: 1 consumer across 2 levels, the latch", () => {
+    const r = traced("flight_modes", face("", "in", "mode"));
+    expect(routeStatus(r.origin, r)).toBe("tracing `mode`: 1 consumer across 2 levels");
+    expect(drawing("flight_modes", r, "selection").terminals).toEqual(["selection/latch|in|u"]);
+  });
+  it("selection/cascade_engaged/y: 4 consumers across 3 levels, selection and cascade entered at the root, out by selection's pin", () => {
+    const r = traced("flight_modes", face("selection/cascade_engaged", "out", "y"));
+    expect(routeStatus(r.origin, r)).toBe("tracing `selection/cascade_engaged/y`: 4 consumers across 3 levels");
+    expect(marks("flight_modes", r)).toEqual({ "": true, cascade: true, selection: true });
+    expect(drawing("flight_modes", r, "").entered).toEqual(["cascade", "selection"]);
+    expect(drawing("flight_modes", r, "selection").pins).toEqual(["⟨out⟩cascade_engaged"]);
+    expect(drawing("flight_modes", r, "cascade").terminals).toEqual([
+      "cascade/V_ctl|in|engaged", "cascade/h_ctl|in|engaged", "cascade/q_ctl|in|engaged", "cascade/θ_ctl|in|engaged",
     ]);
   });
-  it("plant/V: 3 consumers across 3 levels, the origin plant's port square", () => {
-    const r = traced("closed_loop", face("plant", "out", "V"));
-    expect(routeStatus(r.origin, r)).toBe("tracing `plant/V`: 3 consumers across 3 levels");
-    expect(drawing("closed_loop", r, "")).toEqual({
-      wires: ["lqr_controller|in|V", "pid_controller|in|V"], entered: ["lqr_controller", "pid_controller"], pins: [],
-      terminals: ["plant|out|V"], origin: "plant|out|V",
+  it("plant/V: 1 consumer across 3 levels, the origin plant's port square", () => {
+    const r = traced("flight_modes", face("plant", "out", "V"));
+    expect(routeStatus(r.origin, r)).toBe("tracing `plant/V`: 1 consumer across 3 levels");
+    expect(drawing("flight_modes", r, "")).toEqual({
+      wires: ["sensing|in|V"], entered: ["sensing"], pins: [], terminals: ["plant|out|V"], origin: "plant|out|V",
     });
-    expect(drawing("closed_loop", r, "lqr_controller").terminals).toEqual(["lqr_controller/state_pack|in|in1", "lqr_controller/z_pack|in|in2"]);
+    expect(drawing("flight_modes", r, "sensing/air_data").terminals).toEqual(["sensing/air_data/V_meas|in|truth"]);
   });
-  it("pid_controller/h_ctl/u: 1 consumer on 1 level, the root marked as its ancestor", () => {
-    const r = traced("closed_loop", face("pid_controller/h_ctl", "out", "u"));
-    expect(routeStatus(r.origin, r)).toBe("tracing `pid_controller/h_ctl/u`: 1 consumer across 1 level");
-    expect(marks("closed_loop", r)).toEqual({ "": false, pid_controller: true });
+  it("cascade/h_ctl/u: 1 consumer on 1 level, the root marked as its ancestor", () => {
+    const r = traced("flight_modes", face("cascade/h_ctl", "out", "u"));
+    expect(routeStatus(r.origin, r)).toBe("tracing `cascade/h_ctl/u`: 1 consumer across 1 level");
+    expect(marks("flight_modes", r)).toEqual({ "": false, cascade: true });
   });
-  it("a route traced from pid_controller's h_ref input is h_ref's, its origin that face's square on each level", () => {
-    const r = traced("closed_loop", face("pid_controller", "in", "h_ref"));
-    expect(routeStatus(r.origin, r)).toBe("tracing `pid_controller/h_ref`: 2 consumers across 3 levels");
-    expect(drawing("closed_loop", r, "").origin).toBe("pid_controller|in|h_ref");
-    expect(drawing("closed_loop", r, "").terminals).toEqual(["⟨in⟩h_ref|out|h_ref"]);
-    expect(drawing("closed_loop", r, "pid_controller").origin).toBe("⟨in⟩h_ref|out|h_ref");
-    expect(drawing("closed_loop", r, "lqr_controller").origin).toBeUndefined();
+  it("a route traced from cascade's h_ref input is h_ref's, its origin that face's square on each level", () => {
+    const r = traced("flight_modes", face("cascade", "in", "h_ref"));
+    expect(routeStatus(r.origin, r)).toBe("tracing `cascade/h_ref`: 2 consumers across 3 levels");
+    expect(drawing("flight_modes", r, "").origin).toBe("cascade|in|h_ref");
+    expect(drawing("flight_modes", r, "").terminals).toEqual(["⟨in⟩h_ref|out|h_ref"]);
+    expect(drawing("flight_modes", r, "cascade").origin).toBe("⟨in⟩h_ref|out|h_ref");
+    expect(drawing("flight_modes", r, "tracker").origin).toBeUndefined();
   });
   it("lights the blocks and pins touched, the wires and the terminal ports", () => {
-    const m = fixtureModel("closed_loop");
-    const r = traced("closed_loop", face("", "in", "h_ref"));
+    const m = fixtureModel("flight_modes");
+    const r = traced("flight_modes", face("", "in", "h_ref"));
     const lit = routeLit(m, r, "");
-    expect(sorted(lit.blocks)).toEqual(["lqr_controller", "pid_controller", "⟨in⟩h_ref"]);
-    expect(sorted(lit.wires)).toEqual(["lqr_controller|in|h_ref", "pid_controller|in|h_ref"]);
+    expect(sorted(lit.blocks)).toEqual(["cascade", "tracker", "⟨in⟩h_ref"]);
+    expect(sorted(lit.wires)).toEqual(["cascade|in|h_ref", "tracker|in|h_ref"]);
     expect(sorted(lit.ports)).toEqual(["⟨in⟩h_ref|out|h_ref"]);
-    expect(sorted(routeLit(m, r, "pid_controller").blocks)).toEqual(["pid_controller/h_ctl", "⟨in⟩h_ref"]);
-    const v = routeLit(m, traced("closed_loop", face("plant", "out", "V")), "");
-    expect(sorted(v.blocks)).toEqual(["lqr_controller", "pid_controller", "plant"]);
+    expect(sorted(routeLit(m, r, "cascade").blocks)).toEqual(["cascade/h_ctl", "⟨in⟩h_ref"]);
+    const v = routeLit(m, traced("flight_modes", face("plant", "out", "V")), "");
+    expect(sorted(v.blocks)).toEqual(["plant", "sensing"]);
   });
 });
 
@@ -131,7 +139,7 @@ describe("rates' and the other fixtures' routes", () => {
 
 describe("rekeyRoute", () => {
   it("keeps h_ref and plant/V across the deployment, drops h_ref against rates", () => {
-    const next = fixtureModel("closed_loop_deployment");
+    const next = fixtureModel("flight_modes_deployment");
     expect(rekeyRoute(face("", "in", "h_ref"), next)).toEqual(face("", "in", "h_ref"));
     expect(rekeyRoute(face("plant", "out", "V"), next)).toEqual(face("plant", "out", "V"));
     expect(rekeyRoute(face("plant", "in", "V"), next)).toBeUndefined();

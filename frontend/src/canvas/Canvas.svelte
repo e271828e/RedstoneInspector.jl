@@ -39,7 +39,7 @@
   import { layoutLevel, pathD, type Geometry } from "./layout";
   import { palette, stepPair, type Pair } from "./palette";
   import {
-    BADGE_FONT, BADGE_GAP, BADGE_HEIGHT, BADGE_INSET, BADGE_PAD, BADGE_TOP, CROSS, cutConstant, cutPill, detailAt, FONT_STACK, cutName, FACE_FONT, ICON_HEIGHT, ICON_WIDTH, LABEL_FONT, isPinned, MARK, NAME_FONT, PAD, PIN_FONT, PIN_HEIGHT, POINT, PORT, SEGMENT_FONT, SLOT,
+    BADGE_FONT, BADGE_GAP, BADGE_HEIGHT, BADGE_INSET, BADGE_PAD, BADGE_TOP, cutConstant, cutPill, detailAt, FONT_STACK, cutName, FACE_FONT, ICON_HEIGHT, ICON_WIDTH, LABEL_FONT, isPinned, MARK, NAME_FONT, PAD, PIN_FONT, PIN_HEIGHT, POINT, PORT, SEGMENT_FONT, SLOT,
     pillWidth, sizeLabels, sizeLevel, textWidth,
   } from "./size";
 
@@ -793,16 +793,6 @@
             {@const c = portAt(id)}
             {#if c}<rect class="mark-port" data-port={id} data-severity={severity} x={c.x - PORT / 2 - 2} y={c.y - PORT / 2 - 2} width={PORT + 4} height={PORT + 4} />{/if}
           {/each}
-          {#each overlay?.chords ?? [] as c (c.block + c.from + c.to)}
-            {@const a = portAt(c.from)}
-            {@const z = portAt(c.to)}
-            {#if a && z}
-              {@const mx = (a.x + z.x) / 2}
-              {@const my = (a.y + z.y) / 2}
-              <path class="chord" data-id={c.block} data-from={c.from} data-to={c.to} data-severity={c.severity} d="M{a.x},{a.y} L{z.x},{z.y}" />
-              <path class="cross" data-id={c.block} data-severity={c.severity} d="M{mx - CROSS},{my - CROSS} L{mx + CROSS},{my + CROSS} M{mx - CROSS},{my + CROSS} L{mx + CROSS},{my - CROSS}" />
-            {/if}
-          {/each}
           {#each overlayBadges.filter((q) => q.role !== "route") as q (q.block + q.role)}
             {@render pill(q)}
           {/each}
@@ -1012,8 +1002,6 @@
   .mark-wire { fill: none; stroke: var(--hue); stroke-width: 3; stroke-linejoin: round; pointer-events: none; }
   .mark-halo { fill: none; stroke: var(--hue); stroke-width: 5; opacity: 0.5; pointer-events: none; }
   .mark-port { fill: none; stroke: var(--hue); stroke-width: 1.5; pointer-events: none; }
-  .chord { fill: none; stroke: var(--hue); stroke-width: 1.5; stroke-dasharray: var(--dash); pointer-events: none; }
-  .cross { fill: none; stroke: var(--hue); stroke-width: 1.5; pointer-events: none; }
   .badge { cursor: pointer; }
   .badge rect { fill: var(--hue); }
   text.badge-text { fill: var(--bg); }

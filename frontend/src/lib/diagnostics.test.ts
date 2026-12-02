@@ -38,7 +38,7 @@ describe("diagnosticsOf", () => {
     ]);
     expect(diagnosticsOf(fixtureModel("warning")).map((d) => [d.severity, d.path])).toEqual([["warning", "g"]]);
     expect(diagnosticsOf(fixtureModel("failure_structure"))).toHaveLength(2);
-    expect(diagnosticsOf(fixtureModel("closed_loop"))).toEqual([]);
+    expect(diagnosticsOf(fixtureModel("flight_modes"))).toEqual([]);
   });
 
   // deployment_overlay.md answer 4: a deployment's own warnings after its build's
@@ -86,12 +86,6 @@ describe("chainOf", () => {
     ]);
   });
 
-  it("maps failure_dead's artificial loop onto its two wires", () => {
-    const m = fixtureModel("failure_dead");
-    expect(cycleOf(m).classification).toBe("artificial");
-    expect(chainOf(m, cycleOf(m)).map((h) => [h.level, h.wire])).toEqual([["", "g2|in|e"], ["", "m|in|g"]]);
-  });
-
   it("leaves out a pair whose walk ends at another producer, without throwing", () => {
     const m = fixtureModel("failure_cycle");
     const c = cycleOf(m);
@@ -105,7 +99,7 @@ describe("overlayOf", () => {
     const o = overlayOf(fixtureModel("failure_cycle"), "");
     expect(Object.fromEntries(o.blocks)).toEqual({ plant: { severity: "error", badge: undefined }, ctl: { severity: "error", badge: undefined } });
     expect(sorted(o.wires.keys())).toEqual(["ctl|in|y", "plant|in|u"]);
-    expect([o.ports.size, o.chords, o.continues.size]).toEqual([0, [], 0]);
+    expect([o.ports.size, o.continues.size]).toEqual([0, 0]);
   });
 
   it("failure_nested: plant and the root's two wires with ctl continuing; inside ctl, pi and the two inner wires", () => {
@@ -128,13 +122,6 @@ describe("overlayOf", () => {
       "⟨in⟩y": { severity: "error", index: 0 }, "⟨out⟩u": { severity: "error", index: 0 },
     });
     expect(overlayOf(fixtureModel("failure_cycle"), "").leaves.size).toBe(0);
-  });
-
-  it("failure_dead: one chord across m from its input g to its output F, m and g2 haloed", () => {
-    const o = overlayOf(fixtureModel("failure_dead"), "");
-    expect(o.chords).toEqual([{ block: "m", from: "m|in|g", to: "m|out|F", severity: "error" }]);
-    expect(sorted(o.blocks.keys())).toEqual(["g2", "m"]);
-    expect(sorted(o.wires.keys())).toEqual(["g2|in|e", "m|in|g"]);
   });
 
   it("failure_probe: t's badge reads the function, titled with the function whole, then the message's first line (visual_grammar.md answer 8); s/g amber at s", () => {
@@ -204,10 +191,7 @@ describe("treeMarks", () => {
     });
   });
 
-  it("failure_dead, failure_probe and warning as the oracle counts them", () => {
-    expect(marks(fixtureModel("failure_dead"))).toEqual({
-      "": { errors: 1, warnings: 0, own: false }, g2: { errors: 1, warnings: 0, own: true }, m: { errors: 1, warnings: 0, own: true },
-    });
+  it("failure_probe and warning as the oracle counts them", () => {
     expect(marks(fixtureModel("failure_probe"))).toEqual({
       "": { errors: 1, warnings: 1, own: false }, s: { errors: 0, warnings: 1, own: false },
       "s/g": { errors: 0, warnings: 1, own: true }, t: { errors: 1, warnings: 0, own: true },
@@ -233,7 +217,7 @@ describe("treeMarks", () => {
 
   it("nothing on a structureless failure or a clean build", () => {
     expect(treeMarks(fixtureModel("failure_structure")).size).toBe(0);
-    expect(treeMarks(fixtureModel("closed_loop")).size).toBe(0);
+    expect(treeMarks(fixtureModel("flight_modes")).size).toBe(0);
   });
 });
 
@@ -244,17 +228,17 @@ describe("loopFacts, the drawer's loop row (the oracle's loop_row.py)", () => {
     return {
       wires: f.wires.map((w) => [`${w.from.path}/${w.from.port} → ${w.to.path}/${w.to.port}`, w.hops.map((h) =>
         [h.level, `${h.from.path}/${h.from.port} → ${h.to.path}/${h.to.port}`, h.declaration, h.location && `${h.location.file}:${h.location.line}`])]),
-      members: f.members.map((x) => [x.path, x.mode, x.presumed]),
+      members: f.members,
     };
   };
 
-  it("failure_cycle: each pair one root wire in the root's local_wires, unlinked as a Group's, the core's source; ctl traced structurally, presumed", () => {
+  it("failure_cycle: each pair one root wire in the root's local_wires, unlinked as a Group's, the core's source; the members as the cycle lists them", () => {
     expect(facts("failure_cycle")).toEqual({
       wires: [
         ["plant/power → ctl/y", [["", "plant/power → ctl/y", "local_wires", undefined]]],
         ["ctl/y → plant/u", [["", "ctl/y → plant/u", "local_wires", undefined]]],
       ],
-      members: [["plant", "global", false], ["ctl", "structural", true]],
+      members: ["plant", "ctl"],
     });
   });
 
@@ -264,21 +248,17 @@ describe("loopFacts, the drawer's loop row (the oracle's loop_row.py)", () => {
         ["plant/power → ctl/pi/y", [["", "plant/power → ctl/y", "local_wires", undefined], ["ctl", "ctl/y → ctl/pi/y", "input_wires", undefined]]],
         ["ctl/pi/y → plant/u", [["ctl", "ctl/pi/y → ctl/u", "output_wires", undefined], ["", "ctl/u → plant/u", "local_wires", undefined]]],
       ],
-      members: [["plant", "global", false], ["ctl/pi", "structural", true]],
+      members: ["plant", "ctl/pi"],
     });
-  });
-
-  it("failure_dead: both members traced globally, none presumed", () => {
-    expect(facts("failure_dead").members).toEqual([["m", "global", false], ["g2", "global", false]]);
   });
 
   it("failure_user_types: each hop's holder of a user type linked to its declaring method's location, the root's local_wires and ctl's input_wires and output_wires", () => {
     expect(facts("failure_user_types").wires).toEqual([
       ["plant/power → ctl/pi/y", [
-        ["", "plant/power → ctl/y", "local_wires", "<repo>/scripts/synthetic.jl:514"], ["ctl", "ctl/y → ctl/pi/y", "input_wires", "<repo>/scripts/synthetic.jl:505"],
+        ["", "plant/power → ctl/y", "local_wires", "<repo>/scripts/synthetic.jl:500"], ["ctl", "ctl/y → ctl/pi/y", "input_wires", "<repo>/scripts/synthetic.jl:491"],
       ]],
       ["ctl/pi/y → plant/u", [
-        ["ctl", "ctl/pi/y → ctl/u", "output_wires", "<repo>/scripts/synthetic.jl:506"], ["", "ctl/u → plant/u", "local_wires", "<repo>/scripts/synthetic.jl:514"],
+        ["ctl", "ctl/pi/y → ctl/u", "output_wires", "<repo>/scripts/synthetic.jl:492"], ["", "ctl/u → plant/u", "local_wires", "<repo>/scripts/synthetic.jl:500"],
       ]],
     ]);
   });
@@ -297,7 +277,6 @@ describe("diagnosticTarget", () => {
   it("a loop's first member on its parent's level; a node diagnostic its block on its parent's level", () => {
     expect(targets("failure_cycle")).toEqual([{ level: "", target: { kind: "block", id: "plant" } }]);
     expect(targets("failure_nested")).toEqual([{ level: "", target: { kind: "block", id: "plant" } }]);
-    expect(targets("failure_dead")).toEqual([{ level: "", target: { kind: "block", id: "m" } }]);
     expect(targets("failure_probe")).toEqual([
       { level: "", target: { kind: "block", id: "t" } }, { level: "s", target: { kind: "block", id: "s/g" } },
     ]);

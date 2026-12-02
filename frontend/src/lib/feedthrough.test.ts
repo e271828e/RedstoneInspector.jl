@@ -7,18 +7,19 @@ const named = (name: string) =>
 
 describe("feedthrough edges", () => {
   it.each([
-    ["aircraft", 0], ["descent", 0], ["closed_loop", 16], ["closed_loop_deployment", 16], ["containers", 5],
+    ["aircraft", 0], ["descent", 0], ["flight_modes", 32], ["flight_modes_deployment", 32], ["containers", 5],
     ["primitive", 0], ["kinds", 0], ["rates", 0], ["large", 0], ["failure_cycle", 0], ["library", 16],
-    ["failure_nested", 0], ["failure_dead", 0], ["failure_probe", 0], ["warning", 1],
+    ["failure_nested", 0], ["failure_probe", 0], ["warning", 1],
   ] as const)("%s: %i edges", (name, n) => {
     expect(fixtureModel(name).feedthrough).toHaveLength(n);
   });
 
-  it("closed_loop: stage-2 producers into stage-2 consumers, no root input", () => {
-    const edges = named("closed_loop");
-    expect(edges).toContain("sensing/altimeter/y → pid_controller/h_ctl/y");
+  it("flight_modes: stage-2 producers into stage-2 consumers, no root input", () => {
+    const edges = named("flight_modes");
+    expect(edges).toContain("sensing/air_data/h_meas/y → cascade/h_ctl/y");
+    expect(edges).toContain("tracker/u_unpack/out1 → selection/select_δe/TRACKER");
     expect(edges).toContain("selection/select_δt/y → actuators/δt_limiter/u");
-    const m = fixtureModel("closed_loop");
+    const m = fixtureModel("flight_modes");
     for (const e of m.feedthrough!) {
       expect(e.from.path).not.toBe("");
       expect(m.outputs!.components.find((c) => c.path === e.from.path)!.stage2).toContain(e.from.port);

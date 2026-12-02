@@ -168,7 +168,7 @@ test("events_deployment: an assembly's facts end with its events after its wires
   await expect(pane(page)).toHaveAttribute("data-kind", "level");
   await expect(fact).toHaveText("2");
   // a model with none shows no fact
-  await drop(page, "closed_loop_deployment");
+  await drop(page, "flight_modes_deployment");
   await expect(pane(page)).toHaveAttribute("data-kind", "level");
   await expect(fact).toHaveCount(0);
 });
@@ -220,8 +220,8 @@ test("events_deployment with every policy edited to non_localized: the head show
   await expect(drawer(page).locator("td.localized")).toHaveText(Array(7).fill("no"));
 });
 
-test("closed_loop_deployment: a model with no events shows no count, no head and says so", async ({ page }) => {
-  await drop(page, "closed_loop_deployment");
+test("flight_modes_deployment: a model with no events shows no count, no head and says so", async ({ page }) => {
+  await drop(page, "flight_modes_deployment");
   await expect(tab(page)).toHaveText("Events");
   await expect(tab(page).locator(".count")).toHaveCount(0);
   await openEvents(page);
@@ -404,7 +404,7 @@ test("events_deployment: under a legend focus the pill dims with an unlit block 
   expect(await effectiveOpacity(page, 'g.block[data-id="pods/a"] > g.events-pill > rect')).toBe(1);
 });
 
-test("the help page: the events pill is the sixteenth term, after the display name, with its drawing; it alone defines localized and says what no stands for", async ({ page }) => {
+test("the help page: the events pill is the eighth term, after the display name, with its drawing; it alone defines localized and says what no stands for", async ({ page }) => {
   await drop(page, "events_deployment");
   await press(page, "?");
   const term = page.locator('article.help ul.terms li[data-term="events"]');
@@ -414,6 +414,7 @@ test("the help page: the events pill is the sixteenth term, after the display na
   await expect(term.locator("code")).toHaveText(["no"]);
   const before = await page.locator("article.help ul.terms li[data-term]").evaluateAll((ls) => ls.map((l) => (l as HTMLElement).dataset.term));
   expect(before.indexOf("events")).toBe(before.indexOf("display-name") + 1);
+  expect(before.indexOf("events")).toBe(7);
   // the word stands in no other part of the help page
   const elsewhere = await page.locator("article.help").evaluate((a) => {
     const out: string[] = [];

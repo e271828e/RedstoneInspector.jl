@@ -12,7 +12,7 @@ const block = (page: Page, id: string) => page.locator(`g.block[data-id="${id}"]
 const shape = (page: Page, id: string) => block(page, id).locator(".shape");
 const badge = (page: Page, id: string) => block(page, id).locator("text.badge");
 const badgeTitle = (page: Page, id: string) => block(page, id).locator("g.badge-pill > title");
-/** A legend line's anchor, bare (deployment_overlay.md answer 13); each of closed_loop's triples has its own. */
+/** A legend line's anchor, bare (deployment_overlay.md answer 13); each of large's triples has its own. */
 const anchorOf = (a: number) => `A${[...String(a)].map((c) => "₀₁₂₃₄₅₆₇₈₉"[+c]).join("")}`;
 /** The computed fill and stroke of a block's shape. */
 const look = (page: Page, id: string) => shape(page, id).evaluate((e) => [getComputedStyle(e).fill, getComputedStyle(e).stroke]);
@@ -25,8 +25,8 @@ const arrowFill = (page: Page, id: string) => page.evaluate((id) => {
   return getComputedStyle(document.querySelector(`${end.slice(4, -1)} path`)!).fill;
 }, id);
 
-test("closed_loop: tier at load, r to rate mode with two assemblies on their primitives' triple and three gray, the badges and the legend", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: tier at load, r to rate mode with two assemblies on their primitives' triple and three gray, the badges and the legend", async ({ page }) => {
+  await drop(page, "flight_modes");
   await expect(svg(page)).toHaveAttribute("data-mode", "tier");
   await expect(status(page).locator(".mode")).toHaveText("tier colors");
   await expect(status(page).locator(".mode")).toHaveAttribute("data-mode", "tier");
@@ -35,8 +35,8 @@ test("closed_loop: tier at load, r to rate mode with two assemblies on their pri
   await expect(page.locator(".legend")).toHaveCount(0);
   await expect(page.locator("svg.canvas .shape[data-step]")).toHaveCount(0);
   await expect(page.locator("text.badge")).toHaveCount(0);
-  const mixed = ["pid_controller", "selection", "actuators"];
-  const tierLook = await look(page, "pid_controller");
+  const mixed = ["sensing", "cascade", "selection"];
+  const tierLook = await look(page, "cascade");
 
   await press(page, "c");
   await expect(svg(page)).toHaveAttribute("data-mode", "rate");
@@ -44,9 +44,10 @@ test("closed_loop: tier at load, r to rate mode with two assemblies on their pri
   await expect(modeButton(page, "rate")).toHaveAttribute("aria-pressed", "true");
   await expect(modeButton(page, "tier")).toHaveAttribute("aria-pressed", "false");
   await expect(page.locator("g.block.assembly .shape")).toHaveCount(5);
-  // an assembly whose discrete primitives share one triple takes its step: sensing's noise anchor 1, lqr's tracker 6
-  await expect(shape(page, "sensing")).toHaveAttribute("data-step", "0");
-  await expect(shape(page, "lqr_controller")).toHaveAttribute("data-step", "5");
+  // an assembly whose discrete primitives share one triple takes its step: tracker's lqr and actuators' two
+  // limiters, all on D 1 of A₀
+  await expect(shape(page, "tracker")).toHaveAttribute("data-step", "0");
+  await expect(shape(page, "actuators")).toHaveAttribute("data-step", "0");
   // one whose primitives tick on several is the assembly gray, tier mode's, not the continuous color
   for (const id of mixed) {
     await expect(shape(page, id), id).not.toHaveAttribute("data-step");
@@ -54,16 +55,16 @@ test("closed_loop: tier at load, r to rate mode with two assemblies on their pri
   }
   expect(await look(page, "plant")).not.toEqual(tierLook);
   // the clock count on every assembly with a discrete primitive beneath, its title telling one clock from several
-  const clocks = { sensing: "1 clock", pid_controller: "4 clocks", lqr_controller: "1 clock", selection: "2 clocks", actuators: "2 clocks" };
+  const clocks = { sensing: "3 clocks", cascade: "3 clocks", tracker: "1 clock", selection: "2 clocks", actuators: "1 clock" };
   for (const [id, text] of Object.entries(clocks)) await expect(badge(page, id), id).toHaveText(text);
   await expect(page.locator("text.badge")).toHaveCount(5);
-  await expect(badgeTitle(page, "sensing")).toHaveText("Every discrete primitive inside ticks on this one clock.");
-  await expect(badgeTitle(page, "pid_controller")).toHaveText(/^Multi-rate: .*4 clocks/);
+  await expect(badgeTitle(page, "tracker")).toHaveText("Every discrete primitive inside ticks on this one clock.");
+  await expect(badgeTitle(page, "cascade")).toHaveText(/^Multi-rate: .*3 clocks/);
   await expect(shape(page, "plant")).not.toHaveAttribute("data-step");
   await expect(badge(page, "plant")).toHaveCount(0);
-  // first the continuous line, unnumbered, in plant's colors; then the two colored assemblies' steps and those the
-  // wires carry, in palette order, none an extra
-  await expect(legendLines(page)).toHaveCount(7);
+  // first the continuous line, unnumbered, in plant's colors; then the three steps, D 1, 4 and 20 of A₀, the colored
+  // assemblies' and those the wires carry, in palette order, none an extra
+  await expect(legendLines(page)).toHaveCount(4);
   const first = legendLines(page).first();
   await expect(first).toHaveClass(/\bcontinuous\b/);
   await expect(first).not.toHaveAttribute("data-step");
@@ -71,47 +72,47 @@ test("closed_loop: tier at load, r to rate mode with two assemblies on their pri
   await expect(page.locator(".legend li.continuous")).toHaveCount(1);
   const swatch = await first.locator(".swatch").evaluate((e) => [getComputedStyle(e).backgroundColor, getComputedStyle(e).borderTopColor]);
   expect(swatch).toEqual(await look(page, "plant"));
-  for (const [i, a] of [1, 4, 5, 6, 7, 8].entries()) {
-    await expect(legendLines(page).nth(i + 1)).toHaveAttribute("data-step", String(a - 1));
-    await expect(legendLines(page).nth(i + 1).locator(".anchor")).toHaveText(anchorOf(a));
+  for (const [i, dt] of ["Δt_base", "4·Δt_base", "20·Δt_base"].entries()) {
+    await expect(legendLines(page).nth(i + 1)).toHaveAttribute("data-step", String(i));
+    await expect(legendLines(page).nth(i + 1).locator(".anchor")).toHaveText(anchorOf(0));
+    await expect(legendLines(page).nth(i + 1).locator(".period")).toHaveText(dt);
   }
   await expect(page.locator(".legend li .number")).toHaveCount(0);
   // the tree's dot follows the canvas: a colored assembly's stroke, a mixed one's gray
-  for (const id of ["sensing", "pid_controller"]) {
+  for (const id of ["tracker", "cascade"]) {
     const dot = await page.locator(`nav.tree .row[data-path="${id}"] .dot`).evaluate((e) => getComputedStyle(e).backgroundColor);
     expect(dot, id).toBe((await look(page, id))[1]);
   }
-  await shot(page, "closed_loop", "", "colors");
+  await shot(page, "flight_modes", "", "colors");
 });
 
-test("closed_loop: pid_controller's four steps and seven lines, actuators' extras and wires in their producers' fills, the tree's dot, the mode kept across a reload", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: cascade's three steps and four lines, a root input's wires gray, the tree's dot, an icon's color fixed, the mode kept across a reload", async ({ page }) => {
+  await drop(page, "flight_modes");
   const gray = await wireStroke(page, "sensing|in|h");
   await press(page, "c");
   // a root input's wires stay gray in rate mode
-  for (const id of ["pid_controller|in|V_ref", "lqr_controller|in|V_ref"]) expect(await wireStroke(page, id), id).toBe(gray);
-  await openPath(page, "pid_controller");
-  const controllers = ["h_ctl", "θ_ctl", "q_ctl", "V_ctl"].map((c) => `pid_controller/${c}`);
+  for (const id of ["cascade|in|V_ref", "tracker|in|V_ref"]) expect(await wireStroke(page, id), id).toBe(gray);
+  await openPath(page, "cascade");
+  // q_ctl ticks every base tick, θ_ctl every 4, h_ctl and V_ctl every 20: three steps, in palette order
+  const steps = { "cascade/q_ctl": "0", "cascade/θ_ctl": "1", "cascade/h_ctl": "2", "cascade/V_ctl": "2" };
   const fills = new Set<string | null>();
-  for (const [i, id] of controllers.entries()) {
-    await expect(shape(page, id), id).toHaveAttribute("data-step", String(i + 1));
+  for (const [id, step] of Object.entries(steps)) {
+    await expect(shape(page, id), id).toHaveAttribute("data-step", step);
     fills.add(await shape(page, id).getAttribute("fill"));
   }
-  expect(fills.size).toBe(4);
-  await expect(legendLines(page)).toHaveCount(7);
+  expect(fills.size).toBe(3);
+  await expect(legendLines(page)).toHaveCount(4);
   await expect(legendLines(page).first().locator(".word")).toHaveText("continuous");
-  for (const [i, a] of [2, 3, 4, 5, 7, 8].entries()) {
-    await expect(legendLines(page).nth(i + 1)).toHaveAttribute("data-step", String(a - 1));
-    await expect(legendLines(page).nth(i + 1).locator(".anchor")).toHaveText(anchorOf(a));
-  }
+  for (const i of [0, 1, 2]) await expect(legendLines(page).nth(i + 1)).toHaveAttribute("data-step", String(i));
+  await expect(page.locator(".legend li .number")).toHaveCount(0);
   // the tree's dot follows the mode
   const colorsOf = (id: string) => page.evaluate((id) => ({
     dot: getComputedStyle(document.querySelector(`nav.tree .row[data-path="${id}"] .dot`)!).backgroundColor,
     stroke: getComputedStyle(document.querySelector(`g.block[data-id="${id}"] .shape`)!).stroke,
   }), id);
-  const h = await colorsOf("pid_controller/h_ctl");
+  const h = await colorsOf("cascade/h_ctl");
   expect(h.dot).toBe(h.stroke);
-  await shot(page, "closed_loop", "pid_controller", "colors");
+  await shot(page, "flight_modes", "cascade", "colors");
   // an icon's color never follows the mode
   const iconColor = () => page.locator("g.icon").first().evaluate((e) => getComputedStyle(e).color);
   const inRate = await iconColor();
@@ -121,45 +122,53 @@ test("closed_loop: pid_controller's four steps and seven lines, actuators' extra
   await press(page, "c");
   await expect(svg(page)).toHaveAttribute("data-mode", "rate");
 
-  await page.locator('nav.breadcrumb a[data-path=""]').click();
-  await openPath(page, "actuators");
-  for (const [id, n] of [["actuators/δe_limiter", "#9"], ["actuators/δt_limiter", "#10"]]) {
-    await expect(block(page, id)).toHaveClass(/\bextra\b/);
-    await expect(badge(page, id)).toHaveText(n);
-  }
-  await expect(page.locator(".legend li .number")).toHaveText(["#9", "#10"]);
-  // the first four extras take their own colors (answer 6 as amended): the two limiters' fills differ from each
-  // other, from the lags' and from the shared neutral the number pills keep; each legend swatch matches its block
-  const lookAt = (sel: string) => page.locator(sel).first().evaluate((e) => {
-    const c = getComputedStyle(e);
-    return e instanceof SVGElement ? [c.fill, c.stroke] : [c.backgroundColor, c.borderTopColor];
-  });
-  const shared = (await lookAt(".legend li .number"))[0];
-  const limiters = [await look(page, "actuators/δe_limiter"), await look(page, "actuators/δt_limiter")];
-  const lag = await look(page, "actuators/δe_lag");
-  expect(limiters[0][0]).not.toBe(limiters[1][0]);
-  for (const [fill] of limiters) expect([shared, lag[0]]).not.toContain(fill);
-  for (const [i, n] of ["9", "10"].entries()) {
-    const li = `.legend li[data-step="${Number(n) - 1}"]`;
-    await expect(page.locator(`${li} .number`)).toHaveText(`#${n}`);
-    expect(await lookAt(`${li} .swatch`), `#${n}`).toEqual(limiters[i]);
-  }
-  for (const id of ["actuators/δe_lag", "actuators/δt_lag"]) await expect(shape(page, id)).not.toHaveAttribute("data-step");
-  // a wire takes its producer's fill, each limiter's its own; a continuous producer's wires one color of their own,
-  // neither the lag's fill nor the gray, and the same out of either lag
-  for (const [i, id] of ["actuators/δe_lag|in|u", "actuators/δt_lag|in|u"].entries()) expect(await wireStroke(page, id), id).toBe(limiters[i][0]);
-  const fromLag = await wireStroke(page, "⟨out⟩δe|in|δe");
-  expect(await wireStroke(page, "⟨out⟩δt|in|δt")).toBe(fromLag);
-  expect([lag[0], lag[1], gray, ...limiters.flat()]).not.toContain(fromLag);
-  for (const id of ["actuators/δe_lag|in|u", "⟨out⟩δe|in|δe"]) expect(await arrowFill(page, id), id).toBe(await wireStroke(page, id));
-
   await page.reload();
-  await dropOver(page, "closed_loop");
+  await dropOver(page, "flight_modes");
   await expect(svg(page)).toHaveAttribute("data-mode", "rate");
   await modeButton(page, "tier").click();
   await expect(svg(page)).toHaveAttribute("data-mode", "tier");
   await expect(modeButton(page, "tier")).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".legend")).toHaveCount(0);
+});
+
+// flight_modes holds three steps and so no extra; large's root holds 43, b022 and b024 the ninth and tenth
+test("large: the extras past the eighth step, their badges, legend numbers and own colors, wires in their producers' fills", async ({ page }) => {
+  await drop(page, "large");
+  const gray = await wireStroke(page, "b008|in|in1");
+  await press(page, "c");
+  await expect(svg(page)).toHaveAttribute("data-mode", "rate");
+  for (const [id, n] of [["b022", "#9"], ["b024", "#10"]]) {
+    await expect(block(page, id)).toHaveClass(/\bextra\b/);
+    await expect(badge(page, id)).toHaveText(n);
+  }
+  await expect(page.locator(".legend li .number")).toHaveCount(35);
+  await expect(page.locator(".legend li .number").first()).toHaveText("#9");
+  // the first four extras take their own colors (answer 6 as amended): the two extras' fills differ from each
+  // other, from a continuous primitive's and from the shared neutral the number pills keep; each legend swatch
+  // matches its block
+  const lookAt = (sel: string) => page.locator(sel).first().evaluate((e) => {
+    const c = getComputedStyle(e);
+    return e instanceof SVGElement ? [c.fill, c.stroke] : [c.backgroundColor, c.borderTopColor];
+  });
+  const shared = (await lookAt(".legend li .number"))[0];
+  const extras = [await look(page, "b022"), await look(page, "b024")];
+  const continuous = await look(page, "b003");
+  expect(extras[0][0]).not.toBe(extras[1][0]);
+  for (const [fill] of extras) expect([shared, continuous[0]]).not.toContain(fill);
+  for (const [i, n] of ["9", "10"].entries()) {
+    const li = `.legend li[data-step="${Number(n) - 1}"]`;
+    await expect(page.locator(`${li} .number`)).toHaveText(`#${n}`);
+    expect(await lookAt(`${li} .swatch`), `#${n}`).toEqual(extras[i]);
+  }
+  for (const id of ["b003", "b004"]) await expect(shape(page, id)).not.toHaveAttribute("data-step");
+  // a wire takes its producer's fill, each extra's its own; a continuous producer's wires one color of their own,
+  // neither a continuous primitive's fill nor the gray, and the same out of b003 and b004
+  for (const [i, id] of ["b024|in|in3", "b025|in|in2"].entries()) expect(await wireStroke(page, id), id).toBe(extras[i][0]);
+  const fromContinuous = await wireStroke(page, "b008|in|in1");
+  expect(await wireStroke(page, "b007|in|in1")).toBe(fromContinuous);
+  expect([continuous[0], continuous[1], ...extras.flat()]).not.toContain(fromContinuous);
+  expect(fromContinuous).not.toBe(gray);
+  for (const id of ["b024|in|in3", "b008|in|in1"]) expect(await arrowFill(page, id), id).toBe(await wireStroke(page, id));
 });
 
 test("rates: fast gray with two clocks whatever its scope row, slow on its primitive's triple with one, the legend's lines at the root and in fast", async ({ page }) => {

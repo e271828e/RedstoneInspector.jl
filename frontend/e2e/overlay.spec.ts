@@ -1,9 +1,8 @@
 // The diagnostics overlay (visual_grammar.md answers 8 and 9, workspace.md
 // answers 10 and 3): member halos and the chain's wires in the error hue above
-// every halo, the continuation badge opening the child, the dead hop's chord, a
-// probe failure's badge reading the function, amber for a warning, the port and
-// wire marks on a synthetic descriptor, no dimming until a badge focuses its
-// diagnostic. Counts from the oracle (`overlay.py`); geometry read off the DOM.
+// every halo, the continuation badge opening the child, a probe failure's
+// badge reading the function, amber for a warning, the port and wire marks on
+// a synthetic descriptor, no dimming until a badge focuses its diagnostic. Counts from the oracle (`overlay.py`); geometry read off the DOM.
 // A loop's badge on a pin it leaves through (answer 8 as amended by the polish batch),
 // on its bottom edge at the inner end (the look pass of 2026-11-27, 11.2); a long
 // diagnostic pill cut to its room, the loop's beside it included, its title opening
@@ -17,11 +16,6 @@ const halo = (page: Page, id: string) => page.locator(`g.overlay rect.mark-halo[
 const markWires = (page: Page) => page.locator("g.overlay path.mark-wire").evaluateAll((ps) => ps.map((p) => p.getAttribute("data-wire")).sort());
 const style = (page: Page, sel: string, prop: string) => page.locator(sel).first().evaluate((e, p) => getComputedStyle(e).getPropertyValue(p), prop);
 const opacity = (page: Page, sel: string) => style(page, sel, "opacity");
-/** A port square's center in world units, from its box and its block's translation. */
-const center = (page: Page, port: string) => page.locator(`rect.port[data-port="${port}"]`).evaluate((r: SVGRectElement) => {
-  const b = r.getBBox(), m = (r.parentNode as SVGGElement).transform.baseVal.consolidate()!.matrix;
-  return { x: b.x + b.width / 2 + m.e, y: b.y + b.height / 2 + m.f };
-});
 
 test("failure_cycle: the members haloed and the chain's two wires marked above everything, no badge, no dimming", async ({ page }) => {
   await drop(page, "failure_cycle");
@@ -39,7 +33,6 @@ test("failure_cycle: the members haloed and the chain's two wires marked above e
   }
   expect(await style(page, 'rect.mark-halo[data-id="plant"]', "stroke")).not.toBe(await style(page, 'g.block[data-id="plant"] > .halo', "stroke"));
   await expect(page.locator("g.badge")).toHaveCount(0);
-  await expect(page.locator("path.chord")).toHaveCount(0);
   expect(await svg(page).evaluate((s) => s.lastElementChild?.classList.contains("overlay"))).toBe(true);
   // no dimming by default
   for (const c of [/legend-focus/, /diagnostic-focus/, /route-focus/]) await expect(svg(page)).not.toHaveClass(c);
@@ -116,37 +109,6 @@ test("failure_nested, plant's power traced: ctl's row reads the loop's pill, the
   expect(ctl["⟨in⟩y"].kind).toBe("in");
   expect(roles(ctl, "⟨in⟩y")).toEqual(["continues", "route"]);
   await shot(page, "failure_nested", "ctl", "loop-route");
-});
-
-test("failure_dead: the dead hop's dashed chord across m from g's square to F's, its cross at the middle, 8 units across (the look pass, 7.1)", async ({ page }) => {
-  await drop(page, "failure_dead");
-  const chord = page.locator('path.chord[data-id="m"]');
-  await expect(chord).toHaveCount(1);
-  await expect(chord).toHaveAttribute("data-from", "m|in|g");
-  await expect(chord).toHaveAttribute("data-to", "m|out|F");
-  const ends = await chord.evaluate((p: SVGPathElement) => {
-    const n = p.getTotalLength();
-    const a = p.getPointAtLength(0), z = p.getPointAtLength(n);
-    return { a: { x: a.x, y: a.y }, z: { x: z.x, y: z.y } };
-  });
-  const from = await center(page, "m|in|g"), to = await center(page, "m|out|F");
-  for (const [p, q] of [[ends.a, from], [ends.z, to]]) {
-    expect(Math.abs(p.x - q.x)).toBeLessThanOrEqual(0.5);
-    expect(Math.abs(p.y - q.y)).toBeLessThanOrEqual(0.5);
-  }
-  expect(await style(page, 'path.chord[data-id="m"]', "stroke-dasharray")).not.toBe("none");
-  const cross = await page.locator('path.cross[data-id="m"]').evaluate((p: SVGPathElement) => {
-    const b = p.getBBox();
-    return { x: b.x + b.width / 2, y: b.y + b.height / 2, width: b.width, height: b.height };
-  });
-  // ±4 on each axis (the look pass, 7.1)
-  expect([cross.width, cross.height]).toEqual([8, 8]);
-  expect(Math.abs(cross.x - (from.x + to.x) / 2)).toBeLessThanOrEqual(0.5);
-  expect(Math.abs(cross.y - (from.y + to.y) / 2)).toBeLessThanOrEqual(0.5);
-  await expect(halo(page, "m")).toHaveCount(1);
-  await expect(halo(page, "g2")).toHaveCount(1);
-  expect(await markWires(page)).toEqual(["g2|in|e", "m|in|g"]);
-  await shot(page, "failure_dead", "", "overlay");
 });
 
 test("failure_probe: t's badge reads the function, s/g's the kind in amber; t's badge focuses its row and dims the rest", async ({ page }) => {
@@ -262,14 +224,14 @@ test("failure_nested with a warning on ctl, edited in: the diagnostic's text cut
   await shot(page, "failure_nested_warning_ctl", "", "diagnostic-cut-loop");
 });
 
-test("closed_loop, h_ref traced with the order badges on: where lqr_controller's route pill meets its order badge, the route's pill is on top (visual_grammar.md answer 9 as amended by the look pass, 11.3)", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes, h_ref traced with the order badges on: where tracker's route pill meets its order badge, the route's pill is on top (visual_grammar.md answer 9 as amended by the look pass, 11.3)", async ({ page }) => {
+  await drop(page, "flight_modes");
   await press(page, "o");
   await page.locator('g.block[data-id="⟨in⟩h_ref"]').click();
   await press(page, "t");
   const at = await page.evaluate(() => {
-    const a = document.querySelector('g.route-pills g.badge[data-id="lqr_controller"] rect')!.getBoundingClientRect();
-    const b = document.querySelector('g.order-badge[data-id="lqr_controller"] rect')!.getBoundingClientRect();
+    const a = document.querySelector('g.route-pills g.badge[data-id="tracker"] rect')!.getBoundingClientRect();
+    const b = document.querySelector('g.order-badge[data-id="tracker"] rect')!.getBoundingClientRect();
     return { meets: a.left < b.right && b.left < a.right, x: (a.left + b.right) / 2, y: (Math.max(a.top, b.top) + Math.min(a.bottom, b.bottom)) / 2 };
   });
   expect(at.meets, "the case: the two meet").toBe(true);

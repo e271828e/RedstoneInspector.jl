@@ -6,37 +6,37 @@ import { drop, expect, fixtureText, openPath, readyLevel, shot } from "./fixture
 
 const levelLine = (page: import("@playwright/test").Page) => page.locator("nav.breadcrumb[data-level-path]");
 
-test("closed_loop: double-click and Enter open, Backspace climbs", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: double-click and Enter open, Backspace climbs", async ({ page }) => {
+  await drop(page, "flight_modes");
   await page.locator('g.block[data-id="sensing"]').dblclick();
   await page.locator(readyLevel("sensing")).waitFor();
   await expect(levelLine(page)).toHaveAttribute("data-level-path", "sensing");
   await expect(levelLine(page)).toContainText("sensing");
-  await expect(page.locator("g.block")).toHaveCount(4);
+  await expect(page.locator("g.block")).toHaveCount(13);
 
   await page.keyboard.press("Backspace");
   await page.locator(readyLevel("")).waitFor();
   await expect(levelLine(page)).toHaveAttribute("data-level-path", "");
-  await expect(page.locator("g.block")).toHaveCount(9);
+  await expect(page.locator("g.block")).toHaveCount(11);
 
   await page.locator('g.block[data-id="actuators"]').click();
   await page.keyboard.press("Enter");
   await page.locator(readyLevel("actuators")).waitFor();
   await expect(levelLine(page)).toHaveAttribute("data-level-path", "actuators");
-  await shot(page, "closed_loop", "actuators", "open");
+  await shot(page, "flight_modes", "actuators", "open");
 });
 
-test("closed_loop: a double-click on a primitive leaves the level as it is", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: a double-click on a primitive leaves the level as it is", async ({ page }) => {
+  await drop(page, "flight_modes");
   await page.locator('g.block[data-id="plant"]').dblclick();
   await page.waitForTimeout(300);
   await expect(page.locator(readyLevel(""))).toHaveCount(1);
   await expect(levelLine(page)).toHaveAttribute("data-level-path", "");
-  await expect(page.locator("g.block")).toHaveCount(9);
+  await expect(page.locator("g.block")).toHaveCount(11);
 });
 
-test("closed_loop: Enter on a selected primitive leaves the level as it is", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: Enter on a selected primitive leaves the level as it is", async ({ page }) => {
+  await drop(page, "flight_modes");
   await page.locator('g.block[data-id="plant"]').click();
   await expect(page.locator('g.block.selected[data-id="plant"]')).toHaveCount(1);
   await page.keyboard.press("Enter");
@@ -45,12 +45,12 @@ test("closed_loop: Enter on a selected primitive leaves the level as it is", asy
   await expect(page.locator(readyLevel(""))).toHaveCount(1);
 });
 
-test("closed_loop: actuators draws its pins and its two chains in declared order", async ({ page }) => {
+test("flight_modes: actuators draws its pins and its two chains in declared order", async ({ page }) => {
   type Node = { path: string; type: string; inputs: { name: string }[]; outputs: { name: string }[] };
-  const nodes: Node[] = JSON.parse(fixtureText("closed_loop")).build.structure.nodes;
+  const nodes: Node[] = JSON.parse(fixtureText("flight_modes")).build.structure.nodes;
   const node = nodes.find((n) => n.path === "actuators")!;
   const children = nodes.filter((n) => n.path.startsWith("actuators/") && !n.path.slice(10).includes("/"));
-  await drop(page, "closed_loop");
+  await drop(page, "flight_modes");
   await openPath(page, "actuators");
   const at = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll<SVGGElement>("svg.canvas g.block")]
     .map((g) => { const m = g.transform.baseVal.consolidate()!.matrix; return [g.dataset.id!, { x: m.e, y: m.f }]; })));
@@ -65,19 +65,22 @@ test("closed_loop: actuators draws its pins and its two chains in declared order
   for (const ids of byType.values()) expect(topDown(ids)).toEqual(ids);
 });
 
-test("closed_loop: lqr_controller runs every wire left to right, the tracker after its feeders", async ({ page }) => {
-  await drop(page, "closed_loop");
-  await openPath(page, "lqr_controller");
+// lqr is declared first among tracker's children, ahead of every feeder (rules.md, ELK's cycle breaking)
+test("flight_modes: tracker runs every wire left to right, lqr after its feeders though declared before them", async ({ page }) => {
+  await drop(page, "flight_modes");
+  await openPath(page, "tracker");
   const ends = await page.evaluate(() => [...document.querySelectorAll<SVGPathElement>("svg.canvas path.wire")]
     .map((p) => ({ id: p.dataset.wire!, x0: p.getPointAtLength(0).x, x1: p.getPointAtLength(p.getTotalLength()).x })));
   expect(ends.length).toBeGreaterThan(0);
   expect(ends.filter((e) => !(e.x0 < e.x1)).map((e) => e.id)).toEqual([]);
   const at = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll<SVGGElement>("svg.canvas g.block")]
     .map((g) => [g.dataset.id!, g.transform.baseVal.consolidate()!.matrix.e])));
-  const x = (name: string) => at[`lqr_controller/${name}`];
-  for (const feeder of ["state_pack", "z_pack", "z_ref_pack", "command_pack", "free_pair", "engaged"])
-    expect(x("tracker"), feeder).toBeGreaterThan(x(feeder));
-  expect(x("tracker")).toBeLessThan(x("u_unpack"));
+  const x = (name: string) => at[`tracker/${name}`];
+  const declared = JSON.parse(fixtureText("flight_modes")).build.structure.nodes.map((n: { path: string }) => n.path).filter((p: string) => p.startsWith("tracker/"));
+  expect(declared[0]).toBe("tracker/lqr");
+  for (const feeder of ["x_pack", "z_pack", "z_ref_pack", "track_pack", "free", "engaged_pair"])
+    expect(x("lqr"), feeder).toBeGreaterThan(x(feeder));
+  expect(x("lqr")).toBeLessThan(x("u_unpack"));
 });
 
 test("rates: two deep and two Backspaces back", async ({ page }) => {
@@ -119,7 +122,7 @@ const chosen = async (page: import("@playwright/test").Page) =>
   [await page.locator("svg.canvas g.block.selected").getAttribute("data-id"), await page.locator("aside.detail").getAttribute("data-id")];
 
 test("climbing selects the child left: Shift-k at sensing, Shift-j reopening it, back onto the root; rates' root link from fast/outer", async ({ page }) => {
-  await drop(page, "closed_loop");
+  await drop(page, "flight_modes");
   await page.locator('g.block[data-id="sensing"]').dblclick();
   await page.locator(readyLevel("sensing")).waitFor();
   await page.locator(".viewport").focus();

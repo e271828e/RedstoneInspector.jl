@@ -1,4 +1,4 @@
-// The keyboard table (workspace.md answers 11 and 3) on closed_loop's root: h j k l
+// The keyboard table (workspace.md answers 11 and 3) on flight_modes's root: h j k l
 // move the selection by quadrant and center distance with the view following,
 // the arrows pan, Shift-h and Shift-l walk the levels back and forward, Shift-j and
 // Shift-k open and climb, zz centres the selection, z with h j k l pans and zi zo zoom,
@@ -37,7 +37,7 @@ const scaleOf = async (page: Page) => (await page.locator("svg.canvas").evaluate
 const selectedBlock = (page: Page) => page.locator("svg.canvas g.block.selected");
 
 test.beforeEach(async ({ page }) => {
-  await drop(page, "closed_loop");
+  await drop(page, "flight_modes");
 });
 
 test("h j k l from plant select the nearest block in each direction, the pane following", async ({ page }) => {
@@ -236,7 +236,7 @@ test("Shift-s opens the drawer on its tab and closes it", async ({ page }) => {
   await press(page, "Shift+S");
   await expect(drawer).toHaveAttribute("data-open", "true");
   await expect(drawer).toHaveAttribute("data-tab", "diagnostics");
-  await shot(page, "closed_loop", "", "keys");
+  await shot(page, "flight_modes", "", "keys");
   await press(page, "Shift+S");
   await expect(drawer).toHaveAttribute("data-open", "false");
 });
@@ -334,13 +334,13 @@ test("the ring outlines the tree's, the detail pane's and the drawer's box after
   await press(page, "Shift+S");
   await page.locator('nav.tree .row[data-path="plant"] .segment').click();
   expect(await rings(page), "a row's click").toEqual(ringOn("tree"));
-  await shot(page, "closed_loop", "", "ring-tree");
+  await shot(page, "flight_modes", "", "ring-tree");
   await page.locator("aside.detail h2").click();
   expect(await rings(page), "the pane's text clicked").toEqual(ringOn("detail"));
-  await shot(page, "closed_loop", "", "ring-detail");
+  await shot(page, "flight_modes", "", "ring-detail");
   await page.locator("section.drawer .tab-body").click({ position: { x: 400, y: 60 } });
   expect(await rings(page), "the drawer's body clicked").toEqual(ringOn("drawer"));
-  await shot(page, "closed_loop", "", "ring-drawer");
+  await shot(page, "flight_modes", "", "ring-drawer");
   const canvas = (await page.locator("svg.canvas").boundingBox())!;
   await page.mouse.click(canvas.x + 5, canvas.y + canvas.height - 5);
   await expect(page.locator(".viewport.focused")).toHaveCount(1);
@@ -349,11 +349,11 @@ test("the ring outlines the tree's, the detail pane's and the drawer's box after
     await press(page, "Tab");
     expect(await rings(page), `Tab to ${where}`).toEqual(ringOn(where));
   }
-  await shot(page, "closed_loop", "", "ring-canvas");
+  await shot(page, "flight_modes", "", "ring-canvas");
 });
 
 test("a click below the tree's rows or a pin's short facts in the detail pane, past their last element, focuses that region", async ({ page }) => {
-  // closed_loop's seven rows and a pin's pane are short at any font, and the click's point is checked to lie below them
+  // flight_modes's seven rows and a pin's pane are short at any font, and the click's point is checked to lie below them
   await page.locator('g.block[data-id="⟨in⟩mode"]').click();
   await expect(page.locator("aside.detail")).toHaveAttribute("data-kind", "pin");
   for (const [pane, root] of [["tree", "nav.tree"], ["detail", "aside.detail"]] as const) {
@@ -429,7 +429,7 @@ test("a pending z or g shows in the status bar and waits without a timeout; a se
     await expect(prefix(page)).toHaveText(`${key} …`);
     await page.clock.runFor(60_000);
     await expect(prefix(page), "no timeout").toHaveCount(1);
-    if (key === "z") await shot(page, "closed_loop", "", "prefix");
+    if (key === "z") await shot(page, "flight_modes", "", "prefix");
     // dropped: none of these acts
     for (const [dropped, unmoved] of [["y", "data-labels"], ["c", ""], ["Tab", ""], ["/", ""], ["?", ""], ["Shift+J", ""], ["Backspace", ""], ["Enter", ""], ["ArrowDown", ""]]) {
       if (!(await prefix(page).count())) await press(page, key);
@@ -482,7 +482,8 @@ test("a held z acts on every h j k l i o under it, its own repeats doing nothing
   await expect(selectedBlock(page)).toHaveAttribute("data-id", "plant");
   await page.keyboard.up("z");
   await expect(prefix(page)).toHaveCount(0);
-  await press(page, "l");
+  // plain h selects again: actuators, left of plant, the root's rightmost block
+  await press(page, "h");
   await expect(selectedBlock(page)).not.toHaveAttribute("data-id", "plant");
 
   // its keyup reads Z while Shift is down
@@ -524,7 +525,8 @@ test("the window losing the focus, an Alt key or a key with Cmd or Ctrl ends a h
     await expect(prefix(page), what).toHaveCount(1);
     await end();
     await expect(prefix(page), what).toHaveCount(0);
-    await press(page, "l");
+    // plain h selects again; plant is the root's rightmost block
+    await press(page, "h");
     await expect(selectedBlock(page), what).not.toHaveAttribute("data-id", "plant");
     expect(await viewBox(page), what).toEqual(view);
     await page.keyboard.up("z");
@@ -549,7 +551,7 @@ test("a refusal unloading the model drops a pending prefix, which the next model
   await expect(prefix(page)).toHaveCount(1);
   await dropOver(page, "bad", "{}");
   await expect(page.locator("pre.outcome")).toHaveCount(1);
-  await dropOver(page, "closed_loop");
+  await dropOver(page, "flight_modes");
   await expect(page.locator("footer.status")).toHaveCount(1);
   await expect(prefix(page)).toHaveCount(0);
 });

@@ -20,8 +20,8 @@ async function search(page: Page, text: string) {
   await field(page).fill(text);
 }
 
-test("closed_loop: h listed, walked and picked; the markers; type:, path:, face: and two terms each hitting their field, zzz nothing; Escape and the clear button", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: h listed, walked and picked; the markers; type:, path:, face: and two terms each hitting their field, zzz nothing; Escape and the clear button", async ({ page }) => {
+  await drop(page, "flight_modes");
   await press(page, "/");
   expect(await isFocused(page, "input.query")).toBe(true);
   await page.locator(".viewport").focus();
@@ -29,12 +29,13 @@ test("closed_loop: h listed, walked and picked; the markers; type:, path:, face:
   expect(await isFocused(page, "input.query")).toBe(true);
 
   await field(page).fill("h");
-  await expect(groupCount(page, "nodes")).toHaveText("4");
-  await expect(groupCount(page, "faces")).toHaveText("9");
-  await expect(hitRows(page)).toHaveCount(13);
+  await expect(groupCount(page, "nodes")).toHaveText("8");
+  await expect(groupCount(page, "faces")).toHaveText("15");
+  await expect(hitRows(page)).toHaveCount(23);
   const first = hitRows(page).first();
   await expect(first).toHaveClass(/active/);
-  await expect(first).toHaveAttribute("data-path", "sensing/noise");
+  // GaussianWhiteNoise's h
+  await expect(first).toHaveAttribute("data-path", "sensing/imu/q_noise");
   await expect(first).not.toHaveAttribute("data-face");
   const firstFace = page.locator('.results .group[data-group="faces"] .hit').first();
   await expect(firstFace).toHaveAttribute("data-path", "");
@@ -44,64 +45,70 @@ test("closed_loop: h listed, walked and picked; the markers; type:, path:, face:
   await expect(canvas(page)).toHaveClass(/searching/);
   await expect(childHits(page)).toHaveCount(0);
   await expect(under(page)).toHaveCount(3);
-  for (const id of ["sensing", "pid_controller", "selection"]) await expect(page.locator(`g.block.search-under[data-id="${id}"]`)).toHaveCount(1);
-  await expect(portHits(page)).toHaveCount(8);
+  for (const id of ["sensing", "cascade", "selection"]) await expect(page.locator(`g.block.search-under[data-id="${id}"]`)).toHaveCount(1);
+  await expect(portHits(page)).toHaveCount(7);
   await expect(page.locator('g.block.pin.search-hit[data-id="⟨in⟩h_ref"]')).toHaveCount(1);
   await expect(page.locator('g.block[data-id="⟨in⟩h_ref"] > .halo.dashed')).toHaveCount(1);
   await expect(page.locator('g.block[data-id="sensing"] > .halo.dashed')).toHaveCount(1);
-  await expect(page.locator('rect.port-halo.dashed')).toHaveCount(8);
+  await expect(page.locator('rect.port-halo.dashed')).toHaveCount(7);
   // a hit stays opaque, the rest dims by opacity
   const opacity = (sel: string) => page.locator(sel).evaluate((el) => getComputedStyle(el).opacity);
   expect(await opacity('g.block[data-id="sensing"] > .shape')).toBe("1");
   expect(await opacity('g.block[data-id="plant"] > .shape')).toBe("0.35");
   expect(await opacity('rect.port[data-port="plant|out|h"]')).toBe("1");
-  await shot(page, "closed_loop", "", "search");
+  await shot(page, "flight_modes", "", "search");
 
   // Down twice and Enter: the third row's node selected as a tree click does, focus on the canvas region, the outline back
   const third = hitRows(page).nth(2);
-  await expect(third).toHaveAttribute("data-path", "selection/select_δe");
+  await expect(third).toHaveAttribute("data-path", "sensing/ins/γ_noise");
   await press(page, "ArrowDown");
   await press(page, "ArrowDown");
   await expect(third).toHaveClass(/active/);
   await press(page, "Enter");
-  await page.locator(readyLevel("selection")).waitFor();
-  await expect(page.locator("nav.breadcrumb")).toHaveAttribute("data-level-path", "selection");
-  await expect(page.locator('g.block.selected[data-id="selection/select_δe"]')).toHaveCount(1);
+  await page.locator(readyLevel("sensing/ins")).waitFor();
+  await expect(page.locator("nav.breadcrumb")).toHaveAttribute("data-level-path", "sensing/ins");
+  await expect(page.locator('g.block.selected[data-id="sensing/ins/γ_noise"]')).toHaveCount(1);
   await expect(page.locator("aside.detail")).toHaveAttribute("data-kind", "primitive");
   expect(await isFocused(page, ".viewport")).toBe(true);
   await expect(page.locator(".results")).toHaveCount(0);
-  await expect(page.locator('nav.tree .row.expanded[data-path="selection"]')).toHaveCount(1);
-  await expect(rowHits(page, "selection")).toHaveCount(0);
-  await expect(page.locator('nav.tree .row.hit[data-path="selection/select_δe"]')).toHaveCount(1);
-  await expect(page.locator('nav.tree .row.hit[data-path="selection/select_δt"]')).toHaveCount(1);
-  await expect(rowHits(page, "sensing")).toHaveText("1");
-  await expect(rowHits(page, "pid_controller")).toHaveText("1");
-  await expect(rowHits(page, "lqr_controller")).toHaveCount(0);
-  await expect(page.locator('nav.tree .row.hit[data-path="lqr_controller"]')).toHaveCount(1);
-  await page.locator('nav.tree .row[data-path="sensing"] button.chevron').click();
-  await expect(page.locator('nav.tree .row.hit[data-path="sensing/noise"]')).toHaveCount(1);
-  await expect(rowHits(page, "sensing")).toHaveCount(0);
-  await shot(page, "closed_loop", "", "search-markers");
+  await expect(page.locator('nav.tree .row.expanded[data-path="sensing"]')).toHaveCount(1);
+  await expect(page.locator('nav.tree .row.expanded[data-path="sensing/ins"]')).toHaveCount(1);
+  await expect(rowHits(page, "sensing/ins")).toHaveCount(0);
+  await expect(page.locator('nav.tree .row.hit[data-path="sensing/ins/γ_noise"]')).toHaveCount(1);
+  await expect(page.locator('nav.tree .row.hit[data-path="sensing/ins/θ_noise"]')).toHaveCount(1);
+  await expect(rowHits(page, "sensing/imu")).toHaveText("2");
+  await expect(rowHits(page, "sensing/air_data")).toHaveText("4");
+  await expect(rowHits(page, "cascade")).toHaveText("1");
+  await expect(rowHits(page, "selection")).toHaveText("1");
+  await expect(rowHits(page, "tracker")).toHaveCount(0);
+  await expect(page.locator('nav.tree .row.hit[data-path="tracker"]')).toHaveCount(1);
+  await page.locator('nav.tree .row[data-path="cascade"] button.chevron').click();
+  await expect(page.locator('nav.tree .row.hit[data-path="cascade/h_ctl"]')).toHaveCount(1);
+  await expect(rowHits(page, "cascade")).toHaveCount(0);
+  await shot(page, "flight_modes", "", "search-markers");
+  await press(page, "Backspace");
+  await page.locator(readyLevel("sensing")).waitFor();
   await press(page, "Backspace");
   await page.locator(readyLevel("")).waitFor();
   await field(page).focus();
-  await expect(hitRows(page)).toHaveCount(13);
+  await expect(hitRows(page)).toHaveCount(23);
 
   await field(page).fill("type:Junction");
-  await expect(hitRows(page)).toHaveCount(26);
-  await expect(under(page)).toHaveCount(2);
+  await expect(hitRows(page)).toHaveCount(19);
+  await expect(under(page)).toHaveCount(1);
   await field(page).fill("path:sensing");
   await expect(page.locator('g.block.search-hit[data-id="sensing"]')).toHaveCount(1);
   await expect(under(page)).toHaveCount(0);
-  await expect(portHits(page)).toHaveCount(2);
+  await expect(portHits(page)).toHaveCount(10);
   await expect(page.locator('rect.port.search-hit[data-port="sensing|in|h"]')).toHaveCount(1);
   await expect(page.locator('rect.port.search-hit[data-port="sensing|out|h_meas"]')).toHaveCount(1);
   await field(page).fill("face:in1");
-  await expect(page.locator('.results .group[data-group="faces"] .hit')).toHaveCount(8);
+  await expect(page.locator('.results .group[data-group="faces"] .hit')).toHaveCount(4);
   await expect(page.locator('.results .group[data-group="nodes"]')).toHaveCount(0);
   // a face hit beneath a closed assembly marks its owner, so the assembly takes the dashed halo (reading 5); the
-  // oracle's table counts node hits only beneath and reads none here
-  await expect(under(page)).toHaveCount(3);
+  // oracle's table counts node hits only beneath and reads none here: the four packs' in1, inside tracker
+  await expect(under(page)).toHaveCount(1);
+  await expect(page.locator('g.block.search-under[data-id="tracker"]')).toHaveCount(1);
   await field(page).fill("path:plant face:h");
   await expect(hitRows(page)).toHaveCount(1);
   await expect(portHits(page)).toHaveCount(1);
@@ -126,8 +133,8 @@ test("closed_loop: h listed, walked and picked; the markers; type:, path:, face:
   expect(await isFocused(page, ".viewport")).toBe(true);
 });
 
-test("closed_loop: a node row picked by a click selects as a tree click does", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: a node row picked by a click selects as a tree click does", async ({ page }) => {
+  await drop(page, "flight_modes");
   await search(page, "plant");
   await expect(hitRows(page)).toHaveCount(1);
   await expect(page.locator('g.block.search-hit[data-id="plant"]')).toHaveCount(1);
@@ -163,8 +170,8 @@ test("rates: hold marks fast and slow with one beneath each, and fast/outer once
   await expect(page.locator('g.block.search-under[data-id="fast/outer"]')).toHaveCount(1);
 });
 
-test("closed_loop: a prefix with no text after it is no term, so the query lists, dims and marks nothing", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: a prefix with no text after it is no term, so the query lists, dims and marks nothing", async ({ page }) => {
+  await drop(page, "flight_modes");
   for (const q of ["face:", "path:", "type:", "face: type:"]) {
     await search(page, q);
     await expect(page.locator(".results")).toHaveCount(0);
@@ -176,10 +183,10 @@ test("closed_loop: a prefix with no text after it is no term, so the query lists
   await expect(canvas(page)).toHaveClass(/searching/);
 });
 
-test("closed_loop: n and N walk every hit in the list's order, opening its level, the view following, and wrap", async ({ page }) => {
-  await drop(page, "closed_loop");
+test("flight_modes: n and N walk every hit in the list's order, opening its level, the view following, and wrap", async ({ page }) => {
+  await drop(page, "flight_modes");
   await search(page, "h");
-  await expect(hitRows(page)).toHaveCount(13);
+  await expect(hitRows(page)).toHaveCount(23);
   const hits = await hitRows(page).evaluateAll((els) => els.map((e) => ({
     path: e.getAttribute("data-path")!, side: e.getAttribute("data-side"), face: e.getAttribute("data-face"),
   })));
@@ -205,9 +212,10 @@ test("closed_loop: n and N walk every hit in the list's order, opening its level
     }, shape), `hit ${k} in view`).toBe(true);
   };
   // N with no hit selected: the last; n wraps to the first and walks them all
+  const last = hits.length - 1;
   await press(page, "Shift+N");
-  await expectAt(12);
-  for (let k = 0; k < 13; k++) {
+  await expectAt(last);
+  for (let k = 0; k <= last; k++) {
     await press(page, "n");
     await expectAt(k);
   }
@@ -215,26 +223,27 @@ test("closed_loop: n and N walk every hit in the list's order, opening its level
   await press(page, "n");
   await expectAt(0);
   await press(page, "Shift+N");
-  await expectAt(12);
+  await expectAt(last);
   await press(page, "Shift+N");
-  await expectAt(11);
+  await expectAt(last - 1);
   // Caps Lock sends N without Shift, which is n
   await press(page, "N");
-  await expectAt(12);
+  await expectAt(last);
 });
 
-test("closed_loop: a face hit found by a type: term shows its owner's type with the match marked; one found by its name alone shows none", async ({ page }) => {
-  await drop(page, "closed_loop");
-  await field(page).fill("type:sumjunc face:in1");
-  const hit = page.locator('.results .hit[data-path="sensing/altimeter"][data-face="in1"]');
+test("flight_modes: a face hit found by a type: term shows its owner's type with the match marked; one found by its name alone shows none", async ({ page }) => {
+  await drop(page, "flight_modes");
+  // x_pack's alias, Redstone.Library.Pack, over its type Junction
+  await field(page).fill("type:pac face:in1");
+  const hit = page.locator('.results .hit[data-path="tracker/x_pack"][data-face="in1"]');
   await expect(hit).toHaveCount(1);
-  await expect(hit.locator(".type")).toHaveText("SumJunction");
-  await expect(hit.locator(".type mark")).toHaveText("SumJunc");
-  await shot(page, "closed_loop", "", "type-hit");
-  await field(page).fill("type:library.sum face:in1");
-  await expect(hit.locator(".type")).toHaveText("Redstone.Library.SumJunction");
-  await expect(hit.locator(".type mark")).toHaveText("Library.Sum");
-  await field(page).fill("path:altimeter face:in1");
+  await expect(hit.locator(".type")).toHaveText("Pack");
+  await expect(hit.locator(".type mark")).toHaveText("Pac");
+  await shot(page, "flight_modes", "", "type-hit");
+  await field(page).fill("type:library.pa face:in1");
+  await expect(hit.locator(".type")).toHaveText("Redstone.Library.Pack");
+  await expect(hit.locator(".type mark")).toHaveText("Library.Pa");
+  await field(page).fill("path:x_pack face:in1");
   await expect(hit).toHaveCount(1);
   await expect(hit.locator(".type")).toHaveCount(0);
 });

@@ -12,7 +12,7 @@ function tally(m: Model, path: string): Record<string, number> {
   for (const c of levelWireClasses(m, level(m, path)).values()) out[c] = (out[c] ?? 0) + 1;
   return out;
 }
-const cl = fixtureModel("closed_loop");
+const cl = fixtureModel("flight_modes");
 
 describe("wireClass", () => {
   it("maps kinds' eleven faces by the outer kind", () => {
@@ -35,9 +35,9 @@ describe("wireClass", () => {
 });
 
 describe("levelWireClasses", () => {
-  it("counts closed_loop's root and lqr_controller as the oracle does", () => {
-    expect(tally(cl, "")).toEqual({ scalar: 27, flag: 3 });
-    expect(tally(cl, "lqr_controller")).toEqual({ scalar: 13, flag: 1, vector: 7 });
+  it("counts flight_modes's root and tracker as the oracle does", () => {
+    expect(tally(cl, "")).toEqual({ scalar: 32, flag: 3 });
+    expect(tally(cl, "tracker")).toEqual({ scalar: 13, flag: 1, vector: 7 });
   });
 
   it("gives descent's one flag wire, gear's Bool into stop; the StopFlag enum reads flag", () => {
@@ -56,11 +56,12 @@ describe("levelWireClasses", () => {
 });
 
 describe("labelledPorts and fanouts", () => {
-  it("labels closed_loop's root 19 ports and lqr_controller 20, once per port", () => {
-    expect(labelledPorts(cl, level(cl, ""))).toHaveLength(19);
-    expect(labelledPorts(cl, level(cl, "lqr_controller"))).toHaveLength(20);
-    const mode = labelledPorts(cl, level(cl, "")).find((p) => p.port === "⟨in⟩mode|out|mode");
-    expect(mode).toEqual({ port: "⟨in⟩mode|out|mode", type: "Bool", wires: ["pid_controller|in|mode", "lqr_controller|in|mode", "selection|in|mode"] });
+  it("labels flight_modes's root 27 ports and tracker 19, once per port", () => {
+    expect(labelledPorts(cl, level(cl, ""))).toHaveLength(27);
+    expect(labelledPorts(cl, level(cl, "tracker"))).toHaveLength(19);
+    const ports = labelledPorts(cl, level(cl, ""));
+    expect(ports.find((p) => p.port === "⟨in⟩h_ref|out|h_ref")).toEqual({ port: "⟨in⟩h_ref|out|h_ref", type: "Float64", wires: ["cascade|in|h_ref", "tracker|in|h_ref"] });
+    expect(ports.find((p) => p.port === "⟨in⟩mode|out|mode")).toEqual({ port: "⟨in⟩mode|out|mode", type: "RedstoneExamples.FlightMode", wires: ["selection|in|mode"] });
   });
 
   it("types a label by the producer face, through an assembly's face to its terminal producer", () => {
@@ -70,11 +71,13 @@ describe("labelledPorts and fanouts", () => {
     expect(labelledPorts(k, level(k, "")).find((p) => p.port === "nt|out|y")?.type).toBe("@NamedTuple{a::Float64, b::Float64}");
   });
 
-  it("finds closed_loop's ten root fan-outs, mode at 3, and none on kinds", () => {
+  it("finds flight_modes's eight root fan-outs and cascade's engaged at 4, and none on kinds", () => {
     const f = fanouts(level(cl, ""));
-    expect(f.size).toBe(10);
-    expect(f.get("⟨in⟩mode|out|mode")).toBe(3);
-    expect(f.get("plant|out|h")).toBe(2);
+    expect(f.size).toBe(8);
+    expect(f.get("⟨in⟩h_ref|out|h_ref")).toBe(2);
+    expect(f.get("sensing|out|h_meas")).toBe(2);
+    expect(f.has("⟨in⟩mode|out|mode")).toBe(false);
+    expect(fanouts(level(cl, "cascade")).get("⟨in⟩engaged|out|engaged")).toBe(4);
     expect(fanouts(level(fixtureModel("kinds"), "")).size).toBe(0);
   });
 });
@@ -96,7 +99,7 @@ describe("shortType", () => {
     expect(shortType(full)).toBe(short);
   });
 
-  it("leaves no qualifier in any closed_loop or kinds label", () => {
+  it("leaves no qualifier in any flight_modes or kinds label", () => {
     for (const m of [cl, fixtureModel("kinds")]) {
       for (const p of labelledPorts(m, level(m, ""))) expect(shortType(p.type), p.type).not.toMatch(/[\p{L}_][\p{L}\p{N}_]*\.[\p{L}_]/u);
     }

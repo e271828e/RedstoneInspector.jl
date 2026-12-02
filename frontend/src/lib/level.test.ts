@@ -9,14 +9,14 @@ const level = (name: string, path = ""): Level => {
   const m = fixtureModel(name);
   return levelOf(m.tree!, m.resolution!, path);
 };
-const STRUCTURES = ["aircraft", "descent", "closed_loop", "closed_loop_deployment", "containers", "primitive", "kinds", "rates", "large", "failure_cycle", "library",
-  "failure_nested", "failure_dead", "failure_probe", "warning"];
+const STRUCTURES = ["aircraft", "descent", "flight_modes", "flight_modes_deployment", "containers", "primitive", "kinds", "rates", "large", "failure_cycle", "library",
+  "failure_nested", "failure_probe", "warning"];
 
 describe("the root level", () => {
   it.each([
-    ["aircraft", 3, 2], ["descent", 5, 4], ["closed_loop", 9, 30], ["closed_loop_deployment", 9, 30], ["containers", 8, 7],
+    ["aircraft", 3, 2], ["descent", 5, 4], ["flight_modes", 11, 35], ["flight_modes_deployment", 11, 35], ["containers", 8, 7],
     ["kinds", 18, 10], ["rates", 6, 5], ["large", 156, 323], ["failure_cycle", 5, 5], ["library", 43, 48],
-    ["failure_nested", 5, 5], ["failure_dead", 5, 5], ["failure_probe", 3, 1], ["warning", 4, 3],
+    ["failure_nested", 5, 5], ["failure_probe", 3, 1], ["warning", 4, 3],
   ] as const)("%s: %i blocks, %i wires", (name, blocks, wires) => {
     const l = level(name);
     expect(l.blocks).toHaveLength(blocks);
@@ -31,20 +31,24 @@ describe("the root level", () => {
   });
 
   it("flags the root's input pins, and no inner level's; a root input pinned as its root_inputs row says, an inner pin fed by one never", () => {
-    const pins = level("closed_loop").blocks.filter((b) => b.role === "in");
-    expect(pins.map((b) => b.role === "in" && [b.name, b.rootInput, b.pinned])).toEqual([["h_ref", true, true], ["V_ref", true, true], ["mode", true, false]]);
-    const inner = level("closed_loop", "sensing").blocks.filter((b) => b.role === "in");
-    expect(inner.map((b) => b.role === "in" && b.rootInput)).toEqual([false]);
-    const fed = level("closed_loop", "pid_controller").blocks.find((b) => b.id === inPinId("h_ref"));
+    const pins = level("flight_modes").blocks.filter((b) => b.role === "in");
+    expect(pins.map((b) => b.role === "in" && [b.name, b.rootInput, b.pinned])).toEqual([
+      ["h_ref", true, true], ["V_ref", true, true], ["δe_pilot", true, false], ["δt_pilot", true, false], ["mode", true, false],
+    ]);
+    const inner = level("flight_modes", "sensing").blocks.filter((b) => b.role === "in");
+    expect(inner.map((b) => b.role === "in" && b.rootInput)).toEqual([false, false, false, false, false]);
+    const fed = level("flight_modes", "cascade").blocks.find((b) => b.id === inPinId("h_ref"));
     expect(fed?.role === "in" && fed.pinned).toBe(false);
   });
 
   it("gives a child its segment, display name, class, tier and face names", () => {
-    const b = level("closed_loop", "sensing").blocks.find((x) => x.id === "sensing/altimeter")!;
-    expect(b).toMatchObject({ role: "primitive", path: "sensing/altimeter", segment: "altimeter", displayName: "SumJunction", tier: "continuous" });
+    const b = level("flight_modes", "tracker").blocks.find((x) => x.id === "tracker/x_pack")!;
+    expect(b).toMatchObject({ role: "primitive", path: "tracker/x_pack", segment: "x_pack", displayName: "Pack", tier: "continuous" });
     const g = level("containers").blocks.find((x) => x.id === "gains/a")!;
     expect(g).toMatchObject({ segment: "gains/a", inputs: ["e"], outputs: ["out"] });
-    expect(level("closed_loop").blocks.find((x) => x.id === "sensing")).toMatchObject({ role: "assembly", inputs: ["h"], outputs: ["h_meas"] });
+    expect(level("flight_modes").blocks.find((x) => x.id === "sensing")).toMatchObject({
+      role: "assembly", inputs: ["q", "θ", "γ", "h", "V"], outputs: ["q_meas", "θ_meas", "γ_meas", "h_meas", "V_meas"],
+    });
   });
 
   it("maps a boundary endpoint to its pin", () => {
@@ -74,9 +78,9 @@ describe("every level", () => {
     }
   });
 
-  it("closed_loop: pid_controller 16 blocks and 22 wires, lqr_controller 21 and 21", () => {
-    expect([level("closed_loop", "pid_controller").blocks.length, level("closed_loop", "pid_controller").wires.length]).toEqual([16, 22]);
-    expect([level("closed_loop", "lqr_controller").blocks.length, level("closed_loop", "lqr_controller").wires.length]).toEqual([21, 21]);
+  it("flight_modes: cascade 16 blocks and 22 wires, tracker 20 and 21", () => {
+    expect([level("flight_modes", "cascade").blocks.length, level("flight_modes", "cascade").wires.length]).toEqual([16, 22]);
+    expect([level("flight_modes", "tracker").blocks.length, level("flight_modes", "tracker").wires.length]).toEqual([20, 21]);
   });
 
   it("large: ten child assemblies of 4 blocks and 3 wires", () => {
@@ -216,9 +220,9 @@ describe("elkGraph's regions", () => {
     expect(g.edges).toHaveLength(7);
   });
 
-  it("closed_loop's root, with no region, builds the flat graph with increment 5's options and the ELK pass's thoroughness", () => {
-    const m = fixtureModel("closed_loop");
-    const l = level("closed_loop");
+  it("flight_modes's root, with no region, builds the flat graph with increment 5's options and the ELK pass's thoroughness", () => {
+    const m = fixtureModel("flight_modes");
+    const l = level("flight_modes");
     const g = elkGraph(l, sized(l), regionsOf(m.tree!, ""));
     expect(g).toEqual(elkGraph(l, sized(l)));
     expect(g.layoutOptions).toEqual({
@@ -241,12 +245,12 @@ describe("elkGraph's regions", () => {
 });
 
 describe("elkGraph's type labels", () => {
-  it("closed_loop's root: each given port's label on its first wire alone, at the wire's tail; a port not given none", () => {
-    const m = fixtureModel("closed_loop");
-    const l = level("closed_loop");
+  it("flight_modes's root: each given port's label on its first wire alone, at the wire's tail; a port not given none", () => {
+    const m = fixtureModel("flight_modes");
+    const l = level("flight_modes");
     const sizes = new Map<string, BlockSize>(l.blocks.map((b): [string, BlockSize] => [b.id, { width: 80, height: 40, ports: [] }]));
     const ports = labelledPorts(m, l);
-    const given = ports.filter((p) => p.port !== "plant|out|h");
+    const given = ports.filter((p) => p.port !== "sensing|out|h_meas");
     const labels = new Map(given.map((p, i) => [p.port, { text: `T${i}`, width: 20 + i, height: 11 }]));
     const edges = elkGraph(l, sizes, [], labels).edges!;
     const first = new Map(given.map((p) => [p.wires[0], p.port]));
@@ -255,17 +259,17 @@ describe("elkGraph's type labels", () => {
       if (!port) expect(e.labels, e.id).toBeUndefined();
       else expect(e.labels, e.id).toEqual([{ id: `label:${port}`, ...labels.get(port)!, layoutOptions: { "elk.edgeLabels.placement": "TAIL" } }]);
     }
-    // mode fans out to three wires and plant's h to two: one label on mode's first, none on plant's h
-    const mode = ports.find((p) => p.port === "⟨in⟩mode|out|mode")!.wires;
-    expect(mode.map((w) => edges.find((e) => e.id === w)!.labels?.length ?? 0)).toEqual([1, 0, 0]);
-    expect(ports.find((p) => p.port === "plant|out|h")!.wires.map((w) => edges.find((e) => e.id === w)!.labels)).toEqual([undefined, undefined]);
+    // h_ref and sensing's h_meas each fan out to two wires: one label on h_ref's first, none on h_meas's
+    const href = ports.find((p) => p.port === "⟨in⟩h_ref|out|h_ref")!.wires;
+    expect(href.map((w) => edges.find((e) => e.id === w)!.labels?.length ?? 0)).toEqual([1, 0]);
+    expect(ports.find((p) => p.port === "sensing|out|h_meas")!.wires.map((w) => edges.find((e) => e.id === w)!.labels)).toEqual([undefined, undefined]);
     expect(edges.filter((e) => e.labels).length).toBe(given.length);
   });
 });
 
 describe("parsePortId", () => {
   it("reads a port id's block, side and name back from its end", () => {
-    expect(parsePortId(portId("sensing/altimeter", "in", "in1"))).toEqual({ block: "sensing/altimeter", side: "in", name: "in1" });
+    expect(parsePortId(portId("tracker/x_pack", "in", "in1"))).toEqual({ block: "tracker/x_pack", side: "in", name: "in1" });
     expect(parsePortId(portId(inPinId("h_ref"), "out", "h_ref"))).toEqual({ block: "⟨in⟩h_ref", side: "out", name: "h_ref" });
   });
 });
