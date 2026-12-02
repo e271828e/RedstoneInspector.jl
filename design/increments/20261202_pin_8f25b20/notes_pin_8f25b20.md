@@ -105,10 +105,9 @@ prototyper took the pin, the fixture script, the format and the page's
 removals, re-derived the unit tests and stopped at its context limit
 before the browser checks. An agent it launched re-derived the browser
 checks. A finisher applied rulings 5, 7 and 8, and a fourth agent
-rulings 11 and 12. Their reports and notes are in
-`~/.julia/dev/RedstoneInspector.jl-worktrees/pin_8f25b20_notes/`:
-`prototyper_report.md`, `e2e_report.md`, `finisher_report.md`,
-`last_changes_report.md` and `progress.md`.
+rulings 11 and 12. Their reports, condensed by the coordinator, are in
+`reports/` here: `prototyper_report.md`, `e2e_report.md`,
+`finisher_report.md` and `last_changes_report.md`.
 
 ## The shape built
 
@@ -327,5 +326,21 @@ user had it closed: answer 3 now points there for the rest of the
 roster, the fifteen fixtures it does not name, each of which answer 16
 holds.
 
-The reports: `pin_8f25b20_review_notes/review_report.md` and
-`fix/fixer_report.md`.
+The reports, condensed: `reports/review_report.md` and
+`reports/fixer_report.md`.
+
+## The close
+
+- The user diff-checked the arc and pushed master on 2026-12-02,
+  `450b95e..4405783`, the version still 0.1.3, so the run released
+  nothing.
+- The work order's first bullet and the unordered item "The fixture
+  script at the next pin bump" retired from `../../pending.md`, and
+  `../../roadmap.md` took the entry.
+- The scratch is cleared. The prototype's worktree matched `ec442a9` and
+  the review's stood clean at `23f4aab`; both went by `git worktree
+  remove`, with the branches `pin-8f25b20` and `pin-8f25b20-review`. The
+  notes folders went by path, after their reports moved into `reports/`
+  and the probes the record cites into `probes/`.
+- The release of 0.1.4 follows on the user's word, so that the hosted
+  page reads 2.0.
