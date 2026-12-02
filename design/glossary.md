@@ -54,9 +54,6 @@ no entry here.
 - **Checker.** `svelte-check`, which reads the TypeScript annotations
   before the code runs and is the cheapest reviewer of code read rarely
   (`build_release.md` answer 4).
-- **Chord.** A dead hop drawn inside its member, a dashed line from an
-  input square to an output square with a cross at its middle
-  (`visual_grammar.md` answer 8).
 - **Cockpit.** Stage 4: the page with panels that command the model over
   the bridge (`initial_design.md` stage 4).
 - **Control message.** A text frame carrying a JSON object with a `type`
@@ -66,8 +63,8 @@ no entry here.
   canvas and in the tree, the focused stop in the detail pane and the
   drawer (`workspace.md` answer 11).
 - **Cycle section.** The `cycle` object an `AlgebraicCycle` diagnostic
-  carries: members, wires as terminal pairs, the classification, the dead
-  hops and the tracing modes (`failure_descriptor.md` answer 2).
+  carries: members and wires as terminal pairs, and no verdict
+  (`failure_descriptor.md` answer 2).
 - **Deployment descriptor.** The descriptor of a `Deployment`. Its body
   embeds the build body it deploys and holds the deployment's periods,
   algorithm, step bounds and budgets, its `schedule` section and its own

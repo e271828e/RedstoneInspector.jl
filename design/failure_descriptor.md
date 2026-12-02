@@ -55,12 +55,14 @@ Open items live in `pending.md`.
    the payload spells as text and not as endpoints, `WireTypeMismatch`'s and
    `WalkingFaceAtFrozenEntry`'s consumer and producer-to-consumer wire; and
    `cycle`, for
-   `AlgebraicCycle` alone, with `members`, `wires` as terminal pairs,
-   `classification` when present, `dead` as `{"path", "input", "output"}`
-   and `traced` as `{"path", "mode"}`. `UnknownPort` names a port that does
+   `AlgebraicCycle` alone, with `members` and `wires` as terminal pairs,
+   and no verdict on the loop. `UnknownPort` names a port that does
    not exist and marks its node alone.
    *Amended 2026-11-27 (the pin bump to the core's `318859d`, its
-   `dc884b9`, the user away): `BundleFieldError` wrote no `function`.*
+   `dc884b9`, the user away): `BundleFieldError` wrote no `function`.
+   Amended 2026-12-02 (the pin bump to `8f25b20`, the core's D-493 and format 2.0):
+   `cycle` also carried `classification` when present, `dead` as
+   `{"path", "input", "output"}` and `traced` as `{"path", "mode"}`.*
    *Why:* the overlay of `visual_grammar.md`'s answer 8 draws a node, a
    port, a wire or a loop's chain, none of which message text gives back,
    and nothing beyond them; Appendix C's payloads stay the test contract,
@@ -92,8 +94,7 @@ Open items live in `pending.md`.
    round trip: a structure-step failure with an unknown port and an unfed
    input, collected, no structure, the input's mark; a real loop past the
    structure step, every member and wire endpoint naming a node and face of
-   the carried structure; an artificial loop with a dead hop and a sampled
-   member; a probe throw, fail-fast, with `function` and the cause's line; a
+   the carried structure; a probe throw, fail-fast, with `function` and the cause's line; a
    wire type mismatch for the wire mark; a successful build with an
    `EmptyFaceSelection` warning, the deployment fixture's embedded body
    carrying it too; and a `Deployment` refusing a `RatesViolation`, a
@@ -107,6 +108,9 @@ Open items live in `pending.md`.
    it, the rewrap keeps warnings and structure together. The schema gains
    `Diagnostic` and `FailureBody`, the third `oneOf` branch, and `warnings`
    in `BuildBody`'s required set.
+   *Amended 2026-12-02 (the pin bump to `8f25b20`, the core's D-493): the
+   cases held an artificial loop with a dead hop and a sampled member,
+   which the core's verdict and its tracer took with them.*
    *Why:* the suite already builds every failing model the cases need, in
    `test_build.jl`'s cycle tests and `test_assembly.jl`'s wiring tests.
 

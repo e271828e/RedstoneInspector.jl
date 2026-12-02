@@ -66,18 +66,13 @@ the user away): both stood open in the core's `pending.md`.*
 2. **The format stays at 1.0 until the inspector's first release.** It
    changes freely until then, and version 1.0 is the format as of that
    release. The two bump rules bind from then (the core's D-483). The
-   schema requires the new sections. The header cannot tell a file that
-   an older core wrote, since both say 1.0, so the page's loader tells it
-   by structure. It refuses a body whose structure has no `grid`,
-   whatever the kind, then a deployment body without `schedule`, and then
-   a structure with a primitive whose `timing` has no `D`.
-   Each refusal names the missing key, as the refusal of a body without
-   nodes does, and adds that an older Redstone wrote the file and that
-   the reader should write it again with the current one. The refusal
-   for missing nodes keeps its words. A failure that carries no
-   structure has nothing to check and loads. The page keeps no path for an older file. The timing tab's
-   sentence on a deployment goes when the tab draws the schedule (answer
-   9).
+   schema requires the new sections. The inspector's first release has
+   been made, so the rules bind, and the core's D-493 moved the format to
+   2.0. A file that an older core wrote says 1.0, so the header's major
+   alone refuses it, in the words it uses for any other major
+   (`workspace.md` answer 10). The page keeps no check by structure and
+   no path for an older file. The timing tab's sentence on a deployment
+   goes when the tab draws the schedule (answer 9).
    *Amended 2026-11-23 (the record at the new pin, the user away): the
    refusal covered a deployment without `schedule` alone. A build or a
    failure written by the core before `7ea3600` then loaded, and its
@@ -98,7 +93,17 @@ the user away): both stood open in the core's `pending.md`.*
    `undefined`. Amended 2026-11-25 (the user's review of that bump): the
    check on `timing` joined. Amended 2026-11-27 (increment 11's design
    session, the core's D-483): "the first release" was the core's, as
-   D-467 had it.*
+   D-467 had it. Amended 2026-12-02 (the pin bump to `8f25b20`): the
+   header could not tell a file that an older core wrote, both saying
+   1.0, so the loader told it by structure. It refused a body whose
+   structure had no `grid`, whatever the kind, then a deployment body
+   without `schedule`, and then a structure with a primitive whose
+   `timing` had no `D`. Each refusal named the missing key and added that
+   an older Redstone wrote the file and that the reader should write it
+   again with the current one. A failure that carried no structure had
+   nothing to check and loaded. At 2.0 the major refuses every such file
+   first, and the checks retired (ruling 5 in
+   `increments/20261202_pin_8f25b20/`).*
    *Why:* D-433's annotation, D-434 and D-437 each added to version one
    unbumped, "no reader to protect while unreleased", and a rule replaces
    the repeated exception. A minor bump only adds fields, so a 1.1 schema
@@ -979,16 +984,16 @@ the user away): both stood open in the core's `pending.md`.*
     built:* that the 121 bare links all name exported bindings, and that
     the docs build's check covers `Redstone.Library`.
 
-16. **The fixtures: ten more deployments, `descent` rebuilt, and the
+16. **The fixtures: eleven more deployments, `descent` rebuilt, and the
     models for the cases that need the writer.** Since the pin bump the
     script builds `descent` itself, the plant with a `GroundContact` and
     a `StopRequest`, the core's examples having dropped it, and the tests
-    that read `descent.json` stay as they are. Nine deployments join
-    `closed_loop_deployment`:
+    that read `descent.json` stay as they are. Ten deployments join
+    `flight_modes_deployment`:
 
     | fixture | what it shows |
     |---|---|
-    | `closed_loop_deployment`, `Δt_frame = 1//100`, `Δt_base = 1//100` | ten rows on one `(D₀, Φ₀)`: one chart row with ten swatches; two root inputs pinned by tier |
+    | `flight_modes_deployment`, `Δt_frame = 1//400`, `Δt_base = 1//200` | the tutorial's last model, the examples' largest: 20 rows on the base grid alone, on three periods under three rate scopes, three chart rows of one swatch; two frames in one base tick; two root inputs pinned by tier, and an enum root input |
     | `library_deployment`, `Δt_frame = 1//100`, `Δt_base = 1//100` | 13 rows on 4 distinct `(D₀, Φ₀)`, `(2, 1)` among them and `(2, 0)` from two triples; a grid report with two pool entries; a base tick finer than the coarsest admissible `1//50`; events |
     | `rates_deployment`, `Δt_frame = 1//100`, `Δt_base = 1//200` | rate scopes on anchors alone: 3 rows, 3 scope rows and a hyperperiod of 40; a frame of two base ticks, so the frame tops are drawn |
     | `approach_deployment`, `Δt_frame = 1//200`, `Δt_base = 1//200` | the tutorial's model on the base grid alone, 17 rows on three periods under three rate scopes, and the examples' one event, `gear`'s `touchdown`, which 10b draws |
@@ -998,6 +1003,7 @@ the user away): both stood open in the core's `pending.md`.*
     | `anchored_continuous_deployment`, `Δt_frame = 1//100` | `descent` keyed as `craft` at `Absolute(1//50)`, with no `Δt_base`: an anchor, a grid report and a derived `Δt_base` of `1//50` with nothing discrete, so the head list with `Δt_base` and the tab's one sentence, no anchors table and no Base grid section |
     | `whole_seconds_deployment`, `Δt_frame = 1//100`, `Δt_base = 1//1` | a grid whose coarsest tick is a whole second, so no prime line; six rows, three of them on anchors of 2147483647, 2147483629 and 2147483587 s, so a hyperperiod past `2^53` and the chart omitted at the default threshold; a component on the base grid slower than one on a 2 s anchor, so the sort by exact `Δt` leaves the palette's order |
     | `discrete_root_deployment`, `Δt_frame = 1//100`, `Δt_base = 1//150` | a discrete primitive as the root: one row, `/`, which splits frames; a hyperperiod of one base tick; the root's own input pinned by tier; the pane's scope row reading "the root" at `(1, 0)` |
+    | `fine_base_deployment`, `Δt_frame = 1//100`, `Δt_base = 1//100` | one sample-and-hold keyed at `Absolute(1//50)`, the one anchor and the one row: a base tick finer than the coarsest admissible `1//50` with every pool factor 1, so the base grid's first line names both ticks and no sentence follows it |
 
     A case no model shows is served in one of two ways. An inline copy,
     a committed fixture edited in the test, serves where the edit
@@ -1065,9 +1071,9 @@ the user away): both stood open in the core's `pending.md`.*
       discrete components, which D-484 refuses without the keyword. They
       take `Δt_base = 1//100` and `Δt_base = 1//200`, the values the
       frame gave them.
-    - `closed_loop_deployment` and `events_deployment` are anchored
-      throughout, and an absent keyword would derive `1//50` where the
-      frame gave `1//100`. They take `Δt_base = 1//100`.
+    - `events_deployment` is anchored throughout, and an absent keyword
+      would derive `1//50` where the frame gave `1//100`. It takes
+      `Δt_base = 1//100`.
     - `timing_deployment` drops `Δt_base = :derive`, which retires, and
       derives the same `1//300`. Its file loses the `GridUtilization`
       warning (the core's D-485).
@@ -1143,7 +1149,16 @@ the user away): both stood open in the core's `pending.md`.*
     twenty copies that left a dependent field stale, three that scaled
     every count of three sections by hand and several of files the core
     cannot write (`increments/20261129_inline_copies/audit.md`). The title
-    counted eight deployments and one model, and the lead seven joining.*
+    counted eight deployments and one model, and the lead seven joining.
+    Amended 2026-12-02 (the pin bump to `8f25b20`, the user's ruling 1 in
+    `increments/20261202_pin_8f25b20/`): `closed_loop_deployment`, the
+    core's examples having dropped `closed_loop`, gave way to
+    `flight_modes_deployment`; its row read "ten rows on one `(D₀, Φ₀)`:
+    one chart row with ten swatches; two root inputs pinned by tier", at
+    `Δt_frame = 1//100` and `Δt_base = 1//100`, the keyword's paragraph
+    naming it beside `events_deployment`. Amended 2026-12-02 (the same
+    unit's rulings 7 and 12): `fine_base_deployment` joined. The title
+    counted ten deployments, and the lead nine joining.*
     *Why:* `descent` has three primitives and about twenty test files
     read it, where `approach` has 19 under a child `vehicle`, so the move
     would rewrite every assertion on a path or a count for nothing. Each
