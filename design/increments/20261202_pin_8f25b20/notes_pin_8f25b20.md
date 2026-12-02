@@ -352,5 +352,10 @@ The reports, condensed: `reports/review_report.md` and
   with the wheel in 40 px notches, a factor of about 1.06, and both checks
   keep their assertions. The mutant hiding the icons at the face names'
   floor turns the check red. `../../rules.md` took the trap.
-- The release of 0.1.4 follows on the user's word, so that the hosted
-  page reads 2.0.
+- On the user's word v0.1.4 was released on 2026-12-02: `baf4465` bumped
+  the version, the run published the Release and deployed Pages, and the
+  bot's `e761186` bound the bundle in `Artifacts.toml`. The hosted bundle
+  reads format 2.0, and its examples `failure_cycle` and
+  `autopilot_deployment` are at major 2, the latter with `sensing`'s `γ`.
+  The user's look at the root of `flight_modes` filed "Cycle breaking that
+  counts block pairs, not wires" in `../../pending.md`.

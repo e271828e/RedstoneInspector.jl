@@ -795,7 +795,8 @@ structures; `frontend/MAP.md` stands at 692 lines; `flight_modes` is the
 fixtures' largest example model, 35 primitives in 9 assemblies two
 levels deep, with five root inputs and `mode` an enum, and its
 deployment runs at `Δt_frame = 1//400` and `Δt_base = 1//200` on one
-anchor. The hosted page reads 2.0 only from the release that follows.*
+anchor. v0.1.4 released it on 2026-12-02, at `baf4465` with the
+bot's `e761186`, and the hosted page reads 2.0 from then.*
 
 **Parallelism.** The Julia track runs beside the frontend track by
 default: different language, files and suite, no merge risk, and it fills
