@@ -1,0 +1,189 @@
+components 35
+feedthrough 32
+  sensing/air_data/h_meas/y → tracker/z_pack/in1
+  sensing/air_data/V_meas/y → tracker/z_pack/in2
+  sensing/air_data/V_meas/y → tracker/x_pack/in1
+  sensing/ins/γ_meas/y → tracker/x_pack/in2
+  sensing/ins/θ_meas/y → tracker/x_pack/in3
+  sensing/imu/q_meas/y → tracker/x_pack/in4
+  sensing/air_data/h_meas/y → tracker/x_pack/in5
+  sensing/air_data/V_meas/y → cascade/V_ctl/y
+  selection/cascade_engaged/y → cascade/V_ctl/engaged
+  sensing/air_data/h_meas/y → cascade/h_ctl/y
+  selection/cascade_engaged/y → cascade/h_ctl/engaged
+  sensing/ins/θ_meas/y → cascade/h_ctl/v
+  selection/tracker_engaged/y → tracker/engaged_pair/u
+  cascade/h_ctl/u → cascade/θ_ctl/r
+  sensing/ins/θ_meas/y → cascade/θ_ctl/y
+  selection/cascade_engaged/y → cascade/θ_ctl/engaged
+  sensing/imu/q_meas/y → cascade/θ_ctl/v
+  tracker/x_pack/y → tracker/lqr/x
+  tracker/z_pack/y → tracker/lqr/z
+  tracker/z_ref_pack/y → tracker/lqr/z_ref
+  tracker/engaged_pair/y → tracker/lqr/engaged
+  tracker/track_pack/y → tracker/lqr/v
+  cascade/θ_ctl/u → cascade/q_ctl/r
+  sensing/imu/q_meas/y → cascade/q_ctl/y
+  selection/cascade_engaged/y → cascade/q_ctl/engaged
+  tracker/lqr/u → tracker/u_unpack/u
+  cascade/V_ctl/u → selection/select_δt/CASCADE
+  tracker/u_unpack/out2 → selection/select_δt/TRACKER
+  cascade/q_ctl/u → selection/select_δe/CASCADE
+  tracker/u_unpack/out1 → selection/select_δe/TRACKER
+  selection/select_δt/y → actuators/δt_limiter/u
+  selection/select_δe/y → actuators/δe_limiter/u
+order 35
+Build: 35 components (15 continuous, 20 discrete); activations: Float64; no warnings
+  Structure: 35 components, no anchors, 3 rate scopes; root inputs: h_ref, V_ref, δe_pilot, δt_pilot, mode
+    components:
+      path                       tier        anchor  Dₐ  Φₐ  rates
+      plant                      continuous  A₀      1   0   —
+      sensing/imu/q_noise        discrete    A₀      1   0   imu = Relative(1, 0)
+      sensing/imu/q_meas         discrete    A₀      1   0   imu = Relative(1, 0)
+      sensing/ins/θ_noise        discrete    A₀      4   0   ins = Relative(4, 0)
+      sensing/ins/θ_meas         discrete    A₀      4   0   ins = Relative(4, 0)
+      sensing/ins/γ_noise        discrete    A₀      4   0   ins = Relative(4, 0)
+      sensing/ins/γ_meas         discrete    A₀      4   0   ins = Relative(4, 0)
+      sensing/air_data/h_noise   discrete    A₀      20  0   air_data = Relative(20, 0)
+      sensing/air_data/h_meas    discrete    A₀      20  0   air_data = Relative(20, 0)
+      sensing/air_data/V_noise   discrete    A₀      20  0   air_data = Relative(20, 0)
+      sensing/air_data/V_meas    discrete    A₀      20  0   air_data = Relative(20, 0)
+      cascade/h_ctl              discrete    A₀      20  0   h_ctl = Relative(20, 0)
+      cascade/θ_ctl              discrete    A₀      4   0   θ_ctl = Relative(4, 0)
+      cascade/q_ctl              discrete    A₀      1   0   q_ctl = Relative(1, 0)
+      cascade/V_ctl              discrete    A₀      20  0   V_ctl = Relative(20, 0)
+      cascade/free               continuous  A₀      1   0   —
+      tracker/lqr                discrete    A₀      1   0   lqr = Relative(1, 0)
+      tracker/x_pack             continuous  A₀      1   0   —
+      tracker/z_pack             continuous  A₀      1   0   —
+      tracker/z_ref_pack         continuous  A₀      1   0   —
+      tracker/track_pack         continuous  A₀      1   0   —
+      tracker/u_unpack           continuous  A₀      1   0   —
+      tracker/free               continuous  A₀      1   0   —
+      tracker/engaged_pair       continuous  A₀      1   0   —
+      selection/latch            discrete    A₀      20  0   latch = Relative(20, 0)
+      selection/select_δe        continuous  A₀      1   0   —
+      selection/select_δt        continuous  A₀      1   0   —
+      selection/command_δe       discrete    A₀      1   0   —
+      selection/command_δt       discrete    A₀      1   0   —
+      selection/cascade_engaged  continuous  A₀      1   0   —
+      selection/tracker_engaged  continuous  A₀      1   0   —
+      actuators/δe_limiter       discrete    A₀      1   0   —
+      actuators/δe_lag           continuous  A₀      1   0   —
+      actuators/δt_limiter       discrete    A₀      1   0   —
+      actuators/δt_lag           continuous  A₀      1   0   —
+    rate scopes:
+      path              key       anchor  Dₐ  Φₐ
+      sensing/imu       imu       A₀      1   0
+      sensing/ins       ins       A₀      4   0
+      sensing/air_data  air_data  A₀      20  0
+    anchors:
+      anchor  Δt       τ     scope  key
+      A₀      Δt_base  0//1  —      —
+    input routes:
+      h_ref → cascade/h_ref → cascade/h_ctl/r                     pinned by tier
+      h_ref → tracker/h_ref → tracker/z_ref_pack/in1
+      V_ref → cascade/V_ref → cascade/V_ctl/r                     pinned by tier
+      V_ref → tracker/V_ref → tracker/z_ref_pack/in2
+      δe_pilot → selection/δe_pilot → selection/select_δe/MANUAL
+      δt_pilot → selection/δt_pilot → selection/select_δt/MANUAL
+      mode → selection/mode → selection/latch/u
+  Outputs: execution order over 35 components
+    component                  stage 1           stage 2
+    plant                      V, γ, θ, q, h, α  —
+    sensing/imu/q_noise        y                 —
+    sensing/imu/q_meas         —                 y
+    sensing/ins/θ_noise        y                 —
+    sensing/ins/θ_meas         —                 y
+    sensing/ins/γ_noise        y                 —
+    sensing/ins/γ_meas         —                 y
+    sensing/air_data/h_noise   y                 —
+    sensing/air_data/h_meas    —                 y
+    sensing/air_data/V_noise   y                 —
+    sensing/air_data/V_meas    —                 y
+    cascade/free               y                 —
+    tracker/z_ref_pack         —                 y
+    tracker/track_pack         —                 y
+    tracker/free               y                 —
+    selection/latch            y                 —
+    selection/command_δe       y                 —
+    selection/command_δt       y                 —
+    selection/cascade_engaged  —                 y
+    selection/tracker_engaged  —                 y
+    actuators/δe_lag           y                 —
+    actuators/δt_lag           y                 —
+    tracker/z_pack             —                 y
+    tracker/x_pack             —                 y
+    cascade/V_ctl              saturated         u, u_raw
+    cascade/h_ctl              saturated         u, u_raw
+    tracker/engaged_pair       —                 y
+    cascade/θ_ctl              saturated         u, u_raw
+    tracker/lqr                saturated         u, u_raw
+    cascade/q_ctl              saturated         u, u_raw
+    tracker/u_unpack           —                 out1, out2
+    selection/select_δt        —                 y
+    selection/select_δe        —                 y
+    actuators/δt_limiter       —                 y
+    actuators/δe_limiter       —                 y
+  feedthrough: sensing/air_data/h_meas/y → tracker/z_pack/in1, sensing/air_data/V_meas/y → tracker/z_pack/in2, sensing/air_data/V_meas/y → tracker/x_pack/in1, sensing/ins/γ_meas/y → tracker/x_pack/in2, sensing/ins/θ_meas/y → tracker/x_pack/in3, sensing/imu/q_meas/y → tracker/x_pack/in4, sensing/air_data/h_meas/y → tracker/x_pack/in5, sensing/air_data/V_meas/y → cascade/V_ctl/y, selection/cascade_engaged/y → cascade/V_ctl/engaged, sensing/air_data/h_meas/y → cascade/h_ctl/y, selection/cascade_engaged/y → cascade/h_ctl/engaged, sensing/ins/θ_meas/y → cascade/h_ctl/v, selection/tracker_engaged/y → tracker/engaged_pair/u, cascade/h_ctl/u → cascade/θ_ctl/r, sensing/ins/θ_meas/y → cascade/θ_ctl/y, selection/cascade_engaged/y → cascade/θ_ctl/engaged, sensing/imu/q_meas/y → cascade/θ_ctl/v, tracker/x_pack/y → tracker/lqr/x, tracker/z_pack/y → tracker/lqr/z, tracker/z_ref_pack/y → tracker/lqr/z_ref, tracker/engaged_pair/y → tracker/lqr/engaged, tracker/track_pack/y → tracker/lqr/v, cascade/θ_ctl/u → cascade/q_ctl/r, sensing/imu/q_meas/y → cascade/q_ctl/y, selection/cascade_engaged/y → cascade/q_ctl/engaged, tracker/lqr/u → tracker/u_unpack/u, cascade/V_ctl/u → selection/select_δt/CASCADE, tracker/u_unpack/out2 → selection/select_δt/TRACKER, cascade/q_ctl/u → selection/select_δe/CASCADE, tracker/u_unpack/out1 → selection/select_δe/TRACKER, selection/select_δt/y → actuators/δt_limiter/u, selection/select_δe/y → actuators/δe_limiter/u
+  Events: no events over 35 components
+  warnings: none
+solution same bitwise under set(): true (θ = 0.019930198715528237, δe = 0.025058167737049112, δt = 0.37233719527321874) (θ = 0.019930198715528237, δe = 0.025058167737049112, δt = 0.37233719527321874)
+Deployment: Δt_frame = 1//400, Δt_base = 1//200, h_max = 1//400, RK4(); firing_budget = 4, localization_tol = 1.0e-6, localization_budget = 8, attempt_budget = 7
+  steps per frame: 1
+  build: Build(35 components, activations: Float64)
+  schedule: 20 rows, 3 rate scopes, hyperperiod 20 base ticks
+    anchors:
+      anchor  Δt      τ     D₀  Φ₀
+      A₀      1//200  0//1  1   0
+    components:
+      path                      anchor  Dₐ  Φₐ  D₀  Φ₀  Δt      τ
+      sensing/imu/q_noise       A₀      1   0   1   0   1//200  0//1
+      sensing/imu/q_meas        A₀      1   0   1   0   1//200  0//1
+      sensing/ins/θ_noise       A₀      4   0   4   0   1//50   0//1
+      sensing/ins/θ_meas        A₀      4   0   4   0   1//50   0//1
+      sensing/ins/γ_noise       A₀      4   0   4   0   1//50   0//1
+      sensing/ins/γ_meas        A₀      4   0   4   0   1//50   0//1
+      sensing/air_data/h_noise  A₀      20  0   20  0   1//10   0//1
+      sensing/air_data/h_meas   A₀      20  0   20  0   1//10   0//1
+      sensing/air_data/V_noise  A₀      20  0   20  0   1//10   0//1
+      sensing/air_data/V_meas   A₀      20  0   20  0   1//10   0//1
+      cascade/h_ctl             A₀      20  0   20  0   1//10   0//1
+      cascade/θ_ctl             A₀      4   0   4   0   1//50   0//1
+      cascade/q_ctl             A₀      1   0   1   0   1//200  0//1
+      cascade/V_ctl             A₀      20  0   20  0   1//10   0//1
+      tracker/lqr               A₀      1   0   1   0   1//200  0//1
+      selection/latch           A₀      20  0   20  0   1//10   0//1
+      selection/command_δe      A₀      1   0   1   0   1//200  0//1
+      selection/command_δt      A₀      1   0   1   0   1//200  0//1
+      actuators/δe_limiter      A₀      1   0   1   0   1//200  0//1
+      actuators/δt_limiter      A₀      1   0   1   0   1//200  0//1
+    rate scopes:
+      path              key       anchor  Dₐ  Φₐ  D₀  Φ₀  Δt      τ
+      sensing/imu       imu       A₀      1   0   1   0   1//200  0//1
+      sensing/ins       ins       A₀      4   0   4   0   1//50   0//1
+      sensing/air_data  air_data  A₀      20  0   20  0   1//10   0//1
+    chart, 40 columns of 1//400 s over 20 base ticks and 40 frames:
+                                0         10        20        30
+      frame tops                ││││││││││││││││││││││││││││││││││││││││
+      sensing/imu/q_noise       ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ●
+      sensing/imu/q_meas        ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ●
+      sensing/ins/θ_noise       ● · · · ● · · · ● · · · ● · · · ● · · ·
+      sensing/ins/θ_meas        ● · · · ● · · · ● · · · ● · · · ● · · ·
+      sensing/ins/γ_noise       ● · · · ● · · · ● · · · ● · · · ● · · ·
+      sensing/ins/γ_meas        ● · · · ● · · · ● · · · ● · · · ● · · ·
+      sensing/air_data/h_noise  ● · · · · · · · · · · · · · · · · · · ·
+      sensing/air_data/h_meas   ● · · · · · · · · · · · · · · · · · · ·
+      sensing/air_data/V_noise  ● · · · · · · · · · · · · · · · · · · ·
+      sensing/air_data/V_meas   ● · · · · · · · · · · · · · · · · · · ·
+      cascade/h_ctl             ● · · · · · · · · · · · · · · · · · · ·
+      cascade/θ_ctl             ● · · · ● · · · ● · · · ● · · · ● · · ·
+      cascade/q_ctl             ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ●
+      cascade/V_ctl             ● · · · · · · · · · · · · · · · · · · ·
+      tracker/lqr               ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ●
+      selection/latch           ● · · · · · · · · · · · · · · · · · · ·
+      selection/command_δe      ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ●
+      selection/command_δt      ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ●
+      actuators/δe_limiter      ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ●
+      actuators/δt_limiter      ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ● ●
+  warnings: none

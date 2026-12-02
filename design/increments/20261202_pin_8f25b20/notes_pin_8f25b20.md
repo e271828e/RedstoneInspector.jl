@@ -207,12 +207,13 @@ The re-derived values come from sources independent of the modules:
   chart rows of 8, 5 and 7 primitives).
 - `probes/oracle.py`: a wiring oracle that first reproduces every old
   `closed_loop` pin.
-- `levels.py`, `route.py`: a per-level count oracle, checked first on
+- `probes/levels.py`, `probes/route.py`: a per-level count oracle, checked first on
   every old fixture against the old draw table, and a terminal-consumer
   oracle.
 - `probes/fanout3.py`: the ports with three or more wires, checked first
   on `closed_loop`'s `mode`.
-- `probes/b_fine.ts`: the base grid's first line through the module.
+- `probes/b_fine.ts`: the base grid's first line through the module,
+  run by `probes/run.sh <probe> <frontend>`.
 
 Where `closed_loop`'s pins went:
 
@@ -254,8 +255,8 @@ The re-derived unit-test pins ran no mutants (ruling 10).
 - `../../pending.md`: the work order's first bullet and the unordered
   item "The fixture script at the next pin bump" retire at the close.
 - `../../roadmap.md`: an entry for the bump at the close.
-- The probes the record cites move into `probes/` here before the close,
-  their paths as arguments.
+- The probes the record cites are in `probes/` here, their paths as
+  arguments.
 
 ## Out of scope
 

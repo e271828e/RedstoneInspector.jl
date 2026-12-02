@@ -9,41 +9,9 @@ makes. `roadmap.md` holds the staging and each landed increment's facts.
 
 In working order, the first one next. Increments 1 to 11, 8b and 10b, the
 keyboard by family, the look pass, the example link with its fetch on
-mount and the tests' inline copies have landed (`roadmap.md`).
+mount, the tests' inline copies and the pin bump to the core's
+`8f25b20` have landed (`roadmap.md`).
 
-- **The core's format 2.0, at the next pin bump** (`Redstone.jl/design/log.md`
-  D-493, §13.8 and §13.9 of `Redstone.jl/design/spec.md`). The core no
-  longer passes a verdict on a refused cycle. From its `75aa0c9f`, pushed
-  on 2026-12-02, a failure's `cycle` carries `members` and `wires` alone,
-  `classification`, `dead` and `traced` are gone, and the format stands at
-  2.0. The hosted page, at 0.1.3, validates the header alone, so it fails
-  while drawing a cycle that the new core wrote. The work therefore lands
-  soon and before the core's first release, and a release follows it, so
-  that the hosted page reads 2.0 and refuses a 1.0 file in words. The bump
-  follows `CONTRIBUTING.md`'s "The pin" and takes the schema's copy, the
-  generated types and `MAJOR` in `frontend/src/lib/loader.ts`. What goes
-  with the tracer:
-  - the dead hop's chord and cross in `frontend/src/lib/diagnostics.ts`,
-    `frontend/src/canvas/Canvas.svelte` and `frontend/src/canvas/size.ts`,
-    and the chord's entry in the help legend;
-  - the loop row's tracing modes and its "presumed" mark in
-    `frontend/src/frame/Drawer.svelte`;
-  - the fixture `failure_dead.json`, which loses its purpose, and the
-    other three that carry a cycle, `failure_cycle.json`,
-    `failure_nested.json` and `failure_user_types.json`, regenerated;
-  - three unit tests of `diagnostics.test.ts`, the chord's test in
-    `overlay.spec.ts`, the members' test in `drawer.spec.ts` and two lines
-    of `help.spec.ts`;
-  - `visual_grammar.md`, `glossary.md`, `failure_descriptor.md`,
-    `frontend/MAP.md` and the README's diagnostics screenshot.
-
-  The Order tab's "presumed" feedthrough edges are the structural graph,
-  and the `Traced` routes of `routes.ts` are wire routes, so both stay. The
-  list is the core's coordinator's, read from this tree and not built, and
-  its source is section 5 of
-  `Redstone.jl/design/increments/20261202_drop_cycle_classification/notes_drop_cycle_classification.md`.
-  The same bump meets the unordered item "The fixture script at the next
-  pin bump".
 - **After the core's first release.** The bundle's docs constant flips
   from `dev/` to `stable/` (`build_release.md` answer 7). The first pin
   bump to the registered core turns the root's `[sources]` revision into a
@@ -117,21 +85,3 @@ mount and the tests' inline copies have landed (`roadmap.md`).
   free: a label on every clickable thing, typed to press it. Wires, port
   squares and the legend's lines have no keyboard path, and on a build no
   key sets the legend's focus.
-- **The fixture script at the next pin bump** (`scripts/fixtures.jl`; the
-  core's `Redstone.jl/design/increments/20261201_tutorial_tracker/notes_tutorial_tracker.md`).
-  The script imports two names the core's examples no longer ship past
-  the pin, `ecae8cb`. `closed_loop` left in the core's `847a50ae`: the
-  tutorial's last model is `flight_modes(solution, linearization)` with
-  the condition `manual(solution)`, under a root input `mode` of the enum
-  `FlightMode`, and `lqr_gains` takes its weights by label. `aircraft`
-  left earlier, when the first chapters took `Longitudinal()` as the
-  model's root. At the bump the fixtures `closed_loop.json` and
-  `closed_loop_deployment.json` are rebuilt on the new model or renamed,
-  with the tests under `frontend/src/lib/` that name them, the README's
-  `inspect(model; name = "closed_loop")` and the same example in
-  `src/RedstoneInspector.jl`'s docstring. From the same commit `sensing`
-  measures the flight path angle, so `autopilot_deployment.json` gains
-  two components on the INS, and the hosted example that the core's
-  chapter 5 links shows a sensing without them until the release after
-  the bump.
-

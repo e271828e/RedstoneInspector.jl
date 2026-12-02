@@ -770,6 +770,33 @@ fixture shows adds it to a model in `scripts/synthetic.jl`, and the
 draw table of `e2e/draw.spec.ts` takes a row per new fixture, from
 `probes/drawrows.mjs`.
 
+**The pin to the core's `8f25b20`.** Added from `pending.md`'s work order
+on 2026-12-02, with its unordered item on the fixture script. The core's
+D-493 drops the cycle's verdict and moves the descriptor format to 2.0:
+a failure's `cycle` carries `members` and `wires` alone. The page lost
+the dead hop's chord and cross, the help legend's entry for it and the
+loop row's tracing modes, and a 1.0 file is now refused by the header's
+major alone, the loader's checks by structure retired. `closed_loop`
+left the core's examples, so by the user's ruling the fixtures
+`flight_modes` and `flight_modes_deployment` replace `closed_loop` and
+its deployment, built on the tutorial's last model, and the tests moved
+with them; `aircraft` is built in the script beside `descent`,
+`failure_dead` is gone, and `fine_base_deployment`, a small model of its
+own, holds the base grid's first line where `Δt_base` is finer than the
+coarsest admissible. *Landed on 2026-12-02 at `4405783` of
+`RedstoneInspector.jl` and pushed. The notes,
+`increments/20261202_pin_8f25b20/notes_pin_8f25b20.md`, hold the
+fourteen rulings, the shape built, where each of `closed_loop`'s pins
+went, the mutants and the cold review; `probes/` beside them holds the
+oracles they rest on. Facts the next briefs take: the gate stands at 878
+unit tests, 855 browser checks passed and 4 skipped, 2 checks in `npm run
+live` and 131 Julia tests; the 30 fixtures hold 1,698,478 bytes over 29
+structures; `frontend/MAP.md` stands at 692 lines; `flight_modes` is the
+fixtures' largest example model, 35 primitives in 9 assemblies two
+levels deep, with five root inputs and `mode` an enum, and its
+deployment runs at `Δt_frame = 1//400` and `Δt_base = 1//200` on one
+anchor. The hosted page reads 2.0 only from the release that follows.*
+
 **Parallelism.** The Julia track runs beside the frontend track by
 default: different language, files and suite, no merge risk, and it fills
 the agents' time while the user looks. Inside the frontend the chain is 2,
