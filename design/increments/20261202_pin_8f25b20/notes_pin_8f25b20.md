@@ -321,8 +321,10 @@ The fixer landed them as `23f4aab`, with the gate on it: Julia 131,
 check of `89a0eab..23f4aab` verified each fix, m05 red on the new test
 alone, and judged the restated sentence and the dropped count of answer 3
 right. Its one note: answer 3 does not say that the deployments' roster
-is `deployment_overlay.md` answer 16's, a gap older than this unit, left
-to the user.
+is `deployment_overlay.md` answer 16's, a gap older than this unit. The
+user had it closed: answer 3 now points there for the rest of the
+roster, the fifteen fixtures it does not name, each of which answer 16
+holds.
 
 The reports: `pin_8f25b20_review_notes/review_report.md` and
 `fix/fixer_report.md`.

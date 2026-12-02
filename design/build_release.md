@@ -173,7 +173,9 @@ Open items live in `pending.md`.
    from the core's suite, `failure_nested.json` with the cycle closed one
    level down, `failure_probe.json` with a probe throw beside an
    `EmptyFaceSelection` warning, and `warning.json` with that warning
-   alone. These cover what the drawing distinguishes; the
+   alone. The rest of the roster, the deployments and the models for the
+   cases that need the writer, is `deployment_overlay.md` answer 16's.
+   These cover what the drawing distinguishes; the
    core's suite covers what the format does. The schema copy, the fixtures
    and the lock file are committed, so the frontend builds and tests with
    no Julia; `dist/`, `node_modules/`, the generated types and the
@@ -199,7 +201,8 @@ Open items live in `pending.md`.
    constructors, `aircraft`, `descent`, `closed_loop` and `trimmed`; the
    roster held `closed_loop.json` and `closed_loop_deployment.json` from
    the examples' closed loop deployed, and `failure_dead.json` with a dead
-   hop, sixteen in all.*
+   hop, sixteen in all; and the answer did not say where the fixtures
+   that joined later are recorded.*
    *Rejected:* the synthetic models under `test/`, shared by include from
    the script, which ties the package suite to a file that exists for the
    fixtures; a `docs/` folder for two functions and three preferences.
