@@ -1,0 +1,15 @@
+diff --git a/frontend/src/canvas/layout.ts b/frontend/src/canvas/layout.ts
+index 38cc8c4..2cfc1ee 100644
+--- a/frontend/src/canvas/layout.ts
++++ b/frontend/src/canvas/layout.ts
+@@ -32,8 +32,9 @@ const rect = (n: ElkNode | ElkLabel, dx = 0, dy = 0): Rect => ({ x: (n.x ?? 0) +
+  */
+ export async function layoutLevel(
+   level: Level, sizes: ReadonlyMap<string, BlockSize>, regions: readonly Region[] = [], labels: ReadonlyMap<string, EdgeLabel> = new Map(),
++  tweak: (g: ElkNode) => ElkNode = (g) => g,
+ ): Promise<Geometry> {
+-  const out = await elk.layout(elkGraph(level, sizes, regions, labels));
++  const out = await elk.layout(tweak(elkGraph(level, sizes, regions, labels)));
+   const boxes = new Map<string, Rect>();
+   const boxOf = new Map<string, Rect>();
+   const offset = new Map<string, Point>([[out.id, { x: 0, y: 0 }]]);

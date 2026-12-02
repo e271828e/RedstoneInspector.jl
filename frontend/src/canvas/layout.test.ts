@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fixtureModel } from "../lib/fixtures";
-import { levelOf, REGION_PADDING, type BlockSize, type Level } from "../lib/level";
-import { regionsOf } from "../lib/regions";
+import { forwardRanks, inPinId, levelOf, outPinId, portId, REGION_PADDING, type BlockSize, type ChildBlock, type Level } from "../lib/level";
+import { regionsOf, type Region } from "../lib/regions";
 import { labelledPorts } from "../lib/wires";
 import { layoutLevel } from "./layout";
 
@@ -73,5 +73,46 @@ describe("layoutLevel's type labels", () => {
     const m = fixtureModel("flight_modes");
     const l = levelOf(m.tree!, m.resolution!, "");
     expect((await layoutLevel(l, flatSizes(l))).labels.size).toBe(0);
+  });
+});
+
+describe("layoutLevel's cycle breaking", () => {
+  /** Each child wire's direction as drawn: backward when its route ends left of where it starts. */
+  const backward = (l: Level, g: Awaited<ReturnType<typeof layoutLevel>>, ranks: Map<string, number>) =>
+    l.wires.filter((w) => ranks.has(w.from.block) && ranks.has(w.to.block)).map((w) => {
+      const r = g.routes.get(w.id)!;
+      return [w.id, r.at(-1)!.x < r[0].x, ranks.get(w.from.block)! > ranks.get(w.to.block)!];
+    });
+
+  it.each(["flight_modes", "autopilot_deployment", "large"])("%s's root: a wire between children runs backward exactly when its producer ranks after its consumer", async (name) => {
+    const m = fixtureModel(name);
+    const l = levelOf(m.tree!, m.resolution!, "");
+    const ranks = forwardRanks(l);
+    for (const [id, drawn, ranked] of backward(l, await layoutLevel(l, flatSizes(l)), ranks)) expect(drawn, id as string).toBe(ranked);
+  });
+
+  it("a loop through a region's members: the member-to-member wire and the wire leaving the frame against declaration order run backward, the others forward", async () => {
+    const child = (id: string, inputs: string[], outputs: string[]): ChildBlock =>
+      ({ id, role: "primitive", path: id, segment: id, displayName: "P", tier: "continuous", inputs, outputs });
+    const wire = (fb: string, fp: string, tb: string, tp: string) => ({ id: portId(tb, "in", tp), from: { block: fb, port: fp }, to: { block: tb, port: tp } });
+    const l: Level = {
+      path: "",
+      blocks: [
+        { id: inPinId("u"), role: "in", name: "u", rootInput: true, pinned: false },
+        child("a", ["in1", "in2"], ["out"]), child("r/x", ["in1"], ["out"]), child("r/y", ["in1"], ["out"]),
+        { id: outPinId("y"), role: "out", name: "y" },
+      ],
+      wires: [
+        wire(inPinId("u"), "u", "a", "in1"), wire("a", "out", "r/y", "in1"), wire("r/y", "out", "r/x", "in1"),
+        wire("r/x", "out", "a", "in2"), wire("r/y", "out", outPinId("y"), "y"),
+      ],
+    };
+    const region: Region = { path: "r", field: "r", members: ["r/x", "r/y"] };
+    const ranks = forwardRanks(l);
+    expect([...ranks]).toEqual([["a", 0], ["r/x", 1], ["r/y", 2]]);
+    const drawn = backward(l, await layoutLevel(l, flatSizes(l), [region]), ranks);
+    expect(drawn).toEqual([
+      [portId("r/y", "in", "in1"), false, false], [portId("r/x", "in", "in1"), true, true], [portId("a", "in", "in2"), true, true],
+    ]);
   });
 });

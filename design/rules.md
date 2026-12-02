@@ -136,15 +136,27 @@ full text stays.
 - **Clicking a wire.** A polyline's bounding-box center is often off the
   line; `wirePoint` finds a point by `getPointAtLength` where
   `elementFromPoint` is the wire's hit path.
+- **A path's client box in Firefox** holds its stroke and arrowhead,
+  unevenly; Chromium's is the geometry's. A check that locates a path reads
+  `getBBox()` through `getScreenCTM()`.
 - **The hover after a click.** The pointer stays where it clicked, so after
   Escape the block under it still shows its `incident-hover` casings.
 - **A newline in a title.** `&#10;` in a `<title>` does not survive Svelte's
   compile; the title is a template literal with `\n`.
 - **ELK's components.** ELK packs disconnected components in its own order
   unless `considerModelOrder.components` is `MODEL_ORDER`.
-- **ELK's cycle breaking.** `MODEL_ORDER` reverses every edge against model
-  order, cycle or not, which put `lqr_controller`'s `tracker` first;
-  `GREEDY_MODEL_ORDER` reverses a minimal set, model order the tie-break.
+- **ELK's cycle breaking, probed 2026-12-02.** ELK's own strategies count
+  wires or reach past the loops. `MODEL_ORDER` reverses every edge against
+  model order, cycle or not, which put `lqr_controller`'s `tracker` first;
+  `GREEDY_MODEL_ORDER` reverses the fewest wires, model order the
+  tie-break, so on `flight_modes`' root three wires back from `selection`
+  turned the chain around. The page ranks the children, declaration order
+  within each loop (`forwardRanks`), and hands each block its rank as x
+  to `INTERACTIVE` cycle breaking, which reverses an edge pointing left.
+  `SCC_CONNECTIVITY` and `SCC_NODE_TYPE` draw the same picture but never
+  finish on `large`'s root, and ELK runs on the main thread;
+  `layerChoiceConstraint` is ignored
+  (`increments/20261202_cycle_breaking/notes_cycle_breaking.md`).
 - **ELK's weight.** The bundle is one 1.49 MB chunk, mostly ELK, past Vite's
   500 kB warning; not split.
 - **Svelte state.** The laid-out level and the session's state are

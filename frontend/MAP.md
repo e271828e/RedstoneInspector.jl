@@ -21,7 +21,7 @@ section. Rules and reasons live in the records, open items in `design/pending.md
 | `src/lib/tree.ts` | the parent rule, segments, memberships, `displayName`, `buildTree` |
 | `src/lib/resolve.ts` | faces, the resolution, terminal producers and consumers, `faceInfo`, face routes |
 | `src/lib/feedthrough.ts` | the feedthrough edges, as the core's `_feedthrough` |
-| `src/lib/level.ts` | one level's blocks and wires, and ELK's graph over it given sizes, the level's regions and its type labels (`EdgeLabel`), `REGION_PADDING`, `regionNodeId`; `parsePortId`, `producerFace` |
+| `src/lib/level.ts` | one level's blocks and wires, and ELK's graph over it given sizes, the level's regions and its type labels (`EdgeLabel`), `REGION_PADDING`, `regionNodeId`; `forwardRanks`, each child's place left to right, declaration order within a feedback loop, handed to ELK's interactive cycle breaking as each block's x; `parsePortId`, `producerFace` |
 | `src/lib/view.ts` | the viewport math: `fitView`, `fitBeside` (the fit leaving a corner box clear), `zoomAt`, `pan`, `centreOn`, `viewRect`, `toWorld` |
 | `src/lib/model.ts` | `loadModel`: everything above, built once |
 | `src/lib/outline.ts` | the tree pane's rows: `outlineRows`, `allRows`, `defaultExpansion`, `folderOf`, `foldersOf`, a node's folders, `ancestors`; `rowSelection`, what a row's click selects; `treeStep`, the tree's `h j k l` |

@@ -159,12 +159,12 @@ async function expectFit(page: Page): Promise<"bottom" | "left"> {
   return bottom ? "bottom" : "left";
 }
 
-test("large in rate mode: the fit leaves the legend's tall box free at the left, the drawing right of it and too tall for the bottom's room", async ({ page }) => {
-  await drop(page, "large");
+test("whole_seconds_deployment in rate mode: the fit leaves the legend's box free at the left, the drawing right of it and too tall for the bottom's room", async ({ page }) => {
+  await drop(page, "whole_seconds_deployment");
   await press(page, "c");
   await press(page, "0");
   expect(await expectFit(page)).toBe("left");
-  await shot(page, "large", "", "legend-fit");
+  await shot(page, "whole_seconds_deployment", "", "legend-fit");
 });
 
 test("library_deployment in rate mode: the fit leaves the legend's wide box free at the bottom, the drawing above it and too wide for the left's room", async ({ page }) => {
@@ -175,10 +175,10 @@ test("library_deployment in rate mode: the fit leaves the legend's wide box free
   await shot(page, "library_deployment", "", "legend-fit");
 });
 
-test("large dropped in rate mode: the first fit already leaves the legend's box free, the same view as 0's", async ({ page }) => {
+test("large dropped in rate mode: the first fit already leaves the legend's tall box free, below the drawing, the same view as 0's", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("redstone-inspector/prefs", JSON.stringify({ version: 1, mode: "rate" })));
   await drop(page, "large");
-  expect(await expectFit(page)).toBe("left");
+  expect(await expectFit(page)).toBe("bottom");
   const vb = () => page.evaluate(() => {
     const v = document.querySelector<SVGSVGElement>("svg.canvas")!.viewBox.baseVal;
     return [v.x, v.y, v.width, v.height];

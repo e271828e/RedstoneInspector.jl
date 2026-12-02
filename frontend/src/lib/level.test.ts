@@ -3,7 +3,7 @@ import type { AssemblyNode, PrimitiveNode } from "./descriptor";
 import { fixtureModel } from "./fixtures";
 import { regionsOf } from "./regions";
 import { labelledPorts } from "./wires";
-import { elkGraph, inPinId, levelOf, outPinId, parsePortId, portId, type BlockSize, type Level } from "./level";
+import { elkGraph, forwardRanks, inPinId, levelOf, outPinId, parsePortId, portId, type BlockSize, type Level } from "./level";
 
 const level = (name: string, path = ""): Level => {
   const m = fixtureModel(name);
@@ -122,6 +122,53 @@ describe("every level", () => {
   });
 });
 
+describe("forwardRanks", () => {
+  const order = (l: Level) => {
+    const r = forwardRanks(l);
+    return [...r.keys()].sort((a, b) => r.get(a)! - r.get(b)!);
+  };
+
+  it("flight_modes' root: declaration order, though selection sends each controller three wires and takes two back", () => {
+    expect(order(level("flight_modes"))).toEqual(["plant", "sensing", "cascade", "tracker", "selection", "actuators"]);
+  });
+
+  it("flight_modes' cascade: the loop's pairs against declaration order reversed, free before q_ctl, which feeds θ_ctl back", () => {
+    expect(order(level("flight_modes", "cascade"))).toEqual(["cascade/h_ctl", "cascade/θ_ctl", "cascade/free", "cascade/q_ctl", "cascade/V_ctl"]);
+  });
+
+  it("autopilot_deployment's root: engaged, outside the loop and declared last, before cascade, which it feeds", () => {
+    const l = level("autopilot_deployment");
+    expect(l.blocks.filter((b) => b.role !== "in" && b.role !== "out").map((b) => b.id)).toEqual(["plant", "sensing", "cascade", "actuators", "engaged"]);
+    expect(order(l)).toEqual(["plant", "sensing", "engaged", "cascade", "actuators"]);
+  });
+
+  it("primitive: the primitive root's one block ranked first, its pins none", () => {
+    expect([...forwardRanks(level("primitive"))]).toEqual([["", 0]]);
+  });
+
+  it.each(STRUCTURES)("%s: on every level each child ranked once, a pair backward exactly when it closes a loop against declaration order", (name) => {
+    const m = fixtureModel(name);
+    for (const n of m.structure!.nodes) {
+      if (n.class !== "assembly") continue;
+      const l = levelOf(m.tree!, m.resolution!, n.path);
+      const kids = l.blocks.filter((b) => b.role !== "in" && b.role !== "out").map((b) => b.id);
+      const r = forwardRanks(l);
+      expect([...r.values()].sort((a, b) => a - b), n.path).toEqual(kids.map((_, i) => i));
+      const next = new Map(kids.map((k) => [k, new Set<string>()]));
+      for (const w of l.wires) if (next.has(w.from.block) && next.has(w.to.block)) next.get(w.from.block)!.add(w.to.block);
+      const reaches = (a: string, b: string) => {
+        const seen = new Set([a]), todo = [a];
+        while (todo.length) for (const c of next.get(todo.pop()!)!) if (!seen.has(c)) { seen.add(c); todo.push(c); }
+        return seen.has(b);
+      };
+      for (const [a, bs] of next) for (const b of bs) {
+        const loopBack = reaches(b, a) && kids.indexOf(a) > kids.indexOf(b);
+        expect(r.get(a)! > r.get(b)!, `${n.path}: ${a} → ${b}`).toBe(loopBack);
+      }
+    }
+  });
+});
+
 describe("elkGraph", () => {
   const l = level("descent");
   // Sizes as the canvas will measure them; any numbers do here.
@@ -167,12 +214,27 @@ describe("elkGraph", () => {
     expect(g.edges!.map((e) => e.id)).toEqual(l.wires.map((w) => w.id));
   });
 
-  it("keeps the spike's root options, packs components in model order and breaks cycles greedily with model order as the tie-break", () => {
+  it("keeps the spike's root options, packs components in model order and breaks cycles by the positions it hands ELK", () => {
     expect(g.layoutOptions).toMatchObject({
       "elk.algorithm": "layered", "elk.direction": "RIGHT", "elk.edgeRouting": "ORTHOGONAL",
       "elk.layered.considerModelOrder.components": "MODEL_ORDER",
-      "elk.layered.cycleBreaking.strategy": "GREEDY_MODEL_ORDER",
+      "elk.layered.cycleBreaking.strategy": "INTERACTIVE",
     });
+  });
+
+  it("hands each block an x in rank order: the input pins first, the children by forwardRanks, the output pins last", () => {
+    const f = level("flight_modes");
+    const fg = elkGraph(f, new Map(f.blocks.map((b): [string, BlockSize] => [b.id, { width: 80, height: 40, ports: [] }])));
+    const x = new Map(fg.children!.map((c) => [c.id, c.x!]));
+    const ranks = forwardRanks(f);
+    const children = [...ranks.keys()].sort((a, b) => ranks.get(a)! - ranks.get(b)!);
+    const ins = f.blocks.filter((b) => b.role === "in").map((b) => x.get(b.id)!);
+    const outs = f.blocks.filter((b) => b.role === "out").map((b) => x.get(b.id)!);
+    const xs = children.map((c) => x.get(c)!);
+    expect(xs.every((v, i) => i === 0 || v > xs[i - 1])).toBe(true);
+    expect(Math.max(...ins)).toBeLessThan(xs[0]);
+    expect(outs.every((v) => v > xs.at(-1)!)).toBe(true);
+    expect(fg.children!.every((c) => c.y === 0)).toBe(true);
   });
 
   it("containers: pins its input pin first and its output pin last, every port on its side", () => {
@@ -216,8 +278,20 @@ describe("elkGraph's regions", () => {
       ["s1", undefined], ["s2", undefined], ["scale", undefined], [outPinId("y"), undefined],
     ]);
     const region = g.children!.find((c) => c.id === "region:gains")!;
-    expect(region.layoutOptions).toEqual({ "elk.padding": "[top=28,left=12,bottom=12,right=12]" });
+    expect(region.layoutOptions).toEqual({ "elk.padding": "[top=28,left=12,bottom=12,right=12]", "elk.layered.cycleBreaking.strategy": "INTERACTIVE" });
     expect(g.edges).toHaveLength(7);
+  });
+
+  it("containers' root: a region sits at its first-ranked member's x, each member at its own x less the region's", () => {
+    const m = fixtureModel("containers");
+    const l = level("containers");
+    const flat = new Map(elkGraph(l, sized(l)).children!.map((c) => [c.id, c.x!]));
+    const g = elkGraph(l, sized(l), regionsOf(m.tree!, ""));
+    for (const r of regionsOf(m.tree!, "")) {
+      const node = g.children!.find((c) => c.id === `region:${r.path}`)!;
+      expect(node.x).toBe(Math.min(...r.members.map((p) => flat.get(p)!)));
+      for (const k of node.children!) expect(node.x! + k.x!, k.id).toBe(flat.get(k.id));
+    }
   });
 
   it("flight_modes's root, with no region, builds the flat graph with increment 5's options and the ELK pass's thoroughness", () => {
@@ -231,7 +305,7 @@ describe("elkGraph's regions", () => {
       "elk.edgeRouting": "ORTHOGONAL",
       "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
       "elk.layered.considerModelOrder.components": "MODEL_ORDER",
-      "elk.layered.cycleBreaking.strategy": "GREEDY_MODEL_ORDER",
+      "elk.layered.cycleBreaking.strategy": "INTERACTIVE",
       "elk.spacing.nodeNode": "24",
       "elk.layered.spacing.nodeNodeBetweenLayers": "40",
       "elk.layered.spacing.edgeNodeBetweenLayers": "14",

@@ -123,15 +123,64 @@ export interface EdgeLabel {
   height: number;
 }
 
-// Greedy cycle breaking, with declaration order as the tie-break. The thoroughness is increment 6's ELK pass:
-// fewer crossings on closed_loop's root without more on large's or lqr_controller's, of fourteen option sets measured.
+/**
+ * Each child's rank left to right: within a feedback loop, declaration order; the loops and the rest in
+ * topological order, declaration order among the ready. A wire from a higher rank to a lower one is drawn backward.
+ * The rule counts block pairs, not wires: only the pair's direction enters.
+ */
+export function forwardRanks(level: Level): Map<string, number> {
+  const kids = level.blocks.filter((b) => b.role !== "in" && b.role !== "out").map((b) => b.id);
+  const order = new Map(kids.map((k, i) => [k, i]));
+  const next = new Map(kids.map((k) => [k, new Set<string>()]));
+  for (const w of level.wires) if (order.has(w.from.block) && order.has(w.to.block) && w.from.block !== w.to.block) next.get(w.from.block)!.add(w.to.block);
+  const loop = loopsOf(kids, next);
+  const forward = (a: string, b: string) => loop.get(a) !== loop.get(b) || order.get(a)! < order.get(b)!;
+  const indegree = new Map(kids.map((k) => [k, 0]));
+  for (const [a, bs] of next) for (const b of bs) if (forward(a, b)) indegree.set(b, indegree.get(b)! + 1);
+  const ranks = new Map<string, number>();
+  const ready = kids.filter((k) => indegree.get(k) === 0);
+  while (ready.length) {
+    ready.sort((a, b) => order.get(a)! - order.get(b)!);
+    const k = ready.shift()!;
+    ranks.set(k, ranks.size);
+    for (const b of next.get(k)!) if (forward(k, b) && indegree.set(b, indegree.get(b)! - 1).get(b) === 0) ready.push(b);
+  }
+  return ranks;
+}
+
+/** Tarjan's strongly connected components: each node's component index. */
+function loopsOf(nodes: string[], next: Map<string, Set<string>>): Map<string, number> {
+  const index = new Map<string, number>(), low = new Map<string, number>(), comp = new Map<string, number>();
+  const stack: string[] = [], on = new Set<string>();
+  let count = 0;
+  const visit = (v: string) => {
+    index.set(v, index.size); low.set(v, index.get(v)!); stack.push(v); on.add(v);
+    for (const w of next.get(v)!) {
+      if (!index.has(w)) { visit(w); low.set(v, Math.min(low.get(v)!, low.get(w)!)); }
+      else if (on.has(w)) low.set(v, Math.min(low.get(v)!, index.get(w)!));
+    }
+    if (low.get(v) !== index.get(v)) return;
+    let w: string;
+    do { w = stack.pop()!; on.delete(w); comp.set(w, count); } while (w !== v);
+    count++;
+  };
+  for (const n of nodes) if (!index.has(n)) visit(n);
+  return comp;
+}
+
+/** The x a block is handed for ELK's interactive cycle breaking: its rank's slot, the pins outside the children. */
+const RANK_STEP = 10_000;
+
+// Cycle breaking by the page's ranks (`forwardRanks`), handed to ELK as positions it reads only for which wires to
+// reverse. The thoroughness is increment 6's ELK pass: fewer crossings on closed_loop's root without more on large's
+// or lqr_controller's, of fourteen option sets measured.
 const ROOT_OPTIONS = {
   "elk.algorithm": "layered",
   "elk.direction": "RIGHT",
   "elk.edgeRouting": "ORTHOGONAL",
   "elk.layered.considerModelOrder.strategy": "NODES_AND_EDGES",
   "elk.layered.considerModelOrder.components": "MODEL_ORDER",
-  "elk.layered.cycleBreaking.strategy": "GREEDY_MODEL_ORDER",
+  "elk.layered.cycleBreaking.strategy": "INTERACTIVE",
   "elk.spacing.nodeNode": "24",
   "elk.layered.spacing.nodeNodeBetweenLayers": "40",
   "elk.layered.spacing.edgeNodeBetweenLayers": "14",
@@ -148,6 +197,7 @@ export const REGION_PADDING = { top: 28, left: 12, bottom: 12, right: 12 };
 const LABEL_OPTIONS = { "elk.edgeLabels.placement": "TAIL" };
 const REGION_OPTIONS = {
   "elk.padding": `[top=${REGION_PADDING.top},left=${REGION_PADDING.left},bottom=${REGION_PADDING.bottom},right=${REGION_PADDING.right}]`,
+  "elk.layered.cycleBreaking.strategy": "INTERACTIVE",
 };
 
 /**
@@ -159,12 +209,14 @@ const REGION_OPTIONS = {
 export function elkGraph(
   level: Level, sizes: ReadonlyMap<string, BlockSize>, regions: readonly Region[] = [], labels: ReadonlyMap<string, EdgeLabel> = new Map(),
 ): ElkNode {
+  const ranks = forwardRanks(level);
+  const xOf = (b: Block) => RANK_STEP * (b.role === "in" ? 0 : b.role === "out" ? ranks.size + 1 : ranks.get(b.id)! + 1);
   const flat: ElkNode[] = level.blocks.map((b) => {
     const size = sizes.get(b.id)!;
     const layer: Record<string, string> = b.role === "in" ? { "elk.layered.layering.layerConstraint": "FIRST_SEPARATE" }
       : b.role === "out" ? { "elk.layered.layering.layerConstraint": "LAST_SEPARATE" } : {};
     return {
-      id: b.id, width: size.width, height: size.height,
+      id: b.id, x: xOf(b), y: 0, width: size.width, height: size.height,
       layoutOptions: { "elk.portConstraints": "FIXED_POS", ...layer },
       ports: size.ports.map((p) => ({
         id: portId(b.id, p.side, p.name), x: p.x, y: p.y, width: 0, height: 0,
@@ -190,8 +242,12 @@ export function elkGraph(
   for (const c of flat) {
     const r = regionOf.get(c.id);
     if (!r) children.push(c);
-    else if (r.members[0] === c.id)
-      children.push({ id: regionNodeId(r.path), layoutOptions: REGION_OPTIONS, children: r.members.map((m) => byId.get(m)!) });
+    else if (r.members[0] === c.id) {
+      // a member's position is relative to its region's, which sits at its first-ranked member's
+      const members = r.members.map((m) => byId.get(m)!);
+      const x = Math.min(...members.map((m) => m.x!));
+      children.push({ id: regionNodeId(r.path), x, y: 0, layoutOptions: REGION_OPTIONS, children: members.map((m) => ({ ...m, x: m.x! - x })) });
+    }
   }
   return { id: "level", layoutOptions: { ...ROOT_OPTIONS, "elk.hierarchyHandling": "INCLUDE_CHILDREN" }, children, edges };
 }

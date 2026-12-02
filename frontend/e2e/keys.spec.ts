@@ -163,9 +163,15 @@ test("Shift-j opens the selected assembly as Enter does, Shift-k climbs as Backs
 });
 
 test("zz centres the selected block, port or wire at the current zoom; with nothing selected it does nothing", async ({ page }) => {
+  // The geometry's box on screen: Firefox's client box of a path also holds its stroke and arrowhead, unevenly.
   const centreOf = (sel: string) => page.locator(sel).evaluate((el) => {
-    const r = el.getBoundingClientRect();
-    return [r.x + r.width / 2, r.y + r.height / 2];
+    if (el instanceof SVGSVGElement) {
+      const r = el.getBoundingClientRect();
+      return [r.x + r.width / 2, r.y + r.height / 2];
+    }
+    const g = el as SVGGraphicsElement, b = g.getBBox();
+    const c = new DOMPoint(b.x + b.width / 2, b.y + b.height / 2).matrixTransform(g.getScreenCTM()!);
+    return [c.x, c.y];
   });
   for (let i = 0; i < 3; i++) await press(page, "+");
   const zoomed = await viewBox(page);
