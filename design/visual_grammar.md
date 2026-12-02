@@ -337,10 +337,10 @@ Open items live in `pending.md`.
    the message's first line alone; the user ruled the cut and the title,
    and that a mark drawn whenever its data exists never covers another.
    The look pass first stood the chain's badges beside the ports they
-   cross, and the user reverted them. Amended 2026-12-02 (the pin bump to `8f25b20`, the
-   core's D-493): the verdict was text, and a dead hop was a dashed chord
-   across its member with a cross at its middle, shown under either
-   verdict.*
+   cross, and the user reverted them. Amended 2026-12-02 (the pin bump to
+   `8f25b20`, the core's D-493): the verdict was text, and a dead hop was
+   a dashed chord across its member with a cross at its middle, shown
+   under either verdict.*
    *Why:* the two questions a loop raises, where it closes and which hop is
    false, become things seen rather than reconstructed from slash paths:
    the chord names the member whose contract to question and the wire into

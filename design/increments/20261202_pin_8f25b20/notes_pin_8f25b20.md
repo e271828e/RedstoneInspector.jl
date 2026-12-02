@@ -244,7 +244,7 @@ The mutants, each on a scratch copy restored from a saved one, each red:
 | a route's level count | `routes.ts` counting one level short |
 | the Order tab's positions | `Order.svelte`'s position plus one |
 | `ctl/pi`'s frames | `timing.ts`'s `framesOf` always adding the scope row |
-| the finer base's first line | `coarsestLine` printing the admissible tick as `Δt_base`; the unit suite stays green, so this pin alone holds it |
+| the finer base's first line | `coarsestLine` printing the admissible tick as `Δt_base` where no pool factor exceeds 1; the unit suite stays green, so this pin alone holds it |
 | the four-wire trunk | `layout.ts`'s junctions kept only for many-point edges; drawn twice; moved 3 px |
 
 The re-derived unit-test pins ran no mutants (ruling 10).

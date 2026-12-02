@@ -60,9 +60,9 @@ Open items live in `pending.md`.
    not exist and marks its node alone.
    *Amended 2026-11-27 (the pin bump to the core's `318859d`, its
    `dc884b9`, the user away): `BundleFieldError` wrote no `function`.
-   Amended 2026-12-02 (the pin bump to `8f25b20`, the core's D-493 and format 2.0):
-   `cycle` also carried `classification` when present, `dead` as
-   `{"path", "input", "output"}` and `traced` as `{"path", "mode"}`.*
+   Amended 2026-12-02 (the pin bump to `8f25b20`, the core's D-493 and
+   format 2.0): `cycle` also carried `classification` when present, `dead`
+   as `{"path", "input", "output"}` and `traced` as `{"path", "mode"}`.*
    *Why:* the overlay of `visual_grammar.md`'s answer 8 draws a node, a
    port, a wire or a loop's chain, none of which message text gives back,
    and nothing beyond them; Appendix C's payloads stay the test contract,

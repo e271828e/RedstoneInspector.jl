@@ -152,7 +152,7 @@
 <!-- svelte-ignore a11y_no_noninteractive_tabindex (focused on mount, so Space and the arrows scroll the page) -->
 <article
   class="help" tabindex="-1" bind:this={article}
-  style="--wire:{palette.wire};--port:{palette.port};--highlight:{palette.highlight};--error:{palette.error};--dim:{palette.dim};--dash:{palette.dash}"
+  style="--wire:{palette.wire};--port:{palette.port};--highlight:{palette.highlight};--dim:{palette.dim}"
 >
   <div class="page">
     <header>

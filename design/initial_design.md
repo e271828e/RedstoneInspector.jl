@@ -146,8 +146,8 @@ b6f08b1.
    linked to its location, plus the root inputs and the timing tables. The
    views come in four tiers:
    - *Core:* the hierarchical diagram, the tree, search by path, type or face
-     name, the detail pane, the diagnostics overlay of answer 6 with dead hops
-     marked, and block coloring by tier or by rate with a legend.
+     name, the detail pane, the diagnostics overlay of answer 6, and block
+     coloring by tier or by rate with a legend.
    - *Analysis:* execution-order badges with port classes, the anchor and
      component tables, the schedule and hyperperiod chart for a deployment
      descriptor, and the root-input surface.
@@ -162,7 +162,9 @@ b6f08b1.
    The first release carries the core, analysis and face-route tiers.
    *Amended 2026-10-27 (`workspace.md` answer 8): a route started by
    selecting a root face. Amended 2026-10-28 (`live_session.md` answer 9):
-   the standalone export, deferred whole there, joined the deferred tier.*
+   the standalone export, deferred whole there, joined the deferred tier.
+   Amended 2026-12-02 (the pin bump to `8f25b20`, the core's D-493): the
+   overlay marked a loop's dead hops.*
    *Why:* the first two tiers need no new data from the core. They turn what
    `show` prints today into something to navigate. The general feedthrough
    view needs dependence maps that only a failed loop's tracing produces, or

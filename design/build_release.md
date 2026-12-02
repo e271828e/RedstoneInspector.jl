@@ -123,9 +123,8 @@ Open items live in `pending.md`.
    script would re-implement `subdir`; committing the manifest as the pin,
    which pins HTTP, JSON and everything else too.
 
-3. **The repo layout.** The examples give four constructors, `aircraft`,
-   `descent`, `closed_loop` and `trimmed`, which the spike's fixture names
-   already follow.
+3. **The repo layout.** The fixtures take their constructors' names, as
+   the spike's did.
 
    ```
    RedstoneInspector.jl/
@@ -155,25 +154,26 @@ Open items live in `pending.md`.
    ```
 
    The fixture roster is one file per model the script builds, named after
-   its constructor: `aircraft.json`, `descent.json`, `closed_loop.json`
-   and `closed_loop_deployment.json` from the same closed loop deployed,
-   since `descriptor` already renders a `Deployment` and the timing tab
-   needs one. `synthetic.jl` widens "the repo's own synthetic model" of
-   the earlier records to a family, each a function and each written as
-   one fixture: the large model the spike measured, 150 components in ten
-   nested assemblies, and the small models the front end needs and the
-   examples do not give, a keyed container and a name-transparent one for
-   the region grouping, a primitive root, a face of every kind marker for
-   the wire styles, an `Absolute` anchor with keyed rates for the rate
-   colors, a model with an algebraic cycle for `failure_cycle.json`, and
-   one that fails the structure step for `failure_structure.json`, which
-   draws the list alone. Five more join them: `library.json`, one instance
-   of every shipped component for the icons and the legend's forms, and four
-   for the overlay, each ported from the core's suite, `failure_nested.json`
-   with the cycle closed one level down, `failure_dead.json` with a dead
-   hop, `failure_probe.json` with a probe throw beside an
+   its constructor: `aircraft.json` and `descent.json` from two models the
+   script builds itself, since the core's examples dropped them, and
+   `flight_modes.json` and `flight_modes_deployment.json` from the
+   examples' `flight_modes` deployed, since `descriptor` already renders a
+   `Deployment` and the timing tab needs one. `synthetic.jl` widens "the
+   repo's own synthetic model" of the earlier records to a family, each a
+   function and each written as one fixture: the large model the spike
+   measured, 150 components in ten nested assemblies, and the small models
+   the front end needs and the examples do not give, a keyed container and
+   a name-transparent one for the region grouping, a primitive root, a
+   face of every kind marker for the wire styles, an `Absolute` anchor
+   with keyed rates for the rate colors, a model with an algebraic cycle
+   for `failure_cycle.json`, and one that fails the structure step for
+   `failure_structure.json`, which draws the list alone. Four more join
+   them: `library.json`, one instance of every shipped component for the
+   icons and the legend's forms, and three for the overlay, each ported
+   from the core's suite, `failure_nested.json` with the cycle closed one
+   level down, `failure_probe.json` with a probe throw beside an
    `EmptyFaceSelection` warning, and `warning.json` with that warning
-   alone, sixteen in all. These cover what the drawing distinguishes; the
+   alone. These cover what the drawing distinguishes; the
    core's suite covers what the format does. The schema copy, the fixtures
    and the lock file are committed, so the frontend builds and tests with
    no Julia; `dist/`, `node_modules/`, the generated types and the
@@ -193,7 +193,13 @@ Open items live in `pending.md`.
    stopped at eleven, before `library` and the four overlay models.
    Amended 2026-11-04 (the records' move,
    `design/increments/20261104_design_move/notes.md`): the records stayed
-   in the core repo under `design/inspector/`, where they cite the spec.*
+   in the core repo under `design/inspector/`, where they cite the spec.
+   Amended 2026-12-02 (the pin bump to `8f25b20`, its rulings 1 to 3 in
+   `increments/20261202_pin_8f25b20/`): the examples gave four
+   constructors, `aircraft`, `descent`, `closed_loop` and `trimmed`; the
+   roster held `closed_loop.json` and `closed_loop_deployment.json` from
+   the examples' closed loop deployed, and `failure_dead.json` with a dead
+   hop, sixteen in all.*
    *Rejected:* the synthetic models under `test/`, shared by include from
    the script, which ties the package suite to a file that exists for the
    fixtures; a `docs/` folder for two functions and three preferences.

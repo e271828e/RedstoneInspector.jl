@@ -78,6 +78,11 @@ describe("blockTriple and the badge", () => {
     expect(blockTriple(cl, "plant")).toBeUndefined();
   });
 
+  it("counts clocks that share a D on different anchors or phases apart, pinned at the root since no assembly below a root has them", () => {
+    expect(["anchors", "timing", "events_deployment"].map((f) => clockCount(fixtureModel(f), ""))).toEqual([5, 5, 2]);
+    expect(mixed(fixtureModel("events_deployment"), "")).toBe(true);
+  });
+
   it("reads flight_modes's root legend as the continuous line, then the three base-grid lines its blocks and wires carry", () => {
     expect(legend(cl, "")[1]).toEqual({ key: "0,1,0", triple: [0, 1, 0], step: 0 });
     expect(legendText(cl, [0, 4, 0])).toEqual({ period: "4·Δt_base", phase: "τ 0", dt: "4·Δt_base", anchor: "A₀", title: "the base grid; Dₐ 4 · Φₐ 0" });
