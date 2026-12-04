@@ -179,6 +179,18 @@ stage, or an input's NoFeedthrough mark". `workspace.md` answer 4 and
 - **The gate.** 907 unit tests, `npm run check` clean, 859 browser checks
   passed and 4 skipped over both browsers, 2 checks in `npm run live`.
 
+## CI
+
+The push's run went red on one Chromium check, `overlay.spec.ts`'s
+"tracker's route pill meets its order badge", which passed locally. The
+check probed the point midway between the pill's left edge and the
+badge's right one, which lies in their overlap only while the badge ends
+inside the pill. Tracker's badge now reads "6, 10, 12–13, 15, 17, 21",
+and locally the pill, 787.5 to 811.7 px, sat wholly inside the badge's
+span, 752.8 to 832.1, the probe at 809.8 two pixels from the pill's edge;
+Linux's fonts pushed it past. The check now probes the overlap's middle,
+as it already did for the height. The page is unchanged.
+
 ## What is left
 
 - The user's review of rulings 9 to 12, of the findings and of the cold

@@ -232,7 +232,8 @@ test("flight_modes, h_ref traced with the order badges on: where tracker's route
   const at = await page.evaluate(() => {
     const a = document.querySelector('g.route-pills g.badge[data-id="tracker"] rect')!.getBoundingClientRect();
     const b = document.querySelector('g.order-badge[data-id="tracker"] rect')!.getBoundingClientRect();
-    return { meets: a.left < b.right && b.left < a.right, x: (a.left + b.right) / 2, y: (Math.max(a.top, b.top) + Math.min(a.bottom, b.bottom)) / 2 };
+    // the overlap's middle: the order badge, longer since the pin bump to 956242b, may run past the pill either side
+    return { meets: a.left < b.right && b.left < a.right, x: (Math.max(a.left, b.left) + Math.min(a.right, b.right)) / 2, y: (Math.max(a.top, b.top) + Math.min(a.bottom, b.bottom)) / 2 };
   });
   expect(at.meets, "the case: the two meet").toBe(true);
   expect(await page.evaluate(({ x, y }) => {
