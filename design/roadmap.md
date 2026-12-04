@@ -850,7 +850,7 @@ the core's `feedthrough_faces` does, and equal the core's `_feedthrough`
 on every model the fixture script builds; without the skip, two of
 `flight_modes`' controllers would close a loop the core does not have.
 The pin also brings the junctions' named ports (D-504), a static array
-other than an `SArray` read as a struct (D-507), and the tutorial's model
+that is no `SArray` marked by the struct test (D-507), and the tutorial's model
 without its two command delays, so `flight_modes` falls to 33
 primitives and `selection` ticks on one clock. The tests pinned on the
 old model took their new values from oracles that first reproduce the
@@ -865,7 +865,8 @@ live` and 131 Julia tests; the 30 fixtures hold 1,716,295 bytes;
 `flight_modes` has 33 primitives in 9 assemblies and 25 feedthrough
 edges, and 16 faces marked `no_feedthrough`; `library` sends 8 of its 105
 bare docstring links to a dead anchor. No release: the hosted page reads
-2.0 and refuses a file the core now writes.*
+2.0 and refuses a file the core now writes, and so does a live session,
+which serves the installed v0.1.4 bundle unless `bundle_dir` is set.*
 
 **The `NoFeedthrough` mark in the detail pane.** Ruled by the user on
 2026-12-04 with the pin bump to `956242b` (its notes, ruling 6). A marked

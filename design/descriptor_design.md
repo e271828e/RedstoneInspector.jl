@@ -161,7 +161,8 @@ Open items live in `pending.md`.
    since the children list is the node order. A primitive root is a root
    node with no `wires` key.
 6. **The kind marker's rule.** Computed from the declared face type as the
-   tier reader yields it at `Float64`, a `Pinned` entry unwrapped first and
+   tier reader yields it at `Float64`, a `NoFeedthrough` entry unwrapped
+   first and setting an input face's `no_feedthrough`, then a `Pinned` one
    setting the face's `pinned` flag, by one classification in test order,
    the first tests subsuming the later ones:
 
@@ -173,7 +174,7 @@ Open items live in `pending.md`.
    | `T <: Integer` | `{"kind": "integer"}` |
    | `T <: AbstractFloat` | `{"kind": "float"}` |
    | `T <: Real` | `{"kind": "number"}` |
-   | `T <: SArray` stored as one value | `{"kind": "vector", "shape": [3], "element": {…}}` |
+   | `T <: SArray` the leaf walk opens | `{"kind": "vector", "shape": [3], "element": {…}}` |
    | `T <: Function`, or a field handle | `{"kind": "opaque"}` |
    | an isbits `NamedTuple` or struct with fields | `{"kind": "struct", "fields": ["x", "y"]}` |
    | anything else | `{"kind": "opaque"}` |
@@ -189,13 +190,15 @@ Open items live in `pending.md`.
    row is an isbits value, what the leaf walk opens, and a field handle or
    a function type is opaque ahead of it; an abstract declaration takes
    the first row it matches. An `SArray` whose size is left free, or whose
-   elements are not isbits, is opaque; every other static array, a
-   `FieldVector` subtype among them, is a struct by its fields.
+   elements are not isbits, is opaque. A static array that is no
+   `SArray`, a `FieldVector` subtype among them, takes the struct test
+   like any struct: an isbits one is a struct by its fields, any other
+   opaque.
    *Amended 2026-10-26 (D-433): the `struct` row took any `NamedTuple` or
    concrete struct with fields, with no opaque row ahead of it. Amended
    2026-12-04 (the pin bump to the core's `956242b`, its D-507, the user
    away): the `vector` row took every `StaticArray`, and a `FieldVector`
-   subtype read `vector`.*
+   subtype read `vector`; no entry carried a `NoFeedthrough` mark.*
    *Why the marker exists at all:* the type string stays beside it, but a
    client cannot evaluate `Angle <: Real`, reflect `fieldnames(Pose)` or
    call `instances(FlightPhase)`, and printed type names are not stable
@@ -232,7 +235,7 @@ Open items live in `pending.md`.
    a component with a stage 2, from the resolution it already does.
    *Amended 2026-12-04 (the pin bump to the core's `956242b`, format 3.0,
    the user away): no face was marked, and every input of a component
-   with a stage 2 took an edge.*
+   with a stage 2 fed by a stage-2 port took an edge.*
    *Why:* the port class comes from probing, which the failure descriptor
    never has, so a `stage` field on the primitive face would be present only
    when the build completed, the subset rule answer 2 avoids. Carrying the

@@ -407,7 +407,7 @@ test("a given base tick on a continuous-only deployment (an inline copy of conti
 
 test("flight_modes_deployment: three chart rows, D₀ 1, 4 and 20, of one swatch each; a swatch toggles the legend's focus, a press in tier mode turning rate mode on, and the second press clears it; the row takes no click", async ({ page }) => {
   await timingOf(page, "flight_modes_deployment");
-  // the schedule's rows by (D₀, Φ₀): 8, 5 and 7 primitives, each row's on one triple of A₀
+  // the schedule's rows by (D₀, Φ₀): 6, 5 and 7 primitives, each row's on one triple of A₀
   await expect(rows(page)).toHaveCount(3);
   await expect(rows(page).locator(".dphi")).toHaveText(["D₀ 1 · Φ₀ 0", "D₀ 4 · Φ₀ 0", "D₀ 20 · Φ₀ 0"]);
   await expect(rows(page).locator(".count")).toHaveText(["6 primitives", "5 primitives", "7 primitives"]);

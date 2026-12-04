@@ -228,7 +228,7 @@ full text stays.
   hide the list first; the row's `mousedown` is prevented.
 - **Under from marks, not node hits.** `levelHits`' `under` counts marked
   nodes, face owners included, where the oracle's table counts node hits, so
-  for `face:in1` the page shows 3 under and the table none.
+  for `face:z` the page shows 1 under, `tracker`, and the table none.
 - **`blockBoxes` and the halo.** `getBBox` on a block's group includes its
   halos, 3 to 6 px larger, which barely moves the centers `nearest` reads.
 - **The socket against `vite preview`.** The preview server refuses the

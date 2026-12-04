@@ -18,9 +18,10 @@ away to be recorded here. The work ran in the main tree, no worktree.
   `no_feedthrough`, true when a `NoFeedthrough` mark withholds it from
   `y_feedthrough`. The schema types it `PrimitiveInputFace`; an output face
   stays `PrimitiveFace` and admits no such field.
-- **The kind marker** (D-507). Only an `SArray` reads `vector`; a
-  `FieldVector` subtype and every other static array is a struct by its
-  fields. No fixture holds one.
+- **The kind marker** (D-507). Only an `SArray` the leaf walk opens reads
+  `vector`. A static array that is no `SArray`, a `FieldVector` subtype
+  among them, takes the struct test like any struct: an isbits one is a
+  struct by its fields, any other opaque. No fixture holds one.
 - **Named ports** (D-504). A junction's inputs and an unpack's outputs
   take names: `tracker`'s packs read `V, γ, θ, q, h` where they read
   `in1…in5`, its unpack `δe, δt` where it read `out1, out2`. A `Pack`'s
@@ -138,9 +139,11 @@ the old pins on the old fixtures before giving the new values.
 
 ## The mutant
 
-With the skip removed from `feedthrough.ts`, 8 unit tests go red: the
+With the skip removed from `feedthrough.ts`, 9 unit tests go red: the
 three edge counts, the two "none into its marked faces" tests, the loop
-test, and the order tab's two edge tests.
+test, the order tab's two edge tests, and the model's edge count. The
+coordinator's run counted 8 over two files; the cold review's, over
+`src/lib` whole, found the ninth in `model.test.ts`.
 
 ## The gate
 
@@ -178,7 +181,41 @@ stage, or an input's NoFeedthrough mark". `workspace.md` answer 4 and
 
 ## What is left
 
-- The cold review of the updated tests, ruling 8.
-- The user's review of rulings 9 to 12 and of the findings, and the push.
-- Whether to release: the hosted page reads 2.0 and refuses every file
-  the core now writes.
+- The user's review of rulings 9 to 12, of the findings and of the cold
+  review's fixes, and the push.
+- Whether to release. The hosted page reads 2.0 and refuses every file
+  the core now writes, and so does a live session: without the
+  `bundle_dir` preference, `inspect` serves the installed bundle, which
+  `Artifacts.toml` pins at v0.1.4, and that bundle reads 2.0. The server
+  warns of the mismatch and pushes anyway, and the page refuses every
+  push. The Julia tests greet with the core's own major, and `npm run
+  live` serves the checkout's `dist/`, so neither can catch it.
+
+## The cold review
+
+One high-tier agent reviewed `838c796` cold, read-only, its probes
+outside the tree, rereading every changed expected value from the
+fixtures with readers of its own that first reproduced the old pins. It
+found no wrong value and no wrong page logic: every number, name and
+replacement query of rulings 9 and 10 holds, the page's edges equal the
+core's on all eleven models, and no test was dropped. Its seven findings,
+each checked at its source and fixed in one commit:
+
+1. The mutant reddens 9 tests, not 8: the model's edge count was missed.
+   Fixed above.
+2. `timing.spec.ts`'s comment still read "8, 5 and 7 primitives". Now 6.
+3. `descriptor_design.md` answer 6 labelled the `vector` row "stored as
+   one value", which reads as the opaque case, and called every other
+   static array a struct. The row now reads "`T <: SArray` the leaf walk
+   opens", as §13.9 has it, and a static array that is no `SArray` takes
+   the struct test like any struct. The notes and the roadmap follow.
+4. Answer 6 did not say that a `NoFeedthrough` entry unwraps first. It
+   does now.
+5. Answer 8's amendment said every input of a component with a stage 2
+   took an edge; only one fed by a stage-2 port did.
+6. The release note named the hosted page alone; a live session refuses
+   every push too (above). The roadmap entry says so.
+7. `rules.md`'s trap "Under from marks, not node hits" cited `face:in1`,
+   which now finds nothing, and its count was already off at the parent.
+   It cites `face:z`, the browser check's query: 1 under, `tracker`, and
+   none in the table.
