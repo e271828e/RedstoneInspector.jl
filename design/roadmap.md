@@ -855,7 +855,8 @@ without its two command delays, so `flight_modes` falls to 33
 primitives and `selection` ticks on one clock. The tests pinned on the
 old model took their new values from oracles that first reproduce the
 old pins. The help page's "direct feedthrough" row names the mark. *Landed
-on 2026-12-04, not pushed. The notes,
+on 2026-12-04 at `838c796`, its review's fixes at `1e138c2` and a check's
+probe point at `0273430`, and pushed. The notes,
 `increments/20261204_pin_956242b/notes_pin_956242b.md`, hold the
 rulings, the user's eight and the coordinator's four made while the user
 was away, the findings, the mutant and the gate; `probes/` beside them
@@ -864,9 +865,10 @@ unit tests, 855 browser checks passed and 4 skipped, 2 checks in `npm run
 live` and 131 Julia tests; the 30 fixtures hold 1,716,295 bytes;
 `flight_modes` has 33 primitives in 9 assemblies and 25 feedthrough
 edges, and 16 faces marked `no_feedthrough`; `library` sends 8 of its 105
-bare docstring links to a dead anchor. No release: the hosted page reads
-2.0 and refuses a file the core now writes, and so does a live session,
-which serves the installed v0.1.4 bundle unless `bundle_dir` is set.*
+bare docstring links to a dead anchor. v0.1.5 released it on
+2026-12-04, at `c40a05f` with the bot's `fe8cb02`, and the hosted page and
+the installed bundle read 3.0 from then; before it both read 2.0 and
+refused every file the core wrote.*
 
 **The `NoFeedthrough` mark in the detail pane.** Ruled by the user on
 2026-12-04 with the pin bump to `956242b` (its notes, ruling 6). A marked
@@ -876,7 +878,7 @@ selected marked input's facts line reads "no feedthrough · not pinned".
 An unmarked input shows nothing, its edges being presumed. The stacked
 rows' `stage ` prefix stays on an output's cell. `workspace.md` answer 4
 records it; the canvas and the order tab stay out, in `pending.md`. *Landed
-on 2026-12-04, not pushed. Facts the next briefs take: the gate stands at
+on 2026-12-04 at `8ffb060`, pushed, and released in v0.1.5. Facts the next briefs take: the gate stands at
 907 unit tests, 859 browser checks passed and 4 skipped, 2 checks in `npm
 run live` and 131 Julia tests; three mutants, the flag, the prefix's
 exception and the facts line's word, each turn a check red.*

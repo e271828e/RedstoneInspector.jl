@@ -191,17 +191,29 @@ span, 752.8 to 832.1, the probe at 809.8 two pixels from the pill's edge;
 Linux's fonts pushed it past. The check now probes the overlap's middle,
 as it already did for the height. The page is unchanged.
 
-## What is left
+## The release
 
-- The user's review of rulings 9 to 12, of the findings and of the cold
-  review's fixes, and the push.
-- Whether to release. The hosted page reads 2.0 and refuses every file
-  the core now writes, and so does a live session: without the
-  `bundle_dir` preference, `inspect` serves the installed bundle, which
-  `Artifacts.toml` pins at v0.1.4, and that bundle reads 2.0. The server
-  warns of the mismatch and pushes anyway, and the page refuses every
-  push. The Julia tests greet with the core's own major, and `npm run
-  live` serves the checkout's `dist/`, so neither can catch it.
+The user reviewed the rulings, the findings and the cold review's fixes,
+and asked for the push, a release and the core's bullet retired, on
+2026-12-04. Until a release the hosted page read 2.0 and refused every
+file the core writes, and so did a live session: without the
+`bundle_dir` preference, `inspect` serves the installed bundle, which
+`Artifacts.toml` pinned at v0.1.4. The Julia tests greet with the core's
+own major, and `npm run live` serves the checkout's `dist/`, so neither
+could catch it.
+
+- The push of `1e138c2` ran red on one check, the section "CI" above; the
+  fix's `0273430` ran green, its screenshots looked at.
+- v0.1.5, `c40a05f`, released: every job green, the Release published
+  with its bundle, the bot's `Artifacts.toml` at `fe8cb02`, Pages
+  deployed.
+- The hosted page, in Chromium and Firefox: the README's three example
+  links each loaded and reloaded three times, `autopilot_deployment` at
+  the root and at `cascade`, `failure_cycle`; `flight_modes` dropped,
+  33 primitives, 9 assemblies, 124 wires; the help page's about reading
+  inspector 0.1.5, format major 3; no page error.
+- The core's `pending.md` bullet "The inspector takes the descriptor's
+  format 3.0" is retired in the core's repo.
 
 ## The cold review
 
