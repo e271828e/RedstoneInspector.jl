@@ -7,11 +7,11 @@ describe("the model", () => {
   it("builds the tree, the resolution and the feedthrough edges once", () => {
     const m = fixtureModel("flight_modes_deployment");
     expect(m).toMatchObject({ label: "flight_modes_deployment", kind: "deployment", note: undefined });
-    expect(m.structure!.nodes).toHaveLength(44);
+    expect(m.structure!.nodes).toHaveLength(42);
     expect(m.outputs!.order.length).toBeGreaterThan(0);
-    expect(m.tree!.byPath.size).toBe(44);
+    expect(m.tree!.byPath.size).toBe(42);
     expect(m.resolution!.tree).toBe(m.tree);
-    expect(m.feedthrough).toHaveLength(32);
+    expect(m.feedthrough).toHaveLength(25);
   });
 
   it("leaves a structureless failure's sections undefined", () => {

@@ -4,10 +4,10 @@ import { backoff, classifyFrame, downloadName, helloMessage, openLocationMessage
 
 describe("helloMessage", () => {
   it("names the tab parameter's channel and the major", () => {
-    expect(helloMessage("?tab=loop")).toBe('{"type":"hello","channel":"loop","major":2}');
+    expect(helloMessage("?tab=loop")).toBe('{"type":"hello","channel":"loop","major":3}');
   });
   it("names the default channel without one", () => {
-    expect(helloMessage("")).toBe('{"type":"hello","channel":"","major":2}');
+    expect(helloMessage("")).toBe('{"type":"hello","channel":"","major":3}');
   });
 });
 

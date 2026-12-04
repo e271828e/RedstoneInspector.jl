@@ -29,13 +29,13 @@ function tally(r: Resolution): Record<string, number> {
 }
 
 describe("the resolution", () => {
-  it("flight_modes: 65 assembly faces and every primitive input resolve", () => {
+  it("flight_modes: 63 assembly faces and every primitive input resolve", () => {
     expect(tally(res("flight_modes"))).toEqual({
       "root-input-face": 5,
-      "asm-out->primitive-output": 22,
+      "asm-out->primitive-output": 20,
       "asm-in->primitive-output": 31,
       "asm-in->root-input": 7,
-      "primitive-in->primitive-output": 61,
+      "primitive-in->primitive-output": 59,
       "primitive-in->root-input": 7,
       deepest: 4,
     });
@@ -74,7 +74,7 @@ describe("the resolution", () => {
           wires: [{ from: { path: "", port: "x" }, to: { path: "A", port: "x" } }] },
         { ...id, path: "A", field: "A", class: "assembly", inputs: [{ name: "x" }], outputs: [{ name: "x" }],
           wires: [{ from: { path: "A", port: "x" }, to: { path: "A/L", port: "e" } }, { from: { path: "A/L", port: "o" }, to: { path: "A", port: "x" } }] },
-        { ...id, path: "A/L", field: "L", class: "primitive", tier: "continuous", timing: { anchor: 0, D: 1, phi: 0 }, rates: [], inputs: [f("e")], outputs: [f("o")] },
+        { ...id, path: "A/L", field: "L", class: "primitive", tier: "continuous", timing: { anchor: 0, D: 1, phi: 0 }, rates: [], inputs: [{ ...f("e"), no_feedthrough: false }], outputs: [f("o")] },
       ],
       root_inputs: [{ ...f("x"), pinned_by: [] }], anchors: [], scopes: [], grid: { pool: [], primes: [] }, types: [],
     };
@@ -120,7 +120,7 @@ const rootInputConsumers = (r: Resolution) =>
 describe("routes", () => {
   // Every terminal consumer is reached once, from its one terminal producer.
   it.each([
-    ["aircraft", 2], ["descent", 4], ["flight_modes", 68], ["flight_modes_deployment", 68], ["containers", 7],
+    ["aircraft", 2], ["descent", 4], ["flight_modes", 66], ["flight_modes_deployment", 66], ["containers", 7],
     ["primitive", 0], ["kinds", 10], ["rates", 6], ["large", 333], ["failure_cycle", 5], ["library", 48],
     ["failure_nested", 5], ["failure_probe", 2], ["warning", 3],
   ] as const)("%s: the producers' routes reach %i consumers", (name, n) => {
@@ -135,7 +135,7 @@ describe("routes", () => {
 
   it("flight_modes: the measured h reaches three consumers across five levels, up two levels and down into two", () => {
     const rt = route(res("flight_modes"), "sensing/air_data/h_meas", "out", "y")!;
-    expect(rt.consumers).toEqual([face("cascade/h_ctl", "in", "y"), face("tracker/x_pack", "in", "in5"), face("tracker/z_pack", "in", "in1")]);
+    expect(rt.consumers).toEqual([face("cascade/h_ctl", "in", "y"), face("tracker/x_pack", "in", "h"), face("tracker/z_pack", "in", "h")]);
     expect(rt.wires.map((w) => w.level)).toEqual(["sensing/air_data", "sensing", "", "cascade", "", "tracker", "tracker"]);
     expect(rt.levels).toEqual(new Set(["sensing/air_data", "sensing", "", "cascade", "tracker"]));
   });

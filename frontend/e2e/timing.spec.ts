@@ -410,7 +410,7 @@ test("flight_modes_deployment: three chart rows, D₀ 1, 4 and 20, of one swatch
   // the schedule's rows by (D₀, Φ₀): 8, 5 and 7 primitives, each row's on one triple of A₀
   await expect(rows(page)).toHaveCount(3);
   await expect(rows(page).locator(".dphi")).toHaveText(["D₀ 1 · Φ₀ 0", "D₀ 4 · Φ₀ 0", "D₀ 20 · Φ₀ 0"]);
-  await expect(rows(page).locator(".count")).toHaveText(["8 primitives", "5 primitives", "7 primitives"]);
+  await expect(rows(page).locator(".count")).toHaveText(["6 primitives", "5 primitives", "7 primitives"]);
   const swatches = rows(page).locator("button.swatch");
   expect(await swatches.evaluateAll((b) => b.map((e) => e.getAttribute("data-key")))).toEqual(["0,1,0", "0,4,0", "0,20,0"]);
   await shot(page, "flight_modes_deployment", "", "timing-tab");

@@ -106,7 +106,7 @@ export const VOCABULARY: [string, string, string][] = [
   ["continuous and discrete sample times", "tier", ""],
   ["sample time", "triple", "a discrete primitive's period and phase, compiled as `(a, Dₐ, Φₐ)`, `a` its anchor. Declared in an assembly's `sample_times`, not on the component"],
   ["Sample Time Colors and Legend", "rate mode and the legend", ""],
-  ["direct feedthrough", "a stage 2 output", "Simulink marks the input port; Redstone marks the output. A stage 1 output is published before the component reads its inputs"],
+  ["direct feedthrough", "a stage 2 output", "Simulink marks each input that feeds through; Redstone marks the output by its stage, and an input no output stage reads with `NoFeedthrough`. A stage 1 output is published before the component reads its inputs"],
   ["sorted execution order", "execution order", "the order tab and the order badges"],
   ["algebraic loop", "a loop diagnostic", "the build rejects it and never solves it"],
   ["Sum and the logical operators", "`Junction`", "as `SumJunction`, `Or` and `And`, told apart by icon"],

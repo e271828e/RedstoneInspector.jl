@@ -1,0 +1,66 @@
+flight_modes 25
+  sensing/air_data/h_meas/y → cascade/h_ctl/y
+  sensing/air_data/h_meas/y → tracker/z_pack/h
+  sensing/air_data/V_meas/y → tracker/z_pack/V
+  sensing/air_data/V_meas/y → cascade/V_ctl/y
+  sensing/air_data/V_meas/y → tracker/x_pack/V
+  sensing/ins/γ_meas/y → tracker/x_pack/γ
+  sensing/ins/θ_meas/y → tracker/x_pack/θ
+  sensing/imu/q_meas/y → tracker/x_pack/q
+  sensing/air_data/h_meas/y → tracker/x_pack/h
+  selection/tracker_engaged/y → tracker/engaged_pair/u
+  cascade/h_ctl/u → cascade/θ_ctl/r
+  sensing/ins/θ_meas/y → cascade/θ_ctl/y
+  tracker/x_pack/y → tracker/lqr/x
+  tracker/z_ref_pack/y → tracker/lqr/z_ref
+  cascade/θ_ctl/u → cascade/q_ctl/r
+  sensing/imu/q_meas/y → cascade/q_ctl/y
+  tracker/lqr/u → tracker/u_unpack/u
+  cascade/V_ctl/u → selection/select_δt/CASCADE
+  tracker/u_unpack/δt → selection/select_δt/TRACKER
+  cascade/q_ctl/u → selection/select_δe/CASCADE
+  tracker/u_unpack/δe → selection/select_δe/TRACKER
+  selection/select_δt/y → actuators/δt_limiter/u
+  selection/select_δe/y → tracker/track_pack/δe
+  selection/select_δt/y → tracker/track_pack/δt
+  selection/select_δe/y → actuators/δe_limiter/u
+approach 10
+  vehicle/sensing/air_data/h_meas/y → vehicle/cascade/h_ctl/y
+  vehicle/sensing/air_data/V_meas/y → vehicle/cascade/V_ctl/y
+  vehicle/cascade/h_ctl/u → vehicle/cascade/θ_ctl/r
+  vehicle/sensing/ins/θ_meas/y → vehicle/cascade/θ_ctl/y
+  vehicle/cascade/V_ctl/u → vehicle/selection/select_δt/in1
+  vehicle/cascade/θ_ctl/u → vehicle/cascade/q_ctl/r
+  vehicle/sensing/imu/q_meas/y → vehicle/cascade/q_ctl/y
+  vehicle/selection/select_δt/y → vehicle/actuators/δt_limiter/u
+  vehicle/cascade/q_ctl/u → vehicle/selection/select_δe/in1
+  vehicle/selection/select_δe/y → vehicle/actuators/δe_limiter/u
+large 0
+containers 5
+  gains/a/out → gains/b/e
+  gains/b/out → pair/1/e
+  pair/1/out → s1/e
+  s1/out → s2/e
+  s2/out → scale/taps/c/e
+primitive 0
+kinds 0
+rates 0
+library 14
+  or/y → and/in2
+  or/y → stop/u
+  pack/y → unpack/u
+  pack/y → d_lqr/x
+  pack/y → d_lqr/z_ref
+  pack/y → lqr/x
+  pack/y → lqr/z_ref
+  fn/y → pid/y
+  fields/a → select/down
+  unpack/out1 → switch/in1
+  unpack/out2 → switch/in2
+  and/y → switch/select
+  pid/u → d_pid/y
+  select/y → backlash/u
+warning 1
+  src/out → g/e
+timing 0
+anchors 0

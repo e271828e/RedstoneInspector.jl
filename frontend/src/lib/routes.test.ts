@@ -49,7 +49,7 @@ describe("flight_modes's routes", () => {
       wires: ["cascade/h_ctl|in|r"], entered: [], pins: ["⟨in⟩h_ref"], terminals: ["cascade/h_ctl|in|r"], origin: undefined,
     });
     expect(drawing("flight_modes", r, "tracker")).toEqual({
-      wires: ["tracker/z_ref_pack|in|in1"], entered: [], pins: ["⟨in⟩h_ref"], terminals: ["tracker/z_ref_pack|in|in1"], origin: undefined,
+      wires: ["tracker/z_ref_pack|in|h"], entered: [], pins: ["⟨in⟩h_ref"], terminals: ["tracker/z_ref_pack|in|h"], origin: undefined,
     });
     expect(drawing("flight_modes", r, "sensing")).toEqual({ wires: [], entered: [], pins: [], terminals: [], origin: undefined });
   });

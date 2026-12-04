@@ -1,6 +1,6 @@
 {
   "format_version": {
-    "major": 2,
+    "major": 3,
     "minor": 0
   },
   "redstone_version": "0.1.0",
@@ -102,7 +102,8 @@
               "kind": {
                 "kind": "float"
               },
-              "pinned": false
+              "pinned": false,
+              "no_feedthrough": false
             },
             {
               "name": "d",
@@ -110,7 +111,8 @@
               "kind": {
                 "kind": "float"
               },
-              "pinned": false
+              "pinned": false,
+              "no_feedthrough": false
             }
           ],
           "outputs": [
@@ -215,7 +217,8 @@
               "kind": {
                 "kind": "float"
               },
-              "pinned": false
+              "pinned": false,
+              "no_feedthrough": false
             },
             {
               "name": "y",
@@ -223,7 +226,8 @@
               "kind": {
                 "kind": "float"
               },
-              "pinned": false
+              "pinned": false,
+              "no_feedthrough": false
             }
           ],
           "outputs": [
@@ -371,7 +375,7 @@
         "kind": "AlgebraicCycle",
         "severity": "error",
         "path": "plant",
-        "message": "algebraic loop among `plant`, `ctl/pi`: plant/power → ctl/pi/y, ctl/pi/y → plant/u. Break it with a state, a `y_state` port, or a `UnitDelay`, which makes the signal discrete, sampled every base tick and held in between (§5.5). If a member's output on the loop does not depend on its input on the loop, split or refactor that member (§5.4)",
+        "message": "algebraic loop among `plant`, `ctl/pi`: plant/power → ctl/pi/y, ctl/pi/y → plant/u. Break it with a state, a `y_state` port, or a `UnitDelay`, which makes the signal discrete, sampled every base tick and held in between (§5.5). If a member's `y_feedthrough` does not read its input on the loop, mark that input `NoFeedthrough` in `u_types`. If it reads that input only for an output off the loop, split or refactor that member (§5.4, §8.2)",
         "cycle": {
           "members": [
             "plant",

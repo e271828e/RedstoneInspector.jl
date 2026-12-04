@@ -1,6 +1,6 @@
 {
   "format_version": {
-    "major": 2,
+    "major": 3,
     "minor": 0
   },
   "redstone_version": "0.1.0",
@@ -176,7 +176,8 @@
                 "kind": {
                   "kind": "float"
                 },
-                "pinned": false
+                "pinned": false,
+                "no_feedthrough": false
               },
               {
                 "name": "δt",
@@ -184,7 +185,8 @@
                 "kind": {
                   "kind": "float"
                 },
-                "pinned": false
+                "pinned": false,
+                "no_feedthrough": false
               }
             ],
             "outputs": [
@@ -330,7 +332,8 @@
                 "kind": {
                   "kind": "float"
                 },
-                "pinned": false
+                "pinned": false,
+                "no_feedthrough": false
               }
             ],
             "outputs": [
@@ -384,7 +387,8 @@
                 "kind": {
                   "kind": "boolean"
                 },
-                "pinned": false
+                "pinned": false,
+                "no_feedthrough": false
               }
             ],
             "outputs": [
@@ -490,28 +494,28 @@
             "locations": [
               {
                 "function": "sample_times",
-                "file": "<depot>/packages/Redstone/7EeVa/src/assembly.jl",
-                "line": 990
+                "file": "<depot>/packages/Redstone/STICq/src/assembly.jl",
+                "line": 1015
               },
               {
                 "function": "local_wires",
-                "file": "<depot>/packages/Redstone/7EeVa/src/assembly.jl",
-                "line": 987
+                "file": "<depot>/packages/Redstone/STICq/src/assembly.jl",
+                "line": 1012
               },
               {
                 "function": "input_wires",
-                "file": "<depot>/packages/Redstone/7EeVa/src/assembly.jl",
-                "line": 988
+                "file": "<depot>/packages/Redstone/STICq/src/assembly.jl",
+                "line": 1013
               },
               {
                 "function": "output_wires",
-                "file": "<depot>/packages/Redstone/7EeVa/src/assembly.jl",
-                "line": 989
+                "file": "<depot>/packages/Redstone/STICq/src/assembly.jl",
+                "line": 1014
               },
               {
                 "function": "transparent_container",
-                "file": "<depot>/packages/Redstone/7EeVa/src/assembly.jl",
-                "line": 991
+                "file": "<depot>/packages/Redstone/STICq/src/assembly.jl",
+                "line": 1016
               }
             ]
           },
@@ -521,17 +525,17 @@
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/RedstoneExamples/6OwTM/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/Y7jF1/src/longitudinal.jl",
                 "line": 52
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/RedstoneExamples/6OwTM/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/Y7jF1/src/longitudinal.jl",
                 "line": 53
               },
               {
                 "function": "x_init",
-                "file": "<depot>/packages/RedstoneExamples/6OwTM/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/Y7jF1/src/longitudinal.jl",
                 "line": 51
               }
             ]
@@ -542,27 +546,27 @@
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/RedstoneExamples/6OwTM/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/Y7jF1/src/longitudinal.jl",
                 "line": 90
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/RedstoneExamples/6OwTM/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/Y7jF1/src/longitudinal.jl",
                 "line": 91
               },
               {
                 "function": "x_init",
-                "file": "<depot>/packages/RedstoneExamples/6OwTM/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/Y7jF1/src/longitudinal.jl",
                 "line": 88
               },
               {
                 "function": "m_init",
-                "file": "<depot>/packages/RedstoneExamples/6OwTM/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/Y7jF1/src/longitudinal.jl",
                 "line": 89
               },
               {
                 "function": "state_events",
-                "file": "<depot>/packages/RedstoneExamples/6OwTM/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/Y7jF1/src/longitudinal.jl",
                 "line": 95
               }
             ]
@@ -573,23 +577,23 @@
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
-                "line": 439
+                "file": "<depot>/packages/Redstone/STICq/src/library.jl",
+                "line": 486
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
-                "line": 440
+                "file": "<depot>/packages/Redstone/STICq/src/library.jl",
+                "line": 487
               },
               {
                 "function": "x_init",
-                "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
-                "line": 438
+                "file": "<depot>/packages/Redstone/STICq/src/library.jl",
+                "line": 485
               },
               {
                 "function": "stop_reason",
-                "file": "<depot>/packages/Redstone/7EeVa/src/library.jl",
-                "line": 442
+                "file": "<depot>/packages/Redstone/STICq/src/library.jl",
+                "line": 489
               }
             ]
           }

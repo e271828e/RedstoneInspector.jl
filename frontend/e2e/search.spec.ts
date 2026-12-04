@@ -30,8 +30,8 @@ test("flight_modes: h listed, walked and picked; the markers; type:, path:, face
 
   await field(page).fill("h");
   await expect(groupCount(page, "nodes")).toHaveText("8");
-  await expect(groupCount(page, "faces")).toHaveText("15");
-  await expect(hitRows(page)).toHaveCount(23);
+  await expect(groupCount(page, "faces")).toHaveText("18");
+  await expect(hitRows(page)).toHaveCount(26);
   const first = hitRows(page).first();
   await expect(first).toHaveClass(/active/);
   // GaussianWhiteNoise's h
@@ -44,8 +44,8 @@ test("flight_modes: h listed, walked and picked; the markers; type:, path:, face
   expect(await page.locator(".results .hit:not(:has(mark))").count()).toBe(0);
   await expect(canvas(page)).toHaveClass(/searching/);
   await expect(childHits(page)).toHaveCount(0);
-  await expect(under(page)).toHaveCount(3);
-  for (const id of ["sensing", "cascade", "selection"]) await expect(page.locator(`g.block.search-under[data-id="${id}"]`)).toHaveCount(1);
+  await expect(under(page)).toHaveCount(4);
+  for (const id of ["sensing", "cascade", "selection", "tracker"]) await expect(page.locator(`g.block.search-under[data-id="${id}"]`)).toHaveCount(1);
   await expect(portHits(page)).toHaveCount(7);
   await expect(page.locator('g.block.pin.search-hit[data-id="⟨in⟩h_ref"]')).toHaveCount(1);
   await expect(page.locator('g.block[data-id="⟨in⟩h_ref"] > .halo.dashed')).toHaveCount(1);
@@ -80,7 +80,7 @@ test("flight_modes: h listed, walked and picked; the markers; type:, path:, face
   await expect(rowHits(page, "sensing/air_data")).toHaveText("4");
   await expect(rowHits(page, "cascade")).toHaveText("1");
   await expect(rowHits(page, "selection")).toHaveText("1");
-  await expect(rowHits(page, "tracker")).toHaveCount(0);
+  await expect(rowHits(page, "tracker")).toHaveText("3");
   await expect(page.locator('nav.tree .row.hit[data-path="tracker"]')).toHaveCount(1);
   await page.locator('nav.tree .row[data-path="cascade"] button.chevron').click();
   await expect(page.locator('nav.tree .row.hit[data-path="cascade/h_ctl"]')).toHaveCount(1);
@@ -91,7 +91,7 @@ test("flight_modes: h listed, walked and picked; the markers; type:, path:, face
   await press(page, "Backspace");
   await page.locator(readyLevel("")).waitFor();
   await field(page).focus();
-  await expect(hitRows(page)).toHaveCount(23);
+  await expect(hitRows(page)).toHaveCount(26);
 
   await field(page).fill("type:Junction");
   await expect(hitRows(page)).toHaveCount(19);
@@ -102,11 +102,11 @@ test("flight_modes: h listed, walked and picked; the markers; type:, path:, face
   await expect(portHits(page)).toHaveCount(10);
   await expect(page.locator('rect.port.search-hit[data-port="sensing|in|h"]')).toHaveCount(1);
   await expect(page.locator('rect.port.search-hit[data-port="sensing|out|h_meas"]')).toHaveCount(1);
-  await field(page).fill("face:in1");
-  await expect(page.locator('.results .group[data-group="faces"] .hit')).toHaveCount(4);
+  await field(page).fill("face:z");
+  await expect(page.locator('.results .group[data-group="faces"] .hit')).toHaveCount(2);
   await expect(page.locator('.results .group[data-group="nodes"]')).toHaveCount(0);
   // a face hit beneath a closed assembly marks its owner, so the assembly takes the dashed halo (reading 5); the
-  // oracle's table counts node hits only beneath and reads none here: the four packs' in1, inside tracker
+  // oracle's table counts node hits only beneath and reads none here: the LQR's z and z_ref, inside tracker
   await expect(under(page)).toHaveCount(1);
   await expect(page.locator('g.block.search-under[data-id="tracker"]')).toHaveCount(1);
   await field(page).fill("path:plant face:h");
@@ -186,7 +186,7 @@ test("flight_modes: a prefix with no text after it is no term, so the query list
 test("flight_modes: n and N walk every hit in the list's order, opening its level, the view following, and wrap", async ({ page }) => {
   await drop(page, "flight_modes");
   await search(page, "h");
-  await expect(hitRows(page)).toHaveCount(23);
+  await expect(hitRows(page)).toHaveCount(26);
   const hits = await hitRows(page).evaluateAll((els) => els.map((e) => ({
     path: e.getAttribute("data-path")!, side: e.getAttribute("data-side"), face: e.getAttribute("data-face"),
   })));
@@ -234,16 +234,16 @@ test("flight_modes: n and N walk every hit in the list's order, opening its leve
 test("flight_modes: a face hit found by a type: term shows its owner's type with the match marked; one found by its name alone shows none", async ({ page }) => {
   await drop(page, "flight_modes");
   // x_pack's alias, Redstone.Library.Pack, over its type Junction
-  await field(page).fill("type:pac face:in1");
-  const hit = page.locator('.results .hit[data-path="tracker/x_pack"][data-face="in1"]');
+  await field(page).fill("type:pac face:γ");
+  const hit = page.locator('.results .hit[data-path="tracker/x_pack"][data-face="γ"]');
   await expect(hit).toHaveCount(1);
   await expect(hit.locator(".type")).toHaveText("Pack");
   await expect(hit.locator(".type mark")).toHaveText("Pac");
   await shot(page, "flight_modes", "", "type-hit");
-  await field(page).fill("type:library.pa face:in1");
+  await field(page).fill("type:library.pa face:γ");
   await expect(hit.locator(".type")).toHaveText("Redstone.Library.Pack");
   await expect(hit.locator(".type mark")).toHaveText("Library.Pa");
-  await field(page).fill("path:x_pack face:in1");
+  await field(page).fill("path:x_pack face:γ");
   await expect(hit).toHaveCount(1);
   await expect(hit.locator(".type")).toHaveCount(0);
 });

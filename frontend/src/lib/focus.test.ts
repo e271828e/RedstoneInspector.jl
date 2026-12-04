@@ -20,18 +20,15 @@ describe("legendLit", () => {
   it("lights the mixed sensing and cascade by the INS rate beneath at the root, with the wires its tint draws, no pin", () => {
     expect(lit(cl, "", "0,4,0")).toEqual({ blocks: ["cascade", "sensing"], wires: ["cascade|in|θ_meas", "tracker|in|γ_meas", "tracker|in|θ_meas"] });
     expect(lit(cl, "sensing", "0,4,0")).toEqual({ blocks: ["sensing/ins"], wires: ["⟨out⟩γ_meas|in|γ_meas", "⟨out⟩θ_meas|in|θ_meas"] });
-    expect(lit(cl, "tracker", "0,4,0")).toEqual({ blocks: [], wires: ["tracker/x_pack|in|in2", "tracker/x_pack|in|in3"] });
+    expect(lit(cl, "tracker", "0,4,0")).toEqual({ blocks: [], wires: ["tracker/x_pack|in|γ", "tracker/x_pack|in|θ"] });
   });
 
-  it("lights an assembly with a primitive of D 1 beneath and the wires its tint draws", () => {
+  it("lights an assembly's primitive of D 1 and the wires its tint draws, and on selection, with none, q_ctl's wire alone", () => {
     expect(lit(cl, "cascade", "0,1,0")).toEqual({
       blocks: ["cascade/q_ctl"],
-      wires: ["cascade/V_ctl|in|v", "cascade/q_ctl|in|v", "cascade/q_ctl|in|y", "cascade/θ_ctl|in|saturation", "cascade/θ_ctl|in|v", "⟨out⟩δe|in|δe"],
+      wires: ["cascade/q_ctl|in|y", "cascade/θ_ctl|in|saturation", "cascade/θ_ctl|in|v", "⟨out⟩δe|in|δe"],
     });
-    expect(lit(cl, "selection", "0,1,0")).toEqual({
-      blocks: ["selection/command_δe", "selection/command_δt"],
-      wires: ["selection/select_δe|in|CASCADE", "⟨out⟩δe_prev|in|δe_prev", "⟨out⟩δt_prev|in|δt_prev"],
-    });
+    expect(lit(cl, "selection", "0,1,0")).toEqual({ blocks: [], wires: ["selection/select_δe|in|CASCADE"] });
   });
 
   it("lights timing's fast by the triple of hold beneath, which has a phase, and by none without it", () => {
@@ -41,16 +38,16 @@ describe("legendLit", () => {
   });
 
   it("lights the limiters and actuators above them, a single clock beside continuous lags", () => {
-    expect(lit(cl, "", "0,1,0").blocks).toEqual(["actuators", "cascade", "selection", "sensing", "tracker"]);
+    expect(lit(cl, "", "0,1,0").blocks).toEqual(["actuators", "cascade", "sensing", "tracker"]);
     expect(lit(cl, "actuators", "0,1,0")).toEqual({
       blocks: ["actuators/δe_limiter", "actuators/δt_limiter"], wires: ["actuators/δe_lag|in|u", "actuators/δt_lag|in|u"],
     });
   });
 
-  it("lights the continuous color: plant, every assembly with a continuous primitive beneath, the 13 wires continuous producers tint", () => {
+  it("lights the continuous color: plant, every assembly with a continuous primitive beneath, the 17 wires continuous producers tint", () => {
     const l = lit(cl, "", CONTINUOUS);
     expect(l.blocks).toEqual(["actuators", "cascade", "plant", "selection", "tracker"]);
-    expect(l.wires).toHaveLength(13);
+    expect(l.wires).toHaveLength(17);
     expect(l.wires).toContain("sensing|in|h");
     expect(l.wires).not.toContain("cascade|in|V_ref");
     expect(lit(cl, "actuators", CONTINUOUS)).toEqual({
@@ -99,7 +96,7 @@ describe("rekeyFocus", () => {
     const f = (name: string): PrimitiveFace => ({ name, type: "Float64", kind: { kind: "float" }, pinned: false });
     const id = { type: "T", signature: "T", parameters: [] };
     const primitive = (name: string, D: number) =>
-      ({ ...id, path: `A/${name}`, field: name, class: "primitive" as const, tier: "discrete" as const, timing: { anchor: 0, D, phi: 0 }, rates: [], inputs: [f("u")], outputs: [f("v")] });
+      ({ ...id, path: `A/${name}`, field: name, class: "primitive" as const, tier: "discrete" as const, timing: { anchor: 0, D, phi: 0 }, rates: [], inputs: [{ ...f("u"), no_feedthrough: false }], outputs: [f("v")] });
     // an assembly `A` of the discrete primitives `D1` and `D2` on two clocks, alone under the root
     const structure: StructureSection = {
       nodes: [

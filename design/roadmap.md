@@ -842,6 +842,31 @@ tracker]`, `selection`, `actuators`, and its rate-mode fit scale is 0.729;
 `large`'s root fits with the legend below the drawing; the root input
 pins keep ELK's order, which the user's look accepted. No release.*
 
+**The pin to the core's `956242b`, for format 3.0.** Asked by the user on
+2026-12-04, after the core's D-500 moved the descriptor to 3.0: a
+primitive's input face carries `no_feedthrough`, typed
+`PrimitiveInputFace`. The page's feedthrough edges skip a marked face, as
+the core's `feedthrough_faces` does, and equal the core's `_feedthrough`
+on every model the fixture script builds; without the skip, two of
+`flight_modes`' controllers would close a loop the core does not have.
+The pin also brings the junctions' named ports (D-504), a static array
+other than an `SArray` read as a struct (D-507), and the tutorial's model
+without its two command delays, so `flight_modes` falls to 33
+primitives and `selection` ticks on one clock. The tests pinned on the
+old model took their new values from oracles that first reproduce the
+old pins. The help page's "direct feedthrough" row names the mark. *Landed
+on 2026-12-04, not pushed. The notes,
+`increments/20261204_pin_956242b/notes_pin_956242b.md`, hold the
+rulings, the user's eight and the coordinator's four made while the user
+was away, the findings, the mutant and the gate; `probes/` beside them
+holds the oracles. Facts the next briefs take: the gate stands at 906
+unit tests, 855 browser checks passed and 4 skipped, 2 checks in `npm run
+live` and 131 Julia tests; the 30 fixtures hold 1,716,295 bytes;
+`flight_modes` has 33 primitives in 9 assemblies and 25 feedthrough
+edges, and 16 faces marked `no_feedthrough`; `library` sends 8 of its 105
+bare docstring links to a dead anchor. No release: the hosted page reads
+2.0 and refuses a file the core now writes.*
+
 **Parallelism.** The Julia track runs beside the frontend track by
 default: different language, files and suite, no merge risk, and it fills
 the agents' time while the user looks. Inside the frontend the chain is 2,

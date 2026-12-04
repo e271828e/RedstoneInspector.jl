@@ -33,7 +33,7 @@ async function openTab(page: Page, tab: string): Promise<void> {
   await expect(d).toHaveAttribute("data-tab", tab);
 }
 
-test("flight_modes: the order's two groups, 18 and 22, and 32 presumed edges, the root inputs, the timing tables, every kind of row selecting", async ({ page }) => {
+test("flight_modes: the order's two groups, 16 and 22, and 25 presumed edges, the root inputs, the timing tables, every kind of row selecting", async ({ page }) => {
   // a taller drawer for the screenshots
   await page.addInitScript(() => localStorage.setItem("redstone-inspector/prefs", JSON.stringify({ version: 1, sizes: { drawer: 420 } })));
   await drop(page, "flight_modes");
@@ -43,9 +43,9 @@ test("flight_modes: the order's two groups, 18 and 22, and 32 presumed edges, th
   await expect(body(page).locator("section.order-group")).toHaveCount(2);
   await expect(group(page, 1).locator("h3")).toHaveText("Stage 1, any order");
   await expect(group(page, 2).locator("h3")).toHaveText("Stage 2, in order");
-  await expect(group(page, 1).locator("li.step")).toHaveCount(18);
+  await expect(group(page, 1).locator("li.step")).toHaveCount(16);
   await expect(group(page, 2).locator("li.step")).toHaveCount(22);
-  await expect(group(page, 1).locator('li.step[data-stage="1"]')).toHaveCount(18);
+  await expect(group(page, 1).locator('li.step[data-stage="1"]')).toHaveCount(16);
   await expect(group(page, 2).locator('li.step[data-stage="2"]')).toHaveCount(22);
   await expect(group(page, 1).locator("li.step[data-position], .position")).toHaveCount(0);
   expect(await group(page, 2).locator("li.step").evaluateAll((rs) => rs.map((r) => r.getAttribute("data-position")))).toEqual(
@@ -61,15 +61,15 @@ test("flight_modes: the order's two groups, 18 and 22, and 32 presumed edges, th
   // a row in both groups shows that group's ports alone
   await expect(step1(page, "cascade/h_ctl").locator("li.port")).toHaveText(["saturated"]);
   await expect(step1(page, "cascade/h_ctl").locator('li.port[data-stage="1"]')).toHaveAttribute("title", "published from stage 1");
-  await expect(step(page, 13)).toHaveAttribute("data-path", "cascade/h_ctl");
-  await expect(step(page, 13).locator("li.port")).toHaveText(["u", "u_raw"]);
-  await expect(step(page, 13).locator('li.port[data-stage="2"]')).toHaveCount(2);
+  await expect(step(page, 9)).toHaveAttribute("data-path", "cascade/h_ctl");
+  await expect(step(page, 9).locator("li.port")).toHaveText(["u", "u_raw"]);
+  await expect(step(page, 9).locator('li.port[data-stage="2"]')).toHaveCount(2);
   // the edges under their consumers' stage 2 rows, none in the first group
-  await expect(body(page).locator("li.edge")).toHaveCount(32);
+  await expect(body(page).locator("li.edge")).toHaveCount(25);
   await expect(group(page, 1).locator("li.edge")).toHaveCount(0);
-  await expect(step(page, 16)).toHaveAttribute("data-path", "tracker/lqr");
-  await expect(step(page, 16).locator("ul.edges li.edge")).toHaveCount(5);
-  const edge = step(page, 15).locator('li.edge[data-from="cascade/h_ctl/u"]');
+  await expect(step(page, 15)).toHaveAttribute("data-path", "tracker/lqr");
+  await expect(step(page, 15).locator("ul.edges li.edge")).toHaveCount(2);
+  const edge = step(page, 14).locator('li.edge[data-from="cascade/h_ctl/u"]');
   await expect(edge).toHaveCount(1);
   await expect(edge).toHaveAttribute("data-to", "cascade/θ_ctl/r");
   await expect(edge.locator("span.presumed")).toHaveText("presumed");
@@ -94,7 +94,7 @@ test("flight_modes: the order's two groups, 18 and 22, and 32 presumed edges, th
   await expect(page.locator('rect.port.selected[data-port="cascade/θ_ctl|in|r"]')).toHaveCount(1);
   await expect(page.locator('aside.detail[data-kind="port"]')).toHaveAttribute("data-id", "cascade/θ_ctl|in|r");
   // the button is there for the keyboard: Space on it selects the row's primitive
-  await step(page, 12).locator(".line button.row").focus();
+  await step(page, 11).locator(".line button.row").focus();
   await page.keyboard.press("Space");
   await expect(page.locator('g.block.selected[data-id="cascade/V_ctl"]')).toHaveCount(1);
 
@@ -108,7 +108,7 @@ test("flight_modes: the order's two groups, 18 and 22, and 32 presumed edges, th
   await expect(mode.locator("td.consumers code")).toHaveText(["selection/latch/u"]);
   const tops = await body(page).locator('tr.root-input[data-name="h_ref"] td.consumers code').evaluateAll((cs) => cs.map((c) => c.getBoundingClientRect().top));
   for (let i = 1; i < tops.length; i++) expect(tops[i], `consumer ${i}`).toBeGreaterThan(tops[i - 1]);
-  await expect(body(page).locator('tr.root-input[data-name="h_ref"] td.consumers code')).toHaveText(["cascade/h_ctl/r", "tracker/z_ref_pack/in1"]);
+  await expect(body(page).locator('tr.root-input[data-name="h_ref"] td.consumers code')).toHaveText(["cascade/h_ctl/r", "tracker/z_ref_pack/h"]);
   await expect(mode.locator("td.kind")).toHaveText("enum {MANUAL, CASCADE, TRACKER}");
   await expect(mode.locator("td.type code")).toHaveText("RedstoneExamples.FlightMode");
   await shot(page, "flight_modes", "", "analysis-root-inputs");
@@ -129,8 +129,8 @@ test("flight_modes: the order's two groups, 18 and 22, and 32 presumed edges, th
   await expect(body(page).locator("table.anchors th")).toHaveText(["anchor", "Δt", "τ", "declared in"]);
   await expect(body(page).locator("table.scopes tr.scope")).toHaveCount(3);
   await expect(body(page).locator("p.empty")).toHaveCount(0);
-  await expect(body(page).locator("table.components tr.component")).toHaveCount(20);
-  await expect(body(page).locator("table.components tr.component span.swatch[data-step]")).toHaveCount(20);
+  await expect(body(page).locator("table.components tr.component")).toHaveCount(18);
+  await expect(body(page).locator("table.components tr.component span.swatch[data-step]")).toHaveCount(18);
   await expect(body(page).locator("p.deployment-note")).toContainText("need a deployment");
   await shot(page, "flight_modes", "", "analysis-timing");
   // the base grid's row takes no click and shows no pointer; a scope row selects its assembly
@@ -205,7 +205,7 @@ test("flight_modes: a drag that makes or changes a text selection in a row selec
 
   // a stage 2 row's port: the drag selects its name and nothing on the canvas; a click selects the primitive on its level
   await openTab(page, "order");
-  const port = step(page, 13).locator("li.port").last();
+  const port = step(page, 9).locator("li.port").last();
   expect(await dragAcross(page, port)).toBe("u_raw");
   await expect(page.locator("svg.canvas .selected")).toHaveCount(0);
   await expect(page.locator("svg.canvas")).toHaveAttribute("data-level", "");
@@ -294,7 +294,7 @@ test("library: 13 components in walk order, the sort by Δt and back, the sort k
   await openTab(page, "order");
   await expect(group(page, 1).locator("li.step")).toHaveCount(25);
   await expect(group(page, 2).locator("li.step")).toHaveCount(18);
-  await expect(body(page).locator("li.edge")).toHaveCount(16);
+  await expect(body(page).locator("li.edge")).toHaveCount(14);
   // the tabs share one scrolling body, and a tab opens at its top
   await body(page).evaluate((b) => (b.scrollTop = b.scrollHeight));
   expect(await body(page).evaluate((b) => b.scrollTop)).toBeGreaterThan(0);
@@ -364,7 +364,7 @@ test("flight_modes: h_ref's PID consumer marked pinned by tier, its LQR consumer
   await openTab(page, "root-inputs");
   const h = body(page).locator('tr.root-input[data-name="h_ref"]');
   await expect(h.locator("td.pinned")).toHaveAttribute("title", "pinned: by tier");
-  await expect(h.locator("td.consumers .consumer")).toHaveText(["cascade/h_ctl/rpinned by tier", "tracker/z_ref_pack/in1"]);
+  await expect(h.locator("td.consumers .consumer")).toHaveText(["cascade/h_ctl/rpinned by tier", "tracker/z_ref_pack/h"]);
   await expect(h.locator('td.consumers .consumer[data-cause="tier"] code')).toHaveText("cascade/h_ctl/r");
   await expect(body(page).locator('tr.root-input[data-name="mode"] td.pinned')).not.toHaveAttribute("title");
   await expect(body(page).locator('tr.root-input[data-name="mode"] .cause')).toHaveCount(0);

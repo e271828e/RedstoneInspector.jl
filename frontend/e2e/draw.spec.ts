@@ -19,7 +19,7 @@ const FLIGHT_MODES: Record<string, Pins> = {
   "sensing/air_data": row(8, 6, 2, 2, 0, 2, 0),
   cascade: row(16, 22, 9, 2, 0, 5, 1),
   tracker: row(20, 21, 10, 2, 0, 2, 1),
-  selection: row(20, 19, 7, 6, 0, 3, 0),
+  selection: row(16, 15, 7, 4, 0, 1, 0),
   actuators: row(8, 6, 2, 2, 0, 2, 0),
 };
 // large's root draws its two output pins in reverse declaration order. Increment 6's ELK pass found one option
@@ -64,7 +64,7 @@ const TABLE: Record<string, Record<string, Pins>> = {
     vehicle: row(11, 24, 5, 1, 4, 6, 0),
     "vehicle/actuators": row(8, 6, 2, 2, 0, 2, 0),
     "vehicle/cascade": row(16, 22, 9, 2, 0, 5, 1),
-    "vehicle/selection": row(15, 14, 5, 5, 0, 3, 0),
+    "vehicle/selection": row(11, 10, 5, 3, 0, 1, 0),
     "vehicle/sensing": row(13, 10, 5, 5, 3, 0, 0),
     "vehicle/sensing/imu": row(4, 3, 1, 1, 0, 1, 0),
     "vehicle/sensing/ins": row(8, 6, 2, 2, 0, 2, 0),

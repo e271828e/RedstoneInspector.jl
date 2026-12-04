@@ -43,7 +43,7 @@ so an envelope never carries `type`.
 The greeting, the page's first message after the handshake:
 
 ```json
-{"type": "hello", "channel": "loop", "major": 2}
+{"type": "hello", "channel": "loop", "major": 3}
 ```
 
 - `channel` is the name of the tab's channel: the `tab` query parameter of the

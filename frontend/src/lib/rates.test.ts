@@ -67,13 +67,14 @@ describe("blockTriple and the badge", () => {
   it("gives a flight_modes assembly the one triple its primitives share, none when they tick on several, and counts the clocks on each", () => {
     for (const p of ["sensing/imu", "tracker", "actuators"]) expect(blockTriple(cl, p), p).toEqual([0, 1, 0]);
     expect(blockTriple(cl, "sensing/ins")).toEqual([0, 4, 0]);
-    for (const a of ["sensing", "cascade", "selection"]) {
+    expect(blockTriple(cl, "selection")).toEqual([0, 20, 0]);
+    for (const a of ["sensing", "cascade"]) {
       expect(blockTriple(cl, a), a).toBeUndefined();
       expect(mixed(cl, a), a).toBe(true);
     }
-    for (const p of ["sensing/imu", "tracker", "actuators", "plant"]) expect(mixed(cl, p), p).toBe(false);
+    for (const p of ["sensing/imu", "tracker", "selection", "actuators", "plant"]) expect(mixed(cl, p), p).toBe(false);
     expect(["sensing", "cascade", "tracker", "selection", "actuators"].map((p) => [p, clockCount(cl, p)]))
-      .toEqual([["sensing", 3], ["cascade", 3], ["tracker", 1], ["selection", 2], ["actuators", 1]]);
+      .toEqual([["sensing", 3], ["cascade", 3], ["tracker", 1], ["selection", 1], ["actuators", 1]]);
     expect(clocksBeneath(cl, "sensing")).toEqual([[0, 1, 0], [0, 4, 0], [0, 20, 0]]);
     expect(blockTriple(cl, "plant")).toBeUndefined();
   });
@@ -94,9 +95,10 @@ describe("blockTriple and the badge", () => {
     expect(blockTriple(cl, "cascade/free")).toBeUndefined();
   });
 
-  it("colors selection's command_δt at step 0 and its latch at step 2, no line for the INS rate; actuators' limiters both step 0", () => {
+  it("colors selection's latch at step 2 and q_ctl's wire into select_δe at step 0, no line for the INS rate; actuators' limiters both step 0", () => {
     expect(texts(cl, "selection")).toEqual([[undefined, "continuous"], [0, BASE[0]], [2, BASE[2]]]);
-    expect([step(cl, "selection/command_δt"), step(cl, "selection/latch")]).toEqual([0, 2]);
+    expect(step(cl, "selection/latch")).toBe(2);
+    expect(wireTriple(cl, "selection", wire(cl, "selection", "selection/select_δe|in|CASCADE"))).toEqual([0, 1, 0]);
     expect([step(cl, "actuators/δe_limiter"), step(cl, "actuators/δt_limiter")]).toEqual([0, 0]);
     expect(blockTriple(cl, "actuators/δe_lag")).toBeUndefined();
   });
@@ -127,7 +129,7 @@ describe("the continuous line", () => {
       nodes: [
         { ...id, path: "", class: "assembly", inputs: [{ name: "x" }], outputs: [{ name: "y" }],
           wires: [{ from: { path: "", port: "x" }, to: { path: "D", port: "u" } }, { from: { path: "D", port: "v" }, to: { path: "", port: "y" } }] },
-        { ...id, path: "D", field: "D", class: "primitive", tier: "discrete", timing: { anchor: 0, D: 1, phi: 0 }, rates: [], inputs: [f("u")], outputs: [f("v")] },
+        { ...id, path: "D", field: "D", class: "primitive", tier: "discrete", timing: { anchor: 0, D: 1, phi: 0 }, rates: [], inputs: [{ ...f("u"), no_feedthrough: false }], outputs: [f("v")] },
         ...(withContinuous ? [{ ...id, path: "C", field: "C", class: "primitive" as const, tier: "continuous" as const, timing: { anchor: 0, D: 1, phi: 0 }, rates: [], inputs: [], outputs: [] }] : []),
       ],
       root_inputs: [{ ...f("x"), pinned_by: [] }], anchors: [], scopes: [], grid: { pool: [], primes: [] }, types: [],
@@ -138,7 +140,7 @@ describe("the continuous line", () => {
   /** An inline model: the root input `x` into an assembly `A` of the discrete primitives `D1` and `D2` on two clocks, `A` into the root output `y`. */
   function mixedOnly(): Model {
     const primitive = (name: string, D: number) =>
-      ({ ...id, path: `A/${name}`, field: name, class: "primitive" as const, tier: "discrete" as const, timing: { anchor: 0, D, phi: 0 }, rates: [], inputs: [f("u")], outputs: [f("v")] });
+      ({ ...id, path: `A/${name}`, field: name, class: "primitive" as const, tier: "discrete" as const, timing: { anchor: 0, D, phi: 0 }, rates: [], inputs: [{ ...f("u"), no_feedthrough: false }], outputs: [f("v")] });
     const structure: StructureSection = {
       nodes: [
         { ...id, path: "", class: "assembly", inputs: [{ name: "x" }], outputs: [{ name: "y" }],

@@ -185,8 +185,8 @@ test("flight_modes: the labels by their ports, mode's enum by its short name; ca
   await press(page, "y");
   expect(await transforms(page)).toEqual(placed);
   const wires = levelWires("flight_modes");
-  // 27 producer ports, each labelled; mode's RedstoneExamples.FlightMode by its last segment
-  expect(new Set(wires.map((w) => w.port)).size).toBe(27);
+  // 25 producer ports, each labelled; mode's RedstoneExamples.FlightMode by its last segment
+  expect(new Set(wires.map((w) => w.port)).size).toBe(25);
   const labels = await expectLabels(page, "flight_modes");
   expect(labels.get("⟨in⟩mode|out|mode")).toBe("FlightMode");
   await press(page, "y");

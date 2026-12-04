@@ -9,9 +9,20 @@ makes. `roadmap.md` holds the staging and each landed increment's facts.
 
 In working order, the first one next. Increments 1 to 11, 8b and 10b, the
 keyboard by family, the look pass, the example link with its fetch on
-mount, the tests' inline copies, the pin bumps to the core's `8f25b20`
-and `ecf2bb7` and the cycle breaking by block pairs have landed
+mount, the tests' inline copies, the pin bumps to the core's `8f25b20`,
+`ecf2bb7` and `956242b` and the cycle breaking by block pairs have landed
 (`roadmap.md`).
+
+- **The `NoFeedthrough` mark in the detail pane.** Ruled by the user on
+  2026-12-04, after the pin bump to `956242b`
+  (`increments/20261204_pin_956242b/notes_pin_956242b.md`, ruling 6). A
+  marked input's row in the faces table reads `no feedthrough` in the
+  stage cell, which an input's row leaves empty, with a title that says
+  what the mark means; the narrow pane's `stage ` prefix stays on an
+  output's cell alone. A selected marked input's facts line reads `no
+  feedthrough · not pinned`. An unmarked input shows nothing, since its
+  edges are presumed. One unit test on `flight_modes`' `cascade/h_ctl`,
+  one browser check on the cell and the narrow layout.
 
 - **After the core's first release.** The bundle's docs constant flips
   from `dev/` to `stable/` (`build_release.md` answer 7). The first pin
@@ -51,8 +62,10 @@ and `ecf2bb7` and the cycle breaking by block pairs have landed
   carry the structure. Until it does, a wiring error opens with its rows
   in the drawer and no diagram.
 - **A bare docstring link's joining** (`deployment_overlay.md` answer 15).
-  The page joins one to its type's module, which sends 4 of `library`'s
-  101 to a dead anchor. The pin bump that follows the core's export audit
+  The page joins one to its type's module, which sends 8 of `library`'s
+  105 to a dead anchor: the core's `956242b` added four links to
+  `NoFeedthrough` in the controllers' docstrings, which the page joins to
+  `Redstone.Library` where the core documents `Redstone.NoFeedthrough`. The pin bump that follows the core's export audit
   (D-226) drops the joining and the check that pins it.
 - **Names the export audit may change** (the core's `pending.md` bullet
   "The exported-name audit"): `descriptor` and a diagnostic's `kind`. A
@@ -69,6 +82,13 @@ and `ecf2bb7` and the cycle breaking by block pairs have landed
   - The call that builds an assembly, without which a loop's row links no
     hop that a core `Group` holds
     (`increments/20261117_polish/notes_polish.md` ruling 3).
+- **The `NoFeedthrough` mark beyond the detail pane** (the pin bump to
+  `956242b`, ruling 6). Two places could show it, each a look decision for
+  a pass with the user. The canvas could draw a marked input's port
+  square in a style of its own, as an open square tells a stage 1 output,
+  with a sample on the help page's legend. The order tab could list a
+  stage 2 row's marked inputs under its edges, which answers "why no edge
+  here" where the question comes up, at the cost of a new kind of row.
 - **Arranging a level by hand** (the look pass of 2026-11-27,
   `increments/20261127_look_pass/look_pass.md` entry 11.4). The drag was
   removed before the release. ELK lays out a level in one pass and cannot

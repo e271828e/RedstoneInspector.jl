@@ -129,7 +129,7 @@ describe("flight_modes's elements", () => {
     expect([kind, l.wires]).toEqual(["level", 35]);
     expect(rest).toEqual({ ...nodeFacts(cl, ""), kind: undefined });
     expect([!!l.docstring, l.locations.length, l.parameters.length, l.type]).toEqual([true, 5, 4, "Redstone.Group"]);
-    expect(by(l.inputs, "h_ref").consumers).toEqual([face("cascade/h_ctl", "in", "r"), face("tracker/z_ref_pack", "in", "in1")]);
+    expect(by(l.inputs, "h_ref").consumers).toEqual([face("cascade/h_ctl", "in", "r"), face("tracker/z_ref_pack", "in", "h")]);
     const pid = levelFacts(cl, "cascade") as LevelFacts;
     expect([pid.kind, pid.segment, pid.membership?.field]).toEqual(["level", "cascade", "children"]);
     expect(by(pid.inputs, "h_ref").producer).toEqual(face("", "in", "h_ref"));
@@ -155,7 +155,7 @@ describe("flight_modes's elements", () => {
   it("tracker/x_pack: the alias against the type", () => {
     const a = nodeFacts(cl, "tracker/x_pack");
     expect([a.alias, a.type, a.displayName]).toEqual(["Redstone.Library.Pack", "Redstone.Library.Junction", "Pack"]);
-    expect(by(a.inputs, "in5").producer).toEqual(face("sensing/air_data/h_meas", "out", "y"));
+    expect(by(a.inputs, "h").producer).toEqual(face("sensing/air_data/h_meas", "out", "y"));
     expect(by(a.outputs, "y").stage).toBe(2);
   });
 
@@ -185,7 +185,7 @@ describe("flight_modes's elements", () => {
   it("the root input h_ref as a pin and as its port: type, phrase, pinned, its consumers, its root_inputs row, no producer", () => {
     const p = pinFacts(cl, "", "⟨in⟩h_ref")!;
     expect([p.kind, p.name, p.type, p.phrase, p.pinned]).toEqual(["pin", "h_ref", "Float64", "float", true]);
-    expect(p.consumers).toEqual([face("cascade/h_ctl", "in", "r"), face("tracker/z_ref_pack", "in", "in1")]);
+    expect(p.consumers).toEqual([face("cascade/h_ctl", "in", "r"), face("tracker/z_ref_pack", "in", "h")]);
     expect(p.rootInput?.name).toBe("h_ref");
     expect(p.producer).toBeUndefined();
     const q = portFacts(cl, "", "⟨in⟩h_ref|out|h_ref")!;
@@ -289,7 +289,7 @@ describe("other fixtures", () => {
       nodes: [
         { ...id, path: "", class: "assembly", inputs: [{ name: "x" }], outputs: [],
           wires: [{ from: { path: "", port: "x" }, to: { path: "L", port: "e" } }] },
-        { ...id, path: "L", field: "L", class: "primitive", tier: "continuous", timing: { anchor: 0, D: 1, phi: 0 }, rates: [], inputs: [f("e")], outputs: [] },
+        { ...id, path: "L", field: "L", class: "primitive", tier: "continuous", timing: { anchor: 0, D: 1, phi: 0 }, rates: [], inputs: [{ ...f("e"), no_feedthrough: false }], outputs: [] },
       ],
       root_inputs: [{ ...f("x"), pinned_by: [] }], anchors: [], scopes: [], grid: { pool: [], primes: [] }, types: [],
     };

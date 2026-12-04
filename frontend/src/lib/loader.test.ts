@@ -22,7 +22,7 @@ describe("the fixtures", () => {
   it.each(fixtureNames())("%s loads with no note", (name) => {
     const r = loaded(fixtureText(name), `${name}.json`);
     expect(r.note).toBeUndefined();
-    expect(r.descriptor.format_version).toEqual({ major: 2, minor: 0 });
+    expect(r.descriptor.format_version).toEqual({ major: 3, minor: 0 });
   });
 
   it("labels aircraft by its file name, else by the root's display name", () => {
@@ -51,7 +51,7 @@ describe("the fixtures", () => {
   it("reads the sections of a build, a deployment and a failure", () => {
     for (const name of ["flight_modes", "flight_modes_deployment"]) {
       const d = loaded(fixtureText(name)).descriptor;
-      expect(structureOf(d)?.nodes).toHaveLength(44);
+      expect(structureOf(d)?.nodes).toHaveLength(42);
       expect(outputsOf(d)?.order.length).toBeGreaterThan(0);
     }
     for (const [name, n] of [["failure_cycle", 3], ["failure_nested", 4], ["failure_probe", 5]] as const) {
@@ -63,10 +63,10 @@ describe("the fixtures", () => {
 });
 
 describe("the header check", () => {
-  it("refuses another major version, naming both: a 1.0 file, the format before the core's D-493, and a 3.0 one", () => {
-    const reason = refusal(edit("descent", (d) => (d.format_version.major = 1)));
-    expect(reason).toBe("This file is in descriptor format 1.0, which this page cannot read; it reads format 2.0.");
-    expect(refusal(edit("descent", (d) => (d.format_version.major = 3)))).toMatch(/format 3\.0\b.*format 2\.0\b/);
+  it("refuses another major version, naming both: a 2.0 file, the format before the core's D-500, and a 4.0 one", () => {
+    const reason = refusal(edit("descent", (d) => (d.format_version.major = 2)));
+    expect(reason).toBe("This file is in descriptor format 2.0, which this page cannot read; it reads format 3.0.");
+    expect(refusal(edit("descent", (d) => (d.format_version.major = 4)))).toMatch(/format 4\.0\b.*format 3\.0\b/);
   });
 
   it("refuses a file with no format_version", () => {
@@ -75,7 +75,7 @@ describe("the header check", () => {
 
   it("loads a newer minor version with a note", () => {
     const r = loaded(edit("descent", (d) => (d.format_version.minor = 1)));
-    expect(r.note).toBe("format 2.1, newer than this page's 2.0; unknown fields ignored");
+    expect(r.note).toBe("format 3.1, newer than this page's 3.0; unknown fields ignored");
   });
 
   // the core's exact-arithmetic report, section 2.8: JSON.parse reads an integer into a float
@@ -99,7 +99,7 @@ describe("the header check", () => {
   });
 
   it("joins the newer minor version's note and the rounded integer's", () => {
-    expect(loaded(period("2305843009213693951", 1)).note).toBe(`format 2.1, newer than this page's 2.0; unknown fields ignored · ${ROUNDED}`);
+    expect(loaded(period("2305843009213693951", 1)).note).toBe(`format 3.1, newer than this page's 3.0; unknown fields ignored · ${ROUNDED}`);
   });
 
   it("refuses text that is not JSON", () => {

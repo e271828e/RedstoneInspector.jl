@@ -56,8 +56,8 @@ describe("levelWireClasses", () => {
 });
 
 describe("labelledPorts and fanouts", () => {
-  it("labels flight_modes's root 27 ports and tracker 19, once per port", () => {
-    expect(labelledPorts(cl, level(cl, ""))).toHaveLength(27);
+  it("labels flight_modes's root 25 ports and tracker 19, once per port", () => {
+    expect(labelledPorts(cl, level(cl, ""))).toHaveLength(25);
     expect(labelledPorts(cl, level(cl, "tracker"))).toHaveLength(19);
     const ports = labelledPorts(cl, level(cl, ""));
     expect(ports.find((p) => p.port === "⟨in⟩h_ref|out|h_ref")).toEqual({ port: "⟨in⟩h_ref|out|h_ref", type: "Float64", wires: ["cascade|in|h_ref", "tracker|in|h_ref"] });

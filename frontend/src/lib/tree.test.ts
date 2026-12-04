@@ -8,8 +8,8 @@ const tree = (name: string): Tree => fixtureModel(name).tree!;
 const TABLE: [string, number, number, number, [number, number, number]][] = [
   ["aircraft", 2, 1, 1, [0, 0, 1]],
   ["descent", 4, 1, 3, [0, 0, 3]],
-  ["flight_modes", 44, 9, 6, [0, 0, 43]],
-  ["flight_modes_deployment", 44, 9, 6, [0, 0, 43]],
+  ["flight_modes", 42, 9, 6, [0, 0, 41]],
+  ["flight_modes_deployment", 42, 9, 6, [0, 0, 41]],
   ["containers", 8, 2, 6, [1, 4, 2]],
   ["primitive", 1, 0, 0, [0, 0, 0]],
   ["kinds", 10, 1, 9, [0, 0, 9]],

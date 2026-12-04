@@ -117,7 +117,7 @@ test("before a drop: the landing's link opens five sections over the inert landi
   await expect(h.locator("p.privacy")).toContainText("The page loads nothing from any other site.");
   const about = h.locator("dl.about");
   await expect(about.locator("dd").nth(0)).toHaveText(VERSION);
-  await expect(about.locator("dd").nth(1)).toHaveText("major 2");
+  await expect(about.locator("dd").nth(1)).toHaveText("major 3");
   await expect(about.locator('a[target="_blank"][rel="noopener"]')).toHaveCount(3);
   await expect(about.locator("a").nth(0)).toHaveAttribute("href", "https://github.com/e271828e/RedstoneInspector.jl");
   await expect(about.locator("a").nth(1)).toHaveAttribute("href", "https://e271828e.github.io/RedstoneInspector.jl/");

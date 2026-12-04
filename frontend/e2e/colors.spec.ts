@@ -25,7 +25,7 @@ const arrowFill = (page: Page, id: string) => page.evaluate((id) => {
   return getComputedStyle(document.querySelector(`${end.slice(4, -1)} path`)!).fill;
 }, id);
 
-test("flight_modes: tier at load, r to rate mode with two assemblies on their primitives' triple and three gray, the badges and the legend", async ({ page }) => {
+test("flight_modes: tier at load, r to rate mode with three assemblies on their primitives' triple and two gray, the badges and the legend", async ({ page }) => {
   await drop(page, "flight_modes");
   await expect(svg(page)).toHaveAttribute("data-mode", "tier");
   await expect(status(page).locator(".mode")).toHaveText("tier colors");
@@ -35,7 +35,7 @@ test("flight_modes: tier at load, r to rate mode with two assemblies on their pr
   await expect(page.locator(".legend")).toHaveCount(0);
   await expect(page.locator("svg.canvas .shape[data-step]")).toHaveCount(0);
   await expect(page.locator("text.badge")).toHaveCount(0);
-  const mixed = ["sensing", "cascade", "selection"];
+  const mixed = ["sensing", "cascade"];
   const tierLook = await look(page, "cascade");
 
   await press(page, "c");
@@ -45,9 +45,10 @@ test("flight_modes: tier at load, r to rate mode with two assemblies on their pr
   await expect(modeButton(page, "tier")).toHaveAttribute("aria-pressed", "false");
   await expect(page.locator("g.block.assembly .shape")).toHaveCount(5);
   // an assembly whose discrete primitives share one triple takes its step: tracker's lqr and actuators' two
-  // limiters, all on D 1 of A₀
+  // limiters, all on D 1 of A₀, and selection's latch on D 20
   await expect(shape(page, "tracker")).toHaveAttribute("data-step", "0");
   await expect(shape(page, "actuators")).toHaveAttribute("data-step", "0");
+  await expect(shape(page, "selection")).toHaveAttribute("data-step", "2");
   // one whose primitives tick on several is the assembly gray, tier mode's, not the continuous color
   for (const id of mixed) {
     await expect(shape(page, id), id).not.toHaveAttribute("data-step");
@@ -55,7 +56,7 @@ test("flight_modes: tier at load, r to rate mode with two assemblies on their pr
   }
   expect(await look(page, "plant")).not.toEqual(tierLook);
   // the clock count on every assembly with a discrete primitive beneath, its title telling one clock from several
-  const clocks = { sensing: "3 clocks", cascade: "3 clocks", tracker: "1 clock", selection: "2 clocks", actuators: "1 clock" };
+  const clocks = { sensing: "3 clocks", cascade: "3 clocks", tracker: "1 clock", selection: "1 clock", actuators: "1 clock" };
   for (const [id, text] of Object.entries(clocks)) await expect(badge(page, id), id).toHaveText(text);
   await expect(page.locator("text.badge")).toHaveCount(5);
   await expect(badgeTitle(page, "tracker")).toHaveText("Every discrete primitive inside ticks on this one clock.");

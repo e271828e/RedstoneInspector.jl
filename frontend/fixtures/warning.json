@@ -1,6 +1,6 @@
 {
   "format_version": {
-    "major": 2,
+    "major": 3,
     "minor": 0
   },
   "redstone_version": "0.1.0",
@@ -78,7 +78,8 @@
               "kind": {
                 "kind": "float"
               },
-              "pinned": false
+              "pinned": false,
+              "no_feedthrough": false
             }
           ],
           "outputs": [
@@ -118,7 +119,8 @@
               "kind": {
                 "kind": "float"
               },
-              "pinned": false
+              "pinned": false,
+              "no_feedthrough": false
             }
           ],
           "outputs": [

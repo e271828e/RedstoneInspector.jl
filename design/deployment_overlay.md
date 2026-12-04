@@ -67,8 +67,10 @@ the user away): both stood open in the core's `pending.md`.*
    changes freely until then, and version 1.0 is the format as of that
    release. The two bump rules bind from then (the core's D-483). The
    schema requires the new sections. The inspector's first release has
-   been made, so the rules bind, and the core's D-493 moved the format to
-   2.0. A file that an older core wrote says 1.0, so the header's major
+   been made, so the rules bind. The core's D-493 moved the format to 2.0,
+   and its D-500 to 3.0, a major bump since a 2.0 reader would draw
+   feedthrough edges into the faces 3.0 marks. A file that an older core
+   wrote says 1.0 or 2.0, so the header's major
    alone refuses it, in the words it uses for any other major
    (`workspace.md` answer 10). The page keeps no check by structure and
    no path for an older file. The timing tab's sentence on a deployment
@@ -103,7 +105,8 @@ the user away): both stood open in the core's `pending.md`.*
    again with the current one. A failure that carried no structure had
    nothing to check and loaded. At 2.0 the major refuses every such file
    first, and the checks retired (ruling 5 in
-   `increments/20261202_pin_8f25b20/`).*
+   `increments/20261202_pin_8f25b20/`). Amended 2026-12-04 (the pin bump
+   to the core's `956242b`, the user away): the format stood at 2.0.*
    *Why:* D-433's annotation, D-434 and D-437 each added to version one
    unbumped, "no reader to protect while unreleased", and a rule replaces
    the repeated exception. A minor bump only adds fields, so a 1.1 schema

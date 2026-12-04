@@ -82,14 +82,14 @@ test("flight_modes: sensing's D 4 line held onto actuators, which has none of it
   await expect(page.locator("footer.status span.focus-note")).toHaveCount(0);
 });
 
-test("flight_modes: the continuous line lights plant and the assemblies with a continuous primitive beneath, sensing not, and the 13 wires continuous producers drive", async ({ page }) => {
+test("flight_modes: the continuous line lights plant and the assemblies with a continuous primitive beneath, sensing not, and the 17 wires continuous producers drive", async ({ page }) => {
   await drop(page, "flight_modes");
   await press(page, "c");
   await line(page, ".continuous").click();
   await expect(svg(page)).toHaveAttribute("data-focus", "continuous");
   expect(await litBlocks(page)).toEqual(["actuators", "cascade", "plant", "selection", "tracker"]);
   const wires = await litWires(page);
-  expect(wires).toHaveLength(13);
+  expect(wires).toHaveLength(17);
   expect(wires).toContain("sensing|in|h");
   expect(wires).not.toContain("cascade|in|V_ref");
   expect(wires).not.toContain("cascade|in|h_meas");

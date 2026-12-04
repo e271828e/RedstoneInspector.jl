@@ -5,8 +5,8 @@ import { allRows, ancestors, defaultExpansion, folderOf, foldersOf, outlineRows,
 // The oracle's rows, node and folder, in full and at load (the root and its folders expanded).
 const ROWS: [string, number, number][] = [
   ["aircraft", 2, 2],
-  ["flight_modes", 44, 7],
-  ["flight_modes_deployment", 44, 7],
+  ["flight_modes", 42, 7],
+  ["flight_modes_deployment", 42, 7],
   ["containers", 11, 9],
   ["descent", 4, 4],
   ["failure_cycle", 3, 3],

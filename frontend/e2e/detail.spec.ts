@@ -184,8 +184,8 @@ test.describe("flight_modes", () => {
     expect([...order].sort((a, b) => a - b)).toEqual(order);
     await openSection(page, "signature");
     await expect(signature.locator("code")).toBeVisible();
-    await expect(signature.locator("code")).toHaveText("Redstone.Library.Junction{Float64, StaticArraysCore.SVector{5, Float64}, 5, typeof(Redstone.Library.pack)}");
-    await expect(faceRow(page, "tracker/x_pack|in|in5").locator('a.producer[data-path="sensing/air_data/h_meas"][data-port="y"]')).toHaveCount(1);
+    await expect(signature.locator("code")).toHaveText("Redstone.Library.Junction{Float64, StaticArraysCore.SVector{5, Float64}, (:V, :γ, :θ, :q, :h), typeof(Redstone.Library.pack)}");
+    await expect(faceRow(page, "tracker/x_pack|in|h").locator('a.producer[data-path="sensing/air_data/h_meas"][data-port="y"]')).toHaveCount(1);
   });
 
   test("sensing: the closed assembly layout and its open button", async ({ page }) => {
@@ -242,7 +242,7 @@ test.describe("flight_modes", () => {
     await expect(pane(page).locator(".root-input")).toHaveText("root input: h_ref Float64");
     await expect(pane(page).locator("a.consumer")).toHaveCount(2);
     await expect(link(page, "consumer", "cascade/h_ctl", "r")).toHaveCount(1);
-    await expect(link(page, "consumer", "tracker/z_ref_pack", "in1")).toHaveCount(1);
+    await expect(link(page, "consumer", "tracker/z_ref_pack", "h")).toHaveCount(1);
     // a closed assembly's port, fed by sensing's output
     await page.locator('rect.port[data-port="cascade|in|θ_meas"]').click();
     await expect(pane(page)).toHaveAttribute("data-kind", "port");
@@ -329,7 +329,7 @@ test("failure_nested's ctl/pi: a discrete primitive's TIMING is its frames table
   await expect(section(page, "timing").locator("p.chain")).toHaveText("pi = Absolute(1//50, 0//1)");
 });
 
-for (const [fixture, long] of [["flight_modes", "selection/tracker_engaged"], ["approach_deployment", "vehicle/selection/command_δe"]] as const) {
+for (const [fixture, long] of [["flight_modes", "selection/tracker_engaged"], ["approach_deployment", "vehicle/actuators/δe_limiter"]] as const) {
   test(`${fixture} at the narrowest pane, 240 px: every node's and every port's header breaks its path after a slash and the pane never scrolls sideways (the look pass, 1.1)`, async ({ page }) => {
     test.setTimeout(120_000);
     await page.goto("/");

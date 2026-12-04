@@ -1,6 +1,6 @@
 {
   "format_version": {
-    "major": 2,
+    "major": 3,
     "minor": 0
   },
   "redstone_version": "0.1.0",
@@ -192,7 +192,8 @@
                 "kind": {
                   "kind": "float"
                 },
-                "pinned": false
+                "pinned": false,
+                "no_feedthrough": false
               }
             ],
             "outputs": [
@@ -348,7 +349,8 @@
                 "kind": {
                   "kind": "float"
                 },
-                "pinned": false
+                "pinned": false,
+                "no_feedthrough": false
               }
             ],
             "outputs": [
@@ -521,7 +523,8 @@
                 "kind": {
                   "kind": "float"
                 },
-                "pinned": false
+                "pinned": false,
+                "no_feedthrough": false
               }
             ],
             "outputs": [
@@ -582,7 +585,8 @@
                 "kind": {
                   "kind": "float"
                 },
-                "pinned": false
+                "pinned": false,
+                "no_feedthrough": false
               }
             ],
             "outputs": [
@@ -701,7 +705,8 @@
                 "kind": {
                   "kind": "float"
                 },
-                "pinned": false
+                "pinned": false,
+                "no_feedthrough": false
               }
             ],
             "outputs": [
@@ -737,7 +742,8 @@
                 "kind": {
                   "kind": "float"
                 },
-                "pinned": true
+                "pinned": true,
+                "no_feedthrough": false
               }
             ],
             "outputs": [
@@ -918,28 +924,28 @@
             "locations": [
               {
                 "function": "sample_times",
-                "file": "<depot>/packages/Redstone/7EeVa/src/assembly.jl",
-                "line": 990
+                "file": "<depot>/packages/Redstone/STICq/src/assembly.jl",
+                "line": 1015
               },
               {
                 "function": "local_wires",
-                "file": "<depot>/packages/Redstone/7EeVa/src/assembly.jl",
-                "line": 987
+                "file": "<depot>/packages/Redstone/STICq/src/assembly.jl",
+                "line": 1012
               },
               {
                 "function": "input_wires",
-                "file": "<depot>/packages/Redstone/7EeVa/src/assembly.jl",
-                "line": 988
+                "file": "<depot>/packages/Redstone/STICq/src/assembly.jl",
+                "line": 1013
               },
               {
                 "function": "output_wires",
-                "file": "<depot>/packages/Redstone/7EeVa/src/assembly.jl",
-                "line": 989
+                "file": "<depot>/packages/Redstone/STICq/src/assembly.jl",
+                "line": 1014
               },
               {
                 "function": "transparent_container",
-                "file": "<depot>/packages/Redstone/7EeVa/src/assembly.jl",
-                "line": 991
+                "file": "<depot>/packages/Redstone/STICq/src/assembly.jl",
+                "line": 1016
               }
             ]
           },

@@ -318,7 +318,7 @@ describe("the frame lines and the chart's rows (answer 11)", () => {
   });
   it("flight_modes_deployment: a row per D₀ on the base anchor, one swatch each; timing_deployment's staggered row splits frames", () => {
     expect(chartRows(fixtureModel("flight_modes_deployment")).map((r) => [r.label, r.swatches.length, r.count])).toEqual([
-      ["D₀ 1 · Φ₀ 0", 1, 8], ["D₀ 4 · Φ₀ 0", 1, 5], ["D₀ 20 · Φ₀ 0", 1, 7],
+      ["D₀ 1 · Φ₀ 0", 1, 6], ["D₀ 4 · Φ₀ 0", 1, 5], ["D₀ 20 · Φ₀ 0", 1, 7],
     ]);
     expect(chartRows(timingDep).map((r) => [r.label, r.splits])).toEqual([
       ["D₀ 6 · Φ₀ 0", false], ["D₀ 12 · Φ₀ 6", false], ["D₀ 24 · Φ₀ 18", false], ["D₀ 30 · Φ₀ 1", true], ["D₀ 36 · Φ₀ 18", false],

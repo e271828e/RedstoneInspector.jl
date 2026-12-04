@@ -117,7 +117,9 @@ Open items live in `pending.md`.
    assembly's faces are `{"name": …}` objects, not bare strings, so a later
    bump can add fields without a second shape; the schema defines
    `PrimitiveFace` and `AssemblyFace` apart, and `class` says which a node
-   uses.
+   uses. A primitive's input face is a `PrimitiveInputFace`: an output
+   face's fields and `no_feedthrough`, true when a `NoFeedthrough` mark
+   withholds the face from `y_feedthrough` (the core's §8.2 and D-500).
    *Amended 2026-10-27 (`visual_grammar.md` answer 7, commit 86ff8cc): the
    node had no `alias`. Amended 2026-11-16 (the pin to the core's `6afd6fb`,
    its `c894949` and D-453): the class value was `"leaf"`, the face
@@ -126,7 +128,10 @@ Open items live in `pending.md`.
    the new pin, the user away): a primitive node had no `rates`, which
    the core's D-467 added. Amended 2026-11-24 (the pin bump to the core's
    `fcd3660`, the user away): a `timing`'s keys were `m` and `c`, and a
-   `Relative` link's `K` (the core's D-478).*
+   `Relative` link's `K` (the core's D-478). Amended 2026-12-04 (the pin
+   bump to the core's `956242b`, format 3.0, the user away): every
+   primitive face was a `PrimitiveFace`, and an input face had no
+   `no_feedthrough`.*
    *Why:* `segment` and `membership` were in the first sketch and were
    dropped as derivable: the parent is the longest node path that is a
    proper prefix, which skips a container's non-node path such as
@@ -168,7 +173,7 @@ Open items live in `pending.md`.
    | `T <: Integer` | `{"kind": "integer"}` |
    | `T <: AbstractFloat` | `{"kind": "float"}` |
    | `T <: Real` | `{"kind": "number"}` |
-   | `T <: StaticArray` | `{"kind": "vector", "shape": [3], "element": {…}}` |
+   | `T <: SArray` stored as one value | `{"kind": "vector", "shape": [3], "element": {…}}` |
    | `T <: Function`, or a field handle | `{"kind": "opaque"}` |
    | an isbits `NamedTuple` or struct with fields | `{"kind": "struct", "fields": ["x", "y"]}` |
    | anything else | `{"kind": "opaque"}` |
@@ -183,9 +188,14 @@ Open items live in `pending.md`.
    `Any` declarations, and whatever the struct test rejects. The `struct`
    row is an isbits value, what the leaf walk opens, and a field handle or
    a function type is opaque ahead of it; an abstract declaration takes
-   the first row it matches.
+   the first row it matches. An `SArray` whose size is left free, or whose
+   elements are not isbits, is opaque; every other static array, a
+   `FieldVector` subtype among them, is a struct by its fields.
    *Amended 2026-10-26 (D-433): the `struct` row took any `NamedTuple` or
-   concrete struct with fields, with no opaque row ahead of it.*
+   concrete struct with fields, with no opaque row ahead of it. Amended
+   2026-12-04 (the pin bump to the core's `956242b`, its D-507, the user
+   away): the `vector` row took every `StaticArray`, and a `FieldVector`
+   subtype read `vector`.*
    *Why the marker exists at all:* the type string stays beside it, but a
    client cannot evaluate `Angle <: Real`, reflect `fieldnames(Pose)` or
    call `instances(FlightPhase)`, and printed type names are not stable
@@ -218,8 +228,11 @@ Open items live in `pending.md`.
    ```
    Faces carry no stage, and the feedthrough edges `show(::Build)` prints
    are not carried: the client derives them as wires whose terminal
-   producer's port is stage 2, into a component with a stage 2, from the
-   resolution it already does.
+   producer's port is stage 2, into a face not marked `no_feedthrough` of
+   a component with a stage 2, from the resolution it already does.
+   *Amended 2026-12-04 (the pin bump to the core's `956242b`, format 3.0,
+   the user away): no face was marked, and every input of a component
+   with a stage 2 took an edge.*
    *Why:* the port class comes from probing, which the failure descriptor
    never has, so a `stage` field on the primitive face would be present only
    when the build completed, the subset rule answer 2 avoids. Carrying the

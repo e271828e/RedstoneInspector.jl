@@ -18,7 +18,7 @@ test("flight_modes: the status bar reads the kind and the model's totals, the he
   await expect(status(page)).toHaveAttribute("data-kind", "build");
   await expect(status(page)).toContainText("build");
   const counts = status(page).locator(".counts");
-  for (const t of ["35 primitives", "9 assemblies", "128 wires"]) await expect(counts).toContainText(t);
+  for (const t of ["33 primitives", "9 assemblies", "124 wires"]) await expect(counts).toContainText(t);
   await expect(status(page).locator(".note")).toHaveCount(0);
   const link = status(page).locator('a.help[href="#help"]');
   await expect(link).toHaveText("?");
@@ -31,7 +31,7 @@ test("flight_modes: the drawer stays closed with its counts readable, and a tab 
   await drop(page, "flight_modes");
   await expect(drawer(page)).toHaveAttribute("data-open", "false");
   await expect(tab(page, "root-inputs").locator(".count")).toHaveText("5");
-  await expect(tab(page, "order").locator(".count")).toHaveText("35");
+  await expect(tab(page, "order").locator(".count")).toHaveText("33");
   await expect(tab(page, "diagnostics").locator(".count")).toHaveText("0");
   await expect(tab(page, "timing").locator(".count")).toHaveCount(0);
   await expect(drawer(page).locator(".tab-body")).toHaveCount(0);
@@ -112,9 +112,9 @@ test("failure_cycle reads failure and opens the drawer on its one diagnostic", a
 
 test("a minor 1 copy of descent shows the note in the status bar", async ({ page }) => {
   const d = JSON.parse(fixtureText("descent"));
-  d.format_version = { major: 2, minor: 1 };
+  d.format_version = { major: 3, minor: 1 };
   await drop(page, "descent", JSON.stringify(d));
-  await expect(status(page).locator(".note")).toContainText("format 2.1");
+  await expect(status(page).locator(".note")).toContainText("format 3.1");
 });
 
 test("flight_modes: Shift-q and Shift-e collapse and expand the tree and the detail pane, kept across a reload; collapsing the pane holding the focus moves it to the canvas; the retired m and i do nothing", async ({ page }) => {
