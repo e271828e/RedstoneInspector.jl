@@ -152,6 +152,19 @@ describe("flight_modes's elements", () => {
     expect(by(p.outputs, "h").producer).toBeUndefined();
   });
 
+  // the oracle: design/increments/20261204_pin_956242b/probes/marks.py
+  it("cascade/h_ctl: its marked saturation, engaged and v flagged no feedthrough, its r and y and every output not, nor the port or the assembly face that feeds v", () => {
+    const h = nodeFacts(cl, "cascade/h_ctl");
+    expect(h.inputs.map((f) => [f.name, f.noFeedthrough])).toEqual([
+      ["r", undefined], ["y", undefined], ["saturation", true], ["engaged", true], ["v", true],
+    ]);
+    for (const f of h.outputs) expect(f, f.name).not.toHaveProperty("noFeedthrough");
+    expect(by(h.inputs, "v").stage).toBeUndefined();
+    expect(portFacts(cl, "cascade", "cascade/h_ctl|in|v")!.noFeedthrough).toBe(true);
+    expect(portFacts(cl, "cascade", "cascade/h_ctl|in|y")).not.toHaveProperty("noFeedthrough");
+    expect(nodeFacts(cl, "cascade").inputs.every((f) => !("noFeedthrough" in f))).toBe(true);
+  });
+
   it("tracker/x_pack: the alias against the type", () => {
     const a = nodeFacts(cl, "tracker/x_pack");
     expect([a.alias, a.type, a.displayName]).toEqual(["Redstone.Library.Pack", "Redstone.Library.Junction", "Pack"]);

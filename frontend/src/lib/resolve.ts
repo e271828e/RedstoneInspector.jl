@@ -1,7 +1,7 @@
 // The client's resolution (initial_design.md answer 18): every face to its
 // terminal producer and through every fan-out to its terminal consumers, built
 // once on load from the wires as declared.
-import type { PrimitiveFace, StructureSection, Wire } from "./descriptor";
+import type { PrimitiveFace, PrimitiveInputFace, StructureSection, Wire } from "./descriptor";
 import type { Tree } from "./tree";
 
 export type Side = "in" | "out";
@@ -96,8 +96,8 @@ function walkDown(res: Resolution, face: Face, visit: (from: Face, hop: Hop, ter
   }
 }
 
-/** A face's type, kind marker and pinned flag: a primitive's own, a root input's from `root_inputs`, an assembly face's from its terminal producer. */
-export function faceInfo(res: Resolution, path: string, side: Side, name: string): PrimitiveFace | undefined {
+/** A face's type, kind marker and pinned flag: a primitive's own, its input's with its mark, a root input's from `root_inputs`, an assembly face's from its terminal producer. */
+export function faceInfo(res: Resolution, path: string, side: Side, name: string): PrimitiveFace | PrimitiveInputFace | undefined {
   const node = res.tree.byPath.get(path);
   if (node?.class === "primitive") return (side === "in" ? node.inputs : node.outputs).find((f) => f.name === name);
   if (isRootInput({ path, side, port: name })) return res.structure.root_inputs.find((f) => f.name === name);

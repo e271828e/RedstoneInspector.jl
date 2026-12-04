@@ -10,19 +10,8 @@ makes. `roadmap.md` holds the staging and each landed increment's facts.
 In working order, the first one next. Increments 1 to 11, 8b and 10b, the
 keyboard by family, the look pass, the example link with its fetch on
 mount, the tests' inline copies, the pin bumps to the core's `8f25b20`,
-`ecf2bb7` and `956242b` and the cycle breaking by block pairs have landed
-(`roadmap.md`).
-
-- **The `NoFeedthrough` mark in the detail pane.** Ruled by the user on
-  2026-12-04, after the pin bump to `956242b`
-  (`increments/20261204_pin_956242b/notes_pin_956242b.md`, ruling 6). A
-  marked input's row in the faces table reads `no feedthrough` in the
-  stage cell, which an input's row leaves empty, with a title that says
-  what the mark means; the narrow pane's `stage ` prefix stays on an
-  output's cell alone. A selected marked input's facts line reads `no
-  feedthrough · not pinned`. An unmarked input shows nothing, since its
-  edges are presumed. One unit test on `flight_modes`' `cascade/h_ctl`,
-  one browser check on the cell and the narrow layout.
+`ecf2bb7` and `956242b`, the cycle breaking by block pairs and the
+`NoFeedthrough` mark in the detail pane have landed (`roadmap.md`).
 
 - **After the core's first release.** The bundle's docs constant flips
   from `dev/` to `stable/` (`build_release.md` answer 7). The first pin
@@ -89,6 +78,9 @@ mount, the tests' inline copies, the pin bumps to the core's `8f25b20`,
   with a sample on the help page's legend. The order tab could list a
   stage 2 row's marked inputs under its edges, which answers "why no edge
   here" where the question comes up, at the cost of a new kind of row.
+  The pane's own look is open too: in the stacked rows under 420 px,
+  "no feedthrough" is wider than a face's name and shares its grid
+  column, so on a marked row the kind phrase sits further right.
 - **Arranging a level by hand** (the look pass of 2026-11-27,
   `increments/20261127_look_pass/look_pass.md` entry 11.4). The drag was
   removed before the release. ELK lays out a level in one pass and cannot

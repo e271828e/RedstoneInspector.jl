@@ -149,9 +149,35 @@ new; `npm run check` clean; 855 browser checks passed and 4 skipped over
 Chromium and Firefox; 2 checks in `npm run live`; 131 Julia tests. The
 fixture script run again changes no byte of the fixtures or the schema.
 
+## The detail pane's mark
+
+Ruling 6, landed as its own commit after the bump's `838c796`.
+`detail.ts`'s `FaceFacts` gains `noFeedthrough`, set on a primitive input
+whose face carries the mark, and `NO_FEEDTHROUGH_TITLE`; `resolve.ts`'s
+`faceInfo` returns an input face's type with its mark. `Detail.svelte`
+writes the cell and the facts line, and its stacked rows' `stage `
+prefix skips the marked cell. The column's head is titled "an output's
+stage, or an input's NoFeedthrough mark". `workspace.md` answer 4 and
+`MAP.md` record it.
+
+- **The tests.** A unit test on `cascade/h_ctl`: `saturation`, `engaged`
+  and `v` flagged, `r`, `y` and the outputs not, nor the port of an
+  unmarked input or `cascade`'s own faces. A browser check at 600 and at
+  240 px: the three cells' text, class and title, no prefix on them, the
+  output `u`'s prefix only where the rows stack, no sideways scroll, and
+  the facts line of `v` and of `y`.
+- **The mutants.** The flag dropped: the unit test and both widths red.
+  The prefix's exception dropped: the 240 px check red, the 600 px one
+  green, as it should be. The facts line's word dropped: both widths red.
+- **A look item for the user's pass.** In the stacked rows under 420 px,
+  "no feedthrough" is wider than a face's name and shares its grid
+  column, so on a marked row the kind phrase sits further right. Recorded
+  on `pending.md`'s item for the mark beyond the pane, not restyled.
+- **The gate.** 907 unit tests, `npm run check` clean, 859 browser checks
+  passed and 4 skipped over both browsers, 2 checks in `npm run live`.
+
 ## What is left
 
-- The detail pane's mark, ruling 6, as its own commit.
 - The cold review of the updated tests, ruling 8.
 - The user's review of rulings 9 to 12 and of the findings, and the push.
 - Whether to release: the hosted page reads 2.0 and refuses every file

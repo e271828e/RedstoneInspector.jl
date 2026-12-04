@@ -644,9 +644,44 @@ test("a narrow pane stacks each parameter's summary under its name and each face
   expect(Math.abs(g.stage.top - g["face-name"].top)).toBeLessThan(2);
   await expect(pane(page).locator("table.faces thead")).toBeVisible();
   await expect(pane(page).locator("table.faces thead th")).toHaveText(["", "face", "type", "kind", "", "stage", "from / to"]);
-  await expect(pane(page).locator('table.faces thead th:text-is("stage")')).toHaveAttribute("title", "the output's stage");
+  await expect(pane(page).locator('table.faces thead th:text-is("stage")')).toHaveAttribute("title", "an output's stage, or an input's NoFeedthrough mark");
   await shot(page, "flight_modes", "", "detail-wide");
 });
+
+// the pin bump to 956242b, ruling 6: a marked input reads no feedthrough in the stage cell an input leaves empty
+const NO_FEEDTHROUGH_TITLE = "Marked NoFeedthrough: y_feedthrough does not read this input, so it adds no feedthrough edge.";
+for (const width of [600, 240]) {
+  test(`cascade/h_ctl at ${width} px: its marked saturation, engaged and v read no feedthrough in the stage cell, titled, never with the stacked stage prefix; r and y read nothing; the port's facts line says so`, async ({ page }) => {
+    await plantAt(page, width);
+    await openPath(page, "cascade");
+    await page.locator('g.block[data-id="cascade/h_ctl"]').click();
+    await expect(pane(page)).toHaveAttribute("data-id", "cascade/h_ctl");
+    const stage = (name: string) => faceRow(page, `cascade/h_ctl|in|${name}`).locator("td.stage");
+    for (const name of ["saturation", "engaged", "v"]) {
+      await expect(stage(name), name).toHaveText("no feedthrough");
+      await expect(stage(name), name).toHaveClass(/\bno-feedthrough\b/);
+      await expect(stage(name), name).toHaveAttribute("title", NO_FEEDTHROUGH_TITLE);
+      expect(await stage(name).evaluate((e) => getComputedStyle(e, "::before").content), name).toBe("none");
+    }
+    for (const name of ["r", "y"]) {
+      await expect(stage(name), name).toHaveText("");
+      await expect(stage(name), name).not.toHaveAttribute("title");
+    }
+    await expect(pane(page).locator("td.stage.no-feedthrough")).toHaveCount(3);
+    // an output's cell keeps its stage, and its prefix where the rows stack
+    const u = faceRow(page, "cascade/h_ctl|out|u").locator("td.stage");
+    await expect(u).toHaveText("2");
+    expect(await u.evaluate((e) => getComputedStyle(e, "::before").content)).toBe(width < 420 ? '"stage "' : "none");
+    expect(await pane(page).evaluate((e) => e.closest(".body")!.scrollWidth - e.closest(".body")!.clientWidth)).toBeLessThanOrEqual(0);
+    await shot(page, "flight_modes", "cascade", `detail-no-feedthrough-${width}`);
+    await faceRow(page, "cascade/h_ctl|in|v").locator(".face-name button.row").click();
+    await expect(pane(page)).toHaveAttribute("data-kind", "port");
+    await expect(pane(page).locator("p.facts")).toHaveText("no feedthrough · not pinned");
+    await page.locator('g.block[data-id="cascade/h_ctl"]').click();
+    await faceRow(page, "cascade/h_ctl|in|y").locator(".face-name button.row").click();
+    await expect(pane(page).locator("p.facts")).toHaveText("not pinned");
+  });
+}
 
 test("the level's facts count its children and wires: aircraft's one child and two wires, kinds' nine and ten", async ({ page }) => {
   await drop(page, "aircraft");

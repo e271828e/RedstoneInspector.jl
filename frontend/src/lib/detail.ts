@@ -65,10 +65,12 @@ export type Section = "signature" | "docstring" | "locations" | "timing" | "even
 /** Whether the signature says more than the type: not when it is the type, or the type less its module prefix as a session importing the name prints it. */
 export const signatureAdds = (type: string, signature: string): boolean =>
   signature !== type && !type.endsWith("." + signature);
+/** A marked input's stage cell title (the pin bump to `956242b`, ruling 6). */
+export const NO_FEEDTHROUGH_TITLE = "Marked NoFeedthrough: y_feedthrough does not read this input, so it adds no feedthrough edge.";
 /** The TIMING heading's hover title, a primitive's and a rate scope's. */
 export const TIMING_TITLE = "When the discrete primitive or the rate scope ticks, in each of its frames down to seconds.";
 
-/** One face's facts: its type and kind phrase, what feeds it and what it feeds, an output's stage. */
+/** One face's facts: its type and kind phrase, what feeds it and what it feeds, an output's stage, an input's mark. */
 export interface FaceFacts {
   face: Face;
   name: string;
@@ -82,6 +84,8 @@ export interface FaceFacts {
   pinned?: boolean;
   /** A primitive output's stage, from `outputs.components`. */
   stage?: 1 | 2;
+  /** A primitive input a `NoFeedthrough` mark withholds from `y_feedthrough`; absent on every other face. */
+  noFeedthrough?: true;
   /** The terminal producer, when another face. */
   producer?: Face;
   /** The terminal consumers, for any face but a primitive input. */
@@ -158,6 +162,7 @@ export function faceFacts(model: Model, face: Face): FaceFacts {
   };
   const primitive = isPrimitive(tree, face.path);
   if (primitive || isRootInput(face)) out.pinned = info?.pinned ?? false;
+  if (primitive && face.side === "in" && info && "no_feedthrough" in info && info.no_feedthrough) out.noFeedthrough = true;
   if (primitive && face.side === "out") {
     const c = model.outputs?.components.find((x) => x.path === face.path);
     if (c) out.stage = c.stage1.includes(face.port) ? 1 : c.stage2.includes(face.port) ? 2 : undefined;

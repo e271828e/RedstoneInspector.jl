@@ -5,7 +5,7 @@
   // pane has seven collapsible sections, their state the session's. A pin, a port
   // and a wire carry the trace button.
   import {
-    classPhrase, count, detailOf, FACT_TITLES, faceSelection, memberKind, memberTitle, signatureAdds, TIMING_TITLE, type FaceFacts, type Facts, type LevelFacts, type NodeFacts,
+    classPhrase, count, detailOf, FACT_TITLES, faceSelection, memberKind, memberTitle, NO_FEEDTHROUGH_TITLE, signatureAdds, TIMING_TITLE, type FaceFacts, type Facts, type LevelFacts, type NodeFacts,
     type Section, type Selection,
   } from "../lib/detail";
   import { renderDocstring } from "../lib/docstring";
@@ -100,7 +100,10 @@
       <td class="face-type">{f.type ?? "?"}</td>
       <td class="face-kind">{f.phrase ?? ""}</td>
       <td class="pinned" title={f.pinned ? "pinned" : undefined}>{f.pinned ? "◆" : ""}</td>
-      {#if stage}<td class="stage" title={f.stage ? `stage ${f.stage}` : undefined}>{f.stage ?? ""}</td>{/if}
+      {#if stage}
+        {#if f.noFeedthrough}<td class="stage no-feedthrough" title={NO_FEEDTHROUGH_TITLE}>no feedthrough</td>
+        {:else}<td class="stage" title={f.stage ? `stage ${f.stage}` : undefined}>{f.stage ?? ""}</td>{/if}
+      {/if}
       {#if links_}
         <td class="links">{#if side === "in"}{#if f.producer}{@render faceLink("producer", f.producer)}{/if}{:else}{#each f.consumers ?? [] as c, i (i)}{#if i > 0}<br />{/if}{@render faceLink("consumer", c)}{/each}{/if}</td>
       {/if}
@@ -111,7 +114,7 @@
 {#snippet faces(inputs: FaceFacts[], outputs: FaceFacts[], stage: boolean, links_: boolean)}
   {#if inputs.length + outputs.length}
     <table class="faces">
-      <thead><tr><th></th><th>face</th><th>type</th><th>kind</th><th></th>{#if stage}<th title="the output's stage">stage</th>{/if}{#if links_}<th>from / to</th>{/if}</tr></thead>
+      <thead><tr><th></th><th>face</th><th>type</th><th>kind</th><th></th>{#if stage}<th title="an output's stage, or an input's NoFeedthrough mark">stage</th>{/if}{#if links_}<th>from / to</th>{/if}</tr></thead>
       <tbody>
         {@render faceRows(inputs, "in", stage, links_)}
         {@render faceRows(outputs, "out", stage, links_)}
@@ -255,7 +258,7 @@
       <ul class="consumers">{#each facts.consumers as c, i (i)}<li>{@render faceLink("consumer", c)}</li>{:else}<li>none</li>{/each}</ul>
     {:else}
       {@render header(facts.name, facts.kind === "pin" ? `${facts.face.side === "in" ? "input" : "output"} pin of ${facts.level || model.label}` : `${facts.face.side === "in" ? "input" : "output"} of ${facts.face.path || model.label}`, facts.face.path, false, true)}
-      {@const line = [facts.stage && `stage ${facts.stage}`, facts.pinned === undefined ? undefined : facts.pinned ? "pinned" : "not pinned"].filter(Boolean).join(" · ")}
+      {@const line = [facts.stage && `stage ${facts.stage}`, facts.noFeedthrough && "no feedthrough", facts.pinned === undefined ? undefined : facts.pinned ? "pinned" : "not pinned"].filter(Boolean).join(" · ")}
       {#if line}<p class="facts">{line}</p>{/if}
       <p class="type"><code>{facts.type ?? "?"}</code> <span class="face-kind">{facts.phrase ?? ""}</span></p>
       {#if facts.rootInput}
@@ -363,7 +366,7 @@
     .faces .face-type { grid-area: type; min-width: 0; }
     .faces .pinned { grid-area: pinned; }
     .faces .stage { grid-area: stage; }
-    .faces .stage[title]::before { content: "stage "; color: var(--text-light); }
+    .faces .stage[title]:not(.no-feedthrough)::before { content: "stage "; color: var(--text-light); }
     .faces .links { grid-area: links; }
   }
   /* The narrowest panes: a frames table's value breaks after its equals sign, or the table would scroll sideways. */

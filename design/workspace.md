@@ -138,7 +138,10 @@ Open items live in `pending.md`.
      name when the pane is narrow;
    - the faces, inputs then outputs, each with name, type, the kind marker
      as a short phrase, "vector 3 of float" or "struct {x, y}", the pinned
-     mark and an output's stage; an input names its terminal producer and
+     mark and an output's stage, or "no feedthrough" in that cell on an
+     input a `NoFeedthrough` mark withholds from `y_feedthrough`, titled
+     with what the mark means; an unmarked input shows nothing there, its
+     feedthrough edges being presumed; an input names its terminal producer and
      an output its consumers as clickable paths, a row click selects the
      port, and each face's facts stack when the pane is narrow.
 
@@ -152,8 +155,8 @@ Open items live in `pending.md`.
    the type and kind phrase from the terminal producer, and its level. A pin
    or a port shows its face's facts, what feeds it, the `root_inputs` row
    and later the claim for a root input, and a trace button starting the
-   route of question 8. Its facts name an output's stage and whether the
-   face is pinned, on a primitive's own face and on a root input, whose
+   route of question 8. Its facts name an output's stage, a marked
+   input's "no feedthrough", and whether the face is pinned, on a primitive's own face and on a root input, whose
    flag is the meet of `deployment_overlay.md` answer 14: an assembly's
    face declares neither, and the header already says pin or port.
    *Amended 2026-11-01 (increment 5's look pass): the header had the copy
@@ -187,7 +190,10 @@ Open items live in `pending.md`.
    2026-11-26 (the user's ruling): a root input's face showed no pinned
    flag. Amended 2026-11-27 (increment 10b's design session,
    `increments/inspector_10b_events/notes_inspector_10b.md`): the pane
-   had six sections and showed no events.*
+   had six sections and showed no events. Amended 2026-12-04 (the pin
+   bump to the core's `956242b`, ruling 6 of
+   `increments/20261204_pin_956242b/notes_pin_956242b.md`): an input's
+   stage cell was always empty, and the pane did not show the mark.*
    *Why:* everything here is in the descriptor or in the resolution the
    client already does; an empty pane teaches nothing. *Rejected:*
    multi-selection, with no reader until stage 4's panels; a pane following

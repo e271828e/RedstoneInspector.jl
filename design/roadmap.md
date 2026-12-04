@@ -867,6 +867,19 @@ edges, and 16 faces marked `no_feedthrough`; `library` sends 8 of its 105
 bare docstring links to a dead anchor. No release: the hosted page reads
 2.0 and refuses a file the core now writes.*
 
+**The `NoFeedthrough` mark in the detail pane.** Ruled by the user on
+2026-12-04 with the pin bump to `956242b` (its notes, ruling 6). A marked
+input's row in the faces table reads "no feedthrough" in the stage cell,
+which an input's row leaves empty, titled with what the mark means, and a
+selected marked input's facts line reads "no feedthrough · not pinned".
+An unmarked input shows nothing, its edges being presumed. The stacked
+rows' `stage ` prefix stays on an output's cell. `workspace.md` answer 4
+records it; the canvas and the order tab stay out, in `pending.md`. *Landed
+on 2026-12-04, not pushed. Facts the next briefs take: the gate stands at
+907 unit tests, 859 browser checks passed and 4 skipped, 2 checks in `npm
+run live` and 131 Julia tests; three mutants, the flag, the prefix's
+exception and the facts line's word, each turn a check red.*
+
 **Parallelism.** The Julia track runs beside the frontend track by
 default: different language, files and suite, no merge risk, and it fills
 the agents' time while the user looks. Inside the frontend the chain is 2,
