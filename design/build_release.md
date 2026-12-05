@@ -389,12 +389,14 @@ Open items live in `pending.md`.
    with `dist/`'s; it runs after the release is public and cannot gate
    it. `pages` then deploys `dist/` to Pages with GitHub's own Pages
    actions, the README's images in an `img/` folder beside the page. An
-   `examples/` folder beside them holds two fixtures under their own
-   names, `autopilot_deployment.json` and `failure_cycle.json`, taken
+   `examples/` folder beside them holds four fixtures under their own
+   names, `autopilot_deployment.json`, `failure_cycle.json`,
+   `approach_deployment.json` and `flight_modes_deployment.json`, taken
    from the run's commit. The hosted page opens each by its link,
    `?example=autopilot_deployment` (`workspace.md` answer 10), so a
-   link's name is the label the page shows, and the README's three
-   images link them, the second at `#level=cascade`. The page and the examples deploy together, so an
+   link's name is the label the page shows. The README's three
+   images link the first two, the second at `#level=cascade`, and a line
+   below them links the other two. The page and the examples deploy together, so an
    example's format is always the page's, and a link in the README
    reaches a page that reads it only from the release that carries both.
    `pages` alone names the `github-pages` environment, which deploys from
@@ -422,7 +424,9 @@ Open items live in `pending.md`.
    descriptor, and the README offered none to drop on the hosted copy.
    Amended 2026-11-30 (the example link, rulings 8 and 11): the folder
    held the first fixture alone, as `autopilot.json`, which the README
-   offered to save and drop.*
+   offered to save and drop. Amended 2026-12-05 (the user's ruling): the
+   folder held `autopilot_deployment.json` and `failure_cycle.json`
+   alone.*
    *Rejected:* a link to the fixture at master, which a pin bump can move
    past the hosted page's format before the next release; a link at the
    tag, which makes the README state the version; a release workflow
@@ -512,7 +516,7 @@ Open items live in `pending.md`.
    want it, bumping it on its own commit first if the core moved, and look
    at the latest run's screenshots and at the live session once; bump
    `version` in `Project.toml` and push; once green, open the README's
-   three example links in Chrome and in Firefox, reloading each a few
+   five example links in Chrome and in Firefox, reloading each a few
    times past the cache, then drop a fixture on the hosted page.
    `CONTRIBUTING.md` holds the three lines. Before the core registers this is already a
    complete release, a user adding the inspector by URL at the `release`
@@ -532,7 +536,8 @@ Open items live in `pending.md`.
    dropped a fixture, no link opened. Amended 2026-11-30 (the example
    link, ruling 14): the line named no browser and no reload, and
    Firefox's delay on a refused socket shows only in Firefox, after a few
-   loads.*
+   loads. Amended 2026-12-05 (the user's ruling): the README had three
+   example links.*
    *Rejected:* a version in `package.json` kept in step by hand; a
    changelog file in stage 1, the release notes being the commits between
    tags, which GitHub drafts.

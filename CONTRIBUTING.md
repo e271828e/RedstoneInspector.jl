@@ -52,7 +52,7 @@ deleting the manifest, the fixture script refuses to run.
    first if the core moved. Look at the latest run's screenshots and at the
    live session once.
 2. Bump `version` in `Project.toml` and push to master.
-3. Once the run is green, open the README's three example links in Chrome
+3. Once the run is green, open the README's five example links in Chrome
    and in Firefox, reloading each a few times past the cache, then drop a
    fixture on the hosted page.
 

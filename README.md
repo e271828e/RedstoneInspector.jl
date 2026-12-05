@@ -21,6 +21,9 @@ A failed build shows its diagnostics on the diagram.
 
 [![A failed build: an algebraic loop drawn on the diagram and listed in the diagnostics tab](https://e271828e.github.io/RedstoneInspector.jl/img/diagnostics.png)](https://e271828e.github.io/RedstoneInspector.jl/?example=failure_cycle)
 
+Two more of the core's examples: [an approach that ends at touchdown](https://e271828e.github.io/RedstoneInspector.jl/?example=approach_deployment)
+and [two controllers under a mode switch](https://e271828e.github.io/RedstoneInspector.jl/?example=flight_modes_deployment).
+
 The inspector shows a model as built, before any simulation runs. Watching and
 controlling a running simulation will come in later releases.
 
