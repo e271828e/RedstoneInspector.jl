@@ -13,6 +13,15 @@ mount, the tests' inline copies, the pin bumps to the core's `8f25b20`,
 `ecf2bb7` and `956242b`, the cycle breaking by block pairs and the
 `NoFeedthrough` mark in the detail pane have landed (`roadmap.md`).
 
+- **The pin bump to the core's `9e0eba1e` or later, with the `tuple`
+  kind.** The core writes a tuple's kind marker as
+  `{"kind": "tuple", "length": N}` at format 4.0
+  (`Redstone.jl/design/spec.md` §13.9, D-512). The page reads a tuple as a
+  `struct` with fields `"1"` and `"2"`, at 3.0. The bump takes the schema
+  copy, the generated types, the fixtures, `kindPhrase`, `wireClass` and
+  `descriptor_design.md`'s table. A tuple's wire takes the struct's double
+  line, ruled by the user on 2026-12-06, which amends `visual_grammar.md`
+  answer 4 with the bump. It waits for the core's push.
 - **After the core's first release.** The bundle's docs constant flips
   from `dev/` to `stable/` (`build_release.md` answer 7). The first pin
   bump to the registered core turns the root's `[sources]` revision into a
@@ -33,8 +42,9 @@ mount, the tests' inline copies, the pin bumps to the core's `8f25b20`,
 - **The later stages**: the bridge, the live inspector and the cockpit
   (`initial_design.md`'s stage 2 to 4 sections, and the core's `pending.md`
   bullet "The inspector, stages 2 to 4"). The records add, for stage 2,
-  the per-field markers on a struct marker, the value type schema and the
-  connect payload (`descriptor_design.md`), the claim table
+  the per-field markers on a struct marker and a tuple marker's elements,
+  the value type schema and the connect payload (`descriptor_design.md`),
+  the claim table
   (`visual_grammar.md` answer 3, `workspace.md` answer 6), and a URL token
   and a protocol version (`live_session.md` answers 5 and 6); for stage 3,
   a descriptor for `StepError` (`failure_descriptor.md`).
