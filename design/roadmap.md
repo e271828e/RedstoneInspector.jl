@@ -897,12 +897,18 @@ and one struct wire. Each new value came from
 reproduces the old pins on the old fixture. The refused older file is now
 a 3.0 one, the format before the core's D-512, and the newer one 5.0.
 The core's commits between the two pins add nothing else the page reads.
-*Landed on 2026-12-07, not pushed. Facts the next briefs take: the gate
-stands at 909 unit tests, 859 browser checks passed and 4 skipped, 2
-checks in `npm run live` and 131 Julia tests; the 30 fixtures hold
-1,717,703 bytes; `kinds` has 10 children, 11 root wires and two struct
-wires. No release, so the hosted page and the installed bundle still read
-3.0.*
+*Landed on 2026-12-07 at `48dde9d` and pushed, its CI green. Facts the
+next briefs take: the gate stands at 909 unit tests, 859 browser checks
+passed and 4 skipped, 2 checks in `npm run live` and 131 Julia tests; the
+30 fixtures hold 1,717,703 bytes; `kinds` has 10 children, 11 root wires
+and two struct wires. v0.1.6 released it on 2026-12-07, at `daa71c1` with
+the bot's `34d24db`. The run's Pages job failed fetching its artifact, and
+a re-run of that job alone deployed it. On the hosted page, in Chromium and
+Firefox, the README's five example links each loaded and reloaded three
+times with no page error, the about section read 0.1.6 and major 4, and a
+dropped `kinds` drew its tuple's double line; the check is
+`increments/20261207_pin_ecc8e52/probes/hosted.spec.ts`. The hosted page
+and the installed bundle read 4.0 from then.*
 
 **Parallelism.** The Julia track runs beside the frontend track by
 default: different language, files and suite, no merge risk, and it fills

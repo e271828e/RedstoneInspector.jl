@@ -13,11 +13,6 @@ mount, the tests' inline copies, the pin bumps to the core's `8f25b20`,
 `ecf2bb7`, `956242b` and `ecc8e52`, the cycle breaking by block pairs and
 the `NoFeedthrough` mark in the detail pane have landed (`roadmap.md`).
 
-- **The release that reads format 4.0.** The pin bump to the core's
-  `ecc8e52` has landed, and the page reads the core's `tuple` kind
-  (`roadmap.md`). Until a release, the hosted page and the installed
-  bundle read 3.0 and refuse every file a core from `9e0eba1e` on writes.
-  Left: the push and v0.1.6, each when the user asks.
 - **After the core's first release.** The bundle's docs constant flips
   from `dev/` to `stable/` (`build_release.md` answer 7). The first pin
   bump to the registered core turns the root's `[sources]` revision into a
