@@ -104,7 +104,7 @@ Open items live in `pending.md`.
    | `integer`, `float`, `number` | thin solid |
    | `boolean`, `enum`, `symbol` | thin dashed |
    | `vector`, any shape | thick solid |
-   | `struct` | double line |
+   | `struct`, `tuple` | double line |
    | `opaque` | thin dotted, gray |
 
    A vector of structs is thick: the outer kind wins. At a primitive
@@ -132,7 +132,9 @@ Open items live in `pending.md`.
    the longest horizontal segment among the port's wires, cut to that
    segment's length and drawn above the blocks. Amended 2026-11-12
    (increment 8's second look, 4.3): the struct's line was a triple line,
-   Simulink's bus, which the canvas never drew.*
+   Simulink's bus, which the canvas never drew. Amended 2026-12-07 (the
+   pin bump to the core's `ecc8e52`, its D-512): a tuple was a `struct`
+   marker; the user ruled its own kind the same double line.*
    *Why:* the dashed discrete-valued kinds tell the mode, the flags and the
    stop requests from the data path at a glance, which is what the closed
    loop needs. Answer 18 already commits the client to resolve every face

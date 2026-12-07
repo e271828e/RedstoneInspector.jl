@@ -176,6 +176,7 @@ Open items live in `pending.md`.
    | `T <: Real` | `{"kind": "number"}` |
    | `T <: SArray` the leaf walk opens | `{"kind": "vector", "shape": [3], "element": {…}}` |
    | `T <: Function`, or a field handle | `{"kind": "opaque"}` |
+   | an isbits tuple with elements | `{"kind": "tuple", "length": 2}` |
    | an isbits `NamedTuple` or struct with fields | `{"kind": "struct", "fields": ["x", "y"]}` |
    | anything else | `{"kind": "opaque"}` |
 
@@ -198,7 +199,9 @@ Open items live in `pending.md`.
    concrete struct with fields, with no opaque row ahead of it. Amended
    2026-12-04 (the pin bump to the core's `956242b`, its D-507, the user
    away): the `vector` row took every `StaticArray`, and a `FieldVector`
-   subtype read `vector`; no entry carried a `NoFeedthrough` mark.*
+   subtype read `vector`; no entry carried a `NoFeedthrough` mark. Amended
+   2026-12-07 (the pin bump to the core's `ecc8e52`, its D-512): a tuple
+   took the `struct` row, its `fields` its positions, `"1"`, `"2"`.*
    *Why the marker exists at all:* the type string stays beside it, but a
    client cannot evaluate `Angle <: Real`, reflect `fieldnames(Pose)` or
    call `instances(FlightPhase)`, and printed type names are not stable

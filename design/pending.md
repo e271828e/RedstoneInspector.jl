@@ -10,18 +10,14 @@ makes. `roadmap.md` holds the staging and each landed increment's facts.
 In working order, the first one next. Increments 1 to 11, 8b and 10b, the
 keyboard by family, the look pass, the example link with its fetch on
 mount, the tests' inline copies, the pin bumps to the core's `8f25b20`,
-`ecf2bb7` and `956242b`, the cycle breaking by block pairs and the
-`NoFeedthrough` mark in the detail pane have landed (`roadmap.md`).
+`ecf2bb7`, `956242b` and `ecc8e52`, the cycle breaking by block pairs and
+the `NoFeedthrough` mark in the detail pane have landed (`roadmap.md`).
 
-- **The pin bump to the core's `9e0eba1e` or later, with the `tuple`
-  kind.** The core writes a tuple's kind marker as
-  `{"kind": "tuple", "length": N}` at format 4.0
-  (`Redstone.jl/design/spec.md` §13.9, D-512). The page reads a tuple as a
-  `struct` with fields `"1"` and `"2"`, at 3.0. The bump takes the schema
-  copy, the generated types, the fixtures, `kindPhrase`, `wireClass` and
-  `descriptor_design.md`'s table. A tuple's wire takes the struct's double
-  line, ruled by the user on 2026-12-06, which amends `visual_grammar.md`
-  answer 4 with the bump. It waits for the core's push.
+- **The release that reads format 4.0.** The pin bump to the core's
+  `ecc8e52` has landed, and the page reads the core's `tuple` kind
+  (`roadmap.md`). Until a release, the hosted page and the installed
+  bundle read 3.0 and refuse every file a core from `9e0eba1e` on writes.
+  Left: the push and v0.1.6, each when the user asks.
 - **After the core's first release.** The bundle's docs constant flips
   from `dev/` to `stable/` (`build_release.md` answer 7). The first pin
   bump to the registered core turns the root's `[sources]` revision into a

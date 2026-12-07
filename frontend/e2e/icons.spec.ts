@@ -62,7 +62,7 @@ test("flight_modes: the icons of tracker and sensing/imu, by alias before type, 
 
 test("kinds and descent: the Constant's value, its opaque frame glyph, the stop request", async ({ page }) => {
   await drop(page, "kinds");
-  await expect(page.locator('g.icon[data-icon="constant"]')).toHaveCount(5);
+  await expect(page.locator('g.icon[data-icon="constant"]')).toHaveCount(6);
   await expect(icon(page, "fn")).toHaveAttribute("data-icon", "constant-opaque");
   await expect(icon(page, "fn").locator("use")).toHaveAttribute("href", "#icon-constant-opaque");
   // the opened entries joined, whole or cut at CONSTANT_WIDTH (60 px cuts it on a Mac), the whole in the title

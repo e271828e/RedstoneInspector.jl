@@ -117,7 +117,7 @@ test("before a drop: the landing's link opens five sections over the inert landi
   await expect(h.locator("p.privacy")).toContainText("The page loads nothing from any other site.");
   const about = h.locator("dl.about");
   await expect(about.locator("dd").nth(0)).toHaveText(VERSION);
-  await expect(about.locator("dd").nth(1)).toHaveText("major 3");
+  await expect(about.locator("dd").nth(1)).toHaveText("major 4");
   await expect(about.locator('a[target="_blank"][rel="noopener"]')).toHaveCount(3);
   await expect(about.locator("a").nth(0)).toHaveAttribute("href", "https://github.com/e271828e/RedstoneInspector.jl");
   await expect(about.locator("a").nth(1)).toHaveAttribute("href", "https://e271828e.github.io/RedstoneInspector.jl/");
@@ -183,7 +183,7 @@ test("at a window 360 px wide the help page does not scroll sideways, its addres
   expect(widths.scroll).toBe(widths.client);
 });
 
-test("kinds: the wire term says a double line for a struct, and its sample draws the struct as the canvas does, one background core over a wider line", async ({ page }) => {
+test("kinds: the wire term says a double line for a struct, a NamedTuple or a tuple, and its sample draws the line as the canvas does, one background core over a wider line", async ({ page }) => {
   await drop(page, "kinds");
   /** A struct's line and its cores: the core count, then each's computed stroke and width. */
   const struct = (root: string, line: string) => page.evaluate(({ root, line }) => {
@@ -193,14 +193,14 @@ test("kinds: the wire term says a double line for a struct, and its sample draws
     return { wires: wires.length, cores: cores.length, wire: look(w), core: cores.length ? look(cores[0]) : [] };
   }, { root, line });
   const canvas = await struct("svg.canvas", "path");
-  expect([canvas.wires, canvas.cores]).toEqual([1, 1]);
+  expect([canvas.wires, canvas.cores]).toEqual([2, 2]);
   expect(parseFloat(canvas.core[1])).toBeLessThan(parseFloat(canvas.wire[1]));
   expect(canvas.core[0]).not.toBe(canvas.wire[0]);
   await press(page, "?");
   await expect(help(page)).toHaveCount(1);
-  await expect(help(page).locator('li[data-term="wire"] p')).toContainText("thick for a vector, a double line for a struct.");
+  await expect(help(page).locator('li[data-term="wire"] p')).toContainText("thick for a vector, a double line for a struct, a NamedTuple or a tuple.");
   await expect(help(page).locator('li[data-term="wire"] p')).not.toContainText("triple");
-  expect(await struct('svg.sample[data-sample="wire"]', "line")).toEqual(canvas);
+  expect(await struct('svg.sample[data-sample="wire"]', "line")).toEqual({ ...canvas, wires: 1, cores: 1 });
 });
 
 test("flight_modes at cascade: ? and Escape, ? twice, ? and back, a push under it, the status bar's link", async ({ page }) => {

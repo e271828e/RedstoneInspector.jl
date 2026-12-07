@@ -182,13 +182,13 @@ y_feedthrough(::PhaseReader, (; u)) = (armed = u.phase === :armed,)
 
 scaled(k) = x -> k * x
 
-"The constants' pinned outputs, an integer, a rational, a vector, a matrix, a struct and a function, beside the modes."
+"The constants' pinned outputs, an integer, a rational, a vector, a matrix, a struct, a tuple and a function, beside the modes."
 kinds() = Group((; i = Constant(Int8(0)), r = Constant(1//2), v = Constant(SVector(1.0, 2.0)),
                    mat = Constant(SMatrix{2, 2}(1.0, 2.0, 3.0, 4.0)), nt = Constant((a = 1.0, b = 2.0)),
-                   fn = Constant(scaled(2.0)), g = GearMode(), s = PhaseSelector(), p = PhaseReader());
+                   tup = Constant((1.0, 2.0)), fn = Constant(scaled(2.0)), g = GearMode(), s = PhaseSelector(), p = PhaseReader());
                 local_wires = ("s/phase" => "p/phase",),
                 output_wires = ("i/y" => "i", "r/y" => "r", "v/y" => "v", "mat/y" => "mat", "nt/y" => "nt",
-                                "fn/y" => "fn", "g/gear" => "gear", "g/y" => "g_y", "p/armed" => "armed"))
+                                "tup/y" => "tup", "fn/y" => "fn", "g/gear" => "gear", "g/y" => "g_y", "p/armed" => "armed"))
 
 # --- rates: two anchors and a relative rate ---------------------------------------
 

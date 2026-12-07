@@ -111,12 +111,12 @@ async function expectLabels(page: Page, fixture: string): Promise<Map<string, st
 
 test("kinds: one wire of every class, each drawn by its kind; the type labels by y and the toggle, kept across a reload", async ({ page }) => {
   await drop(page, "kinds");
-  const kinds = { scalar: 3, flag: 3, vector: 2, struct: 1, opaque: 1 };
-  await expect(page.locator("path.wire")).toHaveCount(10);
+  const kinds = { scalar: 3, flag: 3, vector: 2, struct: 2, opaque: 1 };
+  await expect(page.locator("path.wire")).toHaveCount(11);
   for (const [k, n] of Object.entries(kinds)) await expect(page.locator(`path.wire[data-kind="${k}"]`), k).toHaveCount(n);
-  // the struct's core: one, the same d, drawn after the wire and narrower
-  const struct = page.locator('path.wire[data-kind="struct"]');
-  await expect(page.locator("path.wire-core")).toHaveCount(1);
+  // a core over each struct wire, the NamedTuple's and the tuple's; the first's has the same d, drawn after the wire and narrower
+  const struct = page.locator('path.wire[data-kind="struct"]').first();
+  await expect(page.locator("path.wire-core")).toHaveCount(2);
   const core = page.locator(`path.wire-core[data-wire="${await struct.getAttribute("data-wire")}"]`);
   expect(await core.getAttribute("d")).toBe(await struct.getAttribute("d"));
   // its arrowhead rides on the core, drawn last, so the core does not cross it

@@ -12,7 +12,7 @@ const ROWS: [string, number, number][] = [
   ["failure_cycle", 3, 3],
   ["failure_nested", 4, 3],
   ["failure_probe", 5, 3],
-  ["kinds", 10, 10],
+  ["kinds", 11, 11],
   ["large", 171, 151],
   ["library", 42, 42],
   ["primitive", 1, 1],

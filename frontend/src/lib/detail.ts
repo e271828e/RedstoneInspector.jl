@@ -20,13 +20,15 @@ export interface Selection {
   target: Selected;
 }
 
-/** A kind marker as a short phrase: `vector 2 of float`, `array 2×2 of float`, `struct {a, b}`, `enum {up, down}`. */
+/** A kind marker as a short phrase: `vector 2 of float`, `array 2×2 of float`, `struct {a, b}`, `tuple of 2`, `enum {up, down}`. */
 export function kindPhrase(k: KindMarker): string {
   switch (k.kind) {
     case "enum":
       return `enum {${k.values.join(", ")}}`;
     case "struct":
       return `struct {${k.fields.join(", ")}}`;
+    case "tuple":
+      return `tuple of ${k.length}`;
     case "vector":
       return `${k.shape.length === 1 ? "vector" : "array"} ${k.shape.join("×")} of ${kindPhrase(k.element)}`;
     default:

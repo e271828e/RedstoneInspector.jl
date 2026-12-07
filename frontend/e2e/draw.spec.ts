@@ -50,7 +50,7 @@ const TABLE: Record<string, Record<string, Pins>> = {
   flight_modes_deployment: FLIGHT_MODES,
   containers: { "": row(8, 7, 1, 1, 1, 0, 0), scale: row(3, 2, 1, 1, 0, 0, 0) },
   primitive: { "": row(5, 4, 2, 2, 0, 1, 0) },
-  kinds: { "": row(18, 10, 0, 9, 0, 9, 6) },
+  kinds: { "": row(20, 11, 0, 10, 0, 10, 7) },
   rates: RATES,
   rates_deployment: RATES,
   large: { "": row(156, 323, 4, 2, 10, 294, 4), ...Object.fromEntries(LARGE_INNER.map((p) => [p, row(4, 3, 1, 1, 0, 2, 0)])) },

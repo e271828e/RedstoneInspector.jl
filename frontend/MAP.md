@@ -142,7 +142,8 @@ them to the stores. The code imports the generated types by name from
   deployment's `D₀ 2 · Φ₀ 1`, `1/50 s`, `A₀`, a build's `1/50 s · τ 0`, `A₂`. A **frames table** is a discrete
   primitive's or a rate scope's timing in the four frames of
   `deployment_overlay.md` answer 3, a row each (`FramesRow`). A wire's **class** is `scalar`,
-  `flag`, `vector`, `struct` or `opaque`, from its terminal producer's kind.
+  `flag`, `vector`, `struct` or `opaque`, from its terminal producer's kind, a
+  `tuple` drawing as a `struct`.
 - A **diagnostic** is a failure body's `diagnostics` row or any body's
   `warnings` row, one list (`diagnosticsOf`), errors first, keyed by its
   **index** there; its **severity** is `error` or `warning`. A loop's

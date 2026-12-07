@@ -112,9 +112,9 @@ test("failure_cycle reads failure and opens the drawer on its one diagnostic", a
 
 test("a minor 1 copy of descent shows the note in the status bar", async ({ page }) => {
   const d = JSON.parse(fixtureText("descent"));
-  d.format_version = { major: 3, minor: 1 };
+  d.format_version = { major: 4, minor: 1 };
   await drop(page, "descent", JSON.stringify(d));
-  await expect(status(page).locator(".note")).toContainText("format 3.1");
+  await expect(status(page).locator(".note")).toContainText("format 4.1");
 });
 
 test("flight_modes: Shift-q and Shift-e collapse and expand the tree and the detail pane, kept across a reload; collapsing the pane holding the focus moves it to the canvas; the retired m and i do nothing", async ({ page }) => {

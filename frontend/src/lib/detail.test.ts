@@ -28,15 +28,17 @@ describe("kindPhrase", () => {
     [{ kind: "vector", shape: [2, 3, 4], element: { kind: "integer" } }, "array 2×3×4 of integer"],
     [{ kind: "vector", shape: [2], element: { kind: "struct", fields: ["x", "y"] } }, "vector 2 of struct {x, y}"],
     [{ kind: "struct", fields: ["x", "y"] }, "struct {x, y}"],
+    [{ kind: "tuple", length: 3 }, "tuple of 3"],
+    [{ kind: "vector", shape: [2], element: { kind: "tuple", length: 2 } }, "vector 2 of tuple of 2"],
   ])("%j reads %s", (k, phrase) => expect(kindPhrase(k)).toBe(phrase));
 
-  it("kinds' eleven faces", () => {
+  it("kinds' twelve faces", () => {
     const m = fixtureModel("kinds");
     const phrases = Object.fromEntries([...m.tree!.byPath.values()].flatMap((n) =>
       n.class === "primitive" ? [...n.inputs, ...n.outputs].map((f) => [`${n.path}.${f.name}`, kindPhrase(f.kind)]) : []));
     expect(phrases).toEqual({
       "i.y": "integer", "r.y": "number", "v.y": "vector 2 of float", "mat.y": "array 2×2 of float",
-      "nt.y": "struct {a, b}", "fn.y": "opaque", "g.gear": "enum {up, down}", "g.y": "float",
+      "nt.y": "struct {a, b}", "tup.y": "tuple of 2", "fn.y": "opaque", "g.gear": "enum {up, down}", "g.y": "float",
       "s.phase": "symbol", "p.phase": "symbol", "p.armed": "boolean",
     });
   });
@@ -219,7 +221,7 @@ describe("flight_modes's elements", () => {
     expect(pinFacts(cl, "cascade", "⟨in⟩h_ref")!.pinned).toBeUndefined();
     expect(pinFacts(cl, "cascade", "⟨out⟩δe")!.pinned).toBeUndefined();
     const kinds = fixtureModel("kinds");
-    expect(levelFacts(kinds, "").outputs.map((f) => f.pinned)).toEqual(Array(9).fill(undefined));
+    expect(levelFacts(kinds, "").outputs.map((f) => f.pinned)).toEqual(Array(10).fill(undefined));
     expect(pinFacts(kinds, "", "⟨out⟩i")!.pinned).toBeUndefined();
     expect(portFacts(kinds, "", "i|out|y")!.pinned).toBe(true);
     const lib = fixtureModel("library");

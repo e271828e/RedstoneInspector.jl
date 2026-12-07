@@ -15,7 +15,7 @@ const STRUCTURES = ["aircraft", "descent", "flight_modes", "flight_modes_deploym
 describe("the root level", () => {
   it.each([
     ["aircraft", 3, 2], ["descent", 5, 4], ["flight_modes", 11, 35], ["flight_modes_deployment", 11, 35], ["containers", 8, 7],
-    ["kinds", 18, 10], ["rates", 6, 5], ["large", 156, 323], ["failure_cycle", 5, 5], ["library", 43, 48],
+    ["kinds", 20, 11], ["rates", 6, 5], ["large", 156, 323], ["failure_cycle", 5, 5], ["library", 43, 48],
     ["failure_nested", 5, 5], ["failure_probe", 3, 1], ["warning", 4, 3],
   ] as const)("%s: %i blocks, %i wires", (name, blocks, wires) => {
     const l = level(name);

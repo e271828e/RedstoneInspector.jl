@@ -883,6 +883,27 @@ on 2026-12-04 at `8ffb060`, pushed, and released in v0.1.5. Facts the next brief
 run live` and 131 Julia tests; three mutants, the flag, the prefix's
 exception and the facts line's word, each turn a check red.*
 
+**The pin to the core's `ecc8e52`, for format 4.0.** Asked by the user on
+2026-12-07, after the core's D-512 moved the descriptor to 4.0: a tuple
+the leaf walk opens is marked `{"kind": "tuple", "length": N}`, where it
+was a `struct` whose fields were its positions. A tuple's wire draws as a
+struct's, the double line, ruled by the user on 2026-12-06, and the help
+page's wire term says the double line stands for a struct, a NamedTuple
+or a tuple. The detail pane and the root inputs' table read `tuple of 2`.
+`kinds` gains `tup`, a `Constant` of `(1.0, 2.0)`, so the page's checks
+meet the new kind. Its counts moved by one child, one wire, one output pin
+and one struct wire. Each new value came from
+`increments/20261207_pin_ecc8e52/probes/kinds_oracle.py`, which first
+reproduces the old pins on the old fixture. The refused older file is now
+a 3.0 one, the format before the core's D-512, and the newer one 5.0.
+The core's commits between the two pins add nothing else the page reads.
+*Landed on 2026-12-07, not pushed. Facts the next briefs take: the gate
+stands at 909 unit tests, 859 browser checks passed and 4 skipped, 2
+checks in `npm run live` and 131 Julia tests; the 30 fixtures hold
+1,717,703 bytes; `kinds` has 10 children, 11 root wires and two struct
+wires. No release, so the hosted page and the installed bundle still read
+3.0.*
+
 **Parallelism.** The Julia track runs beside the frontend track by
 default: different language, files and suite, no merge risk, and it fills
 the agents' time while the user looks. Inside the frontend the chain is 2,

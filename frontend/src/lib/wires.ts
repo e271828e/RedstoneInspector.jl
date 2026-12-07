@@ -9,13 +9,13 @@ import { faceInfo } from "./resolve";
 /** The five line styles: thin solid, thin dashed, thick, the double line, thin dotted. */
 export type WireClass = "scalar" | "flag" | "vector" | "struct" | "opaque";
 
-/** A kind marker's class; the outer kind wins, so a vector of anything is `vector`. */
+/** A kind marker's class; the outer kind wins, so a vector of anything is `vector`, and a tuple draws as a struct. */
 export function wireClass(k: KindMarker): WireClass {
   switch (k.kind) {
     case "integer": case "float": case "number": return "scalar";
     case "boolean": case "enum": case "symbol": return "flag";
     case "vector": return "vector";
-    case "struct": return "struct";
+    case "struct": case "tuple": return "struct";
     default: return "opaque";
   }
 }

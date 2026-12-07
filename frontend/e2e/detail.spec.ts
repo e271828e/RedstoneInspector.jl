@@ -683,19 +683,19 @@ for (const width of [600, 240]) {
   });
 }
 
-test("the level's facts count its children and wires: aircraft's one child and two wires, kinds' nine and ten", async ({ page }) => {
+test("the level's facts count its children and wires: aircraft's one child and two wires, kinds' ten and eleven", async ({ page }) => {
   await drop(page, "aircraft");
   await expect(fact(page, "children")).toHaveText("1");
   await expect(fact(page, "wires")).toHaveText("2");
   await drop(page, "kinds");
-  await expect(fact(page, "children")).toHaveText("9");
-  await expect(fact(page, "wires")).toHaveText("10");
+  await expect(fact(page, "children")).toHaveText("10");
+  await expect(fact(page, "wires")).toHaveText("11");
 });
 
 test("kinds: the root's output faces, fed by pinned primitives, carry no pinned mark, nor does the pin ⟨out⟩i; the primitive's own port does", async ({ page }) => {
   await drop(page, "kinds");
-  await expect(pane(page).locator("table.faces tr.out")).toHaveCount(9);
-  await expect(pane(page).locator("table.faces td.pinned")).toHaveText(Array(9).fill(""));
+  await expect(pane(page).locator("table.faces tr.out")).toHaveCount(10);
+  await expect(pane(page).locator("table.faces td.pinned")).toHaveText(Array(10).fill(""));
   await page.locator('g.block[data-id="⟨out⟩i"]').click();
   await expect(pane(page)).toHaveAttribute("data-kind", "pin");
   await expect(pane(page).locator("p.facts")).toHaveCount(0);

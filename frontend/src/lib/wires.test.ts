@@ -15,7 +15,7 @@ function tally(m: Model, path: string): Record<string, number> {
 const cl = fixtureModel("flight_modes");
 
 describe("wireClass", () => {
-  it("maps kinds' eleven faces by the outer kind", () => {
+  it("maps kinds' twelve faces by the outer kind, a tuple as a struct", () => {
     const k = fixtureModel("kinds");
     const got: [string, WireClass][] = [];
     for (const n of k.structure!.nodes) {
@@ -23,7 +23,7 @@ describe("wireClass", () => {
       for (const f of [...(n as PrimitiveNode).inputs, ...(n as PrimitiveNode).outputs]) got.push([`${n.path}.${f.name}`, wireClass(f.kind)]);
     }
     expect(Object.fromEntries(got)).toEqual({
-      "i.y": "scalar", "r.y": "scalar", "v.y": "vector", "mat.y": "vector", "nt.y": "struct", "fn.y": "opaque",
+      "i.y": "scalar", "r.y": "scalar", "v.y": "vector", "mat.y": "vector", "nt.y": "struct", "tup.y": "struct", "fn.y": "opaque",
       "g.gear": "flag", "g.y": "scalar", "s.phase": "flag", "p.phase": "flag", "p.armed": "flag",
     });
   });
@@ -50,8 +50,9 @@ describe("levelWireClasses", () => {
 
   it("gives kinds' root one wire of every class", () => {
     const k = fixtureModel("kinds");
-    expect(tally(k, "")).toEqual({ scalar: 3, flag: 3, vector: 2, struct: 1, opaque: 1 });
+    expect(tally(k, "")).toEqual({ scalar: 3, flag: 3, vector: 2, struct: 2, opaque: 1 });
     expect(levelWireClasses(k, level(k, "")).get("⟨out⟩nt|in|nt")).toBe("struct");
+    expect(levelWireClasses(k, level(k, "")).get("⟨out⟩tup|in|tup")).toBe("struct");
   });
 });
 

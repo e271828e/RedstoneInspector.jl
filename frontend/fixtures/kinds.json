@@ -1,6 +1,6 @@
 {
   "format_version": {
-    "major": 3,
+    "major": 4,
     "minor": 0
   },
   "redstone_version": "0.1.0",
@@ -13,7 +13,7 @@
           "path": "",
           "class": "assembly",
           "type": "Redstone.Group",
-          "signature": "Redstone.Group{@NamedTuple{i::Redstone.Library.Constant{Int8}, r::Redstone.Library.Constant{Rational{Int64}}, v::Redstone.Library.Constant{StaticArraysCore.SVector{2, Float64}}, mat::Redstone.Library.Constant{StaticArraysCore.SMatrix{2, 2, Float64, 4}}, nt::Redstone.Library.Constant{@NamedTuple{a::Float64, b::Float64}}, fn::Redstone.Library.Constant{Main.Synthetic.var\"#scaled##0#scaled##1\"{Float64}}, g::Main.Synthetic.GearMode, s::Main.Synthetic.PhaseSelector, p::Main.Synthetic.PhaseReader}, Tuple{Pair{String, String}}, Tuple{}, NTuple{9, Pair{String, String}}, @NamedTuple{}}",
+          "signature": "Redstone.Group{@NamedTuple{i::Redstone.Library.Constant{Int8}, r::Redstone.Library.Constant{Rational{Int64}}, v::Redstone.Library.Constant{StaticArraysCore.SVector{2, Float64}}, mat::Redstone.Library.Constant{StaticArraysCore.SMatrix{2, 2, Float64, 4}}, nt::Redstone.Library.Constant{@NamedTuple{a::Float64, b::Float64}}, tup::Redstone.Library.Constant{Tuple{Float64, Float64}}, fn::Redstone.Library.Constant{Main.Synthetic.var\"#scaled##0#scaled##1\"{Float64}}, g::Main.Synthetic.GearMode, s::Main.Synthetic.PhaseSelector, p::Main.Synthetic.PhaseReader}, Tuple{Pair{String, String}}, Tuple{}, NTuple{10, Pair{String, String}}, @NamedTuple{}}",
           "inputs": [],
           "outputs": [
             {
@@ -30,6 +30,9 @@
             },
             {
               "name": "nt"
+            },
+            {
+              "name": "tup"
             },
             {
               "name": "fn"
@@ -107,6 +110,16 @@
             },
             {
               "from": {
+                "path": "tup",
+                "port": "y"
+              },
+              "to": {
+                "path": "",
+                "port": "tup"
+              }
+            },
+            {
+              "from": {
                 "path": "fn",
                 "port": "y"
               },
@@ -157,7 +170,7 @@
             },
             {
               "name": "output_wires",
-              "value": "(\"i/y\"=>\"i\", \"r/y\"=>\"r\", \"v/y\"=>\"v\", \"mat/y\"=>\"mat\", \"nt/y\"=>\"nt\", \"fn/y\"=>\"fn\",…"
+              "value": "(\"i/y\"=>\"i\", \"r/y\"=>\"r\", \"v/y\"=>\"v\", \"mat/y\"=>\"mat\", \"nt/y\"=>\"nt\", \"tup/y\"=>\"tup…"
             },
             {
               "name": "sample_times",
@@ -347,6 +360,39 @@
           ]
         },
         {
+          "path": "tup",
+          "field": "children",
+          "key": "tup",
+          "class": "primitive",
+          "tier": "continuous",
+          "timing": {
+            "anchor": 0,
+            "D": 1,
+            "phi": 0
+          },
+          "rates": [],
+          "type": "Redstone.Library.Constant",
+          "signature": "Redstone.Library.Constant{Tuple{Float64, Float64}}",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "y",
+              "type": "Tuple{Float64, Float64}",
+              "kind": {
+                "kind": "tuple",
+                "length": 2
+              },
+              "pinned": true
+            }
+          ],
+          "parameters": [
+            {
+              "name": "value",
+              "value": "(1.0, 2.0)"
+            }
+          ]
+        },
+        {
           "path": "fn",
           "field": "children",
           "key": "fn",
@@ -496,28 +542,28 @@
           "locations": [
             {
               "function": "sample_times",
-              "file": "<depot>/packages/Redstone/STICq/src/assembly.jl",
-              "line": 1015
+              "file": "<depot>/packages/Redstone/8uroB/src/assembly.jl",
+              "line": 1066
             },
             {
               "function": "local_wires",
-              "file": "<depot>/packages/Redstone/STICq/src/assembly.jl",
-              "line": 1012
+              "file": "<depot>/packages/Redstone/8uroB/src/assembly.jl",
+              "line": 1063
             },
             {
               "function": "input_wires",
-              "file": "<depot>/packages/Redstone/STICq/src/assembly.jl",
-              "line": 1013
+              "file": "<depot>/packages/Redstone/8uroB/src/assembly.jl",
+              "line": 1064
             },
             {
               "function": "output_wires",
-              "file": "<depot>/packages/Redstone/STICq/src/assembly.jl",
-              "line": 1014
+              "file": "<depot>/packages/Redstone/8uroB/src/assembly.jl",
+              "line": 1065
             },
             {
               "function": "transparent_container",
-              "file": "<depot>/packages/Redstone/STICq/src/assembly.jl",
-              "line": 1016
+              "file": "<depot>/packages/Redstone/8uroB/src/assembly.jl",
+              "line": 1067
             }
           ]
         },
@@ -527,12 +573,12 @@
           "locations": [
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/STICq/src/library.jl",
+              "file": "<depot>/packages/Redstone/8uroB/src/library.jl",
               "line": 397
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/STICq/src/library.jl",
+              "file": "<depot>/packages/Redstone/8uroB/src/library.jl",
               "line": 396
             }
           ]
@@ -604,6 +650,7 @@
         "v",
         "mat",
         "nt",
+        "tup",
         "fn",
         "g",
         "s",
@@ -640,6 +687,13 @@
         },
         {
           "path": "nt",
+          "stage1": [
+            "y"
+          ],
+          "stage2": []
+        },
+        {
+          "path": "tup",
           "stage1": [
             "y"
           ],
@@ -700,6 +754,11 @@
         },
         {
           "path": "nt",
+          "events": [],
+          "bundle": []
+        },
+        {
+          "path": "tup",
           "events": [],
           "bundle": []
         },

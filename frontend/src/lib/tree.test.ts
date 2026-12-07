@@ -12,7 +12,7 @@ const TABLE: [string, number, number, number, [number, number, number]][] = [
   ["flight_modes_deployment", 42, 9, 6, [0, 0, 41]],
   ["containers", 8, 2, 6, [1, 4, 2]],
   ["primitive", 1, 0, 0, [0, 0, 0]],
-  ["kinds", 10, 1, 9, [0, 0, 9]],
+  ["kinds", 11, 1, 10, [0, 0, 10]],
   ["rates", 8, 4, 3, [0, 0, 7]],
   ["large", 171, 11, 150, [0, 0, 170]],
   ["failure_cycle", 3, 1, 2, [0, 0, 2]],
