@@ -1,7 +1,7 @@
 name = "RedstoneInspector"
 uuid = "45843df5-9334-4d9d-947e-db062adebde9"
 authors = ["Miguel Alonso <miguel883@gmail.com>"]
-version = "0.1.5"
+version = "0.1.6"
 
 [workspace]
 projects = ["test", "scripts"]
