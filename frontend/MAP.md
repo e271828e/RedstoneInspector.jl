@@ -679,8 +679,9 @@ and double density: `hero.png`, `cascade.png` and `diagnostics.png`, and the
 core tutorial's `longitudinal.png`, `pitch_hold.png`, `piloted.png`,
 `approach.png` and `flight_modes.png`, in `e2e/readme/`, ignored. The page
 takes no key before a model, so each test writes `redstone-inspector/prefs`
-before the page loads: the detail pane folded, or open at 480 px for
-`longitudinal.png`, the color mode, `diagnostics.png`'s drawer 280 px. CI
+before the page loads: the detail pane folded, or open at 480 px with the
+tree folded for `longitudinal.png`; tier colors for it and
+`diagnostics.png`, rate for the rest; `diagnostics.png`'s drawer 280 px. CI
 uploads the folder as `readme`, and the `pages` job serves it as `img/`.
 
 ## The generated types and the scripts
