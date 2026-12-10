@@ -1,13 +1,13 @@
 # The tutorial's images after the user's look, notes
 
-The user looked at the images v0.1.7 hosts on 2026-12-10 and gave six
+The user looked at the images v0.1.7 hosts on 2026-12-10 and gave seven
 rulings. This increment carries them out. It is committed on master and
 stops there: no version bump, no push and no release. The user
 looks at the redrawn images first, then v0.1.8 releases them.
 
 ## The rulings
 
-All six are the user's own, of 2026-12-10.
+All seven are the user's own, of 2026-12-10.
 
 1. **`longitudinal.png` folds the tree.** The detail pane stays open at
    480 px. The tree holds one row there, so folding it loses nothing and
@@ -33,12 +33,12 @@ All six are the user's own, of 2026-12-10.
    legend does not show. This supersedes ruling 5 of the same notes for
    this one image. Ruled after the first five, while they were being
    made.
-
-`flight_modes.png` shows no face names at the root's zoom. The user has
-not ruled on it, and it waits on `pending.md`'s first bullet. It is a
-matter of fonts too. The fit's scale is 0.691 in the probe's fonts below
-and 0.702 in a Mac's, either side of the 0.7 under which the page drops
-face names, so a Mac's capture shows them.
+7. **`flight_modes.png` folds the tree too**, so that its face names show
+   in CI's fonts; the detail pane stays folded. Ruled after the first
+   six, on the observation that v0.1.7's image shows none. With the tree
+   open the fit's scale is 0.691 in the probe's fonts below and 0.702 in
+   a Mac's, either side of the 0.7 under which the page drops face names,
+   so a Mac's capture never showed the fault.
 
 ## What each ruling reached
 
@@ -71,6 +71,12 @@ face names, so a Mac's capture shows them.
   legend shows in rate mode and none in tier mode, and the map's
   paragraph. No legend shows on `approach.png`. The `3 clocks` pill
   leaves the vehicle with the rate colors; the `1 event` pill stays.
+- **Ruling 7.** `readme.spec.ts`, whose images now name the panes they
+  fold, and the map's paragraph. The fit's scale rises to 0.889 in the
+  probe's fonts and 0.888 in a Mac's. The image's test checks that the
+  level is drawn at `full`, with its face names. The tree left open turns
+  that check red in the probe's fonts and leaves it green in a Mac's.
+  Next nearest the floor is `piloted.png`, at 0.735 in the probe's fonts.
 
 ## CI's fonts, imitated
 
@@ -85,8 +91,9 @@ that copy.
   `longitudinal_deployr` and the same two tabs on two lines, with the
   blocks and panes in the same places. The two images still differ in
   the text's rasterization and in a pixel or two of its height.
-- **The new images are clean in it.** All eight captures pass, the two
-  new checks included, and `longitudinal.png` was read by eye.
+- **The new images are clean in it.** All eight captures pass, the new
+  checks included, and `longitudinal.png`, `approach.png`, `piloted.png`
+  and `flight_modes.png` were read by eye.
 - **The checks go red.** In the probe's fonts, the tree left open fails
   the check on the tabs, at 28 px where one line stays under 20. The old
   label with it fails the check on the path, cut by 33 px. Both pass in
@@ -102,6 +109,10 @@ At `d185abe`, the last commit that is not a record: 942 unit tests;
 Chromium and Firefox; 2 checks in `npm run live`; 131 Julia tests. The
 fixture script run again changes no byte. The counts are those of the pin
 to `d53fb02`.
+
+Ruling 7 came after, at `6659a47`, and touches one browser check and the
+map alone: `npm run check` clean, 886 browser checks passed and 4 skipped,
+and all eight captures passing in the probe's fonts.
 
 ## For the release
 

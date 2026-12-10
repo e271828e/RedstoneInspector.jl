@@ -948,8 +948,9 @@ first group; the check is
 
 **The tutorial's images, after the user's look.** From `pending.md`'s
 first bullet on 2026-12-10: the user looked at v0.1.7's images and gave
-six rulings. `longitudinal.png` folds the tree and its example is
-labelled `Longitudinal`, `approach.png` is drawn in tier colors,
+seven rulings. `longitudinal.png` folds the tree and its example is
+labelled `Longitudinal`, `flight_modes.png` folds the tree so that its
+face names show in CI's fonts, `approach.png` is drawn in tier colors,
 `approach_deployment` runs at chapter 7's frame of `1/400 s`, the release
 checklist counts no links, and the script's trim baseline stays. Every
 image's capture now checks that the level's path is whole and that no
