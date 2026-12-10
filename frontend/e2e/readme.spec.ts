@@ -20,7 +20,7 @@ async function prefs(page: Page, mode: "tier" | "rate", { drawer = 200, detail }
   { mode, drawer, detail });
 }
 
-/** The level drawn, the pointer on the status bar, the focus dropped, a fit, then the image: the one side pane `open`. */
+/** The level drawn, the pointer on the status bar, the focus dropped, a fit, then the image: the one side pane `open`, a legend in rate mode alone. */
 async function capture(page: Page, name: string, mode: "tier" | "rate", level: string, open: "tree" | "detail" = "tree") {
   await expect(page.locator(readyLevel(level))).toHaveCount(1);
   const bar = (await status(page).boundingBox())!;
@@ -30,6 +30,7 @@ async function capture(page: Page, name: string, mode: "tier" | "rate", level: s
   await expect(page.locator(`.pane.side[data-pane="${open}"]`)).not.toHaveClass(/collapsed/);
   await expect(page.locator(".pane.side.collapsed")).toHaveCount(1);
   await expect(status(page).locator(".mode")).toHaveAttribute("data-mode", mode);
+  await expect(page.locator("div.legend")).toHaveCount(mode === "rate" ? 1 : 0);
   await expect(page.locator("svg.canvas .hover")).toHaveCount(0);
   await expect(page.locator(".focused")).toHaveCount(0);
   await expect(page.locator(".selected")).toHaveCount(0);
@@ -72,8 +73,8 @@ test("diagnostics: failure_cycle's root in tier colors, the drawer open on its o
   await capture(page, "diagnostics", "tier", "");
 });
 
-// The core tutorial's chapter-end models, one image each at the root, rate colors where the model has more than
-// one rate (chapter 5's is cascade.png). Chapter 1's
+// The core tutorial's chapter-end models, one image each at the root, rate colors where the root draws more than
+// one rate (chapter 5's is cascade.png); chapter 7's vehicle is closed, so its legend would hold one line. Chapter 1's
 // model is one block, so its pane stays open on the root's facts, wide enough to set the parameters in two columns, and
 // its tree, of one row, is folded.
 test("longitudinal: chapter 1's longitudinal_deployment at the root in tier colors, the detail pane open on its facts, the tree folded", async ({ page }) => {
@@ -85,15 +86,15 @@ test("longitudinal: chapter 1's longitudinal_deployment at the root in tier colo
   await capture(page, "longitudinal", "tier", "", "detail");
 });
 
-for (const [name, chapter, fixture] of [
-  ["pitch_hold", 4, "pitch_hold_deployment"],
-  ["piloted", 6, "piloted_deployment"],
-  ["approach", 7, "approach_deployment"],
-  ["flight_modes", 9, "flight_modes_deployment"],
+for (const [name, chapter, fixture, mode] of [
+  ["pitch_hold", 4, "pitch_hold_deployment", "rate"],
+  ["piloted", 6, "piloted_deployment", "rate"],
+  ["approach", 7, "approach_deployment", "tier"],
+  ["flight_modes", 9, "flight_modes_deployment", "rate"],
 ] as const) {
-  test(`${name}: chapter ${chapter}'s ${fixture} at the root in rate colors`, async ({ page }) => {
-    await prefs(page, "rate");
+  test(`${name}: chapter ${chapter}'s ${fixture} at the root in ${mode} colors`, async ({ page }) => {
+    await prefs(page, mode);
     await drop(page, fixture);
-    await capture(page, name, "rate", "");
+    await capture(page, name, mode, "");
   });
 }
