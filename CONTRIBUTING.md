@@ -48,10 +48,11 @@ deleting the manifest, the fixture script refuses to run.
 the major of the descriptor's format or renames a name the package calls.
 Until the core's first release a reader installs the core's master. So such
 a change is followed at once by a pin bump and a release. After the first
-release it is followed by a pin bump before the next core release, and that
-bump is not released, so master is not released while it stands. Each
-breaking core release is followed at once by an inspector release, and the
-core's announcement waits for it. `design/build_release.md` answer 2 gives
+release it is followed by a pin bump before the next core release, on a
+branch, whose pull request runs the checks. The branch is not released, and
+master keeps its pin and stays free to release. Each breaking core release
+is followed at once by an inspector release, which merges the branch, and
+the core's announcement waits for it. `design/build_release.md` answer 2 gives
 the reasons and the form of each pin.
 
 ## Releasing

@@ -29,8 +29,8 @@ the `NoFeedthrough` mark in the detail pane have landed (`roadmap.md`).
   bump to the registered core turns the root's `[sources]` revision into a
   `[compat]` range, and `scripts/`'s exact pin into an equality bound plus
   the release tag (answer 2). The schema's `$id` resolves only once that
-  release deploys `stable/`. From then the pin moves at a core release,
-  and before one only to prepare for it (`CONTRIBUTING.md`, "The pin").
+  release deploys `stable/`. From then master's pin moves only at a core
+  release, and a branch prepares for one (`CONTRIBUTING.md`, "The pin").
 - **The inspector's registration**, after the core's and before the core's
   announcement, so that the tutorial installs both by name on that day. The
   registration comment goes on the commit the workflow tagged, which holds

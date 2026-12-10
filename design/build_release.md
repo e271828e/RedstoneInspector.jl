@@ -118,30 +118,33 @@ Open items live in `pending.md`.
    user installs the core's master, so such a change is followed at once
    by a pin bump and a release. After it a user installs registered
    versions, and the core's master may run ahead. The change is then
-   followed by a preparatory bump before the next core release: both
-   projects name the core by `[sources]` at one revision again, as before
-   the first release, with bounds that admit the version the core's master
-   states. A preparatory bump is not released, since its page would read a
-   major that no registered core writes (answer 1), so master is not
-   released while one stands. Each breaking core release is followed at
-   once by an inspector release, which turns the entries back into the
-   range and the tag, and the core's announcement waits for it.
+   followed by a preparatory bump before the next core release, on a
+   branch. There both projects name the core by `[sources]` at one
+   revision again, as before the first release, with bounds that admit the
+   version the core's master states. The branch is not released, since its
+   page would read a major that no registered core writes (answer 1).
+   Master keeps the registered pin and stays free to release. Each
+   breaking core release is followed at once by an inspector release,
+   which merges the branch with its entries turned back into the range and
+   the tag, and the core's announcement waits for it.
    *Amended 2026-10-30 (increment 1): with the root's entry in place, both
    members were to instantiate. Amended 2026-11-30 (increment 11, C6): the
    README held the instructions for a checkout. Amended 2026-12-10 (the
    user's ruling, in the core's tutorial review): the answer did not say
-   when the pin moves, and `pending.md` had it move only at a core release
-   once the core registered.*
+   when the pin moves, or where a bump ahead of a core release stands.*
    *Why:* `[sources]` with `subdir` is what Pkg offers for exactly this,
    and keeping the examples out of the package's dependencies spares every
    user ControlSystemsBase. The page is the format's only reader, so a
    preparatory bump tests a format change before the core's tag freezes
-   it, and it leaves the release day the range, the tag and the release.
+   it, and it leaves the release day the merge, the range, the tag and the
+   release.
    *Rejected:* including the examples' source
    files from `pkgdir(Redstone)/examples`, which the installed tree does
    contain, since their dependencies still need an environment and the
    script would re-implement `subdir`; committing the manifest as the pin,
-   which pins HTTP, JSON and everything else too.
+   which pins HTTP, JSON and everything else too; the preparatory bump on
+   master, which holds back every release of the inspector's own until
+   the core's.
 
 3. **The repo layout.** The fixtures take their constructors' names, as
    the spike's did.
