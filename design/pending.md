@@ -21,8 +21,9 @@ tutorial's models, hosted, have landed (`roadmap.md`).
   remains is the user's look at the redrawn images, then the release of
   v0.1.8. CI's run before that release draws them in its own fonts, which
   a local probe has only imitated. One observation waits for the look,
-  unruled: `flight_modes.png` shows no face names at the root's zoom. No
-  name is a contract until the core's tutorial cites it.
+  unruled: `flight_modes.png` shows no face names at the root's zoom,
+  which is 0.691 in CI's fonts, under the floor of 0.7; a Mac's capture,
+  at 0.702, shows them. No name is a contract until the core's tutorial cites it.
 - **After the core's first release.** The bundle's docs constant flips
   from `dev/` to `stable/` (`build_release.md` answer 7). The first pin
   bump to the registered core turns the root's `[sources]` revision into a

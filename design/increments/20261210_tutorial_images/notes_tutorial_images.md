@@ -35,7 +35,10 @@ All six are the user's own, of 2026-12-10.
    made.
 
 `flight_modes.png` shows no face names at the root's zoom. The user has
-not ruled on it, and it waits on `pending.md`'s first bullet.
+not ruled on it, and it waits on `pending.md`'s first bullet. It is a
+matter of fonts too. The fit's scale is 0.691 in the probe's fonts below
+and 0.702 in a Mac's, either side of the 0.7 under which the page drops
+face names, so a Mac's capture shows them.
 
 ## What each ruling reached
 
