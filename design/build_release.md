@@ -112,12 +112,32 @@ Open items live in `pending.md`.
    against one Redstone. In both states the pin moves only when a commit
    moves it, which is answer 14's "never silently". The inspector's own
    registration waits for Redstone's.
+   When the pin moves follows from what a user installs. A core change
+   breaks the inspector when it bumps the major of the descriptor's format
+   or renames a name the package calls. Until the core's first release a
+   user installs the core's master, so such a change is followed at once
+   by a pin bump and a release. After it a user installs registered
+   versions, and the core's master may run ahead. The change is then
+   followed by a preparatory bump before the next core release: both
+   projects name the core by `[sources]` at one revision again, as before
+   the first release, with bounds that admit the version the core's master
+   states. A preparatory bump is not released, since its page would read a
+   major that no registered core writes (answer 1), so master is not
+   released while one stands. Each breaking core release is followed at
+   once by an inspector release, which turns the entries back into the
+   range and the tag, and the core's announcement waits for it.
    *Amended 2026-10-30 (increment 1): with the root's entry in place, both
    members were to instantiate. Amended 2026-11-30 (increment 11, C6): the
-   README held the instructions for a checkout.*
+   README held the instructions for a checkout. Amended 2026-12-10 (the
+   user's ruling, in the core's tutorial review): the answer did not say
+   when the pin moves, and `pending.md` had it move only at a core release
+   once the core registered.*
    *Why:* `[sources]` with `subdir` is what Pkg offers for exactly this,
    and keeping the examples out of the package's dependencies spares every
-   user ControlSystemsBase. *Rejected:* including the examples' source
+   user ControlSystemsBase. The page is the format's only reader, so a
+   preparatory bump tests a format change before the core's tag freezes
+   it, and it leaves the release day the range, the tag and the release.
+   *Rejected:* including the examples' source
    files from `pkgdir(Redstone)/examples`, which the installed tree does
    contain, since their dependencies still need an environment and the
    script would re-implement `subdir`; committing the manifest as the pin,
@@ -399,6 +419,13 @@ Open items live in `pending.md`.
    below them links the other two. The page and the examples deploy together, so an
    example's format is always the page's, and a link in the README
    reaches a page that reads it only from the release that carries both.
+   The core's tutorial cites the hosted files too. Each release hosts the
+   chapter-end model of every tutorial chapter that shows the inspector,
+   chapters 1, 4, 5, 6, 7 and 9, as one example and one image each. A
+   tutorial page embeds the image as the face of a link to the example, so
+   neither name changes once the tutorial cites it. The examples and the
+   images come from one run at one pin, so an image is as fresh as its
+   example, and both lag the tutorial until the next pin bump.
    `pages` alone names the `github-pages` environment, which deploys from
    master alone, and it runs even when the last step failed. The README links each by its Pages
    address, `https://e271828e.github.io/RedstoneInspector.jl/img/hero.png`,
@@ -426,7 +453,8 @@ Open items live in `pending.md`.
    held the first fixture alone, as `autopilot.json`, which the README
    offered to save and drop. Amended 2026-12-05 (the user's ruling): the
    folder held `autopilot_deployment.json` and `failure_cycle.json`
-   alone.*
+   alone. Amended 2026-12-10 (the user's ruling, in the core's tutorial
+   review): the examples and the images answered to the README alone.*
    *Rejected:* a link to the fixture at master, which a pin bump can move
    past the hosted page's format before the next release; a link at the
    tag, which makes the README state the version; a release workflow

@@ -44,6 +44,16 @@ differ. To bump, in one commit: set both revisions, delete `Manifest.toml`,
 instantiate from the root, regenerate the fixtures and commit. Without
 deleting the manifest, the fixture script refuses to run.
 
+**When the pin moves.** A core change breaks the inspector when it bumps
+the major of the descriptor's format or renames a name the package calls.
+Until the core's first release a reader installs the core's master. So such
+a change is followed at once by a pin bump and a release. After the first
+release it is followed by a pin bump before the next core release, and that
+bump is not released, so master is not released while it stands. Each
+breaking core release is followed at once by an inspector release, and the
+core's announcement waits for it. `design/build_release.md` answer 2 gives
+the reasons and the form of each pin.
+
 ## Releasing
 
 `Project.toml` holds the version, and nothing else states it. A release:
@@ -55,6 +65,12 @@ deleting the manifest, the fixture script refuses to run.
 3. Once the run is green, open the README's five example links in Chrome
    and in Firefox, reloading each a few times past the cache, then drop a
    fixture on the hosted page.
+
+Each release hosts the models the core's tutorial cites, one example and
+one image each: the chapter-end models of its chapters 1, 4, 5, 6, 7 and 9.
+The tutorial links an example's address and embeds an image's, so neither
+name changes once the tutorial cites it (`design/build_release.md`
+answer 6).
 
 The run sees no tag for the new version and releases. It packs the built
 page, uploads the tarball to a draft Release and commits the new
