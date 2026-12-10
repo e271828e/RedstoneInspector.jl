@@ -958,8 +958,17 @@ drawer tab wraps, so CI's fonts are checked where they draw. The page's
 code is unchanged. The notes,
 `increments/20261210_tutorial_images/notes_tutorial_images.md`, hold the
 rulings and the gate; `probes/` beside them draws the images in CI's fonts
-on a Mac. *Committed on 2026-12-10, not pushed: the
-user's look at the redrawn images and the release of v0.1.8 remain.*
+on a Mac. *Landed on 2026-12-10 at `6659a47`, after which the user looked
+at the six images and approved them. v0.1.8 released it the same day, at
+`a763708` with the bot's `5571375`, every job of run 48625978860 green.
+Facts the next briefs take: the counts stand at 942 unit tests, 886
+browser checks passed and 4 skipped, 2 checks in `npm run live` and 131
+Julia tests; `longitudinal_deployment` alone is labelled by another name
+than its file's. On the hosted page, in Chromium and Firefox, the eight
+example links each loaded and reloaded three times with no page error,
+the eight images answered 200 as PNGs and the about section read 0.1.8
+and major 4; the check is
+`increments/20261210_tutorial_images/probes/hosted.spec.ts`.*
 
 **Parallelism.** The Julia track runs beside the frontend track by
 default: different language, files and suite, no merge risk, and it fills

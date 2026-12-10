@@ -11,17 +11,10 @@ In working order, the first one next. Increments 1 to 11, 8b and 10b, the
 keyboard by family, the look pass, the example link with its fetch on
 mount, the tests' inline copies, the pin bumps to the core's `8f25b20`,
 `ecf2bb7`, `956242b`, `ecc8e52` and `d53fb02`, the cycle breaking by
-block pairs, the `NoFeedthrough` mark in the detail pane and the
-tutorial's models, hosted, have landed (`roadmap.md`).
+block pairs, the `NoFeedthrough` mark in the detail pane, and the
+tutorial's models, hosted, with their images as the user approved them,
+have landed (`roadmap.md`).
 
-- **The tutorial's images, looked at.** The user looked at v0.1.7's images
-  on 2026-12-10 and gave seven rulings, all carried out and committed,
-  unpushed and unreleased
-  (`increments/20261210_tutorial_images/notes_tutorial_images.md`). What
-  remains is the user's look at the redrawn images, then the release of
-  v0.1.8. CI's run before that release draws them in its own fonts, which
-  a local probe has only imitated. No name is a contract until the core's
-  tutorial cites it.
 - **After the core's first release.** The bundle's docs constant flips
   from `dev/` to `stable/` (`build_release.md` answer 7). The first pin
   bump to the registered core turns the root's `[sources]` revision into a

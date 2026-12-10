@@ -1,9 +1,9 @@
 # The tutorial's images after the user's look, notes
 
 The user looked at the images v0.1.7 hosts on 2026-12-10 and gave seven
-rulings. This increment carries them out. It is committed on master and
-stops there: no version bump, no push and no release. The user
-looks at the redrawn images first, then v0.1.8 releases them.
+rulings. This increment carries them out. The user then looked at the six
+images redrawn in the probe's wide font below and approved them all, on
+2026-12-10, and v0.1.8 released them the same day.
 
 ## The rulings
 
@@ -99,8 +99,8 @@ that copy.
   label with it fails the check on the path, cut by 33 px. Both pass in
   the Mac's fonts, which is why they went unseen.
 
-What stays unverified until a CI run is the runner's own drawing: its
-font versions and its rasterization.
+The release's run confirmed the probe. The new checks passed in the
+runner's own fonts, and the hosted images draw as the probe drew them.
 
 ## The gate
 
@@ -114,9 +114,26 @@ Ruling 7 came after, at `6659a47`, and touches one browser check and the
 map alone: `npm run check` clean, 886 browser checks passed and 4 skipped,
 and all eight captures passing in the probe's fonts.
 
-## For the release
+## The release
 
-The hosted check to copy, `../20261210_pin_d53fb02/probes/hosted.spec.ts`,
-expects each page's title to hold its example's name. For v0.1.8
-`longitudinal_deployment`'s reads `Longitudinal – Redstone inspector`,
-and the about section 0.1.8.
+- The push of `a763708`, the version bump, carried the ten commits
+  `f4b6f8d` to `133ccc5`, the first being the records of v0.1.7. Run
+  48625978860 went green in every job: the four checks, the release,
+  whose last step found the installed bundle serving `dist/index.html`,
+  and Pages.
+- v0.1.8 released: the tag and `release` at the bot's `5571375`, which
+  binds the bundle in `Artifacts.toml`; the Release published with
+  `bundle.tar.gz`.
+- The hosted page, by `probes/hosted.spec.ts` in Chromium and Firefox,
+  22 of 22: the eight example links each loaded and reloaded three times
+  in a fresh context, drawn at their level under their label with no page
+  error and no outcome text; the eight images under `img/` answering 200
+  as PNGs; the about section reading 0.1.8 and major 4; a dropped
+  `flight_modes` listing 11 primitives in the order's first group; the
+  hosted `approach_deployment` at a frame of `1/400 s`.
+- The six hosted tutorial images, looked at by eye. `longitudinal.png`
+  has its title whole, its tabs on one line, its tree folded and the
+  label `Longitudinal`; `approach.png` is in tier colors with no legend;
+  `flight_modes.png` has its tree folded and its face names drawn.
+  `pitch_hold.png`, `piloted.png` and `cascade.png` are byte for byte
+  v0.1.7's, as are the README's `hero.png` and `diagnostics.png`.
