@@ -5,7 +5,7 @@
   },
   "redstone_version": "0.1.0",
   "kind": "deployment",
-  "name": "longitudinal_deployment",
+  "name": "Longitudinal",
   "deployment": {
     "build": {
       "structure": {

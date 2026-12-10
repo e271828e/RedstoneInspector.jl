@@ -96,8 +96,8 @@ write_fixture("events_deployment", Deployment(build(Synthetic.events()); Δt_fra
 # tutorial's `loop_deployment` (the core's examples/test/test_longitudinal.jl).
 write_fixture("autopilot_deployment", Deployment(build(autopilot(report.solution)); Δt_frame = 1//400, Δt_base = 1//200))
 # The chapter-end models of the core tutorial's chapters 1, 4 and 6, deployed as each chapter deploys them, hosted
-# beside the three above (build_release.md answer 6).
-write_fixture("longitudinal_deployment", Deployment(build(RedstoneExamples.Longitudinal()); Δt_frame = 1//100))
+# beside the three above (build_release.md answer 6). Chapter 1's is labelled as a reader's own unnamed `inspect` labels it.
+write_fixture("longitudinal_deployment", Deployment(build(RedstoneExamples.Longitudinal()); Δt_frame = 1//100); name = "Longitudinal")
 write_fixture("pitch_hold_deployment", Deployment(build(pitch_hold(discrete = true)); Δt_frame = 1//200))
 write_fixture("piloted_deployment", Deployment(build(piloted(report.solution)); Δt_frame = 1//400, Δt_base = 1//200))
 # The core's D-484: nothing discrete and no keyword, so no base tick, the relative key a scope row.

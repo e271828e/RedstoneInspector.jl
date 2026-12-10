@@ -30,9 +30,14 @@ describe("the fixtures", () => {
     expect(loaded(fixtureText("aircraft")).label).toBe("Group");
   });
 
-  it.each(fixtureNames().filter((n) => n !== "aircraft"))("labels %s by its envelope name ahead of the file name", (name) => {
+  it.each(fixtureNames().filter((n) => n !== "aircraft" && n !== "longitudinal_deployment"))("labels %s by its envelope name ahead of the file name", (name) => {
     expect(loaded(fixtureText(name), "renamed.json").label).toBe(name);
     expect(loaded(fixtureText(name)).label).toBe(name);
+  });
+
+  it("labels longitudinal_deployment Longitudinal, as it would a reader's own with no name, the root's display name (build_release.md answer 6)", () => {
+    expect(loaded(fixtureText("longitudinal_deployment"), "longitudinal_deployment.json").label).toBe("Longitudinal");
+    expect(loaded(edit("longitudinal_deployment", (d) => delete d.name)).label).toBe("Longitudinal");
   });
 
   it("labels a nameless structureless failure by its kind with no file name", () => {

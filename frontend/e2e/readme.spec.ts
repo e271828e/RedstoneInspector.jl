@@ -69,6 +69,7 @@ test("longitudinal: chapter 1's longitudinal_deployment at the root in tier colo
   await prefs(page, "tier", { detail: 480 });
   await drop(page, "longitudinal_deployment");
   await expect(page.locator('aside.detail[data-kind="primitive"]')).toHaveAttribute("data-id", "");
+  await expect(page.locator('g.block[data-id=""] text.segment')).toHaveText("Longitudinal");
   await expect(page.locator('aside.detail details.section[data-section="parameters"]')).toHaveAttribute("open", "");
   await capture(page, "longitudinal", "tier", "", true);
 });

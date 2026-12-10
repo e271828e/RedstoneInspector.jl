@@ -419,10 +419,14 @@ Open items live in `pending.md`.
    `piloted_deployment.json`, taken from the run's commit. The hosted
    page opens each by its link, `?example=autopilot_deployment`
    (`workspace.md` answer 10), so a link's name is the label the page
-   shows. The README's three images, `hero.png`, `cascade.png` and
-   `diagnostics.png`, link the first two, the second at
-   `#level=cascade`, and a line below them links the next two. The
-   tutorial's images are `longitudinal.png`, `pitch_hold.png`,
+   shows. One example departs from it. `longitudinal_deployment`'s file
+   carries the name `Longitudinal`, the label the page gives a reader's own
+   `inspect(deployment)` of that model, which has no name. Its root is a
+   primitive, whose one block draws the model's label, so the image shows
+   what the reader's own tab shows. The README's three images,
+   `hero.png`, `cascade.png` and `diagnostics.png`, link the first two,
+   the second at `#level=cascade`, and a line below them links the next
+   two. The tutorial's images are `longitudinal.png`, `pitch_hold.png`,
    `cascade.png`, `piloted.png`, `approach.png` and `flight_modes.png`,
    for chapters 1, 4, 5, 6, 7 and 9, each drawn from its chapter's
    example, `cascade.png` at its level and the others at the root. The page and the examples deploy together, so an
@@ -465,7 +469,9 @@ Open items live in `pending.md`.
    alone. Amended 2026-12-10 (the user's ruling, in the core's tutorial
    review): the examples and the images answered to the README alone.
    Amended 2026-12-10 (the pin to `d53fb02`, its notes): the folder held
-   four fixtures, and `img/` the README's three images alone.*
+   four fixtures, and `img/` the README's three images alone. Amended
+   2026-12-10 (the user's ruling): every example's label was its link's
+   name, `longitudinal_deployment`'s included.*
    *Rejected:* a link to the fixture at master, which a pin bump can move
    past the hosted page's format before the next release; a link at the
    tag, which makes the README state the version; a release workflow
