@@ -63,9 +63,9 @@ the reasons and the form of each pin.
    first if the core moved. Look at the latest run's screenshots and at the
    live session once.
 2. Bump `version` in `Project.toml` and push to master.
-3. Once the run is green, open the README's five example links in Chrome
-   and in Firefox, reloading each a few times past the cache, then drop a
-   fixture on the hosted page.
+3. Once the run is green, open every hosted example link in Chrome and in
+   Firefox, reloading each a few times past the cache, then drop a fixture
+   on the hosted page.
 
 Each release hosts the models the core's tutorial cites, one example and
 one image each: the chapter-end models of its chapters 1, 4, 5, 6, 7 and 9.
