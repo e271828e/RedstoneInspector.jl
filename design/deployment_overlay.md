@@ -999,7 +999,7 @@ the user away): both stood open in the core's `pending.md`.*
     | `flight_modes_deployment`, `Δt_frame = 1//400`, `Δt_base = 1//200` | the tutorial's last model, the examples' largest: 20 rows on the base grid alone, on three periods under three rate scopes, three chart rows of one swatch; two frames in one base tick; two root inputs pinned by tier, and an enum root input |
     | `library_deployment`, `Δt_frame = 1//100`, `Δt_base = 1//100` | 13 rows on 4 distinct `(D₀, Φ₀)`, `(2, 1)` among them and `(2, 0)` from two triples; a grid report with two pool entries; a base tick finer than the coarsest admissible `1//50`; events |
     | `rates_deployment`, `Δt_frame = 1//100`, `Δt_base = 1//200` | rate scopes on anchors alone: 3 rows, 3 scope rows and a hyperperiod of 40; a frame of two base ticks, so the frame tops are drawn |
-    | `approach_deployment`, `Δt_frame = 1//200`, `Δt_base = 1//200` | the tutorial's model on the base grid alone, 17 rows on three periods under three rate scopes, and the examples' one event, `gear`'s `touchdown`, which 10b draws |
+    | `approach_deployment`, `Δt_frame = 1//400`, `Δt_base = 1//200` | chapter 7's model as the chapter deploys it, on the base grid alone: 17 rows on three periods under three rate scopes, and the examples' one event, `gear`'s `touchdown`, which 10b draws; two frames in one base tick |
     | `events_deployment`, `Δt_frame = 1//100`, `Δt_base = 1//100`, `firing_budget = 2`, `localization_tol = 2.5e-5`, `localization_budget = 16` | the events' cases: 7 events over 5 primitives, localized and not, two keyed members and one nested two deep, a primitive with three; the event parameters off their defaults |
     | `autopilot_deployment`, `Δt_frame = 1//400`, `Δt_base = 1//200` | chapter 5's loop, the README's pictures: 14 rows on three periods under three rate scopes, three rates at `cascade`; two frames in one base tick |
     | `continuous_deployment`, `Δt_frame = 1//100` | `descent` keyed as `craft` at `Relative(2, 1)`, with no `Δt_base`: no `dt_base`, no schedule row and one scope row over continuous parts, so the head list without `Δt_base`, the tab's one sentence and no pane's TIMING |
@@ -1161,7 +1161,12 @@ the user away): both stood open in the core's `pending.md`.*
     `Δt_frame = 1//100` and `Δt_base = 1//100`, the keyword's paragraph
     naming it beside `events_deployment`. Amended 2026-12-02 (the same
     unit's rulings 7 and 12): `fine_base_deployment` joined. The title
-    counted ten deployments, and the lead nine joining.*
+    counted ten deployments, and the lead nine joining. Amended 2026-12-10
+    (the user's ruling, `increments/20261210_tutorial_images/`):
+    `approach_deployment` ran at `Δt_frame = 1//200`, the examples' frame,
+    and its row called it the tutorial's model on the base grid alone. No
+    check rested on its frame equal to its base tick, which
+    `library_deployment` and `events_deployment` still show.*
     *Why:* `descent` has three primitives and about twenty test files
     read it, where `approach` has 19 under a child `vehicle`, so the move
     would rewrite every assertion on a path or a count for nothing. Each

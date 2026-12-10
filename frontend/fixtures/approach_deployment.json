@@ -3807,7 +3807,7 @@
     },
     "dt_frame": {
       "num": 1,
-      "den": 200
+      "den": 400
     },
     "dt_base": {
       "num": 1,
@@ -3815,7 +3815,7 @@
     },
     "h_max": {
       "num": 1,
-      "den": 200
+      "den": 400
     },
     "algorithm": {
       "text": "RK4()",
