@@ -1,0 +1,572 @@
+{
+  "format_version": {
+    "major": 4,
+    "minor": 0
+  },
+  "redstone_version": "0.1.0",
+  "kind": "deployment",
+  "name": "pitch_hold_deployment",
+  "deployment": {
+    "build": {
+      "structure": {
+        "nodes": [
+          {
+            "path": "",
+            "class": "assembly",
+            "type": "Redstone.Group",
+            "signature": "Redstone.Group{@NamedTuple{plant::RedstoneExamples.Longitudinal, θ_ctl::Redstone.Library.DiscretePID{Float64, false, false, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{}, @NamedTuple{θ_ctl::Redstone.Absolute}}",
+            "inputs": [
+              {
+                "name": "θ_ref"
+              },
+              {
+                "name": "δt"
+              }
+            ],
+            "outputs": [],
+            "wires": [
+              {
+                "from": {
+                  "path": "plant",
+                  "port": "θ"
+                },
+                "to": {
+                  "path": "θ_ctl",
+                  "port": "y"
+                }
+              },
+              {
+                "from": {
+                  "path": "θ_ctl",
+                  "port": "u"
+                },
+                "to": {
+                  "path": "plant",
+                  "port": "δe"
+                }
+              },
+              {
+                "from": {
+                  "path": "",
+                  "port": "θ_ref"
+                },
+                "to": {
+                  "path": "θ_ctl",
+                  "port": "r"
+                }
+              },
+              {
+                "from": {
+                  "path": "",
+                  "port": "δt"
+                },
+                "to": {
+                  "path": "plant",
+                  "port": "δt"
+                }
+              }
+            ],
+            "parameters": [
+              {
+                "name": "local_wires",
+                "value": "(\"plant/θ\"=>\"θ_ctl/y\", \"θ_ctl/u\"=>\"plant/δe\")"
+              },
+              {
+                "name": "input_wires",
+                "value": "(\"θ_ref\"=>\"θ_ctl/r\", \"δt\"=>\"plant/δt\")"
+              },
+              {
+                "name": "output_wires",
+                "value": "()"
+              },
+              {
+                "name": "sample_times.θ_ctl",
+                "value": "Absolute(1//50, 0//1)"
+              }
+            ]
+          },
+          {
+            "path": "plant",
+            "field": "children",
+            "key": "plant",
+            "class": "primitive",
+            "tier": "continuous",
+            "timing": {
+              "anchor": 0,
+              "D": 1,
+              "phi": 0
+            },
+            "rates": [],
+            "type": "RedstoneExamples.Longitudinal",
+            "signature": "RedstoneExamples.Longitudinal",
+            "inputs": [
+              {
+                "name": "δe",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false,
+                "no_feedthrough": false
+              },
+              {
+                "name": "δt",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false,
+                "no_feedthrough": false
+              }
+            ],
+            "outputs": [
+              {
+                "name": "V",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              },
+              {
+                "name": "γ",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              },
+              {
+                "name": "θ",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              },
+              {
+                "name": "q",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              },
+              {
+                "name": "h",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              },
+              {
+                "name": "α",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              }
+            ],
+            "parameters": [
+              {
+                "name": "m",
+                "value": "1000.0"
+              },
+              {
+                "name": "S",
+                "value": "16.0"
+              },
+              {
+                "name": "c̄",
+                "value": "1.5"
+              },
+              {
+                "name": "Iyy",
+                "value": "1800.0"
+              },
+              {
+                "name": "T_max",
+                "value": "2500.0"
+              },
+              {
+                "name": "ρ",
+                "value": "1.225"
+              },
+              {
+                "name": "CL0",
+                "value": "0.3"
+              },
+              {
+                "name": "CLα",
+                "value": "5.0"
+              },
+              {
+                "name": "CD0",
+                "value": "0.03"
+              },
+              {
+                "name": "k",
+                "value": "0.05"
+              },
+              {
+                "name": "Cm0",
+                "value": "0.05"
+              },
+              {
+                "name": "Cmα",
+                "value": "-1.0"
+              },
+              {
+                "name": "Cmq",
+                "value": "-12.0"
+              },
+              {
+                "name": "Cmδe",
+                "value": "-1.2"
+              }
+            ]
+          },
+          {
+            "path": "θ_ctl",
+            "field": "children",
+            "key": "θ_ctl",
+            "class": "primitive",
+            "tier": "discrete",
+            "timing": {
+              "anchor": 1,
+              "D": 1,
+              "phi": 0
+            },
+            "rates": [
+              {
+                "scope": "",
+                "key": "θ_ctl",
+                "dt": {
+                  "num": 1,
+                  "den": 50
+                },
+                "tau": {
+                  "num": 0,
+                  "den": 1
+                }
+              }
+            ],
+            "type": "Redstone.Library.DiscretePID",
+            "signature": "Redstone.Library.DiscretePID{Float64, false, false, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}",
+            "inputs": [
+              {
+                "name": "r",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false,
+                "no_feedthrough": false
+              },
+              {
+                "name": "y",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false,
+                "no_feedthrough": false
+              }
+            ],
+            "outputs": [
+              {
+                "name": "u",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              },
+              {
+                "name": "u_raw",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              },
+              {
+                "name": "saturated",
+                "type": "Int8",
+                "kind": {
+                  "kind": "integer"
+                },
+                "pinned": false
+              }
+            ],
+            "parameters": [
+              {
+                "name": "fixed.Kp",
+                "value": "-2.0"
+              },
+              {
+                "name": "fixed.Ki",
+                "value": "-1.0"
+              },
+              {
+                "name": "fixed.Kd",
+                "value": "0.0"
+              },
+              {
+                "name": "fixed.τd",
+                "value": "0.1"
+              },
+              {
+                "name": "fixed.Tt",
+                "value": "Inf"
+              },
+              {
+                "name": "fixed.u_min",
+                "value": "-Inf"
+              },
+              {
+                "name": "fixed.u_max",
+                "value": "Inf"
+              },
+              {
+                "name": "fixed.b",
+                "value": "1.0"
+              },
+              {
+                "name": "fixed.c",
+                "value": "0.0"
+              }
+            ]
+          }
+        ],
+        "root_inputs": [
+          {
+            "name": "θ_ref",
+            "type": "Float64",
+            "kind": {
+              "kind": "float"
+            },
+            "pinned": true,
+            "pinned_by": [
+              {
+                "path": "θ_ctl",
+                "port": "r"
+              }
+            ]
+          },
+          {
+            "name": "δt",
+            "type": "Float64",
+            "kind": {
+              "kind": "float"
+            },
+            "pinned": false,
+            "pinned_by": []
+          }
+        ],
+        "anchors": [
+          {
+            "dt": {
+              "num": 1,
+              "den": 50
+            },
+            "tau": {
+              "num": 0,
+              "den": 1
+            },
+            "scope": "",
+            "key": "θ_ctl"
+          }
+        ],
+        "scopes": [],
+        "grid": {
+          "admissible": {
+            "num": 1,
+            "den": 50
+          },
+          "pool": [
+            {
+              "anchor": 1,
+              "kind": "period",
+              "factor": 1
+            }
+          ],
+          "primes": [
+            {
+              "prime": 2,
+              "power": 1,
+              "suppliers": [
+                1
+              ]
+            },
+            {
+              "prime": 5,
+              "power": 2,
+              "suppliers": [
+                1
+              ]
+            }
+          ]
+        },
+        "types": [
+          {
+            "name": "Redstone.Group",
+            "docstring": "    Group\n\nAn [assembly](@ref g-assembly) written as a value, the form an assembly takes\nunless domain code needs its type.\n\nA `Group` is an assembly that holds its children and its declarations as field\nvalues. The elements of its `children` field, a `NamedTuple` of\n[components](@ref g-component), are its children. Its [`local_wires`](@ref),\n[`input_wires`](@ref), [`output_wires`](@ref) and [`sample_times`](@ref) are\nordinary functions of the instance, which read its fields. A wire field holds\nthe [entries](@ref g-entry) or a function that computes them, as the\nconstructor states.\n\nThe one declaration it adds is [`transparent_container`](@ref). `children` is\n[name-transparent](@ref g-container-children), so its elements go by bare key\neverywhere a child name appears. That is `\"ctl/out\" => \"plant/u\"` for a wire,\n`(ctl = Relative(2),)` for a rate, `at(\"ctl\", …)` for a\n[condition](@ref g-condition) prefix and `\"plant\"` for a read path, as in\n`signal(sim, \"plant\", :y)`. A `Group`'s declarations are then textually identical\nto a named assembly's. The rate declaration's field-name sugar, keying on the\nfield rather than on a path segment, keeps working as\n`(children = Relative(2),)` for the uniform case.\n",
+            "locations": [
+              {
+                "function": "sample_times",
+                "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
+                "line": 1066
+              },
+              {
+                "function": "local_wires",
+                "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
+                "line": 1063
+              },
+              {
+                "function": "input_wires",
+                "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
+                "line": 1064
+              },
+              {
+                "function": "output_wires",
+                "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
+                "line": 1065
+              },
+              {
+                "function": "transparent_container",
+                "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
+                "line": 1067
+              }
+            ]
+          },
+          {
+            "name": "RedstoneExamples.Longitudinal",
+            "docstring": "    Longitudinal(; m = 1000.0, S = 16.0, c̄ = 1.5, Iyy = 1800.0, T_max = 2500.0, ρ = 1.225,\n                   CL0 = 0.3, CLα = 5.0, CD0 = 0.03, k = 0.05,\n                   Cm0 = 0.05, Cmα = -1.0, Cmq = -12.0, Cmδe = -1.2)\n\nA rigid aircraft in its plane of symmetry, with three degrees of freedom:\nairspeed `V`, flight path angle `γ`, pitch angle `θ`, pitch rate `q` and\naltitude `h` as its states, elevator `δe` and throttle `δt` as its inputs, and\nthe states with the angle of attack `α = θ - γ` as its outputs, all from the\nstate, so the plant has no feedthrough. A continuous leaf. Lift and drag follow\na linear lift curve and a parabolic polar, the pitching moment a static, a\ndamping and an elevator term, and the thrust is `δt T_max` along the body\naxis, with constant density and still air:\n\n    V̇ = (T cos α - D) / m - g sin γ\n    γ̇ = (L + T sin α) / (m V) - g cos γ / V\n    θ̇ = q\n    q̇ = M / Iyy\n    ḣ = V sin γ\n\nThe defaults are a light single-engine aircraft. The parameters, the trim and\nthe modes are `longitudinal_aircraft.md`, sections 1 to 3.\n\nThe example is didactic, and it may change in a minor version.\n",
+            "locations": [
+              {
+                "function": "u_types",
+                "file": "<depot>/packages/RedstoneExamples/XFNFc/src/longitudinal.jl",
+                "line": 52
+              },
+              {
+                "function": "y_types",
+                "file": "<depot>/packages/RedstoneExamples/XFNFc/src/longitudinal.jl",
+                "line": 53
+              },
+              {
+                "function": "x_init",
+                "file": "<depot>/packages/RedstoneExamples/XFNFc/src/longitudinal.jl",
+                "line": 51
+              }
+            ]
+          },
+          {
+            "name": "Redstone.Library.DiscretePID",
+            "docstring": "    DiscretePID(; Kp, Ki = 0.0, Kd = 0.0, τd = 0.1, Tt = Inf, u_min = -Inf, u_max = Inf,\n                  b = 1.0, c = 0.0, hold::Bool = false, tracking::Bool = false) -> DiscretePID\n\nA discrete [primitive](@ref g-primitive) that runs a PID controller with\nanti-windup.\n\nThe [library component](@ref g-library-component) takes the parameters,\ndefaults, [ports](@ref g-port) and law of [`PID`](@ref) to the discrete\n[tier](@ref g-tier). Two [store](@ref g-store) fields stand in for its\ncontinuous states. `u_int` is the integral term, and `yf` is the weighted\nmeasurement `w = y - c r` through a lag. `Δt` is the\n[component](@ref g-component)'s own period.\n\nThe inputs are `r` and `y`, with the error `e = r - y`. Two outputs come from\n[stage 2](@ref g-stage-function), `u_raw` and `u`, its clamp to\n`[u_min, u_max]`:\n\n    u_raw = Kp (b r - y) + u_int - Kd (w - yf) / (τd + Δt)\n\nEach [tick](@ref g-tick) moves the lag by backward Euler,\n`yf⁺ = yf + Δt (w - yf) / (τd + Δt)`. It moves the integral term by forward\nEuler and the correction's exact step:\n\n    u_int⁺ = u_int + Δt Ki ε + β (ref - u_raw),    β = 1 - exp(-Δt / Tt)\n\nThe two anti-windup axes fill the slots `ε` and `ref` by the table of\n[`AbstractAntiWindupController`](@ref).\n\n`hold` adds the inputs `saturation` and `engaged`. A component not engaged\nwithout tracking freezes. `tracking` adds the input `v`. With the hold, the\nreference falls back to `u` while the component is free. All of this is as in\n`PID`. The setpoint weights `b` and `c` multiply `r` alone, as in `PID`, and the\nintegral's error stays `e`.\n\n`tracking = true` with a `Tt` given infinite in any channel is refused as an\n`ArgumentError`, as in `PID`. So is a `u_min` above `u_max`, both given as\nvalues, and so is a `τd` or a `Tt` given as a value and negative in any channel.\nEither may be zero.\n\nThe parameters, the inputs `r`, `y` and `v`, the outputs `u` and `u_raw` and the\nstore fields `u_int` and `yf` share one type, the parameter `V`, `Float64` or an\n`SArray` of `Float64`. Over an `SArray` the law is componentwise, as in `PID`.\nThe nine keywords given as values broadcast to one `V` by the rule of `PID`. A\nscalar therefore pairs with a vector, and a uniform vector gain spells one\nkeyword as a vector, `Kp = @SVector fill(2.0, 3)`.\n\nAny parameter may be an input port, spelled `Kp = AsPort()` with\n[`AsPort`](@ref), typed `V` and outside the shape. Under a `Dual`\n[activation](@ref g-activation) the discrete tier does not run and holds its\n`Float64` values, so a linearization sees no coupling through the port and a\n[`Freeze`](@ref) on it changes nothing.\n\nThe backward Euler lag is stable at every period, and `τd = 0` is legal. `yf` is\nthen the previous weighted measurement, and the D term the backward difference\n`(w - yf) / Δt`.\n\n`β` is the exact step of the correction's relaxation over one period, so every\n`Tt` is stable. `Tt = Inf` switches the correction off. `Tt = 0` is legal and\nbrings `u_raw` to the reference plus the tick's integral step `Δt Ki ε` by the\nnext tick, the clamping scheme as the limit of tracking. Not engaged with\ntracking, `Tt = 0` lands `u_raw` on the tick's `v` one tick later, exact for a\nconstant `v` while `r` and `y` hold.\n\nA third output, `saturated`, publishes the `Int8` code of the component's own\nclamp, an `SArray` of `Int8` of `V`'s shape over an array. The code is `1` with\n`u_raw` at or above `u_max`, `-1` at or below `u_min` and `0` between. It comes\nfrom stage 2 with `u_raw`, so it is the code of the tick's own command, and it\nflips only on a tick [boundary](@ref g-boundary).\n\nThe code serves the hold of an outer controller in a cascade, wired to its input\n`saturation`. At a tick the two share, the outer controller's update reads the\ncode of that tick's command. That input is `NoFeedthrough`, so the wire closes\nno cycle through the outer controller's `u`.\n\nThe inputs only the integral term reads are declared\n[`NoFeedthrough`](@ref), as in `PID`, so `v` may be wired\nfrom a memoryless function of the component's own `u`. A port the direct law\nreads, computed memorylessly from `u`, `u_raw` or `saturated`, is refused as an\n`AlgebraicCycle`. A [`UnitDelay`](@ref) on the code's wire breaks such a loop,\nat one tick of delay.\n\n# Keywords\n\n- `Kp`: the proportional gain.\n- `Ki`: the integral gain, inside the integral.\n- `Kd`: the derivative gain.\n- `τd`: the time constant of the derivative's lag, `0` for the backward\n  difference.\n- `Tt`: the time constant of the correction, `Inf` to switch it off and `0` to\n  correct within one tick.\n- `u_min`: the lower limit of `u`.\n- `u_max`: the upper limit of `u`.\n- `b`: the setpoint weight in the proportional term.\n- `c`: the setpoint weight in the derivative's weighted measurement.\n- `hold`: `true` to add the inputs `saturation` and `engaged`.\n- `tracking`: `true` to add the input `v`.\n\nSee also [`AbstractPID`](@ref), [`DiscreteLQRTracker`](@ref).\n",
+            "locations": [
+              {
+                "function": "u_types",
+                "file": "<depot>/packages/Redstone/5HNo7/src/library/controllers.jl",
+                "line": 114
+              },
+              {
+                "function": "y_types",
+                "file": "<depot>/packages/Redstone/5HNo7/src/library/controllers.jl",
+                "line": 423
+              },
+              {
+                "function": "s_init",
+                "file": "<depot>/packages/Redstone/5HNo7/src/library/controllers.jl",
+                "line": 422
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": {
+        "order": [
+          "plant",
+          "θ_ctl"
+        ],
+        "components": [
+          {
+            "path": "plant",
+            "stage1": [
+              "V",
+              "γ",
+              "θ",
+              "q",
+              "h",
+              "α"
+            ],
+            "stage2": []
+          },
+          {
+            "path": "θ_ctl",
+            "stage1": [],
+            "stage2": [
+              "u",
+              "u_raw",
+              "saturated"
+            ]
+          }
+        ]
+      },
+      "events": {
+        "components": [
+          {
+            "path": "plant",
+            "events": [],
+            "bundle": []
+          },
+          {
+            "path": "θ_ctl",
+            "events": [],
+            "bundle": []
+          }
+        ]
+      },
+      "warnings": []
+    },
+    "dt_frame": {
+      "num": 1,
+      "den": 200
+    },
+    "dt_base": {
+      "num": 1,
+      "den": 50
+    },
+    "h_max": {
+      "num": 1,
+      "den": 200
+    },
+    "algorithm": {
+      "text": "RK4()",
+      "proposes": false
+    },
+    "firing_budget": 4,
+    "localization_tol": 1.0e-6,
+    "localization_budget": 8,
+    "attempt_budget": 7,
+    "schedule": {
+      "anchors": [
+        {
+          "D": 1,
+          "phi": 0
+        }
+      ],
+      "rows": [
+        {
+          "path": "θ_ctl",
+          "D": 1,
+          "phi": 0
+        }
+      ],
+      "scopes": []
+    },
+    "warnings": []
+  }
+}

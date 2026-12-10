@@ -22,7 +22,7 @@ end
 
 using Redstone, RedstoneExamples, RedstoneInspector
 import Redstone: Simulation, Deployment, DiagnosticError, build, trim!, linearize, set
-import RedstoneExamples: level_flight, longitudinal_taps, flight_modes, approach, autopilot
+import RedstoneExamples: level_flight, longitudinal_taps, flight_modes, approach, autopilot, pitch_hold, piloted
 import RedstoneInspector: write_descriptor
 include("synthetic.jl")
 
@@ -94,6 +94,11 @@ write_fixture("events_deployment", Deployment(build(Synthetic.events()); Δt_fra
 # Increment 11's notes, C4: chapter 5's loop states no seconds, so the deployment gives the tick, the
 # tutorial's `loop_deployment` (the core's examples/test/test_longitudinal.jl).
 write_fixture("autopilot_deployment", Deployment(build(autopilot(report.solution)); Δt_frame = 1//400, Δt_base = 1//200))
+# The chapter-end models of the core tutorial's chapters 1, 4 and 6, deployed as each chapter deploys them, hosted
+# beside the three above (build_release.md answer 6).
+write_fixture("longitudinal_deployment", Deployment(build(RedstoneExamples.Longitudinal()); Δt_frame = 1//100))
+write_fixture("pitch_hold_deployment", Deployment(build(pitch_hold(discrete = true)); Δt_frame = 1//200))
+write_fixture("piloted_deployment", Deployment(build(piloted(report.solution)); Δt_frame = 1//400, Δt_base = 1//200))
 # The core's D-484: nothing discrete and no keyword, so no base tick, the relative key a scope row.
 write_fixture("continuous_deployment", Deployment(build(keyed_descent(Redstone.Relative(2, 1))); Δt_frame = 1//100))
 # An absolute key over continuous parts: an anchor and a derived base tick, still nothing discrete.

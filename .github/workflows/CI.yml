@@ -101,7 +101,7 @@ jobs:
         with:
           name: dist
           path: frontend/dist
-      # The README's images, drawn by readme.spec.ts in the Chromium run; pages serves them as img/.
+      # The README's and the core tutorial's images, drawn by readme.spec.ts in the Chromium run; pages serves them as img/.
       - uses: actions/upload-artifact@v7
         with:
           name: readme
@@ -304,14 +304,15 @@ jobs:
         with:
           name: readme
           path: site/img
-      # The examples the README's links open (`?example=<name>`), from this run's commit, so their format is the page's.
+      # The examples the README's and the core tutorial's links open (`?example=<name>`), from this run's commit, so
+      # their format is the page's.
       - uses: actions/checkout@v7
         with:
           sparse-checkout: frontend/fixtures
           path: src
       - run: |
           mkdir -p site/examples
-          cp src/frontend/fixtures/{autopilot_deployment,failure_cycle,approach_deployment,flight_modes_deployment}.json site/examples/
+          cp src/frontend/fixtures/{autopilot_deployment,failure_cycle,approach_deployment,flight_modes_deployment,longitudinal_deployment,pitch_hold_deployment,piloted_deployment}.json site/examples/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

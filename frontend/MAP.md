@@ -675,11 +675,13 @@ before a drop, an inline copy named for its edit
 (`timing-tab.rates_deployment_frame_3_400__root.png`); another project's under `e2e/screenshots/<project>/`.
 
 **The README's images** are `readme.spec.ts`'s, Chromium alone, at 1200 by 750
-and double density: `hero.png`, `cascade.png` and `diagnostics.png` in
-`e2e/readme/`, ignored. The page takes no key before a model, so each test
-writes `redstone-inspector/prefs` before the page loads: the detail pane
-folded, the color mode, `diagnostics.png`'s drawer 280 px. CI uploads the
-folder as `readme`, and the `pages` job serves it as `img/`.
+and double density: `hero.png`, `cascade.png` and `diagnostics.png`, and the
+core tutorial's `longitudinal.png`, `pitch_hold.png`, `piloted.png`,
+`approach.png` and `flight_modes.png`, in `e2e/readme/`, ignored. The page
+takes no key before a model, so each test writes `redstone-inspector/prefs`
+before the page loads: the detail pane folded, or open at 480 px for
+`longitudinal.png`, the color mode, `diagnostics.png`'s drawer 280 px. CI
+uploads the folder as `readme`, and the `pages` job serves it as `img/`.
 
 ## The generated types and the scripts
 

@@ -79,6 +79,19 @@ const TABLE: Record<string, Record<string, Pins>> = {
     "sensing/ins": row(8, 6, 2, 2, 0, 2, 0),
     "sensing/air_data": row(8, 6, 2, 2, 0, 2, 0),
   },
+  // the core tutorial's chapter-end models of chapters 1, 4 and 6
+  longitudinal_deployment: { "": row(9, 8, 2, 6, 0, 6, 0) },
+  pitch_hold_deployment: { "": row(4, 4, 2, 0, 0, 6, 1) },
+  piloted_deployment: {
+    "": row(11, 24, 5, 1, 4, 6, 2),
+    actuators: row(8, 6, 2, 2, 0, 2, 0),
+    cascade: row(16, 22, 9, 2, 0, 1, 1),
+    selection: row(11, 10, 5, 3, 0, 1, 0),
+    sensing: row(13, 10, 5, 5, 3, 0, 0),
+    "sensing/imu": row(4, 3, 1, 1, 0, 1, 0),
+    "sensing/ins": row(8, 6, 2, 2, 0, 2, 0),
+    "sensing/air_data": row(8, 6, 2, 2, 0, 2, 0),
+  },
   events_deployment: {
     "": row(11, 7, 1, 6, 3, 2, 0),
     "pods/a": row(3, 2, 0, 1, 0, 1, 0),
