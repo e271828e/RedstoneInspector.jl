@@ -56,7 +56,10 @@ fixture script needed nothing to follow the pin.
    the block's first line reads `longitudinal_deployment` too. A name
    for the discrete variant alone, `discrete_pitch_hold_deployment`, was
    passed over, since chapter 4 ends on that variant and the
-   constructor is the one name the reader types.
+   constructor is the one name the reader types. *The label of
+   `longitudinal_deployment` alone superseded by the user's ruling of
+   2026-12-10, `Longitudinal` (`../20261210_tutorial_images/`, ruling
+   2).*
 2. **Each deployment is its chapter's**: `Δt_frame = 1//100` for
    chapter 1; `Δt_frame = 1//200` with no `Δt_base` for chapter 4, the
    base tick derived; `Δt_frame = 1//400, Δt_base = 1//200` for chapter
@@ -74,7 +77,9 @@ fixture script needed nothing to follow the pin.
    otherwise**: tier for `longitudinal.png`, one continuous primitive,
    whose rate legend would hold one line; rate for the other four,
    `pitch_hold.png` showing the continuous plant beside one discrete
-   rate of `1/50 s`.
+   rate of `1/50 s`. *Superseded for `approach.png` by the user's ruling
+   of 2026-12-10, tier colors (`../20261210_tutorial_images/`, ruling
+   6).*
 6. **Chapter 1's image keeps the detail pane open, at 480 px.** The model
    is one block, and what chapter 1 builds is its parameters and faces,
    which the pane shows with nothing selected, the root being the open
@@ -111,15 +116,21 @@ fixture script needed nothing to follow the pin.
    `approach.md` makes `Simulation(approach(solution); Δt_frame = 1//400,
    Δt_base = 1//200)`. Left as it is: the timing tests pin it, and the
    brief asked for the three new examples only. A later pin bump can
-   move it to the chapter's frame with its oracles.
+   move it to the chapter's frame with its oracles. *Ruled by the user on
+   2026-12-10 and done (`../20261210_tutorial_images/`, ruling 3).*
 2. **The fixture script trims with `baseline = set(u = (δe = 0.0, δt =
    0.5))`** where the tutorial's chapters trim with `baseline = set()`.
    The two may land on solutions that differ in the last digits of the
    parameters `piloted`, `autopilot`, `approach` and `flight_modes`
-   carry. Not compared.
+   carry. Not compared. *Retired on 2026-12-10 with no change, by the
+   user's ruling. Both baselines were run and give the same solution bit
+   for bit, `(θ = 0.019930198715528237, δe = 0.025058167737049112, δt =
+   0.37233719527321874)`. The core's examples testset asserts for chapter
+   2 that the two agree, to `1e-12`.*
 3. **The release checklist names the README's five links.** This run
    opened the three new ones too; `CONTRIBUTING.md` and
-   `build_release.md` answer 8 still name five.
+   `build_release.md` answer 8 still name five. *Ruled by the user on
+   2026-12-10 and done (`../20261210_tutorial_images/`, ruling 4).*
 4. **`longitudinal.png` in CI's fonts.** The runner's DejaVu Sans is
    wider than a Mac's, and with the tree at 280 px and the pane at 480
    the canvas column is about 440 px wide. The hosted image cuts the
@@ -127,7 +138,9 @@ fixture script needed nothing to follow the pin.
    "Root inputs 2" and "Execution order 1" wrap onto two lines; the Mac
    capture shows neither. Folding the tree, which holds one row here,
    would give the column 280 px back. Left for the user's look, since a
-   redraw needs a release.
+   redraw needs a release. *Ruled by the user on 2026-12-10 and done, the
+   column gaining 256 px, the folded tree keeping 24
+   (`../20261210_tutorial_images/`, rulings 1 and 2).*
 
 ## The gate
 

@@ -946,6 +946,20 @@ major 4, and a dropped `flight_modes` listed 11 primitives in the order's
 first group; the check is
 `increments/20261210_pin_d53fb02/probes/hosted.spec.ts`.*
 
+**The tutorial's images, after the user's look.** From `pending.md`'s
+first bullet on 2026-12-10: the user looked at v0.1.7's images and gave
+six rulings. `longitudinal.png` folds the tree and its example is
+labelled `Longitudinal`, `approach.png` is drawn in tier colors,
+`approach_deployment` runs at chapter 7's frame of `1/400 s`, the release
+checklist counts no links, and the script's trim baseline stays. Every
+image's capture now checks that the level's path is whole and that no
+drawer tab wraps, so CI's fonts are checked where they draw. The page's
+code is unchanged. The notes,
+`increments/20261210_tutorial_images/notes_tutorial_images.md`, hold the
+rulings and the gate; `probes/` beside them draws the images in CI's fonts
+on a Mac. *Committed on 2026-12-10, not pushed: the
+user's look at the redrawn images and the release of v0.1.8 remain.*
+
 **Parallelism.** The Julia track runs beside the frontend track by
 default: different language, files and suite, no merge risk, and it fills
 the agents' time while the user looks. Inside the frontend the chain is 2,
