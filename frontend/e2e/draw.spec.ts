@@ -17,8 +17,8 @@ const FLIGHT_MODES: Record<string, Pins> = {
   "sensing/imu": row(4, 3, 1, 1, 0, 1, 0),
   "sensing/ins": row(8, 6, 2, 2, 0, 2, 0),
   "sensing/air_data": row(8, 6, 2, 2, 0, 2, 0),
-  cascade: row(16, 22, 9, 2, 0, 5, 1),
-  tracker: row(20, 21, 10, 2, 0, 2, 1),
+  cascade: row(16, 22, 9, 2, 0, 1, 1),
+  tracker: row(20, 21, 10, 2, 0, 1, 1),
   selection: row(16, 15, 7, 4, 0, 1, 0),
   actuators: row(8, 6, 2, 2, 0, 2, 0),
 };
@@ -31,7 +31,7 @@ const RATES: Record<string, Pins> = {
   "fast/outer": row(3, 2, 1, 1, 0, 0, 0),
   slow: row(3, 2, 1, 1, 0, 0, 0),
 };
-const LIBRARY: Record<string, Pins> = { "": row(43, 48, 2, 0, 0, 29, 9) };
+const LIBRARY: Record<string, Pins> = { "": row(43, 48, 2, 0, 0, 27, 9) };
 const TIMING: Record<string, Pins> = {
   "": row(11, 9, 2, 6, 1, 0, 3),
   fast: row(7, 6, 1, 4, 1, 0, 0),
@@ -63,7 +63,7 @@ const TABLE: Record<string, Record<string, Pins>> = {
     "": row(8, 7, 5, 0, 1, 1, 2),
     vehicle: row(11, 24, 5, 1, 4, 6, 0),
     "vehicle/actuators": row(8, 6, 2, 2, 0, 2, 0),
-    "vehicle/cascade": row(16, 22, 9, 2, 0, 5, 1),
+    "vehicle/cascade": row(16, 22, 9, 2, 0, 1, 1),
     "vehicle/selection": row(11, 10, 5, 3, 0, 1, 0),
     "vehicle/sensing": row(13, 10, 5, 5, 3, 0, 0),
     "vehicle/sensing/imu": row(4, 3, 1, 1, 0, 1, 0),
@@ -73,7 +73,7 @@ const TABLE: Record<string, Record<string, Pins>> = {
   autopilot_deployment: {
     "": row(7, 16, 2, 0, 3, 7, 3),
     actuators: row(8, 6, 2, 2, 0, 2, 0),
-    cascade: row(14, 18, 7, 2, 0, 5, 1),
+    cascade: row(14, 18, 7, 2, 0, 1, 1),
     sensing: row(13, 10, 5, 5, 3, 0, 0),
     "sensing/imu": row(4, 3, 1, 1, 0, 1, 0),
     "sensing/ins": row(8, 6, 2, 2, 0, 2, 0),

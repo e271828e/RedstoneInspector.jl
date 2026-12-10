@@ -29,7 +29,7 @@ describe("feedthrough edges", () => {
 
   // the oracle: design/increments/20261204_pin_956242b/probes/marked_feeds.py
   it.each([
-    ["flight_modes", 16, 11], ["library", 2, 2],
+    ["flight_modes", 16, 13], ["library", 2, 2],
   ] as const)("%s: none into its %i faces marked no_feedthrough, %i of them fed by a stage-2 output", (name, marked, fed) => {
     const m = fixtureModel(name);
     const stage2 = new Map(m.outputs!.components.map((c) => [c.path, c.stage2]));

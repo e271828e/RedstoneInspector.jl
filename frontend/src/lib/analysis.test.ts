@@ -19,8 +19,8 @@ const sizes = (m: Model) => {
 };
 
 describe("orderGroups", () => {
-  it("splits flight_modes's 33 into 16 with a stage 1 port and 22 with a stage 2 port, 5 in both, in outputs.order's order", () => {
-    expect(sizes(cl)).toEqual([33, 16, 22, 5]);
+  it("splits flight_modes's 33 into 11 with a stage 1 port and 22 with a stage 2 port, none in both, in outputs.order's order", () => {
+    expect(sizes(cl)).toEqual([33, 11, 22, 0]);
     const g = groups(cl);
     const order = cl.outputs!.order;
     for (const rows of [g.stage1, g.stage2]) {
@@ -41,10 +41,10 @@ describe("orderGroups", () => {
     expect(g.stage2.map((r) => r.position)).toEqual(Array.from({ length: 22 }, (_, i) => i + 1));
   });
 
-  it("shows a row in both groups with that group's ports alone: h_ctl's saturated first, its u and u_raw at 9", () => {
+  it("puts h_ctl's saturated in the second group with its u and u_raw, at 9, and h_ctl in no first-group row", () => {
     const g = groups(cl);
-    expect(g.stage1.find((r) => r.path === "cascade/h_ctl")).toEqual({ kind: "order", stage: 1, path: "cascade/h_ctl", ports: ["saturated"] });
-    expect(g.stage2.find((r) => r.path === "cascade/h_ctl")).toMatchObject({ position: 9, ports: ["u", "u_raw"] });
+    expect(g.stage1.find((r) => r.path === "cascade/h_ctl")).toBeUndefined();
+    expect(g.stage2.find((r) => r.path === "cascade/h_ctl")).toMatchObject({ position: 9, ports: ["u", "u_raw", "saturated"] });
   });
 
   it("puts flight_modes's 25 feedthrough edges under their consumers' stage 2 rows, two under the tracker's at 15, θ_ctl's marked faces adding none", () => {
@@ -62,8 +62,8 @@ describe("orderGroups", () => {
     for (const r of groups(cl).stage1) expect(r).not.toHaveProperty("edges");
   });
 
-  it("gives library 41 as 25 and 18 with 2 in both and its 14 edges, two under d_lqr and lqr at 12 and 13, their marked z adding none, three under switch at 16", () => {
-    expect(sizes(lib)).toEqual([41, 25, 18, 2]);
+  it("gives library 41 as 23 and 18 with none in both and its 14 edges, two under d_lqr and lqr at 12 and 13, their marked z adding none, three under switch at 16", () => {
+    expect(sizes(lib)).toEqual([41, 23, 18, 0]);
     const rows = groups(lib).stage2;
     expect(rows.flatMap((r) => r.edges)).toHaveLength(14);
     expect([12, 13, 16].map((p) => [rows[p - 1].path, rows[p - 1].edges.length])).toEqual([["d_lqr", 2], ["lqr", 2], ["switch", 3]]);

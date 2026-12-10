@@ -15,7 +15,7 @@ Preferences = "21216c6a-2e73-6563-6e65-726566657250"
 Redstone = "653472ee-a41b-4fb0-9ffa-a5db0d34d125"
 
 [sources]
-Redstone = {url = "https://github.com/e271828e/Redstone.jl", rev = "ecc8e52bc90de52c8edb3ff22153dab5cbd86f70"}
+Redstone = {url = "https://github.com/e271828e/Redstone.jl", rev = "d53fb02da4c03d0c8a2c755c8f8824ef69b31b88"}
 
 [compat]
 HTTP = "2"
