@@ -10,20 +10,20 @@ makes. `roadmap.md` holds the staging and each landed increment's facts.
 In working order, the first one next. Increments 1 to 11, 8b and 10b, the
 keyboard by family, the look pass, the example link with its fetch on
 mount, the tests' inline copies, the pin bumps to the core's `8f25b20`,
-`ecf2bb7`, `956242b` and `ecc8e52`, the cycle breaking by block pairs and
-the `NoFeedthrough` mark in the detail pane have landed (`roadmap.md`).
+`ecf2bb7`, `956242b`, `ecc8e52` and `d53fb02`, the cycle breaking by
+block pairs, the `NoFeedthrough` mark in the detail pane and the
+tutorial's models, hosted, have landed (`roadmap.md`).
 
-- **The tutorial's models, hosted.** The core's tutorial is to show the
-  inspector from its first chapter, and to cite a hosted example and an
-  image for each chapter that shows it (`build_release.md` answer 6, the
-  user's ruling of 2026-12-10). The hosted examples hold three of the six
-  models, `autopilot`, `approach` and `flight_modes`, and the images one,
-  `cascade.png` of `autopilot`. One increment: a pin bump to the core's
-  tip; three more examples, the bare `Longitudinal` deployed, `pitch_hold`
-  and `piloted`; an image for each of the five models that have none; and
-  v0.1.7. The names of the new examples and images, and each image's level
-  and color mode, are the increment's to rule with the user. The core's
-  chapter 1 reopens once the release is out.
+- **The tutorial's images, looked at.** v0.1.7 hosts the six chapter-end
+  models and their images under names, levels and color modes ruled
+  while the user was away (`increments/20261210_pin_d53fb02/`, rulings 1
+  to 6). The user looks at the five new images and rules on them before
+  the core's tutorial cites them; until it does, no name is a contract.
+  The same notes' findings 1 to 4 wait with them: `approach_deployment`'s
+  frame is not chapter 7's, the script's trim baseline is not the
+  tutorial's, the release checklist still names five links, and in CI's
+  fonts `longitudinal.png` cuts its breadcrumb label and wraps two
+  drawer tabs.
 - **After the core's first release.** The bundle's docs constant flips
   from `dev/` to `stable/` (`build_release.md` answer 7). The first pin
   bump to the registered core turns the root's `[sources]` revision into a

@@ -411,15 +411,21 @@ Open items live in `pending.md`.
    tag in an empty environment and compares the `index.html` it serves
    with `dist/`'s; it runs after the release is public and cannot gate
    it. `pages` then deploys `dist/` to Pages with GitHub's own Pages
-   actions, the README's images in an `img/` folder beside the page. An
-   `examples/` folder beside them holds four fixtures under their own
+   actions, the images in an `img/` folder beside the page. An
+   `examples/` folder beside them holds seven fixtures under their own
    names, `autopilot_deployment.json`, `failure_cycle.json`,
-   `approach_deployment.json` and `flight_modes_deployment.json`, taken
-   from the run's commit. The hosted page opens each by its link,
-   `?example=autopilot_deployment` (`workspace.md` answer 10), so a
-   link's name is the label the page shows. The README's three
-   images link the first two, the second at `#level=cascade`, and a line
-   below them links the other two. The page and the examples deploy together, so an
+   `approach_deployment.json`, `flight_modes_deployment.json`,
+   `longitudinal_deployment.json`, `pitch_hold_deployment.json` and
+   `piloted_deployment.json`, taken from the run's commit. The hosted
+   page opens each by its link, `?example=autopilot_deployment`
+   (`workspace.md` answer 10), so a link's name is the label the page
+   shows. The README's three images, `hero.png`, `cascade.png` and
+   `diagnostics.png`, link the first two, the second at
+   `#level=cascade`, and a line below them links the next two. The
+   tutorial's images are `longitudinal.png`, `pitch_hold.png`,
+   `cascade.png`, `piloted.png`, `approach.png` and `flight_modes.png`,
+   for chapters 1, 4, 5, 6, 7 and 9, each drawn from its chapter's
+   example, `cascade.png` at its level and the others at the root. The page and the examples deploy together, so an
    example's format is always the page's, and a link in the README
    reaches a page that reads it only from the release that carries both.
    The core's tutorial cites the hosted files too. Each release hosts the
@@ -457,7 +463,9 @@ Open items live in `pending.md`.
    offered to save and drop. Amended 2026-12-05 (the user's ruling): the
    folder held `autopilot_deployment.json` and `failure_cycle.json`
    alone. Amended 2026-12-10 (the user's ruling, in the core's tutorial
-   review): the examples and the images answered to the README alone.*
+   review): the examples and the images answered to the README alone.
+   Amended 2026-12-10 (the pin to `d53fb02`, its notes): the folder held
+   four fixtures, and `img/` the README's three images alone.*
    *Rejected:* a link to the fixture at master, which a pin bump can move
    past the hosted page's format before the next release; a link at the
    tag, which makes the README state the version; a release workflow

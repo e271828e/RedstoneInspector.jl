@@ -910,6 +910,42 @@ dropped `kinds` drew its tuple's double line; the check is
 `increments/20261207_pin_ecc8e52/probes/hosted.spec.ts`. The hosted page
 and the installed bundle read 4.0 from then.*
 
+**The pin to the core's `d53fb02`, and the tutorial's models hosted.**
+From `pending.md`'s work order on 2026-12-10, after the user ruled that
+the core's tutorial shows the inspector from chapter 1 and that each
+release hosts the chapter-end model of chapters 1, 4, 5, 6, 7 and 9 as
+one example and one image (`build_release.md` answer 6). The pin moves
+101 commits to the core's pushed master. Its one change the page meets
+is the discrete controllers publishing `saturated` from stage 2 (the
+core's `5acb3040`): each leaves the order tab's first group, which falls
+from 16 to 11 on `flight_modes` and from 25 to 23 on `library`, and only
+`primitive`'s root stands in both groups now. The schema copy changes a
+description (D-513), the library's locations move to `src/library/`, and
+the page's code is unchanged. Three examples join the hosted four,
+`longitudinal_deployment`, `pitch_hold_deployment` and
+`piloted_deployment`, each deployed as its chapter deploys it, and
+`readme.spec.ts` draws five images beside the README's three:
+`longitudinal.png` in tier colors with the detail pane open,
+`pitch_hold.png`, `piloted.png`, `approach.png` and `flight_modes.png` in
+rate colors, each at the root. The names, levels and color modes were
+ruled while the user was away and wait for the user's look. *Landed on
+2026-12-10, the pin at `6e1cb25` and the examples and images at
+`333ef4f`. The notes, `increments/20261210_pin_d53fb02/notes_pin_d53fb02.md`,
+hold the nine rulings, the findings and the gate; `probes/` beside them
+holds the hosted check. Facts the next briefs take: the gate stands at
+942 unit tests, 886 browser checks passed and 4 skipped, 2 checks in `npm
+run live` and 131 Julia tests; the 33 fixtures hold 1,870,385 bytes over
+32 structures; `frontend/MAP.md` stands at 695 lines; `flight_modes` has
+11 primitives with a stage 1 port and 22 with a stage 2 one, and 13 of
+its 16 marked faces are fed at stage 2. v0.1.7 released it on 2026-12-10, at `a78f427` with
+the bot's `6256534`, every job of run 48568870002 green. On the hosted
+page, in Chromium and Firefox, the README's five example links and the
+three new ones each loaded and reloaded three times with no page error,
+the eight images answered 200 as PNGs, the about section read 0.1.7 and
+major 4, and a dropped `flight_modes` listed 11 primitives in the order's
+first group; the check is
+`increments/20261210_pin_d53fb02/probes/hosted.spec.ts`.*
+
 **Parallelism.** The Julia track runs beside the frontend track by
 default: different language, files and suite, no merge risk, and it fills
 the agents' time while the user looks. Inside the frontend the chain is 2,
