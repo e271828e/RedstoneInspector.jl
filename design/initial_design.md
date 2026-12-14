@@ -522,6 +522,12 @@ stage 1 built can follow a running simulation and, in stage 4, command it.
   `attach!` is `AlreadyAttached` (D-375), so the sugar reads the roster
   before attaching; while stopped, `attach!` only registers, and the task
   appears at the next `run!` (D-389). Added 2026-10-26.
+- `inspect(sim)` on an open run. The core fixes a run's roster from its
+  door to the next and refuses `attach!` in `initialized` (D-522), so
+  `inspect(sim)` is legal while `built` or `stopped`. On an open run the
+  way round is `checkpoint`, `stop!(sim)` (D-523), `inspect(sim)` and
+  `restore!`. Whether the sugar names that sequence itself or passes the
+  core's refusal on is open. Added 2026-12-14.
 - Several clients at once with disjoint claims (§11.6), and one client with
   several tabs. D-370 makes several front ends with explicit disjoint claims
   legal at the framework level; what remains is the bridge's own
