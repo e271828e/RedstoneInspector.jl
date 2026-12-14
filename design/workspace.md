@@ -454,9 +454,9 @@ Open items live in `pending.md`.
     and reads the header: another `format_version.major` is refused naming
     both versions, a higher minor loads with unknown fields ignored and a
     status note, and a missing body or a body without `structure.nodes`
-    is refused naming what is missing. A file from an older core says
-    1.0, so the major alone refuses it, and the page checks no structure
-    for it (`deployment_overlay.md` answer 2); the schema itself is
+    is refused naming what is missing. A file from an older core states
+    an older major, so the major alone refuses it, and the page checks no
+    structure for it (`deployment_overlay.md` answer 2); the schema itself is
     never validated at runtime. The label is the envelope `name`, else the file's base name
     for a dropped or picked file, else the root type's display name, one
     step more than `visual_grammar.md`'s answer 10. A second file in a tab
@@ -503,7 +503,8 @@ Open items live in `pending.md`.
     showed none. Amended 2026-12-02 (the pin bump to `8f25b20`): a file
     from an older core was refused by its structure, one without `grid`
     or a deployment without `schedule`; at format 2.0 the major refuses
-    it first, and the check retired.*
+    it first, and the check retired. Amended 2026-12-14 (the core's D-518,
+    format 5.0): the answer said a file from an older core says 1.0.*
     *Why:* a wrong file should fail in words, and the structural check is
     the cheapest thing that does it; the hosted copy and the live session
     share one bundle, so the statement holds for both. *Rejected:* a

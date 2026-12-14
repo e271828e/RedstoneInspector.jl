@@ -15,6 +15,36 @@ block pairs, the `NoFeedthrough` mark in the detail pane, and the
 tutorial's models, hosted, with their images as the user approved them,
 have landed (`roadmap.md`).
 
+- **The pin bump to format 5.0** (the core's D-518; `descriptor_design.md`
+  answer 6, `visual_grammar.md` answers 4 and 7). The core's D-518 makes
+  every leaf of a port value isbits and moves the descriptor to 5.0. The
+  kind marker gains `abstract` and `refused` and loses `symbol` and
+  `opaque`. A 4.0 reader knows neither new kind, so the bump is major.
+  Stage reached: the core's docs landed at `c9897a50` and the records here
+  follow them; the core's code has not changed yet. When the core's commit
+  that implements D-518 lands, the pin moves to it by `CONTRIBUTING.md`'s
+  "The pin". The core is unreleased, so a release follows the bump at
+  once, and until it does the released page refuses every file the core
+  writes. The core's announcement waits for that release (the core's
+  `AGENTS.md`). The bump owes these changes.
+  - The reader. `abstract` and `refused` take the thin dotted line
+    `opaque` had, `symbol` leaves the dashed one, and the kind phrase
+    reads `abstract` or `refused`.
+  - The icon. `constant-opaque` and its glyph go, and every `Constant`
+    shows its value.
+  - The schema copy under `frontend/schema/` and the generated types.
+  - The fixtures under `frontend/fixtures/`, regenerated. Only `kinds`
+    holds the two old kinds today. Its `fn` is a `Constant` of a function,
+    and its `s` feeds `p` through a `Symbol` port (`scripts/synthetic.jl`).
+    5.0 refuses both. The brief rules what replaces them, a face declared
+    abstract so the page meets `abstract`, and a failure fixture whose
+    structure holds a `refused` face. The counts pinned on `kinds` move.
+  - The header checks. The refused older file becomes a 4.0 one and the
+    newer one 6.0 (`roadmap.md`, the pin to `ecc8e52`).
+  - `frontend/MAP.md`'s wire classes and DOM contract table, with the
+    code.
+
+  The look pass sees the dotted line on the failure fixture.
 - **After the core's first release.** The bundle's docs constant flips
   from `dev/` to `stable/` (`build_release.md` answer 7). The first pin
   bump to the registered core turns the root's `[sources]` revision into a
@@ -65,8 +95,8 @@ have landed (`roadmap.md`).
 - **Format changes still open.** Each is ruled in the core first, free
   until the inspector's first release and a minor bump after it
   (`deployment_overlay.md` answer 2).
-  - A `string` kind when a `String` port appears, and `min`/`max` on an
-    integer marker if stage 4's widgets want bounds.
+  - `min`/`max` on an integer marker if stage 4's widgets want bounds. The
+    core's D-518 refuses a `String` port, so no `string` kind comes.
   - Locations of the stage functions `y_state`, `y_feedthrough`, `x_deriv`
     and `s_update` and of each event's guard and handler, as one change.
     The 10b session of 2026-11-27 left the events' half out: the fields are

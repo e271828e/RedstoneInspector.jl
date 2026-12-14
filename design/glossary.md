@@ -117,8 +117,9 @@ no entry here.
   Redstone's: the envelope's `format_version`, a `{"major", "minor"}`
   object. A minor bump only adds fields, which a reader ignores when it
   does not know them; a major bump may break readers, and a reader refuses
-  a major it does not know. The format stays at 1.0 and changes freely
-  until the inspector's first release (`initial_design.md` answer 7,
+  a major it does not know. The format changed freely at 1.0 until the
+  inspector's first release, and the two rules bind since
+  (`initial_design.md` answer 7,
   `descriptor_design.md` answer 1, `deployment_overlay.md` answer 2).
 - **Frame.** The grid of tree, canvas, detail pane and drawer with its
   splitters, replaced by stage 4's dock while the panes stay. Not the
@@ -182,7 +183,8 @@ no entry here.
   sits. The envelope's `kind` names its body: `build`, `deployment` or
   `failure`. A primitive face's `kind` holds its kind marker, whose own
   first field `kind` names the marker's class: `boolean`, `enum`,
-  `symbol`, `integer`, `float`, `number`, `vector`, `struct` or `opaque`.
+  `integer`, `float`, `number`, `vector`, `tuple`, `struct`, `abstract` or
+  `refused`.
   A diagnostic's `kind` is its Julia type's name, the core's sense of the
   word (`descriptor_design.md` answers 1 and 6, `failure_descriptor.md`
   answer 2).

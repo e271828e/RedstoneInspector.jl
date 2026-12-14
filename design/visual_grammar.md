@@ -102,11 +102,15 @@ Open items live in `pending.md`.
    | kinds | line |
    |---|---|
    | `integer`, `float`, `number` | thin solid |
-   | `boolean`, `enum`, `symbol` | thin dashed |
+   | `boolean`, `enum` | thin dashed |
    | `vector`, any shape | thick solid |
    | `struct`, `tuple` | double line |
-   | `opaque` | thin dotted, gray |
+   | `abstract`, `refused` | thin dotted, gray |
 
+   Neither dotted kind reaches a wire in a build that succeeds. A wire
+   takes its producer's kind, an abstract declaration sits on an input
+   entry alone, and no face is refused. A failure descriptor's diagram can
+   draw one, its block carrying the diagnostic's halo (answer 8).
    A vector of structs is thick: the outer kind wins. At a primitive
    endpoint the kind is on the face; at an assembly endpoint, a closed
    child's face or the level's own pin, the client's resolution of answer 18
@@ -134,7 +138,11 @@ Open items live in `pending.md`.
    (increment 8's second look, 4.3): the struct's line was a triple line,
    Simulink's bus, which the canvas never drew. Amended 2026-12-07 (the
    pin bump to the core's `ecc8e52`, its D-512): a tuple was a `struct`
-   marker; the user ruled its own kind the same double line.*
+   marker; the user ruled its own kind the same double line. Amended
+   2026-12-14 (the core's D-518, format 5.0): `symbol` was a dashed kind,
+   and `opaque`, which held function types and field handles with bulk
+   data, the dotted one. Its two successors keep its line. The page draws
+   them from the pin bump that follows the core's code (`pending.md`).*
    *Why:* the dashed discrete-valued kinds tell the mode, the flags and the
    stop requests from the data path at a glance, which is what the closed
    loop needs. Answer 18 already commits the client to resolve every face
@@ -279,7 +287,7 @@ Open items live in `pending.md`.
    | `UnitDelay`, `Delay` | z⁻¹, z⁻ᴷ (`K` is a type parameter; the signature gives it) |
    | `FirstOrderLag` | 1/(τs+1) |
    | `StateSpace` family, `TransferFunction` family | ẋ=Ax+Bu; N(s)/D(s) or N(z)/D(z) |
-   | `Constant` | its `value` summary cut short; a frame glyph when the output's kind is `opaque` (D-344, D-364) |
+   | `Constant` | its `value` summary cut short |
    | `Step`, `Sequence` | a step line; a staircase up and down |
    | `Source`, `GaussianWhiteNoise` | f(t), a noise squiggle |
    | `Switch`, `Select` | a lever pivoting on the right over two contacts on the left; over three |
@@ -296,7 +304,13 @@ Open items live in `pending.md`.
    the field as the alias bump. Amended 2026-11-16 (the pin to the core's
    `6afd6fb` and the icons' look pass): the roster gained `Backlash`, `Comparator`, `Fields`, `Fn`,
    `LimitedDoubleIntegrator`, `Select` and `Sequence`, and `Switch`'s lever
-   turned to face its inputs, as `Select`'s does.*
+   turned to face its inputs, as `Select`'s does. Amended 2026-12-14 (the
+   core's D-518, superseding D-344 and D-364): a `Constant` whose output's
+   kind was `opaque`, a bulk-data handle or a function, drew a frame glyph,
+   `constant-opaque`, in place of its value. At format 5.0 a field handle
+   is isbits and reads `struct`, and a function or a bulk-data handle is
+   refused, so every `Constant` shows its value. The glyph leaves the page
+   at the pin bump that follows the core's code (`pending.md`).*
    *Why:* six of the closed loop's blocks read "Junction" with only the
    signature's `typeof(+)` to tell them apart, the parsing the format
    exists to avoid. *Rejected:* a `display_name` trait on the library

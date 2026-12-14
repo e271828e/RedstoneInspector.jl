@@ -284,12 +284,13 @@ b6f08b1.
 16. **The kind marker is a requirement, not a question.** Every primitive
     face carries a kind marker beside its printed Julia type: an object, not
     a word, so that stage 2 extends it additively. Its kinds are boolean,
-    enum with its instance names, symbol, integer, float, number for the
-    other `Real`s, vector with its `shape` and its element's marker, struct
-    with its `fields`, and opaque; function-valued signals of §4.4 are
-    opaque, and `descriptor_design.md` answer 6 gives the rule that assigns
-    a kind. Without the vector kind a static vector reads as a struct with
-    one field named `data`, which is what `fieldnames` returns for it, and
+    enum with its instance names, integer, float, number for the other
+    `Real`s, vector with its `shape` and its element's marker, tuple with
+    its `length`, struct with its `fields`, abstract for a declaration that
+    is not a concrete type, and refused for a type no port can hold;
+    `descriptor_design.md` answer 6 gives the rule that assigns a kind.
+    Without the vector kind a static vector reads as a struct with one
+    field named `data`, which is what `fieldnames` returns for it, and
     answer 15's thicker line has nothing to key on. A struct marker carries
     its field names now and its per-field markers in stage 2. A `Pinned`
     entry unwraps to its leaf for the marker and sets a separate `pinned`
@@ -303,7 +304,10 @@ b6f08b1.
     carried no vector length, element marker, field names or `pinned`
     flag. Amended 2026-10-26 (`descriptor_design.md` answer 6): `number`
     split into `integer`, `float` and `number`, `symbol` joined, an enum
-    gained its `values`, and the vector's length became its `shape`.*
+    gained its `values`, and the vector's length became its `shape`.
+    Amended 2026-12-14 (the core's D-518, format 5.0): the kinds held
+    symbol and opaque, function-valued signals of §4.4 were opaque, and the
+    list left out the tuple kind of the core's D-512.*
 17. **Nodes are components, in walk order; containers are attributes.** A
     descriptor's node list is the tree's pre-order walk with assemblies
     included, one entry per component keyed by its path, the parent implied
@@ -379,7 +383,10 @@ cited by number. Couplings are named where they exist.
    and dead hops. One fact added 2026-10-26: a bulk-data handle enters a
    model through a `Constant` and is an opaque leaf (D-344, D-364), so
    answer 15's `Constant` icon shows the value only where the marker is not
-   opaque. Ran on 2026-10-27; its record is `visual_grammar.md`. *Builds on*
+   opaque. Amended 2026-12-14 (the core's D-518): bulk data now lives on
+   the components that query it, no marker is opaque, and the icon always
+   shows the value (`visual_grammar.md` answer 7). Ran on 2026-10-27; its
+   record is `visual_grammar.md`. *Builds on*
    answers 6, 9 and 15. *Coupled to* axis 4.
 4. **Layout and rendering.** ELK configuration: one level at a time, model
    order, port constraints and right-angle routing; ELK takes no position
@@ -484,6 +491,9 @@ stage 1 built can follow a running simulation and, in stage 4, command it.
   values, a `Float64` array in the order fixed at subscription so decoding
   is free, and JSON for structure. The field walk for custom structs, the
   value type schema that answer 4 left additive, opaque leaves, the eltype.
+  Added 2026-12-14: under the core's D-518 every leaf is an isbits `Real`
+  or an enum, so no opaque leaf remains, and a snapshot can cross a
+  process boundary as bytes.
 - The log-tail view: a per-frame copy of the reference vector, or a bounded
   tail accessor, with its torn-free guarantee against the loop's append and
   compaction (§11.2). Whether the compiled `Reader` of §14.4 is the right

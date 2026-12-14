@@ -169,46 +169,67 @@ Open items live in `pending.md`.
    | test on `T` | marker |
    |---|---|
    | `T <: Bool` | `{"kind": "boolean"}` |
-   | `T <: Enum` | `{"kind": "enum", "values": ["NO_STOP", "STOP_REQUESTED"]}` |
-   | `T <: Symbol` | `{"kind": "symbol"}` |
+   | `T <: Enum`, concrete | `{"kind": "enum", "values": ["NO_STOP", "STOP_REQUESTED"]}` |
+   | `T <: Function`, or a concrete type that is not isbits | `{"kind": "refused"}` |
    | `T <: Integer` | `{"kind": "integer"}` |
    | `T <: AbstractFloat` | `{"kind": "float"}` |
    | `T <: Real` | `{"kind": "number"}` |
-   | `T <: SArray` the leaf walk opens | `{"kind": "vector", "shape": [3], "element": {…}}` |
-   | `T <: Function`, or a field handle | `{"kind": "opaque"}` |
+   | `T <: SArray` with a known shape | `{"kind": "vector", "shape": [3], "element": {…}}` |
    | an isbits tuple with elements | `{"kind": "tuple", "length": 2}` |
    | an isbits `NamedTuple` or struct with fields | `{"kind": "struct", "fields": ["x", "y"]}` |
-   | anything else | `{"kind": "opaque"}` |
+   | `T` not a concrete type | `{"kind": "abstract"}` |
+   | anything else | `{"kind": "refused"}` |
 
    This amends answer 16's vocabulary: `number` splits into `integer`,
    `float` and the `number` fallback for the other `Real`s, `Rational`, the
-   irrationals and user types subtyping `Real` directly; `symbol` joins
-   because a mode signal spelled as a `Symbol` is already in use; `shape`
-   replaces `length` so a static matrix reads `[3, 3]`; `values` carries an
-   enum's instance names; `element` recurses. `opaque` holds the
-   function-valued signals and field handles of §4.4, `String`, abstract or
-   `Any` declarations, and whatever the struct test rejects. The `struct`
-   row is an isbits value, what the leaf walk opens, and a field handle or
-   a function type is opaque ahead of it; an abstract declaration takes
-   the first row it matches. An `SArray` whose size is left free, or whose
-   elements are not isbits, is opaque. A static array that is no
-   `SArray`, a `FieldVector` subtype among them, takes the struct test
-   like any struct: an isbits one is a struct by its fields, any other
-   opaque.
+   irrationals and user types subtyping `Real` directly; `shape` replaces
+   `length` so a static matrix reads `[3, 3]`; `values` carries an enum's
+   instance names; `element` recurses. The `struct` row is an isbits
+   value, what the leaf walk opens. A parametric field handle such as
+   `ISAField` is isbits and reads `struct`. A static array that is no
+   `SArray`, a `FieldVector` subtype among them, takes the struct row like
+   any struct. `abstract` holds a declaration that is not a concrete type
+   and that no earlier row matches: `Any`, an abstract `Enum`, an abstract
+   field-handle type such as `AbstractTerrainField`, and an `SArray` whose
+   size is a free parameter, such as `SVector{N, Float64} where N`. Such a
+   declaration sits on an input entry, and the build gives the cell its
+   producer's concrete type. An abstract declaration a row matches, such
+   as `AbstractFloat`, takes that row. `refused` holds a function type,
+   a concrete type that is not isbits and an isbits type with no leaf. The
+   third row takes the first two. `Symbol` and `String` meet it, and
+   `BigInt` and `BigFloat` meet it ahead of the numeric rows. The last row
+   takes an isbits type with no leaf, such as an empty tuple, a struct
+   with no fields or a `Char`. The build refuses each of these as a port
+   type, so only a failure descriptor's structure holds a `refused`
+   marker. The converse does not hold: the marker describes the declared
+   type alone, so a struct with a `Char` field reads `struct` and an
+   `AbstractString` entry reads `abstract`, though the build refuses both.
    *Amended 2026-10-26 (D-433): the `struct` row took any `NamedTuple` or
    concrete struct with fields, with no opaque row ahead of it. Amended
    2026-12-04 (the pin bump to the core's `956242b`, its D-507, the user
    away): the `vector` row took every `StaticArray`, and a `FieldVector`
    subtype read `vector`; no entry carried a `NoFeedthrough` mark. Amended
    2026-12-07 (the pin bump to the core's `ecc8e52`, its D-512): a tuple
-   took the `struct` row, its `fields` its positions, `"1"`, `"2"`.*
+   took the `struct` row, its `fields` its positions, `"1"`, `"2"`.
+   Amended 2026-12-14 (the core's D-518, format 5.0): the table had a
+   `symbol` row, joined because a mode signal spelled as a `Symbol` was in
+   use, and no `abstract` or `refused` kind. `opaque` held a function
+   type, a field handle with bulk data, `String`, `Any` and the abstract
+   declarations no row matched, an `SArray` whose size was free or whose
+   elements were not isbits, and whatever the struct test rejected. The
+   page reads 5.0 from the pin bump that follows the core's code
+   (`pending.md`).*
    *Why the marker exists at all:* the type string stays beside it, but a
    client cannot evaluate `Angle <: Real`, reflect `fieldnames(Pose)` or
    call `instances(FlightPhase)`, and printed type names are not stable
    keys, aliases and `Pinned` wrappers among them. The marker is the core
    answering the questions only Julia can answer. *Why per-subtype kinds
    stop at integer and float:* those are the two cuts a widget or a wire
-   style acts on; finer ones would restate the type string.
+   style acts on; finer ones would restate the type string. *Why two kinds
+   where `opaque` was one:* a failure descriptor carries the faces of a
+   tree whose types the build refused. With one kind, a refused
+   `Vector{Float64}` would read as a declaration with no shape (the core's
+   D-518).
 7. **Root inputs: a section of primitive faces.** `structure.root_inputs` is
    an array of primitive-face objects, `name`, `type`, `kind` and `pinned`,
    in the artifact's order, typed from `root_types`. A row's `pinned` is
