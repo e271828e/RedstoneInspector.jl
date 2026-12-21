@@ -466,17 +466,26 @@ stage 1 built can follow a running simulation and, in stage 4, command it.
 - **What goes over the bridge on connect.** The descriptor, the run-start
   facts (the port-view table with each port's liveness verdict and
   incumbent, and the claim partition) and the format version. The port
-  view, the peek and the orphan fact are D-270's three values, consumed by
-  the device instead of a drawing context.
+  view and the orphan fact are D-270's values, consumed by the device
+  instead of a drawing context. The client composes the peek, as below.
+  *Amended 2026-12-21 (the core's ruling that `peek` and `pending` are
+  removed before its first release,
+  `Redstone.jl/design/increments/20261221_exact_staging/notes_exact_staging.md`
+  ruling 3, which its spec and log do not carry yet): the peek was the
+  third of D-270's values the device consumed.*
 - **Newest wins.** Values go at each subscription's rate, coalesced to the
   latest snapshot, the same rule the snapshot already follows. A slow
   client skips frames and never queues.
 - **The peek rule crosses the bridge intact.** The client keeps one pending
   map keyed by root-input face, the mirror of the staging cell, and a
   widget shows its own pending value if any, else the latest received. Two
-  ports resolving to one face read the same entry. The device may echo
-  `pending(handle, slot)` so the client needs no acknowledgements. The drain
-  window grows by one round trip, which the levels doctrine makes harmless.
+  ports resolving to one face read the same entry. How the client learns
+  that the loop has taken a write, and drops its entry, is a pending
+  question below.
+  *Amended 2026-12-21 (the same ruling of the core): the device could echo
+  `pending(handle, slot)` so that the client needed no acknowledgements,
+  and the drain window grew by one round trip, which the levels doctrine
+  made harmless.*
 - **Physical inputs stay in-process.** A joystick is a device of its own,
   never routed through the browser.
 
@@ -530,6 +539,35 @@ stage 1 built can follow a running simulation and, in stage 4, command it.
   `restore!` of a checkpoint taken first. Whether the sugar names that
   sequence itself or passes the core's refusal on is open. Added
   2026-12-14.
+- The acknowledgement of a staged write. Added 2026-12-21, with the core's
+  ruling that removes `pending`. The client holds the value it sent, so the
+  bridge owes it one fact: that the loop has taken its writes, after which
+  the client drops its pending entries. A candidate, sketched in the core's
+  session of that day and unverified:
+  1. The client numbers its writes, and the bridge stages them.
+  2. The bridge later reads its staging cell empty. Every write so far was
+     drained at some frame top.
+  3. The next snapshot the bridge receives was published after that drain,
+     so it carries those writes.
+  4. With that snapshot the bridge names the last number applied, and the
+     client drops its entries up to it.
+
+  A loop that orders its two reads has no window between a drain and that
+  frame's publication, which §11.7 admits for an in-process peek. For a
+  device that stages from one task the fact is one atomic load of the
+  cell's word, with no allocation. Open in it:
+  - An empty cell is not always an applied write. A door drops a pending
+    batch and replay discards it, and the candidate does not say what the
+    bridge tells the client across a door.
+  - It assumes one staging task. With a second one a busy word is a drain
+    or a merge, and one load cannot tell which.
+  - The handle has no such read today. By the handle-only rule the core
+    adds it first, ruled when this stage reaches it
+    (`Redstone.jl/design/pending.md`, "The inspector, stages 2 to 4").
+  - A rival needs nothing from the core. The device is the only writer of
+    its claimed faces, so a face's value in a snapshot is the device's last
+    drained write, and the client compares. It fails on a quick change from
+    A to B and back to A.
 - Several clients at once with disjoint claims (§11.6), and one client with
   several tabs. D-370 makes several front ends with explicit disjoint claims
   legal at the framework level; what remains is the bridge's own

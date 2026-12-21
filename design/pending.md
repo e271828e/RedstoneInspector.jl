@@ -68,8 +68,11 @@ have landed (`roadmap.md`).
   the per-field markers on a struct marker and a tuple marker's elements,
   the value type schema and the connect payload (`descriptor_design.md`),
   the claim table
-  (`visual_grammar.md` answer 3, `workspace.md` answer 6), and a URL token
-  and a protocol version (`live_session.md` answers 5 and 6); for stage 3,
+  (`visual_grammar.md` answer 3, `workspace.md` answer 6), a URL token
+  and a protocol version (`live_session.md` answers 5 and 6), and the
+  acknowledgement of a staged write, which waits on a read the core's
+  handle lacks (`initial_design.md`, stage 2's pending questions); for
+  stage 3,
   a descriptor for `StepError` (`failure_descriptor.md`).
 
 ## Unordered
