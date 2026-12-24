@@ -1,6 +1,6 @@
 {
   "format_version": {
-    "major": 4,
+    "major": 5,
     "minor": 0
   },
   "redstone_version": "0.1.0",
@@ -416,22 +416,22 @@
             {
               "function": "local_wires",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 129
+              "line": 128
             },
             {
               "function": "input_wires",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 131
+              "line": 130
             },
             {
               "function": "output_wires",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 132
+              "line": 131
             },
             {
               "function": "transparent_container",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 128
+              "line": 127
             }
           ]
         },
@@ -441,17 +441,17 @@
             {
               "function": "u_types",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 113
+              "line": 112
             },
             {
               "function": "y_types",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 114
+              "line": 113
             },
             {
               "function": "x_init",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 112
+              "line": 111
             }
           ]
         },
@@ -462,17 +462,17 @@
             {
               "function": "local_wires",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 351
+              "line": 340
             },
             {
               "function": "input_wires",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 352
+              "line": 341
             },
             {
               "function": "output_wires",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 353
+              "line": 342
             }
           ]
         }

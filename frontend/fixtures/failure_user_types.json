@@ -1,6 +1,6 @@
 {
   "format_version": {
-    "major": 4,
+    "major": 5,
     "minor": 0
   },
   "redstone_version": "0.1.0",
@@ -291,17 +291,17 @@
             {
               "function": "local_wires",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 500
+              "line": 489
             },
             {
               "function": "input_wires",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 501
+              "line": 490
             },
             {
               "function": "output_wires",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 502
+              "line": 491
             }
           ]
         },
@@ -312,17 +312,17 @@
             {
               "function": "u_types",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 146
+              "line": 145
             },
             {
               "function": "y_types",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 147
+              "line": 146
             },
             {
               "function": "x_init",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 145
+              "line": 144
             }
           ]
         },
@@ -333,17 +333,17 @@
             {
               "function": "local_wires",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 490
+              "line": 479
             },
             {
               "function": "input_wires",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 491
+              "line": 480
             },
             {
               "function": "output_wires",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 492
+              "line": 481
             }
           ]
         },
@@ -354,17 +354,17 @@
             {
               "function": "u_types",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 283
+              "line": 272
             },
             {
               "function": "y_types",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 284
+              "line": 273
             },
             {
               "function": "s_init",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 282
+              "line": 271
             }
           ]
         }

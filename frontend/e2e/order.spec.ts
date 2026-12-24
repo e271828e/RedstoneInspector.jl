@@ -66,13 +66,13 @@ test("flight_modes: o shows the badges at the root and inside cascade, on the bo
   await expect(toggle(page)).toHaveAttribute("aria-pressed", "true");
   // the positions among the stage 2 rows; plant, with stage 1 outputs alone, carries none
   const texts = {
-    sensing: "1–5", cascade: "9, 11, 14, 16", tracker: "6, 10, 12–13, 15, 17, 21", selection: "7–8, 18–19", actuators: "20, 22",
+    sensing: "1–5", cascade: "9–10, 14, 16", tracker: "6, 11–13, 15, 17, 21", selection: "7–8, 18–19", actuators: "20, 22",
   };
   for (const [id, text] of Object.entries(texts)) await expect(badge(page, id), id).toHaveText(text);
   await expect(badges(page)).toHaveCount(5);
   await expect(page.locator('g.order-badge[data-id="plant"]')).toHaveCount(0);
   await expect(page.locator('svg.canvas g.order-badge[data-id^="⟨"]')).toHaveCount(0);
-  await expect(page.locator('g.order-badge[data-id="cascade"] > title')).toHaveText("Stage 2 positions 9, 11, 14, 16 in the execution order: the primitives inside");
+  await expect(page.locator('g.order-badge[data-id="cascade"] > title')).toHaveText("Stage 2 positions 9–10, 14, 16 in the execution order: the primitives inside");
   // the badge straddles the block's bottom edge, its left edge by the block's
   for (const b of await boxes(page)) {
     expect(b.order.top, b.id).toBeLessThan(b.block.bottom);
@@ -123,8 +123,7 @@ test("flight_modes: o shows the badges at the root and inside cascade, on the bo
   await openPath(page, "cascade");
   await expect(svg(page)).toHaveAttribute("data-order", "");
   await expect(badge(page, "cascade/h_ctl")).toHaveText("9");
-  await expect(badge(page, "cascade/V_ctl")).toHaveText("11");
-  await expect(page.locator('g.order-badge[data-id="cascade/free"]')).toHaveCount(0);
+  await expect(badge(page, "cascade/V_ctl")).toHaveText("10");
   await expect(page.locator('svg.canvas g.order-badge[data-id^="⟨"]')).toHaveCount(0);
   await expect(page.locator('g.order-badge[data-id="cascade/h_ctl"] > title')).toHaveText("Stage 2 position 9 in the execution order");
   for (const [id, { block, order }] of Object.entries(await pills(page))) expectPlace(id, block, order!, "bottom");
@@ -142,7 +141,7 @@ test("flight_modes: o shows the badges at the root and inside cascade, on the bo
   await expect(svg(page)).not.toHaveAttribute("data-order");
   await expect(badges(page)).toHaveCount(0);
   await press(page, "o");
-  await expect(badge(page, "cascade/V_ctl")).toHaveText("11");
+  await expect(badge(page, "cascade/V_ctl")).toHaveText("10");
 
   await dropOver(page, "flight_modes_deployment");
   await expect(svg(page)).toHaveAttribute("data-order", "");

@@ -131,8 +131,8 @@ test("failure_probe: a row's location link sits under its message, left-aligned 
 test("failure_user_types: each hop linked to its holder's declaring method, the root's local_wires and ctl's input_wires and output_wires", async ({ page }) => {
   await drop(page, "failure_user_types");
   await expect(row(page, 0).locator("a.declaration")).toHaveCount(4);
-  await expect(row(page, 0).locator('li.hop[data-level="ctl"][data-declaration="output_wires"] a.declaration')).toHaveText("<repo>/scripts/synthetic.jl:492");
-  await expect(row(page, 0).locator('li.hop[data-level=""] a.declaration')).toHaveText(["<repo>/scripts/synthetic.jl:500", "<repo>/scripts/synthetic.jl:500"]);
+  await expect(row(page, 0).locator('li.hop[data-level="ctl"][data-declaration="output_wires"] a.declaration')).toHaveText("<repo>/scripts/synthetic.jl:481");
+  await expect(row(page, 0).locator('li.hop[data-level=""] a.declaration')).toHaveText(["<repo>/scripts/synthetic.jl:489", "<repo>/scripts/synthetic.jl:489"]);
 });
 
 test("failure_user_types: a click on a declaration copies its file label, and leaves the row unfocused", async ({ page, context, browserName }) => {

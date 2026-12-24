@@ -71,8 +71,8 @@ the user away): both stood open in the core's `pending.md`.*
    and its D-500 to 3.0, a major bump since a 2.0 reader would draw
    feedthrough edges into the faces 3.0 marks. Its D-512 moved it to 4.0,
    and its D-518 to 5.0, whose `abstract` and `refused` kinds a 4.0
-   reader does not know. The page reads 5.0 from the pin bump that
-   follows the core's code (`pending.md`). A file that an older core
+   reader does not know. The page reads 5.0 since the pin bump to
+   the core's `c200f37`. A file that an older core
    wrote states an older major, so the header's major
    alone refuses it, in the words it uses for any other major
    (`workspace.md` answer 10). The page keeps no check by structure and

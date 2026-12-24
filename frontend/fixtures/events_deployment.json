@@ -1,6 +1,6 @@
 {
   "format_version": {
-    "major": 4,
+    "major": 5,
     "minor": 0
   },
   "redstone_version": "0.1.0",
@@ -14,7 +14,7 @@
             "path": "",
             "class": "assembly",
             "type": "Main.Synthetic.Events",
-            "signature": "Main.Synthetic.Events{Redstone.Group{@NamedTuple{ball::Main.Synthetic.Bouncer, hold::Main.Synthetic.ZOH}, Tuple{Pair{String, String}}, Tuple{}, Tuple{Pair{String, String}}, @NamedTuple{hold::Redstone.Absolute}}, Redstone.Group{@NamedTuple{ball::Main.Synthetic.Bouncer, hold::Main.Synthetic.ZOH}, Tuple{Pair{String, String}}, Tuple{}, Tuple{Pair{String, String}}, @NamedTuple{hold::Redstone.Absolute}}, Redstone.Group{@NamedTuple{step::Redstone.Library.Step{Float64, false}, deep::Redstone.Group{@NamedTuple{ball::Main.Synthetic.Bouncer}, Tuple{}, Tuple{}, Tuple{Pair{String, String}}, @NamedTuple{}}}, Tuple{}, Tuple{}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{}}}",
+            "signature": "Main.Synthetic.Events{Redstone.Group, Redstone.Group, Redstone.Group}",
             "inputs": [
               {
                 "name": "ambient"
@@ -120,7 +120,7 @@
             "key": "a",
             "class": "assembly",
             "type": "Redstone.Group",
-            "signature": "Redstone.Group{@NamedTuple{ball::Main.Synthetic.Bouncer, hold::Main.Synthetic.ZOH}, Tuple{Pair{String, String}}, Tuple{}, Tuple{Pair{String, String}}, @NamedTuple{hold::Redstone.Absolute}}",
+            "signature": "Redstone.Group",
             "inputs": [],
             "outputs": [
               {
@@ -256,7 +256,7 @@
             "key": "b",
             "class": "assembly",
             "type": "Redstone.Group",
-            "signature": "Redstone.Group{@NamedTuple{ball::Main.Synthetic.Bouncer, hold::Main.Synthetic.ZOH}, Tuple{Pair{String, String}}, Tuple{}, Tuple{Pair{String, String}}, @NamedTuple{hold::Redstone.Absolute}}",
+            "signature": "Redstone.Group",
             "inputs": [],
             "outputs": [
               {
@@ -391,7 +391,7 @@
             "field": "nest",
             "class": "assembly",
             "type": "Redstone.Group",
-            "signature": "Redstone.Group{@NamedTuple{step::Redstone.Library.Step{Float64, false}, deep::Redstone.Group{@NamedTuple{ball::Main.Synthetic.Bouncer}, Tuple{}, Tuple{}, Tuple{Pair{String, String}}, @NamedTuple{}}}, Tuple{}, Tuple{}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{}}",
+            "signature": "Redstone.Group",
             "inputs": [],
             "outputs": [
               {
@@ -488,7 +488,7 @@
             "key": "deep",
             "class": "assembly",
             "type": "Redstone.Group",
-            "signature": "Redstone.Group{@NamedTuple{ball::Main.Synthetic.Bouncer}, Tuple{}, Tuple{}, Tuple{Pair{String, String}}, @NamedTuple{}}",
+            "signature": "Redstone.Group",
             "inputs": [],
             "outputs": [
               {
@@ -697,17 +697,17 @@
               {
                 "function": "local_wires",
                 "file": "<repo>/scripts/synthetic.jl",
-                "line": 436
+                "line": 425
               },
               {
                 "function": "input_wires",
                 "file": "<repo>/scripts/synthetic.jl",
-                "line": 437
+                "line": 426
               },
               {
                 "function": "output_wires",
                 "file": "<repo>/scripts/synthetic.jl",
-                "line": 438
+                "line": 427
               }
             ]
           },
@@ -717,28 +717,28 @@
             "locations": [
               {
                 "function": "sample_times",
-                "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-                "line": 1066
+                "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+                "line": 839
               },
               {
                 "function": "local_wires",
-                "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-                "line": 1063
+                "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+                "line": 836
               },
               {
                 "function": "input_wires",
-                "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-                "line": 1064
+                "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+                "line": 837
               },
               {
                 "function": "output_wires",
-                "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-                "line": 1065
+                "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+                "line": 838
               },
               {
                 "function": "transparent_container",
-                "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-                "line": 1067
+                "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+                "line": 840
               }
             ]
           },
@@ -749,17 +749,17 @@
               {
                 "function": "y_types",
                 "file": "<repo>/scripts/synthetic.jl",
-                "line": 394
+                "line": 383
               },
               {
                 "function": "x_init",
                 "file": "<repo>/scripts/synthetic.jl",
-                "line": 393
+                "line": 382
               },
               {
                 "function": "state_events",
                 "file": "<repo>/scripts/synthetic.jl",
-                "line": 399
+                "line": 388
               }
             ]
           },
@@ -770,43 +770,43 @@
               {
                 "function": "u_types",
                 "file": "<repo>/scripts/synthetic.jl",
-                "line": 199
+                "line": 188
               },
               {
                 "function": "y_types",
                 "file": "<repo>/scripts/synthetic.jl",
-                "line": 200
+                "line": 189
               },
               {
                 "function": "s_init",
                 "file": "<repo>/scripts/synthetic.jl",
-                "line": 198
+                "line": 187
               }
             ]
           },
           {
             "name": "Redstone.Library.Step",
-            "docstring": "    Step(; t_step, before = 0.0, after = 1.0, localized::Bool = true) -> Step\n\nA continuous [primitive](@ref g-primitive) that publishes one value before a\ngiven time and another from then on.\n\nIts one output, `y`, publishes `before` until `t_step` and `after` from then on.\nThe [library component](@ref g-library-component) has no inputs and no\ncontinuous state. Its one mode, the field `m`, picks the value. One\n[state event](@ref g-state-event), `fire`, sets it once `t` reaches `t_step`.\n\n`before` and `after` broadcast to one shape and type, the parameter `V`,\n`Float64` or an `SArray` of `Float64`, so a scalar pairs with a vector and\ninteger values qualify. The output is [pinned](@ref g-walked) at `V`. It carries\nzero partials under every [activation](@ref g-activation), as a\n[`Constant`](@ref)'s does.\n\n`localized` picks the detection policy.\n[Localized](@ref g-localized), the step ends at the crossing and the jump lands\nthere. [Non-localized](@ref g-non-localized), the event fires at the end of the\nstep in which it was first observed. The jump then lands on the first\n[boundary](@ref g-boundary) at or after `t_step`, never inside a step.\n\nA `t_step` at or before `t₀` fires at [boundary zero](@ref g-boundary-zero), and\nthe output publishes `after` from the start.\n\n# Keywords\n\n- `t_step`: the time of the step, any time.\n- `before`: the value before `t_step`.\n- `after`: the value from `t_step` on.\n- `localized`: `true` for a localized step, `false` for a non-localized one.\n",
+            "docstring": "    Step(; t_step, before = 0.0, after = 1.0, localized::Bool = true) -> Step\n\nA continuous [primitive](@ref g-primitive) that publishes one value before a\ngiven time and another from then on.\n\nIts one output, `y`, publishes `before` until `t_step` and `after` from then on.\nThe [library component](@ref g-library-component) has no inputs and no\ncontinuous state. Its one mode, the field `m`, picks the value. One\n[state event](@ref g-state-event), `fire`, sets it once `t` reaches `t_step`.\n\n`before` and `after` broadcast to one shape and type, the parameter `V`,\n`Float64` or an `SArray` of `Float64`, so a scalar pairs with a vector and\ninteger values qualify. The output is [pinned](@ref g-walked) at `V`. It carries\nzero partials under every [activation](@ref g-activation), as a\n[`Constant`](@ref)'s does.\n\n`localized` picks the detection policy.\n[Localized](@ref g-localized), the step ends at the crossing and the jump lands\nthere. [Non-localized](@ref g-non-localized), the event fires at the end of the\nstep in which it was first observed. The jump then lands on the first\n[boundary](@ref g-boundary) at or after `t_step`, never inside a step.\n\nA `t_step` at or before `t₀` fires at [boundary zero](@ref g-boundary-zero), and\nthe output publishes `after` from the start. A `NaN` one is refused as an\n`ArgumentError`.\n\n# Keywords\n\n- `t_step`: the time of the step, any time.\n- `before`: the value before `t_step`.\n- `after`: the value from `t_step` on.\n- `localized`: `true` for a localized step, `false` for a non-localized one.\n",
             "locations": [
               {
                 "function": "y_types",
-                "file": "<depot>/packages/Redstone/5HNo7/src/library/sources.jl",
-                "line": 126
+                "file": "<depot>/packages/Redstone/aT3dH/src/library/sources.jl",
+                "line": 121
               },
               {
                 "function": "x_init",
-                "file": "<depot>/packages/Redstone/5HNo7/src/library/sources.jl",
-                "line": 124
+                "file": "<depot>/packages/Redstone/aT3dH/src/library/sources.jl",
+                "line": 119
               },
               {
                 "function": "m_init",
-                "file": "<depot>/packages/Redstone/5HNo7/src/library/sources.jl",
-                "line": 125
+                "file": "<depot>/packages/Redstone/aT3dH/src/library/sources.jl",
+                "line": 120
               },
               {
                 "function": "state_events",
-                "file": "<depot>/packages/Redstone/5HNo7/src/library/sources.jl",
-                "line": 131
+                "file": "<depot>/packages/Redstone/aT3dH/src/library/sources.jl",
+                "line": 126
               }
             ]
           },
@@ -817,27 +817,27 @@
               {
                 "function": "u_types",
                 "file": "<repo>/scripts/synthetic.jl",
-                "line": 410
+                "line": 399
               },
               {
                 "function": "y_types",
                 "file": "<repo>/scripts/synthetic.jl",
-                "line": 411
+                "line": 400
               },
               {
                 "function": "x_init",
                 "file": "<repo>/scripts/synthetic.jl",
-                "line": 408
+                "line": 397
               },
               {
                 "function": "m_init",
                 "file": "<repo>/scripts/synthetic.jl",
-                "line": 409
+                "line": 398
               },
               {
                 "function": "state_events",
                 "file": "<repo>/scripts/synthetic.jl",
-                "line": 420
+                "line": 409
               }
             ]
           }

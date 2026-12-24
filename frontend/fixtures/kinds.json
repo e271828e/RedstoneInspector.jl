@@ -1,6 +1,6 @@
 {
   "format_version": {
-    "major": 4,
+    "major": 5,
     "minor": 0
   },
   "redstone_version": "0.1.0",
@@ -13,7 +13,7 @@
           "path": "",
           "class": "assembly",
           "type": "Redstone.Group",
-          "signature": "Redstone.Group{@NamedTuple{i::Redstone.Library.Constant{Int8}, r::Redstone.Library.Constant{Rational{Int64}}, v::Redstone.Library.Constant{StaticArraysCore.SVector{2, Float64}}, mat::Redstone.Library.Constant{StaticArraysCore.SMatrix{2, 2, Float64, 4}}, nt::Redstone.Library.Constant{@NamedTuple{a::Float64, b::Float64}}, tup::Redstone.Library.Constant{Tuple{Float64, Float64}}, fn::Redstone.Library.Constant{Main.Synthetic.var\"#scaled##0#scaled##1\"{Float64}}, g::Main.Synthetic.GearMode, s::Main.Synthetic.PhaseSelector, p::Main.Synthetic.PhaseReader}, Tuple{Pair{String, String}}, Tuple{}, NTuple{10, Pair{String, String}}, @NamedTuple{}}",
+          "signature": "Redstone.Group",
           "inputs": [],
           "outputs": [
             {
@@ -35,27 +35,24 @@
               "name": "tup"
             },
             {
-              "name": "fn"
-            },
-            {
               "name": "gear"
             },
             {
               "name": "g_y"
             },
             {
-              "name": "armed"
+              "name": "positive"
             }
           ],
           "wires": [
             {
               "from": {
-                "path": "s",
-                "port": "phase"
+                "path": "v",
+                "port": "y"
               },
               "to": {
-                "path": "p",
-                "port": "phase"
+                "path": "any",
+                "port": "v"
               }
             },
             {
@@ -120,16 +117,6 @@
             },
             {
               "from": {
-                "path": "fn",
-                "port": "y"
-              },
-              "to": {
-                "path": "",
-                "port": "fn"
-              }
-            },
-            {
-              "from": {
                 "path": "g",
                 "port": "gear"
               },
@@ -150,19 +137,19 @@
             },
             {
               "from": {
-                "path": "p",
-                "port": "armed"
+                "path": "any",
+                "port": "positive"
               },
               "to": {
                 "path": "",
-                "port": "armed"
+                "port": "positive"
               }
             }
           ],
           "parameters": [
             {
               "name": "local_wires",
-              "value": "(\"s/phase\"=>\"p/phase\",)"
+              "value": "(\"v/y\"=>\"any/v\",)"
             },
             {
               "name": "input_wires",
@@ -393,38 +380,6 @@
           ]
         },
         {
-          "path": "fn",
-          "field": "children",
-          "key": "fn",
-          "class": "primitive",
-          "tier": "continuous",
-          "timing": {
-            "anchor": 0,
-            "D": 1,
-            "phi": 0
-          },
-          "rates": [],
-          "type": "Redstone.Library.Constant",
-          "signature": "Redstone.Library.Constant{Main.Synthetic.var\"#scaled##0#scaled##1\"{Float64}}",
-          "inputs": [],
-          "outputs": [
-            {
-              "name": "y",
-              "type": "Main.Synthetic.var\"#scaled##0#scaled##1\"{Float64}",
-              "kind": {
-                "kind": "opaque"
-              },
-              "pinned": true
-            }
-          ],
-          "parameters": [
-            {
-              "name": "value",
-              "value": "#scaled##0"
-            }
-          ]
-        },
-        {
           "path": "g",
           "field": "children",
           "key": "g",
@@ -464,9 +419,9 @@
           "parameters": []
         },
         {
-          "path": "s",
+          "path": "any",
           "field": "children",
-          "key": "s",
+          "key": "any",
           "class": "primitive",
           "tier": "discrete",
           "timing": {
@@ -475,41 +430,14 @@
             "phi": 0
           },
           "rates": [],
-          "type": "Main.Synthetic.PhaseSelector",
-          "signature": "Main.Synthetic.PhaseSelector",
-          "inputs": [],
-          "outputs": [
-            {
-              "name": "phase",
-              "type": "Symbol",
-              "kind": {
-                "kind": "symbol"
-              },
-              "pinned": false
-            }
-          ],
-          "parameters": []
-        },
-        {
-          "path": "p",
-          "field": "children",
-          "key": "p",
-          "class": "primitive",
-          "tier": "continuous",
-          "timing": {
-            "anchor": 0,
-            "D": 1,
-            "phi": 0
-          },
-          "rates": [],
-          "type": "Main.Synthetic.PhaseReader",
-          "signature": "Main.Synthetic.PhaseReader",
+          "type": "Main.Synthetic.AnyPositive",
+          "signature": "Main.Synthetic.AnyPositive",
           "inputs": [
             {
-              "name": "phase",
-              "type": "Symbol",
+              "name": "v",
+              "type": "StaticArraysCore.SVector{N, Float64} where N",
               "kind": {
-                "kind": "symbol"
+                "kind": "abstract"
               },
               "pinned": false,
               "no_feedthrough": false
@@ -517,7 +445,7 @@
           ],
           "outputs": [
             {
-              "name": "armed",
+              "name": "positive",
               "type": "Bool",
               "kind": {
                 "kind": "boolean"
@@ -542,44 +470,44 @@
           "locations": [
             {
               "function": "sample_times",
-              "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-              "line": 1066
+              "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+              "line": 839
             },
             {
               "function": "local_wires",
-              "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-              "line": 1063
+              "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+              "line": 836
             },
             {
               "function": "input_wires",
-              "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-              "line": 1064
+              "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+              "line": 837
             },
             {
               "function": "output_wires",
-              "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-              "line": 1065
+              "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+              "line": 838
             },
             {
               "function": "transparent_container",
-              "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-              "line": 1067
+              "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+              "line": 840
             }
           ]
         },
         {
           "name": "Redstone.Library.Constant",
-          "docstring": "    Constant(value) -> Constant\n\nA continuous [primitive](@ref g-primitive) that publishes a fixed value, with no\ninputs and no state.\n\nIts one output, `y`, publishes `value` from [stage 1](@ref g-stage-function).\nThe [library component](@ref g-library-component) is stateless, so discrete\nconsumers read it as well.\n\nThe output is [pinned](@ref g-walked) at the parameter `V`, the type of `value`.\nIt carries zero partials under every `Dual` [activation](@ref g-activation). A\nconsumer input declared plain `Float64`, which admits a value with or without\npartials, accepts it as a value that never carries partials.\n\nThe value is a field, not an overridable default. A source set from outside is a\n[root input](@ref g-root-input).\n\nSee also [`Source`](@ref), [`Step`](@ref).\n",
+          "docstring": "    Constant(value) -> Constant\n\nA continuous [primitive](@ref g-primitive) that publishes a fixed value, with no\ninputs and no state.\n\nIts one output, `y`, publishes `value` from [stage 1](@ref g-stage-function).\nThe [library component](@ref g-library-component) is stateless, so discrete\nconsumers read it as well.\n\nThe output is [pinned](@ref g-walked) at the parameter `V`, the type of `value`.\nIt carries zero partials under every `Dual` [activation](@ref g-activation). A\nconsumer input declared plain `Float64`, which admits a value with or without\npartials, accepts it as a value that never carries partials.\n\nThe value is a field, not an overridable default. A source set from outside is a\n[root input](@ref g-root-input).\n\nThe value is isbits and admitted where a port value is. The build refuses any\nother, such as an array, a `Symbol` or a `Char`, as `IllegalPortType`.\n\nSee also [`Source`](@ref), [`Step`](@ref).\n",
           "locations": [
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/sources.jl",
-              "line": 32
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/sources.jl",
+              "line": 34
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/sources.jl",
-              "line": 31
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/sources.jl",
+              "line": 33
             }
           ]
         },
@@ -590,24 +518,29 @@
             {
               "function": "y_types",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 164
+              "line": 163
             },
             {
               "function": "x_init",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 163
+              "line": 162
             },
             {
               "function": "m_init",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 162
+              "line": 161
             }
           ]
         },
         {
-          "name": "Main.Synthetic.PhaseSelector",
-          "docstring": "A discrete producer of a `Symbol` port.",
+          "name": "Main.Synthetic.AnyPositive",
+          "docstring": "A discrete reader of a vector of any length, its entry declared abstract, producing a `Bool`.",
           "locations": [
+            {
+              "function": "u_types",
+              "file": "<repo>/scripts/synthetic.jl",
+              "line": 170
+            },
             {
               "function": "y_types",
               "file": "<repo>/scripts/synthetic.jl",
@@ -616,28 +549,7 @@
             {
               "function": "s_init",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 170
-            }
-          ]
-        },
-        {
-          "name": "Main.Synthetic.PhaseReader",
-          "docstring": "A consumer of a `Symbol` port, producing a `Bool` one.",
-          "locations": [
-            {
-              "function": "u_types",
-              "file": "<repo>/scripts/synthetic.jl",
-              "line": 179
-            },
-            {
-              "function": "y_types",
-              "file": "<repo>/scripts/synthetic.jl",
-              "line": 180
-            },
-            {
-              "function": "x_init",
-              "file": "<repo>/scripts/synthetic.jl",
-              "line": 178
+              "line": 169
             }
           ]
         }
@@ -651,10 +563,8 @@
         "mat",
         "nt",
         "tup",
-        "fn",
         "g",
-        "s",
-        "p"
+        "any"
       ],
       "components": [
         {
@@ -700,13 +610,6 @@
           "stage2": []
         },
         {
-          "path": "fn",
-          "stage1": [
-            "y"
-          ],
-          "stage2": []
-        },
-        {
           "path": "g",
           "stage1": [
             "gear",
@@ -715,17 +618,10 @@
           "stage2": []
         },
         {
-          "path": "s",
-          "stage1": [
-            "phase"
-          ],
-          "stage2": []
-        },
-        {
-          "path": "p",
+          "path": "any",
           "stage1": [],
           "stage2": [
-            "armed"
+            "positive"
           ]
         }
       ]
@@ -763,22 +659,12 @@
           "bundle": []
         },
         {
-          "path": "fn",
-          "events": [],
-          "bundle": []
-        },
-        {
           "path": "g",
           "events": [],
           "bundle": []
         },
         {
-          "path": "s",
-          "events": [],
-          "bundle": []
-        },
-        {
-          "path": "p",
+          "path": "any",
           "events": [],
           "bundle": []
         }

@@ -46,7 +46,7 @@ describe("legendLit", () => {
 
   it("lights the continuous color: plant, every assembly with a continuous primitive beneath, the 17 wires continuous producers tint", () => {
     const l = lit(cl, "", CONTINUOUS);
-    expect(l.blocks).toEqual(["actuators", "cascade", "plant", "selection", "tracker"]);
+    expect(l.blocks).toEqual(["actuators", "plant", "selection", "tracker"]);
     expect(l.wires).toHaveLength(17);
     expect(l.wires).toContain("sensing|in|h");
     expect(l.wires).not.toContain("cascade|in|V_ref");
@@ -74,7 +74,7 @@ describe("legendMarks", () => {
     expect(legendMarks(cl, "0,1,0").has("tracker")).toBe(true);
     expect(legendMarks(cl, "0,1,0").has("cascade")).toBe(false);
     expect([...legendMarks(rates, "1,1,0")]).toEqual(["fast/inner"]);
-    expect(legendMarks(cl, CONTINUOUS).size).toBe(15);
+    expect(legendMarks(cl, CONTINUOUS).size).toBe(13);
     expect(legendMarks(cl, CONTINUOUS).has("plant")).toBe(true);
     expect(legendMarks(cl, CONTINUOUS).has("sensing")).toBe(false);
     expect([...legendMarks(rates, "1,2,0")].sort()).toEqual(["fast/outer", "fast/outer/hold"]);

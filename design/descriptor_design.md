@@ -217,8 +217,7 @@ Open items live in `pending.md`.
    type, a field handle with bulk data, `String`, `Any` and the abstract
    declarations no row matched, an `SArray` whose size was free or whose
    elements were not isbits, and whatever the struct test rejected. The
-   page reads 5.0 from the pin bump that follows the core's code
-   (`pending.md`).*
+   page reads 5.0 since the pin bump to the core's `c200f37`.*
    *Why the marker exists at all:* the type string stays beside it, but a
    client cannot evaluate `Angle <: Real`, reflect `fieldnames(Pose)` or
    call `instances(FlightPhase)`, and printed type names are not stable

@@ -110,7 +110,7 @@ write_fixture("discrete_root_deployment", Deployment(build(Synthetic.ZOH()); Δt
 write_fixture("event_root", Synthetic.Bouncer(0.8))
 # The pin to 8f25b20's rulings 7 and 12: a Δt_base finer than the coarsest admissible, every factor 1.
 write_fixture("fine_base_deployment", Deployment(build(Synthetic.fine_base()); Δt_frame = 1//100, Δt_base = 1//100))
-for base_name in ("failure_cycle", "failure_structure", "failure_nested", "failure_probe", "failure_user_types")
+for base_name in ("failure_cycle", "failure_structure", "failure_nested", "failure_probe", "failure_user_types", "failure_refused")
     write_failure_fixture(base_name, getfield(Synthetic, Symbol(base_name))())
 end
 

@@ -9,18 +9,18 @@ const withVersion = (major: number, minor: number) => {
   return JSON.stringify(d);
 };
 
-test("a major 3 copy of descent, the format before the core's D-512, is refused in a sentence naming 3 and 4", async ({ page }) => {
-  await drop(page, "descent", withVersion(3, 0));
+test("a major 4 copy of descent, the format before the core's D-518, is refused in a sentence naming 4 and 5", async ({ page }) => {
+  await drop(page, "descent", withVersion(4, 0));
   const outcome = page.locator("pre.outcome");
-  await expect(outcome).toContainText("format 3.0");
   await expect(outcome).toContainText("format 4.0");
+  await expect(outcome).toContainText("format 5.0");
   await expect(page.locator("svg.canvas")).toHaveCount(0);
-  await shot(page, "descent", "", "major3");
+  await shot(page, "descent", "", "major4");
 });
 
 test("a minor 1 copy of descent loads with the note shown and the canvas drawn", async ({ page }) => {
-  await drop(page, "descent", withVersion(4, 1));
-  await expect(page.locator("footer.status .note")).toContainText("format 4.1");
+  await drop(page, "descent", withVersion(5, 1));
+  await expect(page.locator("footer.status .note")).toContainText("format 5.1");
   await expect(page.locator(readyLevel(""))).toHaveCount(1);
   await expect(page.locator("g.block")).toHaveCount(5);
   await shot(page, "descent", "", "minor1");

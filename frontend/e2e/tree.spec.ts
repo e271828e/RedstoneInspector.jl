@@ -28,8 +28,8 @@ test("flight_modes: seven rows with the root open; a click selects without openi
   // the chevron expands and leaves the level alone
   await row(page, "cascade").locator("button.chevron").click();
   await expect(row(page, "cascade")).toHaveClass(/\bexpanded\b/);
-  // cascade's five primitives; sensing's children are assemblies
-  await expect(rows(page)).toHaveCount(12);
+  // cascade's four primitives; sensing's children are assemblies
+  await expect(rows(page)).toHaveCount(11);
   await expect(levelPath(page)).toHaveAttribute("data-level-path", "");
   await shot(page, "flight_modes", "", "tree");
 
@@ -67,7 +67,7 @@ test("flight_modes: seven rows with the root open; a click selects without openi
   const before = await rows(page).count();
   await row(page, "cascade").locator("button.chevron").click();
   await expect(row(page, "cascade")).not.toHaveClass(/\bexpanded\b/);
-  await expect(rows(page)).toHaveCount(before - 5);
+  await expect(rows(page)).toHaveCount(before - 4);
   await expect(row(page, "cascade/q_ctl")).toHaveCount(0);
 });
 
@@ -213,7 +213,7 @@ test("flight_modes: with the tree focused, j k l h walk, expand and collapse row
   // cascade, whose children are primitives; l on a collapsed assembly expands it, the level and the selection unchanged: the canvas's l stays out
   await press(page, "l");
   await expect(row(page, "cascade")).toHaveClass(/\bexpanded\b/);
-  await expect(rows(page)).toHaveCount(at.length + 5);
+  await expect(rows(page)).toHaveCount(at.length + 4);
   await expect(selectedRow).toHaveAttribute("data-path", "cascade");
   await expect(levelPath(page)).toHaveAttribute("data-level-path", "");
   // l on an expanded row steps to its first child, which shows its level as a click does

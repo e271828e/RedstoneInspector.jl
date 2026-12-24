@@ -30,7 +30,6 @@ export const GLYPHS: Record<string, Glyph> = {
   "discrete-limited-integrator": {
     width: 34, d: "M1,0.5 V11.5 M33,0.5 V11.5 M19,11 H22 V7.5 H25 V4 H28", text: { x: 10, y: 9.5, size: 10, s: "1/s" },
   },
-  "constant-opaque": { width: 16, d: "M1,2 H15 V10 H1 Z" },
   step: { width: 16, d: "M0,10 H7 V2 H16" },
   sequence: { width: 20, d: "M0,8 H4 V3 H8 V10 H12 V1.5 H16 V6 H20" },
   noise: { width: 18, d: "M0,6 L2,3 L4,9 L6,1.5 L8,8.5 L10,3.5 L12,10.5 L14,4 L16,8 L18,6" },

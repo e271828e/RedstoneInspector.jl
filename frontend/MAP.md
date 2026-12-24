@@ -36,7 +36,7 @@ section. Rules and reasons live in the records, open items in `design/pending.md
 | `src/lib/diagnostics.ts` | the overlay's data: `diagnosticsOf`, the diagnostics then the warnings, a deployment's own after the build's, indexed; `chainOf`, a loop's terminal pairs mapped onto declared wires (`Hop`); `loopFacts`, the drawer's loop row (`LoopFacts`: each pair's `DeclaredHop`s producer first, each with its `Declaration` and its holder's location, then the members as the cycle lists them); `overlayOf`, what a level draws (`Overlay`: blocks with their `Badge`, ports, wires, continuations, the pins a chain `leaves` through); `treeMarks`, the tree's counts (`TreeMark`); `diagnosticTarget`, where a row's click goes; `litBy`, what a focused diagnostic lights |
 | `src/lib/routes.ts` | face routes over `resolve.ts`'s `route`: `originOf`, the face a selection traces; `routeOf`, the route with its origin (`Traced`); `routeDrawing`, what a level draws (`RouteDrawing`); `routeStatus` and `faceText`; `routeLevels`, the tree's marks; `routeLit`; `rekeyRoute`, the origin across a push; `sameFace` |
 | `src/lib/wires.ts` | the wire classes: `wireClass`, `levelWireClasses`, `labelledPorts`, `fanouts`; the type labels' `shortType` |
-| `src/lib/icons.ts` | the library icons: `iconOf`, the roster keyed on the alias, then the type, `Delay`'s `K` from its signature, a `Constant`'s value |
+| `src/lib/icons.ts` | the library icons: `iconOf`, the roster keyed on the alias, then the type, `Delay`'s `K` and the system a `Discretized` wraps from the signature, a `Constant`'s value |
 | `src/lib/regions.ts` | a level's keyed containers, `regionsOf`, and a block's canvas label, `label`, the model's label on a primitive root's |
 | `src/lib/protocol.ts` | the live session's messages: `MAJOR`, read from the `__FORMAT_MAJOR__` define, `helloMessage`, `openLocationMessage`, `classifyFrame`, `backoff`, `downloadName` |
 | `src/lib/analysis.ts` | the drawer's analysis tabs and the order badges: `orderGroups`, the stage 1 rows and the numbered stage 2 rows with each one's feedthrough `edges`, `ranges`, `orderBadge` over the stage 2 positions, `rootInputRows` with each pinning consumer's cause (`pinCause`, `PinCause`); `rowTarget`, the selection a row's click makes; the row types, each tagged by `kind` (`Stage1Row`, `Stage2Row`, `OrderRow`, `OrderGroups`, `EdgeRow`, `RootInputRow`, `TimingTarget`, `Row`) |
@@ -142,8 +142,8 @@ them to the stores. The code imports the generated types by name from
   deployment's `D₀ 2 · Φ₀ 1`, `1/50 s`, `A₀`, a build's `1/50 s · τ 0`, `A₂`. A **frames table** is a discrete
   primitive's or a rate scope's timing in the four frames of
   `deployment_overlay.md` answer 3, a row each (`FramesRow`). A wire's **class** is `scalar`,
-  `flag`, `vector`, `struct` or `opaque`, from its terminal producer's kind, a
-  `tuple` drawing as a `struct`.
+  `flag`, `vector`, `struct` or `invalid`, from its terminal producer's kind, a
+  `tuple` drawing as a `struct`, `abstract` and `refused` as `invalid`.
 - A **diagnostic** is a failure body's `diagnostics` row or any body's
   `warnings` row, one list (`diagnosticsOf`), errors first, keyed by its
   **index** there; its **severity** is `error` or `warning`. A loop's
@@ -314,7 +314,7 @@ What the records do not fix, or where the page differs:
   click calls `onlegend(key)`, and the shell passes `legendLit`'s set and
   `focus` `legend` while no route or diagnostic focus stands.
 - **Wires.** CSS by class: `scalar` thin, `flag` dashed `4 3`, `vector` 3
-  wide, `opaque` dotted `1 3` in `wireLight`, `struct` 5 wide under a
+  wide, `invalid` dotted `1 3` in `wireLight`, on a failure alone, `struct` 5 wide under a
   `path.wire-core` at 1.6 in the background color carrying the arrowhead: a
   double line, as answer 4 says. In rate mode a continuous
   producer's wires take `continuousWire`, a root input's the gray.
@@ -407,7 +407,7 @@ What the records do not fix, or where the page differs:
 | a port | `rect.port[data-port]`, the port id; `.stage1` | every face; `stage1` on an open square |
 | a port's states | `.selected`, `.hover`, `.marked`, `.marked-hover`, `.search-hit`, `.lit`, `.route-origin`, `.route-terminal` | `marked` on the selected wire's two squares, `marked-hover` on the hovered wire's |
 | a pinned mark | `.pinned[data-port]` | a primitive's pinned face, and a pinned root input's tag after its name |
-| a wire | `path.wire[data-wire][data-kind]`, the kind `scalar`, `flag`, `vector`, `struct` or `opaque`; `.selected`, `.hover`, `.lit` | every level wire |
+| a wire | `path.wire[data-wire][data-kind]`, the kind `scalar`, `flag`, `vector`, `struct` or `invalid`; `.selected`, `.hover`, `.lit` | every level wire |
 | a wire's hit path | `path.wire-hit[data-hit]` | over each wire, transparent, 8 px wide; takes the click, the hover, the `<title>` and the right-click |
 | a struct's core | `path.wire-core[data-wire]` | over each struct wire |
 | a trunk's dot | `circle.junction[data-wire]` | each junction point |

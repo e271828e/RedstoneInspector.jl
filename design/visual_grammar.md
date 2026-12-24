@@ -141,8 +141,9 @@ Open items live in `pending.md`.
    marker; the user ruled its own kind the same double line. Amended
    2026-12-14 (the core's D-518, format 5.0): `symbol` was a dashed kind,
    and `opaque`, which held function types and field handles with bulk
-   data, the dotted one. Its two successors keep its line. The page draws
-   them from the pin bump that follows the core's code (`pending.md`).*
+   data, the dotted one. Its two successors keep its line, which the
+   page draws since the pin bump to the core's `c200f37`, in the wire
+   class `invalid`.*
    *Why:* the dashed discrete-valued kinds tell the mode, the flags and the
    stop requests from the data path at a glance, which is what the closed
    loop needs. Answer 18 already commits the client to resolve every face
@@ -309,8 +310,11 @@ Open items live in `pending.md`.
    kind was `opaque`, a bulk-data handle or a function, drew a frame glyph,
    `constant-opaque`, in place of its value. At format 5.0 a field handle
    is isbits and reads `struct`, and a function or a bulk-data handle is
-   refused, so every `Constant` shows its value. The glyph leaves the page
-   at the pin bump that follows the core's code (`pending.md`).*
+   refused, so every `Constant` shows its value. The glyph left the page at
+   the pin bump to the core's `c200f37`. The core then held one
+   `Discretized` over a continuous system, where it had a type per system.
+   The page reads the wrapped system's name from the signature, as it reads
+   `Delay`'s `K`, and draws the icon of that system's discrete twin.*
    *Why:* six of the closed loop's blocks read "Junction" with only the
    signature's `typeof(+)` to tell them apart, the parsing the format
    exists to avoid. *Rejected:* a `display_name` trait on the library

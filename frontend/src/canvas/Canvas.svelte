@@ -139,7 +139,7 @@
   /** Each wire's class by wire id, the drawn level's. */
   const classes = $derived(shown ? levelWireClasses(model, shown.level) : new Map<string, string>());
   /**
-   * Each wire's color: in tier mode gray, an opaque wire the lighter gray; in rate mode its terminal producer's
+   * Each wire's color: in tier mode gray, an invalid wire the lighter gray; in rate mode its terminal producer's
    * fill (a step's, a colored extra's, or the shared neutral's past them), so a wire names the block it leaves,
    * the continuous wire blue with no triple, the neutral gray from a root input.
    */
@@ -147,7 +147,7 @@
     const out = new Map<string, string>();
     if (!shown) return out;
     for (const w of shown.level.wires) {
-      if (mode === "tier") out.set(w.id, classes.get(w.id) === "opaque" ? palette.wireLight : palette.wire);
+      if (mode === "tier") out.set(w.id, classes.get(w.id) === "invalid" ? palette.wireLight : palette.wire);
       else if (fromRootInput(model, shown.level.path, w)) out.set(w.id, palette.wire);
       else {
         const t = wireTriple(model, shown.level.path, w);
@@ -946,7 +946,7 @@
   /* The kind as line weight and pattern (visual_grammar.md answer 4); the struct's double line is a wide stroke under a core in the background color. */
   .wire[data-kind="flag"] { stroke-dasharray: 4 3; }
   .wire[data-kind="vector"] { stroke-width: 3; }
-  .wire[data-kind="opaque"] { stroke-dasharray: 1 3; }
+  .wire[data-kind="invalid"] { stroke-dasharray: 1 3; }
   .wire[data-kind="struct"] { stroke-width: 5; }
   .wire-core { fill: none; stroke: var(--bg); stroke-width: 1.6; pointer-events: none; }
   .junction { pointer-events: none; }

@@ -1,6 +1,6 @@
 {
   "format_version": {
-    "major": 4,
+    "major": 5,
     "minor": 0
   },
   "redstone_version": "0.1.0",
@@ -14,7 +14,7 @@
           "path": "",
           "class": "assembly",
           "type": "Redstone.Group",
-          "signature": "Redstone.Group{@NamedTuple{plant::Main.Synthetic.Plant, ctl::Redstone.Group{@NamedTuple{pi::Main.Synthetic.PI}, Tuple{}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{pi::Redstone.Absolute}}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}",
+          "signature": "Redstone.Group",
           "inputs": [
             {
               "name": "ref"
@@ -168,7 +168,7 @@
           "key": "ctl",
           "class": "assembly",
           "type": "Redstone.Group",
-          "signature": "Redstone.Group{@NamedTuple{pi::Main.Synthetic.PI}, Tuple{}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{pi::Redstone.Absolute}}",
+          "signature": "Redstone.Group",
           "inputs": [
             {
               "name": "ref"
@@ -378,28 +378,28 @@
           "locations": [
             {
               "function": "sample_times",
-              "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-              "line": 1066
+              "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+              "line": 839
             },
             {
               "function": "local_wires",
-              "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-              "line": 1063
+              "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+              "line": 836
             },
             {
               "function": "input_wires",
-              "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-              "line": 1064
+              "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+              "line": 837
             },
             {
               "function": "output_wires",
-              "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-              "line": 1065
+              "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+              "line": 838
             },
             {
               "function": "transparent_container",
-              "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-              "line": 1067
+              "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+              "line": 840
             }
           ]
         },
@@ -410,17 +410,17 @@
             {
               "function": "u_types",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 146
+              "line": 145
             },
             {
               "function": "y_types",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 147
+              "line": 146
             },
             {
               "function": "x_init",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 145
+              "line": 144
             }
           ]
         },
@@ -431,17 +431,17 @@
             {
               "function": "u_types",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 283
+              "line": 272
             },
             {
               "function": "y_types",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 284
+              "line": 273
             },
             {
               "function": "s_init",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 282
+              "line": 271
             }
           ]
         }

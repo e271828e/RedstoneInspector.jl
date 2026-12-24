@@ -1,6 +1,6 @@
 {
   "format_version": {
-    "major": 4,
+    "major": 5,
     "minor": 0
   },
   "redstone_version": "0.1.0",
@@ -14,7 +14,7 @@
             "path": "",
             "class": "assembly",
             "type": "Redstone.Group",
-            "signature": "Redstone.Group{@NamedTuple{craft::Redstone.Group{@NamedTuple{plant::RedstoneExamples.Longitudinal, gear::RedstoneExamples.GroundContact, stop::Redstone.Library.StopRequest}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{}, @NamedTuple{}}}, Tuple{}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{}, @NamedTuple{craft::Redstone.Absolute}}",
+            "signature": "Redstone.Group",
             "inputs": [
               {
                 "name": "δe"
@@ -71,7 +71,7 @@
             "key": "craft",
             "class": "assembly",
             "type": "Redstone.Group",
-            "signature": "Redstone.Group{@NamedTuple{plant::RedstoneExamples.Longitudinal, gear::RedstoneExamples.GroundContact, stop::Redstone.Library.StopRequest}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{}, @NamedTuple{}}",
+            "signature": "Redstone.Group",
             "inputs": [
               {
                 "name": "δe"
@@ -494,28 +494,28 @@
             "locations": [
               {
                 "function": "sample_times",
-                "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-                "line": 1066
+                "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+                "line": 839
               },
               {
                 "function": "local_wires",
-                "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-                "line": 1063
+                "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+                "line": 836
               },
               {
                 "function": "input_wires",
-                "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-                "line": 1064
+                "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+                "line": 837
               },
               {
                 "function": "output_wires",
-                "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-                "line": 1065
+                "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+                "line": 838
               },
               {
                 "function": "transparent_container",
-                "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-                "line": 1067
+                "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+                "line": 840
               }
             ]
           },
@@ -525,17 +525,17 @@
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/RedstoneExamples/XFNFc/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/6qle7/src/longitudinal.jl",
                 "line": 52
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/RedstoneExamples/XFNFc/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/6qle7/src/longitudinal.jl",
                 "line": 53
               },
               {
                 "function": "x_init",
-                "file": "<depot>/packages/RedstoneExamples/XFNFc/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/6qle7/src/longitudinal.jl",
                 "line": 51
               }
             ]
@@ -546,27 +546,27 @@
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/RedstoneExamples/XFNFc/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/6qle7/src/longitudinal.jl",
                 "line": 92
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/RedstoneExamples/XFNFc/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/6qle7/src/longitudinal.jl",
                 "line": 93
               },
               {
                 "function": "x_init",
-                "file": "<depot>/packages/RedstoneExamples/XFNFc/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/6qle7/src/longitudinal.jl",
                 "line": 90
               },
               {
                 "function": "m_init",
-                "file": "<depot>/packages/RedstoneExamples/XFNFc/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/6qle7/src/longitudinal.jl",
                 "line": 91
               },
               {
                 "function": "state_events",
-                "file": "<depot>/packages/RedstoneExamples/XFNFc/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/6qle7/src/longitudinal.jl",
                 "line": 97
               }
             ]
@@ -577,23 +577,23 @@
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/Redstone/5HNo7/src/library/junctions.jl",
-                "line": 414
+                "file": "<depot>/packages/Redstone/aT3dH/src/library/junctions.jl",
+                "line": 428
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/Redstone/5HNo7/src/library/junctions.jl",
-                "line": 415
+                "file": "<depot>/packages/Redstone/aT3dH/src/library/junctions.jl",
+                "line": 429
               },
               {
                 "function": "x_init",
-                "file": "<depot>/packages/Redstone/5HNo7/src/library/junctions.jl",
-                "line": 413
+                "file": "<depot>/packages/Redstone/aT3dH/src/library/junctions.jl",
+                "line": 427
               },
               {
                 "function": "stop_reason",
-                "file": "<depot>/packages/Redstone/5HNo7/src/library/junctions.jl",
-                "line": 417
+                "file": "<depot>/packages/Redstone/aT3dH/src/library/junctions.jl",
+                "line": 431
               }
             ]
           }

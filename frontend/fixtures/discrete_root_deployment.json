@@ -1,6 +1,6 @@
 {
   "format_version": {
-    "major": 4,
+    "major": 5,
     "minor": 0
   },
   "redstone_version": "0.1.0",
@@ -76,17 +76,17 @@
               {
                 "function": "u_types",
                 "file": "<repo>/scripts/synthetic.jl",
-                "line": 199
+                "line": 188
               },
               {
                 "function": "y_types",
                 "file": "<repo>/scripts/synthetic.jl",
-                "line": 200
+                "line": 189
               },
               {
                 "function": "s_init",
                 "file": "<repo>/scripts/synthetic.jl",
-                "line": 198
+                "line": 187
               }
             ]
           }

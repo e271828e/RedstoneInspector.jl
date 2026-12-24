@@ -87,7 +87,7 @@ test("flight_modes: the continuous line lights plant and the assemblies with a c
   await press(page, "c");
   await line(page, ".continuous").click();
   await expect(svg(page)).toHaveAttribute("data-focus", "continuous");
-  expect(await litBlocks(page)).toEqual(["actuators", "cascade", "plant", "selection", "tracker"]);
+  expect(await litBlocks(page)).toEqual(["actuators", "plant", "selection", "tracker"]);
   const wires = await litWires(page);
   expect(wires).toHaveLength(17);
   expect(wires).toContain("sensing|in|h");
@@ -96,7 +96,7 @@ test("flight_modes: the continuous line lights plant and the assemblies with a c
   await expect(row(page, "plant")).toHaveClass(/\bhit\b/);
   await expect(row(page, "sensing")).not.toHaveClass(/\bhit\b/);
   await expect(row(page, "sensing").locator(".hits")).toHaveCount(0);
-  await expect(row(page, "tracker").locator(".hits")).toHaveText("7");
+  await expect(row(page, "tracker").locator(".hits")).toHaveText("6");
 });
 
 test("flight_modes: Escape clears the focus before the query, tier mode clears it, a push keeps or drops it", async ({ page }) => {

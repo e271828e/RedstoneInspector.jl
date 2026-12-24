@@ -1,6 +1,6 @@
 {
   "format_version": {
-    "major": 4,
+    "major": 5,
     "minor": 0
   },
   "redstone_version": "0.1.0",
@@ -13,7 +13,7 @@
           "path": "",
           "class": "assembly",
           "type": "Redstone.Group",
-          "signature": "Redstone.Group{@NamedTuple{plant::RedstoneExamples.Longitudinal, sensing::Redstone.Group{@NamedTuple{imu::Redstone.Group{@NamedTuple{q_noise::Redstone.Library.GaussianWhiteNoise{Float64}, q_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, ins::Redstone.Group{@NamedTuple{θ_noise::Redstone.Library.GaussianWhiteNoise{Float64}, θ_meas::RedstoneExamples.Measurement, γ_noise::Redstone.Library.GaussianWhiteNoise{Float64}, γ_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{}}, air_data::Redstone.Group{@NamedTuple{h_noise::Redstone.Library.GaussianWhiteNoise{Float64}, h_meas::RedstoneExamples.Measurement, V_noise::Redstone.Library.GaussianWhiteNoise{Float64}, V_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{}}}, Tuple{}, NTuple{5, Pair{String, String}}, NTuple{5, Pair{String, String}}, @NamedTuple{imu::Redstone.Relative, ins::Redstone.Relative, air_data::Redstone.Relative}}, cascade::Redstone.Group{@NamedTuple{h_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, θ_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, q_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, V_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, free::Redstone.Library.Constant{Int8}}, NTuple{6, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}, Pair{String, Tuple{String, String}}, Pair{String, Tuple{String, String}}, Pair{String, String}, Pair{String, String}, Pair{String, NTuple{4, String}}, Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{h_ctl::Redstone.Relative, θ_ctl::Redstone.Relative, q_ctl::Redstone.Relative, V_ctl::Redstone.Relative}}, tracker::Redstone.Group{@NamedTuple{lqr::Redstone.Library.DiscreteLQRTracker{5, 2, 2, true, true, @NamedTuple{K_fbk::StaticArraysCore.SMatrix{2, 5, Float64, 10}, K_fwd::StaticArraysCore.SMatrix{2, 2, Float64, 4}, K_int::StaticArraysCore.SMatrix{2, 2, Float64, 4}, x_trim::StaticArraysCore.SVector{5, Float64}, u_trim::StaticArraysCore.SVector{2, Float64}, z_trim::StaticArraysCore.SVector{2, Float64}, Tt::StaticArraysCore.SVector{2, Float64}, u_min::StaticArraysCore.SVector{2, Float64}, u_max::StaticArraysCore.SVector{2, Float64}}}, x_pack::Redstone.Library.Junction{Float64, StaticArraysCore.SVector{5, Float64}, (:V, :γ, :θ, :q, :h), typeof(Redstone.Library.pack)}, z_pack::Redstone.Library.Junction{Float64, StaticArraysCore.SVector{2, Float64}, (:h, :V), typeof(Redstone.Library.pack)}, z_ref_pack::Redstone.Library.Junction{Float64, StaticArraysCore.SVector{2, Float64}, (:h, :V), typeof(Redstone.Library.pack)}, track_pack::Redstone.Library.Junction{Float64, StaticArraysCore.SVector{2, Float64}, (:δe, :δt), typeof(Redstone.Library.pack)}, u_unpack::Redstone.Library.Unpack{Float64, (:δe, :δt)}, free::Redstone.Library.Constant{StaticArraysCore.SVector{2, Int8}}, engaged_pair::Redstone.Library.Fn{Bool, StaticArraysCore.SVector{2, Bool}, RedstoneExamples.var\"#tracker##0#tracker##1\"}}, NTuple{7, Pair{String, String}}, Tuple{Pair{String, Tuple{String, String}}, Pair{String, String}, Pair{String, String}, Pair{String, String}, Pair{String, Tuple{String, String}}, Vararg{Pair{String, String}, 5}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{lqr::Redstone.Relative}}, selection::Redstone.Group{@NamedTuple{latch::Redstone.Library.UnitDelay{RedstoneExamples.FlightMode}, select_δe::Redstone.Library.Select{Float64, RedstoneExamples.FlightMode}, select_δt::Redstone.Library.Select{Float64, RedstoneExamples.FlightMode}, cascade_engaged::Redstone.Library.Fn{RedstoneExamples.FlightMode, Bool, Base.Fix2{typeof(==), RedstoneExamples.FlightMode}}, tracker_engaged::Redstone.Library.Fn{RedstoneExamples.FlightMode, Bool, Base.Fix2{typeof(==), RedstoneExamples.FlightMode}}}, NTuple{4, Pair{String, String}}, NTuple{7, Pair{String, String}}, NTuple{4, Pair{String, String}}, @NamedTuple{latch::Redstone.Relative}}, actuators::Redstone.Group{@NamedTuple{δe_limiter::Redstone.Library.RateLimiter{Float64}, δe_lag::Redstone.Library.FirstOrderLag{Float64}, δt_limiter::Redstone.Library.RateLimiter{Float64}, δt_lag::Redstone.Library.FirstOrderLag{Float64}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{}}}, NTuple{28, Pair{String, String}}, Tuple{Pair{String, Tuple{String, String}}, Pair{String, Tuple{String, String}}, Pair{String, String}, Pair{String, String}, Pair{String, String}}, Tuple{}, @NamedTuple{}}",
+          "signature": "Redstone.Group",
           "inputs": [
             {
               "name": "h_ref"
@@ -552,7 +552,7 @@
           "key": "sensing",
           "class": "assembly",
           "type": "Redstone.Group",
-          "signature": "Redstone.Group{@NamedTuple{imu::Redstone.Group{@NamedTuple{q_noise::Redstone.Library.GaussianWhiteNoise{Float64}, q_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, ins::Redstone.Group{@NamedTuple{θ_noise::Redstone.Library.GaussianWhiteNoise{Float64}, θ_meas::RedstoneExamples.Measurement, γ_noise::Redstone.Library.GaussianWhiteNoise{Float64}, γ_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{}}, air_data::Redstone.Group{@NamedTuple{h_noise::Redstone.Library.GaussianWhiteNoise{Float64}, h_meas::RedstoneExamples.Measurement, V_noise::Redstone.Library.GaussianWhiteNoise{Float64}, V_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{}}}, Tuple{}, NTuple{5, Pair{String, String}}, NTuple{5, Pair{String, String}}, @NamedTuple{imu::Redstone.Relative, ins::Redstone.Relative, air_data::Redstone.Relative}}",
+          "signature": "Redstone.Group",
           "inputs": [
             {
               "name": "q"
@@ -722,7 +722,7 @@
           "key": "imu",
           "class": "assembly",
           "type": "Redstone.Group",
-          "signature": "Redstone.Group{@NamedTuple{q_noise::Redstone.Library.GaussianWhiteNoise{Float64}, q_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}",
+          "signature": "Redstone.Group",
           "inputs": [
             {
               "name": "q"
@@ -894,7 +894,7 @@
           "key": "ins",
           "class": "assembly",
           "type": "Redstone.Group",
-          "signature": "Redstone.Group{@NamedTuple{θ_noise::Redstone.Library.GaussianWhiteNoise{Float64}, θ_meas::RedstoneExamples.Measurement, γ_noise::Redstone.Library.GaussianWhiteNoise{Float64}, γ_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{}}",
+          "signature": "Redstone.Group",
           "inputs": [
             {
               "name": "θ"
@@ -1206,7 +1206,7 @@
           "key": "air_data",
           "class": "assembly",
           "type": "Redstone.Group",
-          "signature": "Redstone.Group{@NamedTuple{h_noise::Redstone.Library.GaussianWhiteNoise{Float64}, h_meas::RedstoneExamples.Measurement, V_noise::Redstone.Library.GaussianWhiteNoise{Float64}, V_meas::RedstoneExamples.Measurement}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{}}",
+          "signature": "Redstone.Group",
           "inputs": [
             {
               "name": "h"
@@ -1518,7 +1518,7 @@
           "key": "cascade",
           "class": "assembly",
           "type": "Redstone.Group",
-          "signature": "Redstone.Group{@NamedTuple{h_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, θ_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, q_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, V_ctl::Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}, free::Redstone.Library.Constant{Int8}}, NTuple{6, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}, Pair{String, Tuple{String, String}}, Pair{String, Tuple{String, String}}, Pair{String, String}, Pair{String, String}, Pair{String, NTuple{4, String}}, Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{h_ctl::Redstone.Relative, θ_ctl::Redstone.Relative, q_ctl::Redstone.Relative, V_ctl::Redstone.Relative}}",
+          "signature": "Redstone.Group",
           "inputs": [
             {
               "name": "h_ref"
@@ -1539,13 +1539,13 @@
               "name": "V_meas"
             },
             {
-              "name": "engaged"
-            },
-            {
               "name": "δe_track"
             },
             {
               "name": "δt_track"
+            },
+            {
+              "name": "engaged"
             }
           ],
           "outputs": [
@@ -1594,26 +1594,6 @@
               },
               "to": {
                 "path": "cascade/θ_ctl",
-                "port": "saturation"
-              }
-            },
-            {
-              "from": {
-                "path": "cascade/free",
-                "port": "y"
-              },
-              "to": {
-                "path": "cascade/q_ctl",
-                "port": "saturation"
-              }
-            },
-            {
-              "from": {
-                "path": "cascade/free",
-                "port": "y"
-              },
-              "to": {
-                "path": "cascade/V_ctl",
                 "port": "saturation"
               }
             },
@@ -1700,6 +1680,26 @@
             {
               "from": {
                 "path": "cascade",
+                "port": "δe_track"
+              },
+              "to": {
+                "path": "cascade/q_ctl",
+                "port": "v"
+              }
+            },
+            {
+              "from": {
+                "path": "cascade",
+                "port": "δt_track"
+              },
+              "to": {
+                "path": "cascade/V_ctl",
+                "port": "v"
+              }
+            },
+            {
+              "from": {
+                "path": "cascade",
                 "port": "engaged"
               },
               "to": {
@@ -1735,26 +1735,6 @@
               "to": {
                 "path": "cascade/V_ctl",
                 "port": "engaged"
-              }
-            },
-            {
-              "from": {
-                "path": "cascade",
-                "port": "δe_track"
-              },
-              "to": {
-                "path": "cascade/q_ctl",
-                "port": "v"
-              }
-            },
-            {
-              "from": {
-                "path": "cascade",
-                "port": "δt_track"
-              },
-              "to": {
-                "path": "cascade/V_ctl",
-                "port": "v"
               }
             },
             {
@@ -1829,7 +1809,7 @@
             }
           ],
           "type": "Redstone.Library.DiscretePID",
-          "signature": "Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}",
+          "signature": "Redstone.Library.DiscretePID{Float64, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}",
           "inputs": [
             {
               "name": "r",
@@ -1962,7 +1942,7 @@
             }
           ],
           "type": "Redstone.Library.DiscretePID",
-          "signature": "Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}",
+          "signature": "Redstone.Library.DiscretePID{Float64, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}",
           "inputs": [
             {
               "name": "r",
@@ -2095,7 +2075,7 @@
             }
           ],
           "type": "Redstone.Library.DiscretePID",
-          "signature": "Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}",
+          "signature": "Redstone.Library.DiscretePID{Float64, @NamedTuple{saturation::Int8, Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}",
           "inputs": [
             {
               "name": "r",
@@ -2114,15 +2094,6 @@
               },
               "pinned": false,
               "no_feedthrough": false
-            },
-            {
-              "name": "saturation",
-              "type": "Int8",
-              "kind": {
-                "kind": "integer"
-              },
-              "pinned": false,
-              "no_feedthrough": true
             },
             {
               "name": "engaged",
@@ -2170,6 +2141,10 @@
             }
           ],
           "parameters": [
+            {
+              "name": "fixed.saturation",
+              "value": "0"
+            },
             {
               "name": "fixed.Kp",
               "value": "-0.2"
@@ -2228,7 +2203,7 @@
             }
           ],
           "type": "Redstone.Library.DiscretePID",
-          "signature": "Redstone.Library.DiscretePID{Float64, true, true, @NamedTuple{Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}",
+          "signature": "Redstone.Library.DiscretePID{Float64, @NamedTuple{saturation::Int8, Kp::Float64, Ki::Float64, Kd::Float64, τd::Float64, Tt::Float64, u_min::Float64, u_max::Float64, b::Float64, c::Float64}}",
           "inputs": [
             {
               "name": "r",
@@ -2247,15 +2222,6 @@
               },
               "pinned": false,
               "no_feedthrough": false
-            },
-            {
-              "name": "saturation",
-              "type": "Int8",
-              "kind": {
-                "kind": "integer"
-              },
-              "pinned": false,
-              "no_feedthrough": true
             },
             {
               "name": "engaged",
@@ -2304,6 +2270,10 @@
           ],
           "parameters": [
             {
+              "name": "fixed.saturation",
+              "value": "0"
+            },
+            {
               "name": "fixed.Kp",
               "value": "0.2"
             },
@@ -2342,44 +2312,12 @@
           ]
         },
         {
-          "path": "cascade/free",
-          "field": "children",
-          "key": "free",
-          "class": "primitive",
-          "tier": "continuous",
-          "timing": {
-            "anchor": 0,
-            "D": 1,
-            "phi": 0
-          },
-          "rates": [],
-          "type": "Redstone.Library.Constant",
-          "signature": "Redstone.Library.Constant{Int8}",
-          "inputs": [],
-          "outputs": [
-            {
-              "name": "y",
-              "type": "Int8",
-              "kind": {
-                "kind": "integer"
-              },
-              "pinned": true
-            }
-          ],
-          "parameters": [
-            {
-              "name": "value",
-              "value": "0"
-            }
-          ]
-        },
-        {
           "path": "tracker",
           "field": "children",
           "key": "tracker",
           "class": "assembly",
           "type": "Redstone.Group",
-          "signature": "Redstone.Group{@NamedTuple{lqr::Redstone.Library.DiscreteLQRTracker{5, 2, 2, true, true, @NamedTuple{K_fbk::StaticArraysCore.SMatrix{2, 5, Float64, 10}, K_fwd::StaticArraysCore.SMatrix{2, 2, Float64, 4}, K_int::StaticArraysCore.SMatrix{2, 2, Float64, 4}, x_trim::StaticArraysCore.SVector{5, Float64}, u_trim::StaticArraysCore.SVector{2, Float64}, z_trim::StaticArraysCore.SVector{2, Float64}, Tt::StaticArraysCore.SVector{2, Float64}, u_min::StaticArraysCore.SVector{2, Float64}, u_max::StaticArraysCore.SVector{2, Float64}}}, x_pack::Redstone.Library.Junction{Float64, StaticArraysCore.SVector{5, Float64}, (:V, :γ, :θ, :q, :h), typeof(Redstone.Library.pack)}, z_pack::Redstone.Library.Junction{Float64, StaticArraysCore.SVector{2, Float64}, (:h, :V), typeof(Redstone.Library.pack)}, z_ref_pack::Redstone.Library.Junction{Float64, StaticArraysCore.SVector{2, Float64}, (:h, :V), typeof(Redstone.Library.pack)}, track_pack::Redstone.Library.Junction{Float64, StaticArraysCore.SVector{2, Float64}, (:δe, :δt), typeof(Redstone.Library.pack)}, u_unpack::Redstone.Library.Unpack{Float64, (:δe, :δt)}, free::Redstone.Library.Constant{StaticArraysCore.SVector{2, Int8}}, engaged_pair::Redstone.Library.Fn{Bool, StaticArraysCore.SVector{2, Bool}, RedstoneExamples.var\"#tracker##0#tracker##1\"}}, NTuple{7, Pair{String, String}}, Tuple{Pair{String, Tuple{String, String}}, Pair{String, String}, Pair{String, String}, Pair{String, String}, Pair{String, Tuple{String, String}}, Vararg{Pair{String, String}, 5}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{lqr::Redstone.Relative}}",
+          "signature": "Redstone.Group",
           "inputs": [
             {
               "name": "V_meas"
@@ -2459,16 +2397,6 @@
               "to": {
                 "path": "tracker/lqr",
                 "port": "v"
-              }
-            },
-            {
-              "from": {
-                "path": "tracker/free",
-                "port": "y"
-              },
-              "to": {
-                "path": "tracker/lqr",
-                "port": "saturation"
               }
             },
             {
@@ -2671,7 +2599,7 @@
             }
           ],
           "type": "Redstone.Library.DiscreteLQRTracker",
-          "signature": "Redstone.Library.DiscreteLQRTracker{5, 2, 2, true, true, @NamedTuple{K_fbk::StaticArraysCore.SMatrix{2, 5, Float64, 10}, K_fwd::StaticArraysCore.SMatrix{2, 2, Float64, 4}, K_int::StaticArraysCore.SMatrix{2, 2, Float64, 4}, x_trim::StaticArraysCore.SVector{5, Float64}, u_trim::StaticArraysCore.SVector{2, Float64}, z_trim::StaticArraysCore.SVector{2, Float64}, Tt::StaticArraysCore.SVector{2, Float64}, u_min::StaticArraysCore.SVector{2, Float64}, u_max::StaticArraysCore.SVector{2, Float64}}}",
+          "signature": "Redstone.Library.DiscreteLQRTracker{5, 2, 2, @NamedTuple{saturation::StaticArraysCore.SVector{2, Int8}, K_fbk::StaticArraysCore.SMatrix{2, 5, Float64, 10}, K_fwd::StaticArraysCore.SMatrix{2, 2, Float64, 4}, K_int::StaticArraysCore.SMatrix{2, 2, Float64, 4}, x_trim::StaticArraysCore.SVector{5, Float64}, u_trim::StaticArraysCore.SVector{2, Float64}, z_trim::StaticArraysCore.SVector{2, Float64}, Tt::StaticArraysCore.SVector{2, Float64}, u_min::StaticArraysCore.SVector{2, Float64}, u_max::StaticArraysCore.SVector{2, Float64}}}",
           "inputs": [
             {
               "name": "x",
@@ -2717,21 +2645,6 @@
               },
               "pinned": false,
               "no_feedthrough": false
-            },
-            {
-              "name": "saturation",
-              "type": "StaticArraysCore.SVector{2, Int8}",
-              "kind": {
-                "kind": "vector",
-                "shape": [
-                  2
-                ],
-                "element": {
-                  "kind": "integer"
-                }
-              },
-              "pinned": false,
-              "no_feedthrough": true
             },
             {
               "name": "engaged",
@@ -2809,6 +2722,10 @@
             }
           ],
           "parameters": [
+            {
+              "name": "fixed.saturation",
+              "value": "Int8[0, 0]"
+            },
             {
               "name": "fixed.K_fbk",
               "value": "[0.00988542 -1.42661 … -0.432624 -0.0181087; 0.100448 0.130592 … -0.00213861 0.0…"
@@ -3158,44 +3075,6 @@
           "parameters": []
         },
         {
-          "path": "tracker/free",
-          "field": "children",
-          "key": "free",
-          "class": "primitive",
-          "tier": "continuous",
-          "timing": {
-            "anchor": 0,
-            "D": 1,
-            "phi": 0
-          },
-          "rates": [],
-          "type": "Redstone.Library.Constant",
-          "signature": "Redstone.Library.Constant{StaticArraysCore.SVector{2, Int8}}",
-          "inputs": [],
-          "outputs": [
-            {
-              "name": "y",
-              "type": "StaticArraysCore.SVector{2, Int8}",
-              "kind": {
-                "kind": "vector",
-                "shape": [
-                  2
-                ],
-                "element": {
-                  "kind": "integer"
-                }
-              },
-              "pinned": true
-            }
-          ],
-          "parameters": [
-            {
-              "name": "value",
-              "value": "Int8[0, 0]"
-            }
-          ]
-        },
-        {
           "path": "tracker/engaged_pair",
           "field": "children",
           "key": "engaged_pair",
@@ -3249,7 +3128,7 @@
           "key": "selection",
           "class": "assembly",
           "type": "Redstone.Group",
-          "signature": "Redstone.Group{@NamedTuple{latch::Redstone.Library.UnitDelay{RedstoneExamples.FlightMode}, select_δe::Redstone.Library.Select{Float64, RedstoneExamples.FlightMode}, select_δt::Redstone.Library.Select{Float64, RedstoneExamples.FlightMode}, cascade_engaged::Redstone.Library.Fn{RedstoneExamples.FlightMode, Bool, Base.Fix2{typeof(==), RedstoneExamples.FlightMode}}, tracker_engaged::Redstone.Library.Fn{RedstoneExamples.FlightMode, Bool, Base.Fix2{typeof(==), RedstoneExamples.FlightMode}}}, NTuple{4, Pair{String, String}}, NTuple{7, Pair{String, String}}, NTuple{4, Pair{String, String}}, @NamedTuple{latch::Redstone.Relative}}",
+          "signature": "Redstone.Group",
           "inputs": [
             {
               "name": "δe_pilot"
@@ -3755,7 +3634,7 @@
           "key": "actuators",
           "class": "assembly",
           "type": "Redstone.Group",
-          "signature": "Redstone.Group{@NamedTuple{δe_limiter::Redstone.Library.RateLimiter{Float64}, δe_lag::Redstone.Library.FirstOrderLag{Float64}, δt_limiter::Redstone.Library.RateLimiter{Float64}, δt_lag::Redstone.Library.FirstOrderLag{Float64}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{}}",
+          "signature": "Redstone.Group",
           "inputs": [
             {
               "name": "δe_cmd"
@@ -4149,28 +4028,28 @@
           "locations": [
             {
               "function": "sample_times",
-              "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-              "line": 1066
+              "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+              "line": 839
             },
             {
               "function": "local_wires",
-              "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-              "line": 1063
+              "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+              "line": 836
             },
             {
               "function": "input_wires",
-              "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-              "line": 1064
+              "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+              "line": 837
             },
             {
               "function": "output_wires",
-              "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-              "line": 1065
+              "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+              "line": 838
             },
             {
               "function": "transparent_container",
-              "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-              "line": 1067
+              "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+              "line": 840
             }
           ]
         },
@@ -4180,34 +4059,34 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/RedstoneExamples/XFNFc/src/longitudinal.jl",
+              "file": "<depot>/packages/RedstoneExamples/6qle7/src/longitudinal.jl",
               "line": 52
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/RedstoneExamples/XFNFc/src/longitudinal.jl",
+              "file": "<depot>/packages/RedstoneExamples/6qle7/src/longitudinal.jl",
               "line": 53
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/RedstoneExamples/XFNFc/src/longitudinal.jl",
+              "file": "<depot>/packages/RedstoneExamples/6qle7/src/longitudinal.jl",
               "line": 51
             }
           ]
         },
         {
           "name": "Redstone.Library.GaussianWhiteNoise",
-          "docstring": "    GaussianWhiteNoise(; seed, μ = nothing, σ = nothing, psd = nothing) -> GaussianWhiteNoise\n\nA discrete [primitive](@ref g-primitive) that publishes a seeded Gaussian white\nnoise sample at each [tick](@ref g-tick).\n\nThe [library component](@ref g-library-component) is a discrete Gaussian white\nnoise process. At each tick, its one output, `y`, publishes an independent\nsample of mean `μ` and standard deviation `σ`. It publishes from\n[stage 1](@ref g-stage-function).\n\nThe sample is a pure function of `seed` and the tick count. The tick count is\nthe one [store](@ref g-store) value, the field `s`, written `k` below.\n[Replay](@ref g-replay) therefore reproduces the stream. After a tick the store\nholds the next sample's index, so `k` reads `N + 1` once the component has\nticked `N` times past `t₀`.\n\nTwo components with one seed publish one stream, so independent sources take\ndistinct seeds.\n\n`μ` and the scale are broadcast to one type, the parameter `V` and the\noutput's, `Float64` or an `SArray` of `Float64`, so a scalar pairs with an\narray. Over an `SArray` the components are independent.\n\nExactly one of `σ` and `psd` is given. Neither or both is refused as an\n`ArgumentError`. Halve a one-sided density before passing it as `psd`.\n\n# Keywords\n\n- `seed`: the non-negative integer the stream is drawn from.\n- `μ`: the mean, zero in the scale's shape when left at `nothing`.\n- `σ`: the standard deviation per sample, at any period.\n- `psd`: the two-sided intensity `Q` of the white noise the samples stand for,\n  with `σ² = Q/Δt` at the [component](@ref g-component)'s own period `Δt`.\n",
+          "docstring": "    GaussianWhiteNoise(; seed, μ = nothing, σ = nothing, psd = nothing) -> GaussianWhiteNoise\n\nA discrete [primitive](@ref g-primitive) that publishes a seeded Gaussian white\nnoise sample at each [tick](@ref g-tick).\n\nThe [library component](@ref g-library-component) is a discrete Gaussian white\nnoise process. At each tick, its one output, `y`, publishes an independent\nsample of mean `μ` and standard deviation `σ`. It publishes from\n[stage 1](@ref g-stage-function).\n\nThe sample is a pure function of `seed` and the tick count. The tick count is\nthe one [store](@ref g-store) value, the field `s`, written `k` below.\n[Replay](@ref g-replay) therefore reproduces the stream. After a tick the store\nholds the next sample's index, so `k` reads `N + 1` once the component has\nticked `N` times past `t₀`.\n\nTwo components with one seed publish one stream, so independent sources take\ndistinct seeds.\n\n`μ` and the scale are broadcast to one type, the parameter `V` and the\noutput's, `Float64` or an `SArray` of `Float64`, so a scalar pairs with an\narray. Over an `SArray` the components are independent.\n\nExactly one of `σ` and `psd` is given. Neither or both is refused as an\n`ArgumentError`, as is a scale that is negative or `NaN` in any component. Halve\na one-sided density before passing it as `psd`.\n\n# Keywords\n\n- `seed`: the non-negative integer the stream is drawn from.\n- `μ`: the mean, zero in the scale's shape when left at `nothing`.\n- `σ`: the standard deviation per sample, at any period.\n- `psd`: the two-sided intensity `Q` of the white noise the samples stand for,\n  with `σ² = Q/Δt` at the [component](@ref g-component)'s own period `Δt`.\n",
           "locations": [
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/sources.jl",
-              "line": 288
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/sources.jl",
+              "line": 271
             },
             {
               "function": "s_init",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/sources.jl",
-              "line": 287
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/sources.jl",
+              "line": 270
             }
           ]
         },
@@ -4217,76 +4096,60 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/RedstoneExamples/XFNFc/src/longitudinal.jl",
-              "line": 190
+              "file": "<depot>/packages/RedstoneExamples/6qle7/src/longitudinal.jl",
+              "line": 189
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/RedstoneExamples/XFNFc/src/longitudinal.jl",
-              "line": 191
+              "file": "<depot>/packages/RedstoneExamples/6qle7/src/longitudinal.jl",
+              "line": 190
             },
             {
               "function": "s_init",
-              "file": "<depot>/packages/RedstoneExamples/XFNFc/src/longitudinal.jl",
-              "line": 189
+              "file": "<depot>/packages/RedstoneExamples/6qle7/src/longitudinal.jl",
+              "line": 188
             }
           ]
         },
         {
           "name": "Redstone.Library.DiscretePID",
-          "docstring": "    DiscretePID(; Kp, Ki = 0.0, Kd = 0.0, τd = 0.1, Tt = Inf, u_min = -Inf, u_max = Inf,\n                  b = 1.0, c = 0.0, hold::Bool = false, tracking::Bool = false) -> DiscretePID\n\nA discrete [primitive](@ref g-primitive) that runs a PID controller with\nanti-windup.\n\nThe [library component](@ref g-library-component) takes the parameters,\ndefaults, [ports](@ref g-port) and law of [`PID`](@ref) to the discrete\n[tier](@ref g-tier). Two [store](@ref g-store) fields stand in for its\ncontinuous states. `u_int` is the integral term, and `yf` is the weighted\nmeasurement `w = y - c r` through a lag. `Δt` is the\n[component](@ref g-component)'s own period.\n\nThe inputs are `r` and `y`, with the error `e = r - y`. Two outputs come from\n[stage 2](@ref g-stage-function), `u_raw` and `u`, its clamp to\n`[u_min, u_max]`:\n\n    u_raw = Kp (b r - y) + u_int - Kd (w - yf) / (τd + Δt)\n\nEach [tick](@ref g-tick) moves the lag by backward Euler,\n`yf⁺ = yf + Δt (w - yf) / (τd + Δt)`. It moves the integral term by forward\nEuler and the correction's exact step:\n\n    u_int⁺ = u_int + Δt Ki ε + β (ref - u_raw),    β = 1 - exp(-Δt / Tt)\n\nThe two anti-windup axes fill the slots `ε` and `ref` by the table of\n[`AbstractAntiWindupController`](@ref).\n\n`hold` adds the inputs `saturation` and `engaged`. A component not engaged\nwithout tracking freezes. `tracking` adds the input `v`. With the hold, the\nreference falls back to `u` while the component is free. All of this is as in\n`PID`. The setpoint weights `b` and `c` multiply `r` alone, as in `PID`, and the\nintegral's error stays `e`.\n\n`tracking = true` with a `Tt` given infinite in any channel is refused as an\n`ArgumentError`, as in `PID`. So is a `u_min` above `u_max`, both given as\nvalues, and so is a `τd` or a `Tt` given as a value and negative in any channel.\nEither may be zero.\n\nThe parameters, the inputs `r`, `y` and `v`, the outputs `u` and `u_raw` and the\nstore fields `u_int` and `yf` share one type, the parameter `V`, `Float64` or an\n`SArray` of `Float64`. Over an `SArray` the law is componentwise, as in `PID`.\nThe nine keywords given as values broadcast to one `V` by the rule of `PID`. A\nscalar therefore pairs with a vector, and a uniform vector gain spells one\nkeyword as a vector, `Kp = @SVector fill(2.0, 3)`.\n\nAny parameter may be an input port, spelled `Kp = AsPort()` with\n[`AsPort`](@ref), typed `V` and outside the shape. Under a `Dual`\n[activation](@ref g-activation) the discrete tier does not run and holds its\n`Float64` values, so a linearization sees no coupling through the port and a\n[`Freeze`](@ref) on it changes nothing.\n\nThe backward Euler lag is stable at every period, and `τd = 0` is legal. `yf` is\nthen the previous weighted measurement, and the D term the backward difference\n`(w - yf) / Δt`.\n\n`β` is the exact step of the correction's relaxation over one period, so every\n`Tt` is stable. `Tt = Inf` switches the correction off. `Tt = 0` is legal and\nbrings `u_raw` to the reference plus the tick's integral step `Δt Ki ε` by the\nnext tick, the clamping scheme as the limit of tracking. Not engaged with\ntracking, `Tt = 0` lands `u_raw` on the tick's `v` one tick later, exact for a\nconstant `v` while `r` and `y` hold.\n\nA third output, `saturated`, publishes the `Int8` code of the component's own\nclamp, an `SArray` of `Int8` of `V`'s shape over an array. The code is `1` with\n`u_raw` at or above `u_max`, `-1` at or below `u_min` and `0` between. It comes\nfrom stage 2 with `u_raw`, so it is the code of the tick's own command, and it\nflips only on a tick [boundary](@ref g-boundary).\n\nThe code serves the hold of an outer controller in a cascade, wired to its input\n`saturation`. At a tick the two share, the outer controller's update reads the\ncode of that tick's command. That input is `NoFeedthrough`, so the wire closes\nno cycle through the outer controller's `u`.\n\nThe inputs only the integral term reads are declared\n[`NoFeedthrough`](@ref), as in `PID`, so `v` may be wired\nfrom a memoryless function of the component's own `u`. A port the direct law\nreads, computed memorylessly from `u`, `u_raw` or `saturated`, is refused as an\n`AlgebraicCycle`. A [`UnitDelay`](@ref) on the code's wire breaks such a loop,\nat one tick of delay.\n\n# Keywords\n\n- `Kp`: the proportional gain.\n- `Ki`: the integral gain, inside the integral.\n- `Kd`: the derivative gain.\n- `τd`: the time constant of the derivative's lag, `0` for the backward\n  difference.\n- `Tt`: the time constant of the correction, `Inf` to switch it off and `0` to\n  correct within one tick.\n- `u_min`: the lower limit of `u`.\n- `u_max`: the upper limit of `u`.\n- `b`: the setpoint weight in the proportional term.\n- `c`: the setpoint weight in the derivative's weighted measurement.\n- `hold`: `true` to add the inputs `saturation` and `engaged`.\n- `tracking`: `true` to add the input `v`.\n\nSee also [`AbstractPID`](@ref), [`DiscreteLQRTracker`](@ref).\n",
+          "docstring": "    DiscretePID(; Kp, Ki = 0.0, Kd = 0.0, τd = 0.1, Tt = Inf, u_min = -Inf, u_max = Inf,\n                  b = 1.0, c = 0.0, saturation = 0, engaged = true, v = nothing) -> DiscretePID\n\nA discrete [primitive](@ref g-primitive) that runs a PID controller with\nanti-windup.\n\nThe [library component](@ref g-library-component) takes the parameters,\ndefaults, [ports](@ref g-port) and law of [`PID`](@ref) to the discrete\n[tier](@ref g-tier). Two [store](@ref g-store) fields stand in for its\ncontinuous states. `u_int` is the integral term, and `yf` is the weighted\nmeasurement `w = y - c r` through a lag. `Δt` is the\n[component](@ref g-component)'s own period.\n\nThe inputs are `r` and `y`, with the error `e = r - y`. Two outputs come from\n[stage 2](@ref g-stage-function), `u_raw` and `u`, its clamp to\n`[u_min, u_max]`:\n\n    u_raw = Kp (b r - y) + u_int - Kd (w - yf) / (τd + Δt)\n\nEach [tick](@ref g-tick) moves the lag by backward Euler,\n`yf⁺ = yf + Δt (w - yf) / (τd + Δt)`. It moves the integral term by forward\nEuler and the correction's exact step:\n\n    u_int⁺ = u_int + Δt Ki ε + β (ref - u_raw),    β = 1 - exp(-Δt / Tt)\n\n`saturation`, `engaged` and `v`, each a value or an input, fill the slots `ε` and\n`ref` by the table of [`AbstractAntiWindupController`](@ref).\n\nA component not engaged freezes without `v` and follows it otherwise. If\n`saturation` or `engaged` is an input, the reference falls back to `u` while the\ncomponent is free. If neither is, `v` is the reference always. All of this is as\nin `PID`. The setpoint weights `b` and `c` multiply `r` alone, as in `PID`, and the\nintegral's error stays `e`.\n\nA `v` with a `Tt` given infinite in any channel is refused as an\n`ArgumentError`, as in `PID`. So is a `u_min` above `u_max`, both given as\nvalues, and so is a `τd` or a `Tt` given as a value and negative in any channel.\nEither may be zero.\n\nThe parameters, the inputs `r`, `y` and `v`, the outputs `u` and `u_raw` and the\nstore fields `u_int` and `yf` share one type, the parameter `V`, `Float64` or an\n`SArray` of `Float64`. Over an `SArray` the law is componentwise, as in `PID`.\nThe keywords given as values broadcast to one `V` by the rule of `PID`. A\nscalar therefore pairs with a vector, and a uniform vector gain spells one\nkeyword as a vector, `Kp = @SVector fill(2.0, 3)`.\n\nAny parameter may be an input port, spelled `Kp = AsPort()` with\n[`AsPort`](@ref), typed as the field would be and outside the shape. Under a `Dual`\n[activation](@ref g-activation) the discrete tier does not run and holds its\n`Float64` values, so a linearization sees no coupling through the port and a\n[`Freeze`](@ref) on it changes nothing.\n\nThe backward Euler lag is stable at every period, and `τd = 0` is legal. `yf` is\nthen the previous weighted measurement, and the D term the backward difference\n`(w - yf) / Δt`.\n\n`β` is the exact step of the correction's relaxation over one period, so every\n`Tt` is stable. `Tt = Inf` switches the correction off. `Tt = 0` is legal and\nbrings `u_raw` to the reference plus the tick's integral step `Δt Ki ε` by the\nnext tick, the clamping scheme as the limit of tracking. Not engaged with a `v`,\n`Tt = 0` lands `u_raw` on the tick's `v` one tick later, exact for a\nconstant `v` while `r` and `y` hold.\n\nA third output, `saturated`, publishes the `Int8` code of the component's own\nclamp, an `SArray` of `Int8` of `V`'s shape over an array. The code is `1` with\n`u_raw` at or above `u_max`, `-1` at or below `u_min` and `0` between. It comes\nfrom stage 2 with `u_raw`, so it is the code of the tick's own command, and it\nflips only on a tick [boundary](@ref g-boundary).\n\nThe code serves an outer controller in a cascade, wired to its input\n`saturation`. At a tick the two share, the outer controller's update reads the\ncode of that tick's command. That input is `NoFeedthrough`, so the wire closes\nno cycle through the outer controller's `u`.\n\nThe ports only the integral term reads are declared\n[`NoFeedthrough`](@ref), as in `PID`, so `v` may be wired\nfrom a memoryless function of the component's own `u`. A port the direct law\nreads, computed memorylessly from `u`, `u_raw` or `saturated`, is refused as an\n`AlgebraicCycle`. A [`UnitDelay`](@ref) on the code's wire breaks such a loop,\nat one tick of delay.\n\n# Keywords\n\n- `Kp`: the proportional gain.\n- `Ki`: the integral gain, inside the integral.\n- `Kd`: the derivative gain.\n- `τd`: the time constant of the derivative's lag, `0` for the backward\n  difference.\n- `Tt`: the time constant of the correction, `Inf` to switch it off and `0` to\n  correct within one tick.\n- `u_min`: the lower limit of `u`.\n- `u_max`: the upper limit of `u`.\n- `b`: the setpoint weight in the proportional term.\n- `c`: the setpoint weight in the derivative's weighted measurement.\n- `saturation`: the code of the path downstream, `1` at its upper limit, `-1` at\n  its lower one and `0` free.\n- `engaged`: `true` while the component is in command.\n- `v`: the reference to follow, `nothing` for none.\n\nSee also [`AbstractPID`](@ref), [`DiscreteLQRTracker`](@ref).\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/controllers.jl",
-              "line": 114
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/controllers.jl",
+              "line": 64
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/controllers.jl",
-              "line": 423
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/controllers.jl",
+              "line": 380
             },
             {
               "function": "s_init",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/controllers.jl",
-              "line": 422
-            }
-          ]
-        },
-        {
-          "name": "Redstone.Library.Constant",
-          "docstring": "    Constant(value) -> Constant\n\nA continuous [primitive](@ref g-primitive) that publishes a fixed value, with no\ninputs and no state.\n\nIts one output, `y`, publishes `value` from [stage 1](@ref g-stage-function).\nThe [library component](@ref g-library-component) is stateless, so discrete\nconsumers read it as well.\n\nThe output is [pinned](@ref g-walked) at the parameter `V`, the type of `value`.\nIt carries zero partials under every `Dual` [activation](@ref g-activation). A\nconsumer input declared plain `Float64`, which admits a value with or without\npartials, accepts it as a value that never carries partials.\n\nThe value is a field, not an overridable default. A source set from outside is a\n[root input](@ref g-root-input).\n\nSee also [`Source`](@ref), [`Step`](@ref).\n",
-          "locations": [
-            {
-              "function": "y_types",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/sources.jl",
-              "line": 32
-            },
-            {
-              "function": "x_init",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/sources.jl",
-              "line": 31
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/controllers.jl",
+              "line": 379
             }
           ]
         },
         {
           "name": "Redstone.Library.DiscreteLQRTracker",
-          "docstring": "    DiscreteLQRTracker(; K_fbk, K_fwd, K_int = zero(SMatrix{NU, NZ, Float64}),\n                       x_trim = zero(SVector{NX, Float64}), u_trim = zero(SVector{NU, Float64}),\n                       z_trim = zero(SVector{NZ, Float64}), Tt = Inf, u_min = -Inf, u_max = Inf,\n                       hold::Bool = false, tracking::Bool = false) -> DiscreteLQRTracker\n    DiscreteLQRTracker{NX, NU, NZ}(; K_fbk, K_fwd, K_int = zero(SMatrix{NU, NZ, Float64}),\n                                   x_trim = zero(SVector{NX, Float64}), u_trim = zero(SVector{NU, Float64}),\n                                   z_trim = zero(SVector{NZ, Float64}), Tt = Inf, u_min = -Inf, u_max = Inf,\n                                   hold::Bool = false, tracking::Bool = false) -> DiscreteLQRTracker{NX, NU, NZ}\n\nA discrete [primitive](@ref g-primitive) that runs an LQR tracker about a trim\npoint, with anti-windup.\n\nThe [library component](@ref g-library-component) takes the parameters,\ndefaults, [ports](@ref g-port), outputs and law of [`LQRTracker`](@ref) to the\ndiscrete [tier](@ref g-tier). One [store](@ref g-store) value, the field `s`,\nstands in for its continuous state and is written `u_int` below. `Δt` is the\n[component](@ref g-component)'s own period.\n\nThe inputs are `x`, `z` and `z_ref`. Two outputs come from\n[stage 2](@ref g-stage-function), `u_raw` and `u`, its clamp to\n`[u_min, u_max]` per channel:\n\n    u_raw = u_trim + K_fwd (z_ref - z_trim) - K_fbk (x - x_trim) + u_int\n\nEach [tick](@ref g-tick) moves the integral term by forward Euler and the\ncorrection's exact step:\n\n    u_int⁺ = u_int + Δt ε + β (ref - u_raw),    β = 1 - exp(-Δt / Tt)\n\nThe two anti-windup axes fill the slots `ε` and `ref` over the integrator input\n`e = K_int (z_ref - z)`. They fill them channel by channel, by the table of\n[`AbstractAntiWindupController`](@ref).\n\n`hold` adds the inputs `saturation` and `engaged`. A channel not engaged without\ntracking freezes. `tracking` adds the input `v`. With the hold, the reference\nfalls back to `u` in each channel that is free. All of this is as in\n`LQRTracker`.\n\n`tracking = true` with a `Tt` given infinite in any channel is refused as an\n`ArgumentError`, as in `LQRTracker`. So is a `u_min` above `u_max`, both given\nas values, and so is a `Tt` given as a value and negative in any channel.\n\nEvery `Tt` is stable. `Tt = Inf` switches the correction off. `Tt = 0` is legal\nand brings `u_raw` to the reference plus the tick's integral step `Δt ε` by the\nnext tick. A channel not engaged with tracking lands `u_raw` on the tick's `v`\none tick later, exact for a constant `v` while the direct terms hold.\n\nThe ports, the nine parameters and their types, the [`AsPort`](@ref) spelling,\nthe size inference and the explicit spelling, the second form, are those of\n`LQRTracker`, and so are the refusals.\n\nA third output, `saturated`, publishes the `Int8` code of the component's own\nclamp per channel at `SVector{NU, Int8}`. The code is `1` with `u_raw` at or\nabove `u_max`, `-1` at or below `u_min` and `0` between. It comes from stage 2\nwith `u_raw`, so it is the code of the tick's own command, and it flips only on\na tick [boundary](@ref g-boundary).\n\nThe code serves the hold of an outer controller in a cascade, wired to its input\n`saturation`, each channel reaching a scalar consumer through\n[`Unpack`](@ref)`{Int8, NU}`. At a tick the two share, the outer controller's\nupdate reads the code of that tick's command. That input is `NoFeedthrough`, so\nthe wire closes no cycle through the outer component's `u`.\n\nThe inputs only the integral term reads are declared\n[`NoFeedthrough`](@ref), as in `LQRTracker`. A `z_ref`,\nor a port the direct law reads, computed memorylessly from the component's own\n`u`, `u_raw` or `saturated` is refused as an `AlgebraicCycle`, and `v` so wired\nis not. A [`UnitDelay`](@ref) on the code's wire breaks such a loop, at one tick\nof delay.\n\n# Keywords\n\n- `K_fbk`: the `NU × NX` feedback gain.\n- `K_fwd`: the `NU × NZ` feedforward gain.\n- `K_int`: the `NU × NZ` integral gain.\n- `x_trim`: the plant state at trim.\n- `u_trim`: the control input at trim.\n- `z_trim`: the command variables at trim.\n- `Tt`: the time constant of the correction per channel, `Inf` to switch it off\n  and `0` to correct within one tick.\n- `u_min`: the lower limit of `u` per channel.\n- `u_max`: the upper limit of `u` per channel.\n- `hold`: `true` to add the inputs `saturation` and `engaged`.\n- `tracking`: `true` to add the input `v`.\n\nSee also [`AbstractLQRTracker`](@ref), [`DiscretePID`](@ref).\n",
+          "docstring": "    DiscreteLQRTracker(; K_fbk, K_fwd, K_int = zero(SMatrix{NU, NZ, Float64}),\n                       x_trim = zero(SVector{NX, Float64}), u_trim = zero(SVector{NU, Float64}),\n                       z_trim = zero(SVector{NZ, Float64}), Tt = Inf, u_min = -Inf, u_max = Inf,\n                       saturation = 0, engaged = true, v = nothing) -> DiscreteLQRTracker\n    DiscreteLQRTracker{NX, NU, NZ}(; K_fbk, K_fwd, K_int = zero(SMatrix{NU, NZ, Float64}),\n                                   x_trim = zero(SVector{NX, Float64}), u_trim = zero(SVector{NU, Float64}),\n                                   z_trim = zero(SVector{NZ, Float64}), Tt = Inf, u_min = -Inf, u_max = Inf,\n                                   saturation = 0, engaged = true, v = nothing) -> DiscreteLQRTracker{NX, NU, NZ}\n\nA discrete [primitive](@ref g-primitive) that runs an LQR tracker about a trim\npoint, with anti-windup.\n\nThe [library component](@ref g-library-component) takes the parameters,\ndefaults, [ports](@ref g-port), outputs and law of [`LQRTracker`](@ref) to the\ndiscrete [tier](@ref g-tier). One [store](@ref g-store) value, the field `s`,\nstands in for its continuous state and is written `u_int` below. `Δt` is the\n[component](@ref g-component)'s own period.\n\nThe inputs are `x`, `z` and `z_ref`. Two outputs come from\n[stage 2](@ref g-stage-function), `u_raw` and `u`, its clamp to\n`[u_min, u_max]` per channel:\n\n    u_raw = u_trim + K_fwd (z_ref - z_trim) - K_fbk (x - x_trim) + u_int\n\nEach [tick](@ref g-tick) moves the integral term by forward Euler and the\ncorrection's exact step:\n\n    u_int⁺ = u_int + Δt ε + β (ref - u_raw),    β = 1 - exp(-Δt / Tt)\n\n`saturation`, `engaged` and `v`, each a value or an input, fill the slots `ε`\nand `ref` over the integrator input `e = K_int (z_ref - z)`. They fill them\nchannel by channel, by the table of [`AbstractAntiWindupController`](@ref).\n\nA channel not engaged freezes without `v` and follows it otherwise. If\n`saturation` or `engaged` is an input, the reference falls back to `u` in each\nchannel that is free. If neither is, `v` is the reference always. All of this is\nas in `LQRTracker`.\n\nA `v` with a `Tt` given infinite in any channel is refused as an\n`ArgumentError`, as in `LQRTracker`. So is a `u_min` above `u_max`, both given\nas values, and so is a `Tt` given as a value and negative in any channel.\n\nEvery `Tt` is stable. `Tt = Inf` switches the correction off. `Tt = 0` is legal\nand brings `u_raw` to the reference plus the tick's integral step `Δt ε` by the\nnext tick. A channel not engaged with a `v` lands `u_raw` on the tick's `v`\none tick later, exact for a constant `v` while the direct terms hold.\n\nThe ports, the parameters and their types, the [`AsPort`](@ref) spelling,\nthe size inference and the explicit spelling, the second form, are those of\n`LQRTracker`, and so are the refusals.\n\nA third output, `saturated`, publishes the `Int8` code of the component's own\nclamp per channel at `SVector{NU, Int8}`. The code is `1` with `u_raw` at or\nabove `u_max`, `-1` at or below `u_min` and `0` between. It comes from stage 2\nwith `u_raw`, so it is the code of the tick's own command, and it flips only on\na tick [boundary](@ref g-boundary).\n\nThe code serves an outer controller in a cascade, wired to its input\n`saturation`, each channel reaching a scalar consumer through\n[`Unpack`](@ref)`{Int8, NU}`. At a tick the two share, the outer controller's\nupdate reads the code of that tick's command. That input is `NoFeedthrough`, so\nthe wire closes no cycle through the outer component's `u`.\n\nThe inputs only the integral term reads are declared\n[`NoFeedthrough`](@ref), as in `LQRTracker`. A `z_ref`,\nor a port the direct law reads, computed memorylessly from the component's own\n`u`, `u_raw` or `saturated` is refused as an `AlgebraicCycle`, and `v` so wired\nis not. A [`UnitDelay`](@ref) on the code's wire breaks such a loop, at one tick\nof delay.\n\n# Keywords\n\n- `K_fbk`: the `NU × NX` feedback gain.\n- `K_fwd`: the `NU × NZ` feedforward gain.\n- `K_int`: the `NU × NZ` integral gain.\n- `x_trim`: the plant state at trim.\n- `u_trim`: the control input at trim.\n- `z_trim`: the command variables at trim.\n- `Tt`: the time constant of the correction per channel, `Inf` to switch it off\n  and `0` to correct within one tick.\n- `u_min`: the lower limit of `u` per channel.\n- `u_max`: the upper limit of `u` per channel.\n- `saturation`: the code of the path downstream per channel, `1` at its\n  upper limit, `-1` at its lower one and `0` free.\n- `engaged`: `true` while the component is in command, per channel.\n- `v`: the reference to follow per channel, `nothing` for none.\n\nSee also [`AbstractLQRTracker`](@ref), [`DiscretePID`](@ref).\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/controllers.jl",
-              "line": 482
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/controllers.jl",
+              "line": 64
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/controllers.jl",
-              "line": 780
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/controllers.jl",
+              "line": 698
             },
             {
               "function": "s_init",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/controllers.jl",
-              "line": 779
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/controllers.jl",
+              "line": 697
             }
           ]
         },
@@ -4296,18 +4159,18 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/junctions.jl",
-              "line": 139
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/junctions.jl",
+              "line": 148
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/junctions.jl",
-              "line": 143
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/junctions.jl",
+              "line": 152
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/junctions.jl",
-              "line": 138
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/junctions.jl",
+              "line": 147
             }
           ]
         },
@@ -4317,59 +4180,59 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/junctions.jl",
-              "line": 226
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/junctions.jl",
+              "line": 243
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/junctions.jl",
-              "line": 227
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/junctions.jl",
+              "line": 244
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/junctions.jl",
-              "line": 225
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/junctions.jl",
+              "line": 242
             }
           ]
         },
         {
           "name": "Redstone.Library.Fn",
-          "docstring": "    Fn{U, Y}(f) -> Fn{U, Y}\n    Fn{U}(f) -> Fn{U, U}\n\nA continuous [primitive](@ref g-primitive) that publishes a function of its one\ninput as its one output.\n\nThe one input, `u`, is typed `U`, and the one output, `y`, is typed `Y`, the\ntwo parameters as written. It publishes `y = f(u)`, and a wire names its\n[ports](@ref g-port) as in `\"fn/u\"` and `\"fn/y\"`. `Fn{U}(f)` is `Fn{U, U}(f)`.\nThe port types are never read off `f`, so `f` returns a `Y`. Nothing converts\nat nominal, so a value of another type is refused as `ConformanceFailure`, at\nbuild for the value the build reads and as a `StepError` carrying it on a later\n[frame](@ref g-frame).\n\nThe [library component](@ref g-library-component) is the one-input\n[`Junction`](@ref) with its input bare. It spells a step between two children\nthat wires cannot, such as a unit conversion or a sign flip. It is not a gain.\nEach instance is a separate [component](@ref g-component) and costs a build\nentry, a cell, a gather and a scatter, so a one-line expression is cheaper\ninside the consumer's own stage.\n\n`f` runs under every [activation](@ref g-activation) of the build, a `Dual` one\nincluded. A `Y` wrapped in [`Pinned`](@ref) declares an output that carries no\npartials. `f` must then drop them itself, as [`Freeze`](@ref) does for a\n`Float64` or an `SArray`. An `f` that passes them on is refused as\n`ConformanceFailure` by the first build, linearization or trim that runs it\nunder a `Dual` activation.\n\nThe function holds no state and declares no [events](@ref g-state-event), so a\ndiscontinuity written into it lands wherever it falls inside a step, as in a\n`Junction`.\n",
+          "docstring": "    Fn{U, Y}(f) -> Fn{U, Y}\n    Fn{U}(f) -> Fn{U, U}\n\nA continuous [primitive](@ref g-primitive) that publishes a function of its one\ninput as its one output.\n\nThe one input, `u`, is typed `U`, and the one output, `y`, is typed `Y`, the\ntwo parameters as written. It publishes `y = f(u)`, and a wire names its\n[ports](@ref g-port) as in `\"fn/u\"` and `\"fn/y\"`. `Fn{U}(f)` is `Fn{U, U}(f)`.\nThe port types are never read off `f`, so `f` returns a `Y`. Nothing converts\nat nominal, so a value of another type is refused as `ConformanceFailure`, at\nbuild for the value the build reads and as a `StepError` carrying it on a later\n[frame](@ref g-frame).\n\nThe [library component](@ref g-library-component) is the one-input\n[`Junction`](@ref) with its input bare. It spells a step between two children\nthat wires cannot, such as a unit conversion or a sign flip. It is not a gain.\nEach instance is a separate [component](@ref g-component) and costs a build\nentry, a cell, a gather and a scatter, so a one-line expression is cheaper\ninside the consumer's own stage.\n\n`f` runs under every [activation](@ref g-activation) of the build, a `Dual` one\nincluded. A `Y` wrapped in [`Pinned`](@ref) declares an output that carries no\npartials. `f` must then drop them itself, as [`Freeze`](@ref) does for a\n`Float64` or an `SArray`. An `f` that passes them on is refused as\n`ConformanceFailure` by the first build, linearization or trim that runs it\nunder a `Dual` activation.\n\nThe function holds no state and declares no [events](@ref g-state-event), so a\ndiscontinuity written into it lands wherever it falls inside a step, as in a\n`Junction`.\n\n# Examples\n\n```jldoctest\njulia> import Redstone: Simulation, init!, set, signal\n\njulia> import Redstone.Library: Fn\n\njulia> sim = Simulation(Fn{Float64, Bool}(>(0.0)); Δt_frame = 1//10);\n\njulia> init!(sim, set(u = 1.5));\n\njulia> signal(sim, \"\")\ntrue\n```\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/junctions.jl",
-              "line": 193
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/junctions.jl",
+              "line": 213
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/junctions.jl",
-              "line": 194
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/junctions.jl",
+              "line": 214
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/junctions.jl",
-              "line": 192
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/junctions.jl",
+              "line": 212
             }
           ]
         },
         {
           "name": "Redstone.Library.UnitDelay",
-          "docstring": "    UnitDelay(s0) -> UnitDelay\n\nA discrete [primitive](@ref g-primitive) that publishes its input from the\nprevious [tick](@ref g-tick).\n\nThe [library component](@ref g-library-component) is the native `z⁻¹` of the\ndiscrete [tier](@ref g-tier). A wire names its input `u` and its output `y` by\n[face](@ref g-face), `\"delay/u\"` and `\"delay/y\"`.\n\nThe output publishes the stored value `s` from [stage 1](@ref g-stage-function),\n`y = s`, and `s0` at the first publication. Each tick stores the input for the\nnext one, `s⁺ = u`. The [store](@ref g-store) and both [ports](@ref g-port)\nshare one type, the parameter `V`, the type of `s0`, an isbits type or a\n`Symbol`, as the store requires.\n\nIt breaks an [algebraic loop](@ref g-algebraic-loop), and that is a modelling\ndecision. Placed in a continuous loop, it moves the signal onto the discrete\ntier and inserts a zero-order hold over the [component](@ref g-component)'s own\nperiod, a multiple of [`Δt_base`](@ref g-dt_base).\n\nSee also [`Delay`](@ref).\n",
+          "docstring": "    UnitDelay(s0) -> UnitDelay\n\nA discrete [primitive](@ref g-primitive) that publishes its input from the\nprevious [tick](@ref g-tick).\n\nThe [library component](@ref g-library-component) is the native `z⁻¹` of the\ndiscrete [tier](@ref g-tier). A wire names its input `u` and its output `y` by\n[face](@ref g-face), `\"delay/u\"` and `\"delay/y\"`.\n\nThe output publishes the stored value `s` from [stage 1](@ref g-stage-function),\n`y = s`, and `s0` at the first publication. Each tick stores the input for the\nnext one, `s⁺ = u`. The [store](@ref g-store) and both [ports](@ref g-port)\nshare one type, the parameter `V`, the type of `s0`, isbits and admitted where a\nport value is.\n\nIt breaks an [algebraic loop](@ref g-algebraic-loop), and that is a modelling\ndecision. Placed in a continuous loop, it moves the signal onto the discrete\ntier and inserts a zero-order hold over the [component](@ref g-component)'s own\nperiod, a multiple of [`Δt_base`](@ref g-dt_base).\n\nSee also [`Delay`](@ref).\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/discrete.jl",
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/discrete.jl",
               "line": 35
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/discrete.jl",
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/discrete.jl",
               "line": 36
             },
             {
               "function": "s_init",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/discrete.jl",
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/discrete.jl",
               "line": 34
             }
           ]
@@ -4380,18 +4243,18 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/junctions.jl",
-              "line": 354
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/junctions.jl",
+              "line": 367
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/junctions.jl",
-              "line": 356
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/junctions.jl",
+              "line": 371
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/junctions.jl",
-              "line": 353
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/junctions.jl",
+              "line": 366
             }
           ]
         },
@@ -4401,18 +4264,18 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/discrete.jl",
-              "line": 276
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/discrete.jl",
+              "line": 262
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/discrete.jl",
-              "line": 277
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/discrete.jl",
+              "line": 263
             },
             {
               "function": "s_init",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/discrete.jl",
-              "line": 275
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/discrete.jl",
+              "line": 261
             }
           ]
         },
@@ -4422,18 +4285,18 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/continuous.jl",
-              "line": 113
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/continuous.jl",
+              "line": 104
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/continuous.jl",
-              "line": 114
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/continuous.jl",
+              "line": 105
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/5HNo7/src/library/continuous.jl",
-              "line": 112
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/continuous.jl",
+              "line": 103
             }
           ]
         }
@@ -4452,28 +4315,26 @@
         "sensing/air_data/h_meas",
         "sensing/air_data/V_noise",
         "sensing/air_data/V_meas",
-        "cascade/free",
         "tracker/z_ref_pack",
-        "tracker/free",
         "selection/latch",
         "selection/cascade_engaged",
         "selection/tracker_engaged",
         "actuators/δe_lag",
         "actuators/δt_lag",
         "cascade/h_ctl",
-        "tracker/z_pack",
         "cascade/V_ctl",
         "tracker/x_pack",
+        "tracker/z_pack",
         "tracker/engaged_pair",
         "cascade/θ_ctl",
         "tracker/lqr",
         "cascade/q_ctl",
         "tracker/u_unpack",
-        "selection/select_δt",
         "selection/select_δe",
-        "actuators/δt_limiter",
+        "selection/select_δt",
+        "actuators/δe_limiter",
         "tracker/track_pack",
-        "actuators/δe_limiter"
+        "actuators/δt_limiter"
       ],
       "components": [
         {
@@ -4595,13 +4456,6 @@
           ]
         },
         {
-          "path": "cascade/free",
-          "stage1": [
-            "y"
-          ],
-          "stage2": []
-        },
-        {
           "path": "tracker/lqr",
           "stage1": [],
           "stage2": [
@@ -4645,13 +4499,6 @@
             "δe",
             "δt"
           ]
-        },
-        {
-          "path": "tracker/free",
-          "stage1": [
-            "y"
-          ],
-          "stage2": []
         },
         {
           "path": "tracker/engaged_pair",
@@ -4803,11 +4650,6 @@
           "bundle": []
         },
         {
-          "path": "cascade/free",
-          "events": [],
-          "bundle": []
-        },
-        {
           "path": "tracker/lqr",
           "events": [],
           "bundle": []
@@ -4834,11 +4676,6 @@
         },
         {
           "path": "tracker/u_unpack",
-          "events": [],
-          "bundle": []
-        },
-        {
-          "path": "tracker/free",
           "events": [],
           "bundle": []
         },

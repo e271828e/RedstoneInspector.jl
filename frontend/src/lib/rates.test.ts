@@ -53,10 +53,10 @@ describe("tripleOrder", () => {
     for (const f of ["flight_modes", "library", "rates", "timing"]) expect([...stepsOf(fixtureModel(`${f}_deployment`))], f).toEqual([...stepsOf(fixtureModel(f))]);
   });
 
-  it("gives kinds one triple, the base grid, with s at step 0; aircraft and containers none", () => {
+  it("gives kinds one triple, the base grid, with any at step 0; aircraft and containers none", () => {
     const k = fixtureModel("kinds");
     expect(tripleOrder(k)).toEqual([[0, 1, 0]]);
-    expect(step(k, "s")).toBe(0);
+    expect(step(k, "any")).toBe(0);
     expect(texts(k, "")).toEqual([[undefined, "continuous"], [0, "Δt_base · τ 0 A₀"]]);
     expect(tripleOrder(fixtureModel("aircraft"))).toEqual([]);
     expect(tripleOrder(fixtureModel("containers"))).toEqual([]);

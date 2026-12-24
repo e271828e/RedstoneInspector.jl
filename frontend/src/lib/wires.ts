@@ -7,16 +7,19 @@ import type { Model } from "./model";
 import { faceInfo } from "./resolve";
 
 /** The five line styles: thin solid, thin dashed, thick, the double line, thin dotted. */
-export type WireClass = "scalar" | "flag" | "vector" | "struct" | "opaque";
+export type WireClass = "scalar" | "flag" | "vector" | "struct" | "invalid";
 
-/** A kind marker's class; the outer kind wins, so a vector of anything is `vector`, and a tuple draws as a struct. */
+/**
+ * A producer's kind marker's class; the outer kind wins, so a vector of anything is `vector`, and a tuple draws as a
+ * struct. `abstract` and `refused` are `invalid`: a build that succeeds has neither on a producer.
+ */
 export function wireClass(k: KindMarker): WireClass {
   switch (k.kind) {
     case "integer": case "float": case "number": return "scalar";
-    case "boolean": case "enum": case "symbol": return "flag";
+    case "boolean": case "enum": return "flag";
     case "vector": return "vector";
     case "struct": case "tuple": return "struct";
-    default: return "opaque";
+    case "abstract": case "refused": return "invalid";
   }
 }
 
@@ -32,7 +35,7 @@ export function levelWireClasses(model: Model, level: Level): Map<string, WireCl
   for (const w of level.wires) {
     const f = producerFace(level.path, w);
     const info = faceInfo(model.resolution!, f.path, f.side, f.port);
-    out.set(w.id, info ? wireClass(info.kind) : "opaque");
+    out.set(w.id, info ? wireClass(info.kind) : "invalid");
   }
   return out;
 }

@@ -1,6 +1,6 @@
 {
   "format_version": {
-    "major": 4,
+    "major": 5,
     "minor": 0
   },
   "redstone_version": "0.1.0",
@@ -13,7 +13,7 @@
           "path": "",
           "class": "assembly",
           "type": "Redstone.Group",
-          "signature": "Redstone.Group{@NamedTuple{staggered::Main.Synthetic.ZOH, fast::Redstone.Group{@NamedTuple{inner::Main.Synthetic.ZOH, outer::Redstone.Group{@NamedTuple{hold::Main.Synthetic.ZOH, same::Main.Synthetic.ZOH, deep::Redstone.Group{@NamedTuple{hold::Main.Synthetic.ZOH}, Tuple{}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}}, Tuple{}, Tuple{Pair{String, Tuple{String, String, String}}}, Tuple{Pair{String, String}, Pair{String, String}, Pair{String, String}}, @NamedTuple{hold::Redstone.Relative, same::Redstone.Relative, deep::Redstone.Relative}}}, Tuple{}, Tuple{Pair{String, Tuple{String, String}}}, NTuple{4, Pair{String, String}}, @NamedTuple{outer::Redstone.Relative}}, frozen::Main.Synthetic.PinnedGain}, Tuple{}, Tuple{Pair{String, Tuple{String, String}}, Pair{String, String}}, NTuple{6, Pair{String, String}}, @NamedTuple{staggered::Redstone.Absolute, fast::Redstone.Absolute}}",
+          "signature": "Redstone.Group",
           "inputs": [
             {
               "name": "u"
@@ -213,7 +213,7 @@
           "key": "fast",
           "class": "assembly",
           "type": "Redstone.Group",
-          "signature": "Redstone.Group{@NamedTuple{inner::Main.Synthetic.ZOH, outer::Redstone.Group{@NamedTuple{hold::Main.Synthetic.ZOH, same::Main.Synthetic.ZOH, deep::Redstone.Group{@NamedTuple{hold::Main.Synthetic.ZOH}, Tuple{}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}}, Tuple{}, Tuple{Pair{String, Tuple{String, String, String}}}, Tuple{Pair{String, String}, Pair{String, String}, Pair{String, String}}, @NamedTuple{hold::Redstone.Relative, same::Redstone.Relative, deep::Redstone.Relative}}}, Tuple{}, Tuple{Pair{String, Tuple{String, String}}}, NTuple{4, Pair{String, String}}, @NamedTuple{outer::Redstone.Relative}}",
+          "signature": "Redstone.Group",
           "inputs": [
             {
               "name": "in"
@@ -370,7 +370,7 @@
           "key": "outer",
           "class": "assembly",
           "type": "Redstone.Group",
-          "signature": "Redstone.Group{@NamedTuple{hold::Main.Synthetic.ZOH, same::Main.Synthetic.ZOH, deep::Redstone.Group{@NamedTuple{hold::Main.Synthetic.ZOH}, Tuple{}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}}, Tuple{}, Tuple{Pair{String, Tuple{String, String, String}}}, Tuple{Pair{String, String}, Pair{String, String}, Pair{String, String}}, @NamedTuple{hold::Redstone.Relative, same::Redstone.Relative, deep::Redstone.Relative}}",
+          "signature": "Redstone.Group",
           "inputs": [
             {
               "name": "in"
@@ -606,7 +606,7 @@
           "key": "deep",
           "class": "assembly",
           "type": "Redstone.Group",
-          "signature": "Redstone.Group{@NamedTuple{hold::Main.Synthetic.ZOH}, Tuple{}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}",
+          "signature": "Redstone.Group",
           "inputs": [
             {
               "name": "in"
@@ -923,28 +923,28 @@
           "locations": [
             {
               "function": "sample_times",
-              "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-              "line": 1066
+              "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+              "line": 839
             },
             {
               "function": "local_wires",
-              "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-              "line": 1063
+              "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+              "line": 836
             },
             {
               "function": "input_wires",
-              "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-              "line": 1064
+              "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+              "line": 837
             },
             {
               "function": "output_wires",
-              "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-              "line": 1065
+              "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+              "line": 838
             },
             {
               "function": "transparent_container",
-              "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-              "line": 1067
+              "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+              "line": 840
             }
           ]
         },
@@ -955,17 +955,17 @@
             {
               "function": "u_types",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 199
+              "line": 188
             },
             {
               "function": "y_types",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 200
+              "line": 189
             },
             {
               "function": "s_init",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 198
+              "line": 187
             }
           ]
         },
@@ -976,17 +976,17 @@
             {
               "function": "u_types",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 361
+              "line": 350
             },
             {
               "function": "y_types",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 362
+              "line": 351
             },
             {
               "function": "x_init",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 360
+              "line": 349
             }
           ]
         }

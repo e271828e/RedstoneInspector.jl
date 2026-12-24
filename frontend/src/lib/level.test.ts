@@ -15,7 +15,7 @@ const STRUCTURES = ["aircraft", "descent", "flight_modes", "flight_modes_deploym
 describe("the root level", () => {
   it.each([
     ["aircraft", 3, 2], ["descent", 5, 4], ["flight_modes", 11, 35], ["flight_modes_deployment", 11, 35], ["containers", 8, 7],
-    ["kinds", 20, 11], ["rates", 6, 5], ["large", 156, 323], ["failure_cycle", 5, 5], ["library", 43, 48],
+    ["kinds", 17, 10], ["rates", 6, 5], ["large", 156, 323], ["failure_cycle", 5, 5], ["library", 43, 48],
     ["failure_nested", 5, 5], ["failure_probe", 3, 1], ["warning", 4, 3],
   ] as const)("%s: %i blocks, %i wires", (name, blocks, wires) => {
     const l = level(name);
@@ -78,9 +78,9 @@ describe("every level", () => {
     }
   });
 
-  it("flight_modes: cascade 16 blocks and 22 wires, tracker 20 and 21", () => {
-    expect([level("flight_modes", "cascade").blocks.length, level("flight_modes", "cascade").wires.length]).toEqual([16, 22]);
-    expect([level("flight_modes", "tracker").blocks.length, level("flight_modes", "tracker").wires.length]).toEqual([20, 21]);
+  it("flight_modes: cascade 15 blocks and 20 wires, tracker 19 and 20", () => {
+    expect([level("flight_modes", "cascade").blocks.length, level("flight_modes", "cascade").wires.length]).toEqual([15, 20]);
+    expect([level("flight_modes", "tracker").blocks.length, level("flight_modes", "tracker").wires.length]).toEqual([19, 20]);
   });
 
   it("large: ten child assemblies of 4 blocks and 3 wires", () => {
@@ -132,14 +132,18 @@ describe("forwardRanks", () => {
     expect(order(level("flight_modes"))).toEqual(["plant", "sensing", "cascade", "tracker", "selection", "actuators"]);
   });
 
-  it("flight_modes' cascade: the loop's pairs against declaration order reversed, free before q_ctl, which feeds θ_ctl back", () => {
-    expect(order(level("flight_modes", "cascade"))).toEqual(["cascade/h_ctl", "cascade/θ_ctl", "cascade/free", "cascade/q_ctl", "cascade/V_ctl"]);
+  it("flight_modes' cascade: declaration order, though q_ctl feeds θ_ctl back and θ_ctl h_ctl", () => {
+    expect(order(level("flight_modes", "cascade"))).toEqual(["cascade/h_ctl", "cascade/θ_ctl", "cascade/q_ctl", "cascade/V_ctl"]);
   });
 
-  it("autopilot_deployment's root: engaged, outside the loop and declared last, before cascade, which it feeds", () => {
-    const l = level("autopilot_deployment");
-    expect(l.blocks.filter((b) => b.role !== "in" && b.role !== "out").map((b) => b.id)).toEqual(["plant", "sensing", "cascade", "actuators", "engaged"]);
-    expect(order(l)).toEqual(["plant", "sensing", "engaged", "cascade", "actuators"]);
+  // no fixture holds the case since the pin to c200f37, which took the tutorial's `engaged` constants
+  it("a block outside a loop and declared last goes before the loop's member it feeds", () => {
+    const child = (id: string): Block => ({ id, role: "primitive", path: id, segment: id, displayName: id, inputs: ["u", "engaged"], outputs: ["y"] });
+    const wire = (from: string, to: string, port: string) => ({ id: portId(to, "in", port), from: { block: from, port: "y" }, to: { block: to, port } });
+    expect(order({
+      path: "", blocks: ["plant", "ctl", "act", "engaged"].map(child),
+      wires: [wire("plant", "ctl", "u"), wire("ctl", "act", "u"), wire("act", "plant", "u"), wire("engaged", "ctl", "engaged")],
+    })).toEqual(["plant", "engaged", "ctl", "act"]);
   });
 
   it("primitive: the primitive root's one block ranked first, its pins none", () => {

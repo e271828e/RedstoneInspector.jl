@@ -24,10 +24,8 @@ const ROSTER: Record<string, [id: string, text?: string]> = {
   UnitDelay: ["unit-delay", "z⁻¹"], Delay: ["delay", "z⁻ᴷ"],
   FirstOrderLag: ["lag", "1/(τs+1)"],
   StateSpace: ["state-space", "ẋ=Ax+Bu"], DiscreteStateSpace: ["state-space", "ẋ=Ax+Bu"],
-  DiscretizedStateSpace: ["state-space", "ẋ=Ax+Bu"],
   TransferFunction: ["transfer-function", "N(s)/D(s)"],
   DiscreteTransferFunction: ["transfer-function-z", "N(z)/D(z)"],
-  DiscretizedTransferFunction: ["transfer-function-z", "N(z)/D(z)"],
   Constant: ["constant"],
   Step: ["step"], Sequence: ["sequence"], Source: ["source", "f(t)"], GaussianWhiteNoise: ["noise"],
   Switch: ["switch"], Select: ["select"], Relay: ["relay"], Backlash: ["backlash"], RateLimiter: ["rate-limiter"],
@@ -55,6 +53,9 @@ function typeParameters(signature: string): string[] {
   return out;
 }
 
+/** The bare name of the system a `Discretized` wraps, its signature's last type parameter; its icon is the discrete twin's. */
+const wrappedName = (signature: string) => typeParameters(signature).at(-1)?.replace(/\{.*$/, "").split(".").at(-1);
+
 /** A `Constant`'s value as text: its `value` entry, or its opened `value.*` entries joined. */
 function constantText(n: Node): string {
   const whole = n.parameters.find((p) => p.name === "value");
@@ -67,11 +68,10 @@ export function iconOf(n: Node): Icon | undefined {
   const name = n.alias ?? n.type;
   if (!name.startsWith(LIBRARY)) return undefined;
   const key = name.slice(LIBRARY.length);
-  const entry = ROSTER[key];
+  const entry = ROSTER[key === "Discretized" ? `Discrete${wrappedName(n.signature)}` : key];
   if (!entry) return undefined;
   const [id, text] = entry;
   if (key === "Constant") {
-    if (n.class === "primitive" && n.outputs[0]?.kind.kind === "opaque") return { id: "constant-opaque", kind: "glyph", title: key };
     const value = constantText(n);
     return { id, kind: "text", text: value, title: `${key} ${value}` };
   }

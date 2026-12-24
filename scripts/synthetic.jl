@@ -8,9 +8,8 @@ import Redstone: AbstractComponent, x_init, s_init, m_init, u_types, y_types, y_
 import Redstone.Library: Constant, Junction, SumJunction, Or, And, Pack, Unpack, Switch, StopRequest,
     Step, Source, GaussianWhiteNoise, Integrator, LimitedIntegrator, FirstOrderLag, StateSpace,
     TransferFunction, Relay, UnitDelay, DiscreteIntegrator, RateLimiter, DiscreteStateSpace,
-    DiscreteTransferFunction, DiscretizedStateSpace, DiscretizedTransferFunction,
-    DiscreteLimitedIntegrator, Delay, Freeze, PID, DiscretePID, LQRTracker, DiscreteLQRTracker,
-    Fn, Fields, Select, Sequence, Backlash, LimitedDoubleIntegrator, Comparator
+    DiscreteTransferFunction, Discretized, DiscreteLimitedIntegrator, Delay, Freeze, PID, DiscretePID,
+    LQRTracker, DiscreteLQRTracker, Fn, Fields, Select, Sequence, Backlash, LimitedDoubleIntegrator, Comparator
 using StaticArrays: SVector, SMatrix
 using Random: Xoshiro
 
@@ -164,31 +163,21 @@ x_init(::GearMode) = nothing
 y_types(::GearMode) = (gear = Gear, y = Float64)
 y_state(::GearMode, (; m)) = (gear = m.gear, y = m.gear === up ? 0.0 : 1.0)
 
-"A discrete producer of a `Symbol` port."
-struct PhaseSelector <: AbstractComponent end
+"A discrete reader of a vector of any length, its entry declared abstract, producing a `Bool`."
+struct AnyPositive <: AbstractComponent end
 
-s_init(::PhaseSelector) = (n = 0,)
-y_types(::PhaseSelector) = (phase = Symbol,)
-y_state(::PhaseSelector, (; s)) = (phase = iseven(s.n) ? :idle : :armed,)
-s_update(::PhaseSelector, (; s)) = (n = s.n + 1,)
+s_init(::AnyPositive) = nothing
+u_types(::AnyPositive) = (v = SVector{N, Float64} where {N},)
+y_types(::AnyPositive) = (positive = Bool,)
+y_feedthrough(::AnyPositive, (; u)) = (positive = any(>(0), u.v),)
 
-"A consumer of a `Symbol` port, producing a `Bool` one."
-struct PhaseReader <: AbstractComponent end
-
-x_init(::PhaseReader) = nothing
-u_types(::PhaseReader) = (phase = Symbol,)
-y_types(::PhaseReader) = (armed = Bool,)
-y_feedthrough(::PhaseReader, (; u)) = (armed = u.phase === :armed,)
-
-scaled(k) = x -> k * x
-
-"The constants' pinned outputs, an integer, a rational, a vector, a matrix, a struct, a tuple and a function, beside the modes."
+"The constants' pinned outputs, an integer, a rational, a vector, a matrix, a struct and a tuple, beside the modes and an abstract entry."
 kinds() = Group((; i = Constant(Int8(0)), r = Constant(1//2), v = Constant(SVector(1.0, 2.0)),
                    mat = Constant(SMatrix{2, 2}(1.0, 2.0, 3.0, 4.0)), nt = Constant((a = 1.0, b = 2.0)),
-                   tup = Constant((1.0, 2.0)), fn = Constant(scaled(2.0)), g = GearMode(), s = PhaseSelector(), p = PhaseReader());
-                local_wires = ("s/phase" => "p/phase",),
+                   tup = Constant((1.0, 2.0)), g = GearMode(), any = AnyPositive());
+                local_wires = ("v/y" => "any/v",),
                 output_wires = ("i/y" => "i", "r/y" => "r", "v/y" => "v", "mat/y" => "mat", "nt/y" => "nt",
-                                "tup/y" => "tup", "fn/y" => "fn", "g/gear" => "gear", "g/y" => "g_y", "p/armed" => "armed"))
+                                "tup/y" => "tup", "g/gear" => "gear", "g/y" => "g_y", "any/positive" => "positive"))
 
 # --- rates: two anchors and a relative rate ---------------------------------------
 
@@ -241,7 +230,7 @@ function library()
              relay = Relay(lower = -0.5, upper = 0.5), unit_delay = UnitDelay(0.0),
              d_integrator = DiscreteIntegrator(), rate_limiter = RateLimiter(rising = 1.0),
              dss = DiscreteStateSpace(A = 0.5m, B = m, C = m), dtf = DiscreteTransferFunction(num = (1.0,), den = (1.0, -0.5)),
-             zoh_ss = DiscretizedStateSpace(A = -m, B = m, C = m), zoh_tf = DiscretizedTransferFunction(num = (1.0,), den = (1.0, 1.0)),
+             zoh_ss = Discretized(StateSpace(A = -m, B = m, C = m)), zoh_tf = Discretized(TransferFunction(num = (1.0,), den = (1.0, 1.0))),
              d_limited = DiscreteLimitedIntegrator(lower = -1.0, upper = 1.0), delay = Delay(K = 3),
              freeze = Freeze{Float64}(), pid = PID(Kp = 1.0, Ki = 0.5), d_pid = DiscretePID(Kp = 1.0, Ki = 0.5),
              lqr = LQRTracker(K_fbk = SMatrix{1, 2}(1.0, 0.5), K_fwd = SMatrix{1, 2}(1.0, 0.0)),
@@ -508,5 +497,30 @@ failure_user_types() = Loop(Plant(2.0, 0.3), Ctl(PI(3.0, 2.0)))
 "A hold at 1/50 s, the one anchor, so the coarsest admissible base tick is 1/50 s."
 fine_base() = Group((; hold = ZOH()); input_wires = ("in" => "hold/in",), output_wires = ("hold/out" => "out",),
                     sample_times = (hold = Absolute(1//50),))
+
+# --- failure_refused: port types the build refuses (the core's D-518) ---------------
+
+"A discrete producer of a `Symbol` port."
+struct PhaseSelector <: AbstractComponent end
+
+s_init(::PhaseSelector) = (n = 0,)
+y_types(::PhaseSelector) = (phase = Symbol,)
+y_state(::PhaseSelector, (; s)) = (phase = iseven(s.n) ? :idle : :armed,)
+s_update(::PhaseSelector, (; s)) = (n = s.n + 1,)
+
+"A consumer of a `Symbol` port, producing a `Bool` one."
+struct PhaseReader <: AbstractComponent end
+
+x_init(::PhaseReader) = nothing
+u_types(::PhaseReader) = (phase = Symbol,)
+y_types(::PhaseReader) = (armed = Bool,)
+y_feedthrough(::PhaseReader, (; u)) = (armed = u.phase === :armed,)
+
+scaled(k) = x -> k * x
+
+"A function and a `Symbol` as port types: refused after the structure step, so the diagram stands."
+failure_refused() = Group((; fn = Constant(scaled(2.0)), s = PhaseSelector(), p = PhaseReader());
+                          local_wires = ("s/phase" => "p/phase",),
+                          output_wires = ("fn/y" => "fn", "p/armed" => "armed"))
 
 end # module Synthetic

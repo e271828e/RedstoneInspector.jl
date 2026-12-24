@@ -39,12 +39,9 @@ const shapeWidth = async (page: Page, path: string) => Number(await page.locator
 test("flight_modes: the icons of tracker and sensing/imu, by alias before type, sized by the icon's width", async ({ page }) => {
   await drop(page, "flight_modes");
   await openPath(page, "tracker");
-  for (const [id, n] of [["pack", 4], ["unpack", 1], ["lqr", 1], ["constant", 1], ["fn", 1]] as const)
+  for (const [id, n] of [["pack", 4], ["unpack", 1], ["lqr", 1], ["fn", 1]] as const)
     await expect(page.locator(`g.icon[data-icon="${id}"]`), id).toHaveCount(n);
-  await expect(page.locator("g.icon")).toHaveCount(8);
-  // whole on a Mac (49 px); CI's wider Linux fonts may cut it, so the pin reads whole or cut, the title whole
-  expect(wholeOrCut(await iconText(page, "tracker/free"), "Int8[0, 0]")).toBe(true);
-  await expect(icon(page, "tracker/free").locator("title")).toContainText("Int8[0, 0]");
+  await expect(page.locator("g.icon")).toHaveCount(7);
   // a Junction keyed by its alias, Pack: the alias in the block's title
   await expect(page.locator('g.block[data-id="tracker/x_pack"] > title')).toContainText("Redstone.Library.Pack");
   // a block with an icon draws no display name
@@ -60,11 +57,9 @@ test("flight_modes: the icons of tracker and sensing/imu, by alias before type, 
   await expect(icon(page, "sensing/imu/q_meas")).toHaveCount(0);
 });
 
-test("kinds and descent: the Constant's value, its opaque frame glyph, the stop request", async ({ page }) => {
+test("kinds and descent: the Constant's value, the stop request", async ({ page }) => {
   await drop(page, "kinds");
   await expect(page.locator('g.icon[data-icon="constant"]')).toHaveCount(6);
-  await expect(icon(page, "fn")).toHaveAttribute("data-icon", "constant-opaque");
-  await expect(icon(page, "fn").locator("use")).toHaveAttribute("href", "#icon-constant-opaque");
   // the opened entries joined, whole or cut at CONSTANT_WIDTH (60 px cuts it on a Mac), the whole in the title
   expect(wholeOrCut(await iconText(page, "nt"), "a=1.0, b=2.0")).toBe(true);
   await expect(icon(page, "nt").locator("title")).toContainText("a=1.0, b=2.0");
@@ -82,7 +77,7 @@ test("kinds and descent: the Constant's value, its opaque frame glyph, the stop 
   await expect(page.locator(`symbol#icon-stop`)).toHaveCount(1);
 });
 
-// The oracle's library line: 33 of the roster's 34 ids; `constant-opaque` is kinds' alone.
+// The oracle's library line: the roster's 33 ids.
 const LIBRARY_IDS = [
   "sum", "or", "and", "pack", "unpack", "switch", "stop", "constant", "step", "source", "noise", "integrator",
   "limited-integrator", "lag", "state-space", "transfer-function", "relay", "unit-delay", "discrete-integrator",
@@ -106,9 +101,9 @@ test("library: every roster id drawn, Delay's K from its signature, a long displ
   // every glyph id the page draws has its symbol
   for (const id of await page.locator("g.icon use").evaluateAll((us) => us.map((u) => u.getAttribute("href")!)))
     await expect(page.locator(`symbol${id}`), id).toHaveCount(1);
-  // a display name cut at 120 px would widen zoh_tf's box; the icon keeps it to the rule's width
-  const [name] = await widths(page, [["DiscretizedTransferFunction", NAME_FONT]]);
-  expect(await shapeWidth(page, "zoh_tf")).toBe(await ruleWidth(page, "library", "zoh_tf", "zoh_tf", ICON_WIDTH));
-  expect(await shapeWidth(page, "zoh_tf")).toBeLessThan(Math.min(name, DISPLAY_NAME_WIDTH) + 2 * PAD);
+  // a display name cut at 120 px would widen dtf's box; the icon keeps it to the rule's width
+  const [name] = await widths(page, [["DiscreteTransferFunction", NAME_FONT]]);
+  expect(await shapeWidth(page, "dtf")).toBe(await ruleWidth(page, "library", "dtf", "dtf", ICON_WIDTH));
+  expect(await shapeWidth(page, "dtf")).toBeLessThan(Math.min(name, DISPLAY_NAME_WIDTH) + 2 * PAD);
   await shot(page, "library", "", "icons");
 });

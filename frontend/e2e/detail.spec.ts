@@ -68,15 +68,16 @@ test.describe("flight_modes", () => {
     await expect(fact(page, "class")).toHaveText("assembly");
     await expect(fact(page, "children")).toHaveText("6");
     await expect(fact(page, "wires")).toHaveText("35");
-    await expect(section(page, "signature").locator("code")).toHaveCount(1);
+    // a Group has no type parameters, so its signature adds nothing to its type
+    await expect(section(page, "signature")).toHaveCount(0);
     await openSection(page, "docstring");
     await expect(section(page, "docstring").locator("div.docstring")).toBeVisible();
     await openSection(page, "locations");
     await expect(pane(page).locator(".locations li")).toHaveCount(5);
     await expect(pane(page).locator(".locations li").first()).toBeVisible();
     await expect(pane(page).locator(".parameters tr")).toHaveCount(4);
-    // the mark in the header, then the assembly's facts, signature, docstring, locations, parameters and faces
-    const order = await pane(page).evaluate((aside) => ["span.level-mark", "dl.facts", "code.signature", "div.docstring", ".locations", ".parameters", "table.faces"]
+    // the mark in the header, then the assembly's facts, docstring, locations, parameters and faces
+    const order = await pane(page).evaluate((aside) => ["span.level-mark", "dl.facts", "div.docstring", ".locations", ".parameters", "table.faces"]
       .map((s) => [...aside.querySelectorAll("*")].indexOf(aside.querySelector(s)!)));
     expect(order.every((i) => i >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
@@ -227,7 +228,7 @@ test.describe("flight_modes", () => {
     await shot(page, "flight_modes", "", "detail-wire");
   });
 
-  test("pinning on a primitive's own face and a root input: the root's faces mark h_ref and V_ref, as their tags do, and the pin h_ref says pinned, mode not; the port θ_meas on cascade and the pin h_ref inside it say nothing; free's y and plant's V say so", async ({ page }) => {
+  test("pinning on a primitive's own face and a root input: the root's faces mark h_ref and V_ref, as their tags do, and the pin h_ref says pinned, mode not; the port θ_meas on cascade and the pin h_ref inside it say nothing", async ({ page }) => {
     await expect(pane(page).locator("table.faces tr.in td.pinned")).toHaveText(["◆", "◆", "", "", ""]);
     await expect(page.locator('.pinned[data-port="⟨in⟩h_ref|out|h_ref"] title')).toHaveText("h_ref pinned");
     await expect(page.locator('.pinned[data-port="⟨in⟩V_ref|out|V_ref"]')).toHaveCount(1);
@@ -256,10 +257,6 @@ test.describe("flight_modes", () => {
     await expect(pane(page)).toHaveAttribute("data-id", "⟨in⟩h_ref");
     await expect(pane(page).locator("p.facts")).toHaveCount(0);
     await expect(pane(page)).not.toContainText(/pinned/i);
-    // a primitive's own output, pinned, with its stage and no kind word
-    await page.locator('rect.port[data-port="cascade/free|out|y"]').click();
-    await expect(pane(page)).toHaveAttribute("data-kind", "port");
-    await expect(pane(page).locator("p.facts")).toHaveText("stage 1 · pinned");
   });
 
   test("a face row selects its port on the canvas", async ({ page }) => {
@@ -368,7 +365,7 @@ test("rates: level fast's TIMING after the locations and before the parameters, 
   await drop(page, "rates");
   await openPath(page, "fast");
   await expect(pane(page)).toHaveAttribute("data-kind", "level");
-  expect(await sectionNames(page)).toEqual(["signature", "docstring", "locations", "timing", "parameters", "faces"]);
+  expect(await sectionNames(page)).toEqual(["docstring", "locations", "timing", "parameters", "faces"]);
   await openSection(page, "timing");
   await expect(framesRows(page)).toHaveText([/^anchor\s*A₁ \(fast\)\s*Dₐ = 1\s*Φₐ = 0\s*ticks of A₁$/, /^seconds\s*Δt = 1\/50 s\s*τ = 0$/]);
   await expect(section(page, "timing").locator("p.chain")).toHaveCount(0);
@@ -683,26 +680,27 @@ for (const width of [600, 240]) {
   });
 }
 
-test("the level's facts count its children and wires: aircraft's one child and two wires, kinds' ten and eleven", async ({ page }) => {
+test("the level's facts count its children and wires: aircraft's one child and two wires, kinds' eight and ten", async ({ page }) => {
   await drop(page, "aircraft");
   await expect(fact(page, "children")).toHaveText("1");
   await expect(fact(page, "wires")).toHaveText("2");
   await drop(page, "kinds");
-  await expect(fact(page, "children")).toHaveText("10");
-  await expect(fact(page, "wires")).toHaveText("11");
+  await expect(fact(page, "children")).toHaveText("8");
+  await expect(fact(page, "wires")).toHaveText("10");
 });
 
 test("kinds: the root's output faces, fed by pinned primitives, carry no pinned mark, nor does the pin ⟨out⟩i; the primitive's own port does", async ({ page }) => {
   await drop(page, "kinds");
-  await expect(pane(page).locator("table.faces tr.out")).toHaveCount(10);
-  await expect(pane(page).locator("table.faces td.pinned")).toHaveText(Array(10).fill(""));
+  await expect(pane(page).locator("table.faces tr.out")).toHaveCount(9);
+  await expect(pane(page).locator("table.faces td.pinned")).toHaveText(Array(9).fill(""));
   await page.locator('g.block[data-id="⟨out⟩i"]').click();
   await expect(pane(page)).toHaveAttribute("data-kind", "pin");
   await expect(pane(page).locator("p.facts")).toHaveCount(0);
   await expect(pane(page)).not.toContainText(/pinned/i);
   await page.locator('rect.port[data-port="i|out|y"]').click();
   await expect(pane(page)).toHaveAttribute("data-kind", "port");
-  await expect(pane(page).locator("p.facts")).toHaveText(/^stage \d · pinned$/);
+  // the stage and the mark, no kind word
+  await expect(pane(page).locator("p.facts")).toHaveText("stage 1 · pinned");
 });
 
 test("flight_modes: a location's file name stays on one line with its line number at pane widths 240, 360, 380 and 420", async ({ page }) => {

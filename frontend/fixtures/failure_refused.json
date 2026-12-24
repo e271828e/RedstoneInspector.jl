@@ -1,0 +1,291 @@
+{
+  "format_version": {
+    "major": 5,
+    "minor": 0
+  },
+  "redstone_version": "0.1.0",
+  "kind": "failure",
+  "name": "failure_refused",
+  "failure": {
+    "policy": "collected",
+    "structure": {
+      "nodes": [
+        {
+          "path": "",
+          "class": "assembly",
+          "type": "Redstone.Group",
+          "signature": "Redstone.Group",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "fn"
+            },
+            {
+              "name": "armed"
+            }
+          ],
+          "wires": [
+            {
+              "from": {
+                "path": "s",
+                "port": "phase"
+              },
+              "to": {
+                "path": "p",
+                "port": "phase"
+              }
+            },
+            {
+              "from": {
+                "path": "fn",
+                "port": "y"
+              },
+              "to": {
+                "path": "",
+                "port": "fn"
+              }
+            },
+            {
+              "from": {
+                "path": "p",
+                "port": "armed"
+              },
+              "to": {
+                "path": "",
+                "port": "armed"
+              }
+            }
+          ],
+          "parameters": [
+            {
+              "name": "local_wires",
+              "value": "(\"s/phase\"=>\"p/phase\",)"
+            },
+            {
+              "name": "input_wires",
+              "value": "()"
+            },
+            {
+              "name": "output_wires",
+              "value": "(\"fn/y\"=>\"fn\", \"p/armed\"=>\"armed\")"
+            },
+            {
+              "name": "sample_times",
+              "value": "NamedTuple()"
+            }
+          ]
+        },
+        {
+          "path": "fn",
+          "field": "children",
+          "key": "fn",
+          "class": "primitive",
+          "tier": "continuous",
+          "timing": {
+            "anchor": 0,
+            "D": 1,
+            "phi": 0
+          },
+          "rates": [],
+          "type": "Redstone.Library.Constant",
+          "signature": "Redstone.Library.Constant{Main.Synthetic.var\"#scaled##0#scaled##1\"{Float64}}",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "y",
+              "type": "Main.Synthetic.var\"#scaled##0#scaled##1\"{Float64}",
+              "kind": {
+                "kind": "refused"
+              },
+              "pinned": true
+            }
+          ],
+          "parameters": [
+            {
+              "name": "value",
+              "value": "#scaled##0"
+            }
+          ]
+        },
+        {
+          "path": "s",
+          "field": "children",
+          "key": "s",
+          "class": "primitive",
+          "tier": "discrete",
+          "timing": {
+            "anchor": 0,
+            "D": 1,
+            "phi": 0
+          },
+          "rates": [],
+          "type": "Main.Synthetic.PhaseSelector",
+          "signature": "Main.Synthetic.PhaseSelector",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "phase",
+              "type": "Symbol",
+              "kind": {
+                "kind": "refused"
+              },
+              "pinned": false
+            }
+          ],
+          "parameters": []
+        },
+        {
+          "path": "p",
+          "field": "children",
+          "key": "p",
+          "class": "primitive",
+          "tier": "continuous",
+          "timing": {
+            "anchor": 0,
+            "D": 1,
+            "phi": 0
+          },
+          "rates": [],
+          "type": "Main.Synthetic.PhaseReader",
+          "signature": "Main.Synthetic.PhaseReader",
+          "inputs": [
+            {
+              "name": "phase",
+              "type": "Symbol",
+              "kind": {
+                "kind": "refused"
+              },
+              "pinned": false,
+              "no_feedthrough": false
+            }
+          ],
+          "outputs": [
+            {
+              "name": "armed",
+              "type": "Bool",
+              "kind": {
+                "kind": "boolean"
+              },
+              "pinned": false
+            }
+          ],
+          "parameters": []
+        }
+      ],
+      "root_inputs": [],
+      "anchors": [],
+      "scopes": [],
+      "grid": {
+        "pool": [],
+        "primes": []
+      },
+      "types": [
+        {
+          "name": "Redstone.Group",
+          "docstring": "    Group\n\nAn [assembly](@ref g-assembly) written as a value, the form an assembly takes\nunless domain code needs its type.\n\nA `Group` is an assembly that holds its children and its declarations as field\nvalues. The elements of its `children` field, a `NamedTuple` of\n[components](@ref g-component), are its children. Its [`local_wires`](@ref),\n[`input_wires`](@ref), [`output_wires`](@ref) and [`sample_times`](@ref) are\nordinary functions of the instance, which read its fields. A wire field holds\nthe [entries](@ref g-entry) or a function that computes them, as the\nconstructor states.\n\nThe one declaration it adds is [`transparent_container`](@ref). `children` is\n[name-transparent](@ref g-container-children), so its elements go by bare key\neverywhere a child name appears. That is `\"ctl/out\" => \"plant/u\"` for a wire,\n`(ctl = Relative(2),)` for a rate, `at(\"ctl\", …)` for a\n[condition](@ref g-condition) prefix and `\"plant\"` for a read path, as in\n`signal(sim, \"plant\", :y)`. A `Group`'s declarations are then textually identical\nto a named assembly's. The rate declaration's field-name sugar, keying on the\nfield rather than on a path segment, keeps working as\n`(children = Relative(2),)` for the uniform case.\n",
+          "locations": [
+            {
+              "function": "sample_times",
+              "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+              "line": 839
+            },
+            {
+              "function": "local_wires",
+              "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+              "line": 836
+            },
+            {
+              "function": "input_wires",
+              "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+              "line": 837
+            },
+            {
+              "function": "output_wires",
+              "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+              "line": 838
+            },
+            {
+              "function": "transparent_container",
+              "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+              "line": 840
+            }
+          ]
+        },
+        {
+          "name": "Redstone.Library.Constant",
+          "docstring": "    Constant(value) -> Constant\n\nA continuous [primitive](@ref g-primitive) that publishes a fixed value, with no\ninputs and no state.\n\nIts one output, `y`, publishes `value` from [stage 1](@ref g-stage-function).\nThe [library component](@ref g-library-component) is stateless, so discrete\nconsumers read it as well.\n\nThe output is [pinned](@ref g-walked) at the parameter `V`, the type of `value`.\nIt carries zero partials under every `Dual` [activation](@ref g-activation). A\nconsumer input declared plain `Float64`, which admits a value with or without\npartials, accepts it as a value that never carries partials.\n\nThe value is a field, not an overridable default. A source set from outside is a\n[root input](@ref g-root-input).\n\nThe value is isbits and admitted where a port value is. The build refuses any\nother, such as an array, a `Symbol` or a `Char`, as `IllegalPortType`.\n\nSee also [`Source`](@ref), [`Step`](@ref).\n",
+          "locations": [
+            {
+              "function": "y_types",
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/sources.jl",
+              "line": 34
+            },
+            {
+              "function": "x_init",
+              "file": "<depot>/packages/Redstone/aT3dH/src/library/sources.jl",
+              "line": 33
+            }
+          ]
+        },
+        {
+          "name": "Main.Synthetic.PhaseSelector",
+          "docstring": "A discrete producer of a `Symbol` port.",
+          "locations": [
+            {
+              "function": "y_types",
+              "file": "<repo>/scripts/synthetic.jl",
+              "line": 507
+            },
+            {
+              "function": "s_init",
+              "file": "<repo>/scripts/synthetic.jl",
+              "line": 506
+            }
+          ]
+        },
+        {
+          "name": "Main.Synthetic.PhaseReader",
+          "docstring": "A consumer of a `Symbol` port, producing a `Bool` one.",
+          "locations": [
+            {
+              "function": "u_types",
+              "file": "<repo>/scripts/synthetic.jl",
+              "line": 515
+            },
+            {
+              "function": "y_types",
+              "file": "<repo>/scripts/synthetic.jl",
+              "line": 516
+            },
+            {
+              "function": "x_init",
+              "file": "<repo>/scripts/synthetic.jl",
+              "line": 514
+            }
+          ]
+        }
+      ]
+    },
+    "diagnostics": [
+      {
+        "kind": "IllegalPortType",
+        "severity": "error",
+        "path": "fn",
+        "message": "`fn`: port `y` declares Main.Synthetic.var\"#scaled##0#scaled##1\"{Float64}, which is a function type, and a port value is isbits — pass a callable struct that does not subtype `Function`, or hold the function on the component instance (§4.3)"
+      },
+      {
+        "kind": "IllegalPortType",
+        "severity": "error",
+        "path": "s",
+        "message": "`s`: port `phase` declares Symbol, which is a `Symbol`, and a port value is isbits — an enum is the label that replaces it (§4.3)"
+      },
+      {
+        "kind": "IllegalPortType",
+        "severity": "error",
+        "path": "p",
+        "message": "`p`: input face `phase` declares Symbol, which is a `Symbol`, and a port value is isbits — an enum is the label that replaces it (§4.3)"
+      }
+    ],
+    "warnings": []
+  }
+}

@@ -255,10 +255,10 @@ describe("loopFacts, the drawer's loop row (the oracle's loop_row.py)", () => {
   it("failure_user_types: each hop's holder of a user type linked to its declaring method's location, the root's local_wires and ctl's input_wires and output_wires", () => {
     expect(facts("failure_user_types").wires).toEqual([
       ["plant/power → ctl/pi/y", [
-        ["", "plant/power → ctl/y", "local_wires", "<repo>/scripts/synthetic.jl:500"], ["ctl", "ctl/y → ctl/pi/y", "input_wires", "<repo>/scripts/synthetic.jl:491"],
+        ["", "plant/power → ctl/y", "local_wires", "<repo>/scripts/synthetic.jl:489"], ["ctl", "ctl/y → ctl/pi/y", "input_wires", "<repo>/scripts/synthetic.jl:480"],
       ]],
       ["ctl/pi/y → plant/u", [
-        ["ctl", "ctl/pi/y → ctl/u", "output_wires", "<repo>/scripts/synthetic.jl:492"], ["", "ctl/u → plant/u", "local_wires", "<repo>/scripts/synthetic.jl:500"],
+        ["ctl", "ctl/pi/y → ctl/u", "output_wires", "<repo>/scripts/synthetic.jl:481"], ["", "ctl/u → plant/u", "local_wires", "<repo>/scripts/synthetic.jl:489"],
       ]],
     ]);
   });

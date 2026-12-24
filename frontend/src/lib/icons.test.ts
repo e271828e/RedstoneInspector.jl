@@ -23,9 +23,8 @@ describe("iconOf", () => {
       ["DiscreteLimitedIntegrator", "discrete-limited-integrator", "glyph"],
       ["UnitDelay", "unit-delay", "text"], ["Delay", "delay", "text"], ["FirstOrderLag", "lag", "text"],
       ["StateSpace", "state-space", "text"], ["DiscreteStateSpace", "state-space", "text"],
-      ["DiscretizedStateSpace", "state-space", "text"], ["TransferFunction", "transfer-function", "text"],
+      ["TransferFunction", "transfer-function", "text"],
       ["DiscreteTransferFunction", "transfer-function-z", "text"],
-      ["DiscretizedTransferFunction", "transfer-function-z", "text"],
       ["Constant", "constant", "text"], ["Step", "step", "glyph"], ["Source", "source", "text"],
       ["GaussianWhiteNoise", "noise", "glyph"], ["Switch", "switch", "glyph"], ["Relay", "relay", "glyph"],
       ["RateLimiter", "rate-limiter", "glyph"], ["Freeze", "freeze", "glyph"], ["StopRequest", "stop", "glyph"],
@@ -35,7 +34,7 @@ describe("iconOf", () => {
       ["Sequence", "sequence", "glyph"], ["Select", "select", "glyph"], ["Backlash", "backlash", "glyph"],
       ["Comparator", "comparator", "text"],
     ];
-    expect(roster).toHaveLength(38);
+    expect(roster).toHaveLength(36);
     for (const [key, id, kind] of roster) {
       const i = iconOf(primitive(B + key, { parameters: [{ name: "value", value: "1.0" }] }));
       expect([key, i?.id, i?.kind]).toEqual([key, id, kind]);
@@ -54,12 +53,10 @@ describe("iconOf", () => {
     expect(iconOf(node("library", "fn"))).toBeUndefined();
   });
 
-  it("writes a Constant's value, its opened entries joined, and a frame glyph for an opaque output", () => {
-    expect(iconOf(node("flight_modes", "cascade/free"))).toMatchObject({ id: "constant", kind: "text", text: "0" });
-    expect(iconOf(node("flight_modes", "tracker/free"))?.text).toBe("Int8[0, 0]");
+  it("writes a Constant's value, its opened entries joined", () => {
+    expect(iconOf(node("kinds", "i"))).toMatchObject({ id: "constant", kind: "text", text: "0" });
+    expect(iconOf(node("kinds", "v"))?.text).toBe("[1.0, 2.0]");
     expect(iconOf(node("kinds", "nt"))?.text).toBe("a=1.0, b=2.0");
-    expect(iconOf(node("kinds", "fn"))).toMatchObject({ id: "constant-opaque", kind: "glyph" });
-    expect(iconOf(node("kinds", "fn"))?.text).toBeUndefined();
   });
 
   it("reads Delay's K from the signature's integer type parameter", () => {
@@ -68,6 +65,13 @@ describe("iconOf", () => {
     expect(iconOf(primitive(`${B}Delay`, { signature: `${B}Delay{Float64, K}` }))?.text).toBe("z⁻ᴷ");
     expect(iconOf(primitive(`${B}Delay`, { signature: `${B}Delay{StaticArraysCore.SVector{2, Float64}, 4}` }))?.text).toBe("z⁻⁴");
     expect(iconOf(node("library", "delay"))?.text).toBe("z⁻³");
+  });
+
+  it("gives a Discretized its wrapped system's discrete icon, the system's name qualified or bare in the signature, and none for any other system", () => {
+    expect(iconOf(node("library", "zoh_ss"))).toMatchObject({ id: "state-space", text: "ẋ=Ax+Bu", title: "Discretized" });
+    expect(iconOf(node("library", "zoh_tf"))).toMatchObject({ id: "transfer-function-z", text: "N(z)/D(z)", title: "Discretized" });
+    expect(iconOf(primitive(`${B}Discretized`, { signature: "Discretized{false, TransferFunction{1, false, 1, 2, 1}}" }))?.id).toBe("transfer-function-z");
+    expect(iconOf(primitive(`${B}Discretized`, { signature: `${B}Discretized{true, Main.MySystem}` }))).toBeUndefined();
   });
 
   it("keys library's seven components added at the pin to 6afd6fb", () => {

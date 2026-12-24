@@ -131,9 +131,9 @@ test("Enter presses the focused stop and never opens the selected assembly, whic
   await pane(page).focus();
   // a heading
   await walk(page, "j", "j", "j");
-  expect(await cursor(page)).toBe("signature");
+  expect(await cursor(page)).toBe("docstring");
   await press(page, "Enter");
-  await expect(section(page, "signature")).toHaveAttribute("open");
+  await expect(section(page, "docstring")).toHaveAttribute("open");
   await expect(level).toHaveAttribute("data-level", "");
   // a face's row selects its port, whose pane has no such row, so the cursor falls to the pane
   await pane(page).locator("table.faces button.row").first().focus();
@@ -666,5 +666,5 @@ test("the keys of the level and of go act from a stop as from anywhere: Shift-h 
 test("failure_user_types: a loop's declaration link is a control of its row", async ({ page }) => {
   await drop(page, "failure_user_types");
   await drawer(page).focus();
-  expect((await walk(page, "j", "l", "h"))).toEqual([expect.stringContaining("button.row "), "a.declaration <repo>/scripts/synthetic.jl:500", expect.stringContaining("button.row ")]);
+  expect((await walk(page, "j", "l", "h"))).toEqual([expect.stringContaining("button.row "), "a.declaration <repo>/scripts/synthetic.jl:489", expect.stringContaining("button.row ")]);
 });

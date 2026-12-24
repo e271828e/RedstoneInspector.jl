@@ -71,7 +71,7 @@ test("flight_modes: opening tracker fits it", async ({ page }) => {
   await openPath(page, "tracker");
   const fitted = await viewBox(page);
   const boxes = await blockBoxes(page);
-  expect(boxes).toHaveLength(20);
+  expect(boxes).toHaveLength(19);
   expectContains(fitted, boxes);
   // the level's own fit, not the root's
   expect(fitted).not.toEqual(root);

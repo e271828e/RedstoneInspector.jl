@@ -1,6 +1,6 @@
 {
   "format_version": {
-    "major": 4,
+    "major": 5,
     "minor": 0
   },
   "redstone_version": "0.1.0",
@@ -14,7 +14,7 @@
             "path": "",
             "class": "assembly",
             "type": "Redstone.Group",
-            "signature": "Redstone.Group{@NamedTuple{two::Main.Synthetic.ZOH, twice::Main.Synthetic.ZOH, thrice::Main.Synthetic.ZOH, p1::Main.Synthetic.ZOH, p2::Main.Synthetic.ZOH, p3::Main.Synthetic.ZOH}, Tuple{}, Tuple{Pair{String, NTuple{6, String}}}, NTuple{6, Pair{String, String}}, @NamedTuple{two::Redstone.Absolute, twice::Redstone.Relative, thrice::Redstone.Relative, p1::Redstone.Absolute, p2::Redstone.Absolute, p3::Redstone.Absolute}}",
+            "signature": "Redstone.Group",
             "inputs": [
               {
                 "name": "u"
@@ -613,28 +613,28 @@
             "locations": [
               {
                 "function": "sample_times",
-                "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-                "line": 1066
+                "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+                "line": 839
               },
               {
                 "function": "local_wires",
-                "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-                "line": 1063
+                "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+                "line": 836
               },
               {
                 "function": "input_wires",
-                "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-                "line": 1064
+                "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+                "line": 837
               },
               {
                 "function": "output_wires",
-                "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-                "line": 1065
+                "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+                "line": 838
               },
               {
                 "function": "transparent_container",
-                "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-                "line": 1067
+                "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+                "line": 840
               }
             ]
           },
@@ -645,17 +645,17 @@
               {
                 "function": "u_types",
                 "file": "<repo>/scripts/synthetic.jl",
-                "line": 199
+                "line": 188
               },
               {
                 "function": "y_types",
                 "file": "<repo>/scripts/synthetic.jl",
-                "line": 200
+                "line": 189
               },
               {
                 "function": "s_init",
                 "file": "<repo>/scripts/synthetic.jl",
-                "line": 198
+                "line": 187
               }
             ]
           }

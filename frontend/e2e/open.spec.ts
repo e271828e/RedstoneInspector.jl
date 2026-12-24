@@ -78,7 +78,7 @@ test("flight_modes: tracker runs every wire left to right, lqr after its feeders
   const x = (name: string) => at[`tracker/${name}`];
   const declared = JSON.parse(fixtureText("flight_modes")).build.structure.nodes.map((n: { path: string }) => n.path).filter((p: string) => p.startsWith("tracker/"));
   expect(declared[0]).toBe("tracker/lqr");
-  for (const feeder of ["x_pack", "z_pack", "z_ref_pack", "track_pack", "free", "engaged_pair"])
+  for (const feeder of ["x_pack", "z_pack", "z_ref_pack", "track_pack", "engaged_pair"])
     expect(x("lqr"), feeder).toBeGreaterThan(x(feeder));
   expect(x("lqr")).toBeLessThan(x("u_unpack"));
 });

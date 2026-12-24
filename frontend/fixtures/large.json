@@ -1,6 +1,6 @@
 {
   "format_version": {
-    "major": 4,
+    "major": 5,
     "minor": 0
   },
   "redstone_version": "0.1.0",
@@ -13,7 +13,7 @@
           "path": "",
           "class": "assembly",
           "type": "Redstone.Group",
-          "signature": "Redstone.Group{@NamedTuple{b001::Main.Synthetic.DiscretePrimitive{4, 3}, b002::Main.Synthetic.ContinuousPrimitive{2, 1}, b003::Main.Synthetic.ContinuousPrimitive{4, 2}, b004::Main.Synthetic.ContinuousPrimitive{4, 1}, b005::Main.Synthetic.ContinuousPrimitive{2, 1}, b006::Main.Synthetic.ContinuousPrimitive{2, 1}, b007::Main.Synthetic.ContinuousPrimitive{1, 1}, b008::Redstone.Group{@NamedTuple{a::Main.Synthetic.ContinuousPrimitive{1, 1}, b::Main.Synthetic.ContinuousPrimitive{1, 1}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, b009::Main.Synthetic.ContinuousPrimitive{2, 3}, b010::Main.Synthetic.DiscretePrimitive{1, 1}, b011::Main.Synthetic.DiscretePrimitive{2, 3}, b012::Main.Synthetic.DiscretePrimitive{3, 3}, b013::Main.Synthetic.DiscretePrimitive{1, 1}, b014::Main.Synthetic.DiscretePrimitive{4, 2}, b015::Main.Synthetic.ContinuousPrimitive{4, 1}, b016::Main.Synthetic.ContinuousPrimitive{1, 3}, b017::Main.Synthetic.ContinuousPrimitive{4, 1}, b018::Main.Synthetic.ContinuousPrimitive{3, 1}, b019::Main.Synthetic.DiscretePrimitive{2, 3}, b020::Main.Synthetic.DiscretePrimitive{1, 2}, b021::Main.Synthetic.ContinuousPrimitive{2, 1}, b022::Main.Synthetic.DiscretePrimitive{4, 2}, b023::Redstone.Group{@NamedTuple{a::Main.Synthetic.ContinuousPrimitive{1, 1}, b::Main.Synthetic.ContinuousPrimitive{1, 1}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, b024::Main.Synthetic.DiscretePrimitive{4, 3}, b025::Main.Synthetic.DiscretePrimitive{2, 3}, b026::Main.Synthetic.ContinuousPrimitive{1, 2}, b027::Main.Synthetic.ContinuousPrimitive{2, 2}, b028::Main.Synthetic.ContinuousPrimitive{3, 1}, b029::Main.Synthetic.ContinuousPrimitive{3, 2}, b030::Main.Synthetic.ContinuousPrimitive{4, 2}, b031::Main.Synthetic.ContinuousPrimitive{2, 3}, b032::Main.Synthetic.ContinuousPrimitive{3, 3}, b033::Main.Synthetic.DiscretePrimitive{1, 2}, b034::Main.Synthetic.ContinuousPrimitive{2, 3}, b035::Main.Synthetic.ContinuousPrimitive{3, 2}, b036::Main.Synthetic.DiscretePrimitive{3, 2}, b037::Main.Synthetic.ContinuousPrimitive{3, 1}, b038::Redstone.Group{@NamedTuple{a::Main.Synthetic.ContinuousPrimitive{1, 1}, b::Main.Synthetic.ContinuousPrimitive{1, 1}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, b039::Main.Synthetic.ContinuousPrimitive{1, 3}, b040::Main.Synthetic.ContinuousPrimitive{4, 3}, b041::Main.Synthetic.DiscretePrimitive{3, 2}, b042::Main.Synthetic.DiscretePrimitive{2, 3}, b043::Main.Synthetic.ContinuousPrimitive{4, 1}, b044::Main.Synthetic.ContinuousPrimitive{4, 3}, b045::Main.Synthetic.ContinuousPrimitive{4, 1}, b046::Main.Synthetic.ContinuousPrimitive{2, 3}, b047::Main.Synthetic.ContinuousPrimitive{2, 1}, b048::Main.Synthetic.DiscretePrimitive{1, 2}, b049::Main.Synthetic.ContinuousPrimitive{2, 3}, b050::Main.Synthetic.DiscretePrimitive{2, 2}, b051::Main.Synthetic.DiscretePrimitive{2, 3}, b052::Main.Synthetic.DiscretePrimitive{1, 3}, b053::Redstone.Group{@NamedTuple{a::Main.Synthetic.ContinuousPrimitive{1, 1}, b::Main.Synthetic.ContinuousPrimitive{1, 1}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, b054::Main.Synthetic.DiscretePrimitive{1, 3}, b055::Main.Synthetic.ContinuousPrimitive{1, 3}, b056::Main.Synthetic.ContinuousPrimitive{1, 2}, b057::Main.Synthetic.DiscretePrimitive{1, 1}, b058::Main.Synthetic.ContinuousPrimitive{2, 3}, b059::Main.Synthetic.ContinuousPrimitive{1, 2}, b060::Main.Synthetic.DiscretePrimitive{2, 3}, b061::Main.Synthetic.ContinuousPrimitive{4, 2}, b062::Main.Synthetic.DiscretePrimitive{3, 2}, b063::Main.Synthetic.DiscretePrimitive{2, 2}, b064::Main.Synthetic.DiscretePrimitive{4, 1}, b065::Main.Synthetic.ContinuousPrimitive{1, 1}, b066::Main.Synthetic.ContinuousPrimitive{1, 2}, b067::Main.Synthetic.ContinuousPrimitive{2, 2}, b068::Redstone.Group{@NamedTuple{a::Main.Synthetic.ContinuousPrimitive{1, 1}, b::Main.Synthetic.ContinuousPrimitive{1, 1}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, b069::Main.Synthetic.ContinuousPrimitive{2, 3}, b070::Main.Synthetic.ContinuousPrimitive{3, 2}, b071::Main.Synthetic.ContinuousPrimitive{1, 2}, b072::Main.Synthetic.ContinuousPrimitive{2, 2}, b073::Main.Synthetic.ContinuousPrimitive{1, 2}, b074::Main.Synthetic.DiscretePrimitive{1, 1}, b075::Main.Synthetic.ContinuousPrimitive{1, 1}, b076::Main.Synthetic.DiscretePrimitive{1, 2}, b077::Main.Synthetic.DiscretePrimitive{4, 1}, b078::Main.Synthetic.ContinuousPrimitive{4, 2}, b079::Main.Synthetic.ContinuousPrimitive{1, 3}, b080::Main.Synthetic.ContinuousPrimitive{2, 2}, b081::Main.Synthetic.ContinuousPrimitive{2, 3}, b082::Main.Synthetic.ContinuousPrimitive{2, 3}, b083::Redstone.Group{@NamedTuple{a::Main.Synthetic.ContinuousPrimitive{1, 1}, b::Main.Synthetic.ContinuousPrimitive{1, 1}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, b084::Main.Synthetic.DiscretePrimitive{1, 3}, b085::Main.Synthetic.ContinuousPrimitive{2, 1}, b086::Main.Synthetic.ContinuousPrimitive{4, 3}, b087::Main.Synthetic.ContinuousPrimitive{2, 2}, b088::Main.Synthetic.ContinuousPrimitive{4, 1}, b089::Main.Synthetic.ContinuousPrimitive{2, 3}, b090::Main.Synthetic.ContinuousPrimitive{2, 2}, b091::Main.Synthetic.ContinuousPrimitive{2, 2}, b092::Main.Synthetic.ContinuousPrimitive{4, 1}, b093::Main.Synthetic.DiscretePrimitive{2, 3}, b094::Main.Synthetic.ContinuousPrimitive{2, 1}, b095::Main.Synthetic.ContinuousPrimitive{1, 3}, b096::Main.Synthetic.ContinuousPrimitive{1, 3}, b097::Main.Synthetic.ContinuousPrimitive{3, 3}, b098::Redstone.Group{@NamedTuple{a::Main.Synthetic.ContinuousPrimitive{1, 1}, b::Main.Synthetic.ContinuousPrimitive{1, 1}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, b099::Main.Synthetic.ContinuousPrimitive{4, 2}, b100::Main.Synthetic.ContinuousPrimitive{3, 1}, b101::Main.Synthetic.ContinuousPrimitive{1, 3}, b102::Main.Synthetic.DiscretePrimitive{2, 1}, b103::Main.Synthetic.ContinuousPrimitive{2, 2}, b104::Main.Synthetic.ContinuousPrimitive{4, 1}, b105::Main.Synthetic.ContinuousPrimitive{3, 3}, b106::Main.Synthetic.ContinuousPrimitive{2, 1}, b107::Main.Synthetic.ContinuousPrimitive{3, 2}, b108::Main.Synthetic.ContinuousPrimitive{3, 3}, b109::Main.Synthetic.DiscretePrimitive{3, 3}, b110::Main.Synthetic.ContinuousPrimitive{1, 3}, b111::Main.Synthetic.ContinuousPrimitive{1, 3}, b112::Main.Synthetic.ContinuousPrimitive{1, 1}, b113::Redstone.Group{@NamedTuple{a::Main.Synthetic.ContinuousPrimitive{1, 1}, b::Main.Synthetic.ContinuousPrimitive{1, 1}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, b114::Main.Synthetic.ContinuousPrimitive{1, 3}, b115::Main.Synthetic.ContinuousPrimitive{2, 3}, b116::Main.Synthetic.DiscretePrimitive{4, 1}, b117::Main.Synthetic.ContinuousPrimitive{4, 2}, b118::Main.Synthetic.ContinuousPrimitive{3, 1}, b119::Main.Synthetic.DiscretePrimitive{2, 3}, b120::Main.Synthetic.ContinuousPrimitive{2, 3}, b121::Main.Synthetic.ContinuousPrimitive{2, 2}, b122::Main.Synthetic.ContinuousPrimitive{4, 3}, b123::Main.Synthetic.DiscretePrimitive{2, 1}, b124::Main.Synthetic.DiscretePrimitive{1, 3}, b125::Main.Synthetic.ContinuousPrimitive{2, 2}, b126::Main.Synthetic.DiscretePrimitive{2, 1}, b127::Main.Synthetic.ContinuousPrimitive{1, 1}, b128::Redstone.Group{@NamedTuple{a::Main.Synthetic.ContinuousPrimitive{1, 1}, b::Main.Synthetic.ContinuousPrimitive{1, 1}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, b129::Main.Synthetic.ContinuousPrimitive{4, 1}, b130::Main.Synthetic.ContinuousPrimitive{1, 2}, b131::Main.Synthetic.ContinuousPrimitive{2, 1}, b132::Main.Synthetic.ContinuousPrimitive{1, 1}, b133::Main.Synthetic.ContinuousPrimitive{3, 3}, b134::Main.Synthetic.ContinuousPrimitive{2, 3}, b135::Main.Synthetic.DiscretePrimitive{1, 3}, b136::Main.Synthetic.DiscretePrimitive{4, 3}, b137::Main.Synthetic.DiscretePrimitive{1, 2}, b138::Main.Synthetic.ContinuousPrimitive{1, 3}, b139::Main.Synthetic.ContinuousPrimitive{2, 3}, b140::Main.Synthetic.ContinuousPrimitive{1, 2}, b141::Main.Synthetic.ContinuousPrimitive{2, 3}, b142::Main.Synthetic.ContinuousPrimitive{1, 2}, b143::Redstone.Group{@NamedTuple{a::Main.Synthetic.ContinuousPrimitive{1, 1}, b::Main.Synthetic.ContinuousPrimitive{1, 1}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}, b144::Main.Synthetic.ContinuousPrimitive{1, 1}, b145::Main.Synthetic.DiscretePrimitive{1, 3}, b146::Main.Synthetic.ContinuousPrimitive{1, 3}, b147::Main.Synthetic.DiscretePrimitive{2, 1}, b148::Main.Synthetic.ContinuousPrimitive{2, 2}, b149::Main.Synthetic.DiscretePrimitive{3, 3}, b150::Main.Synthetic.ContinuousPrimitive{2, 1}}, NTuple{303, Pair{String, String}}, Tuple{Pair{String, NTuple{5, String}}, Pair{String, NTuple{5, String}}, Pair{String, NTuple{4, String}}, Pair{String, NTuple{4, String}}}, Tuple{Pair{String, String}, Pair{String, String}}, @NamedTuple{b001::Redstone.Absolute, b010::Redstone.Absolute, b011::Redstone.Absolute, b012::Redstone.Absolute, b013::Redstone.Absolute, b014::Redstone.Absolute, b019::Redstone.Absolute, b020::Redstone.Absolute, b022::Redstone.Absolute, b024::Redstone.Absolute, b025::Redstone.Absolute, b033::Redstone.Absolute, b036::Redstone.Absolute, b041::Redstone.Absolute, b042::Redstone.Absolute, b048::Redstone.Absolute, b050::Redstone.Absolute, b051::Redstone.Absolute, b052::Redstone.Absolute, b054::Redstone.Absolute, b057::Redstone.Absolute, b060::Redstone.Absolute, b062::Redstone.Absolute, b063::Redstone.Absolute, b064::Redstone.Absolute, b074::Redstone.Absolute, b076::Redstone.Absolute, b077::Redstone.Absolute, b084::Redstone.Absolute, b093::Redstone.Absolute, b102::Redstone.Absolute, b109::Redstone.Absolute, b116::Redstone.Absolute, b119::Redstone.Absolute, b123::Redstone.Absolute, b124::Redstone.Absolute, b126::Redstone.Absolute, b135::Redstone.Absolute, b136::Redstone.Absolute, b137::Redstone.Absolute, b145::Redstone.Absolute, b147::Redstone.Absolute, b149::Redstone.Absolute}}",
+          "signature": "Redstone.Group",
           "inputs": [
             {
               "name": "u1"
@@ -3900,7 +3900,7 @@
           "key": "b008",
           "class": "assembly",
           "type": "Redstone.Group",
-          "signature": "Redstone.Group{@NamedTuple{a::Main.Synthetic.ContinuousPrimitive{1, 1}, b::Main.Synthetic.ContinuousPrimitive{1, 1}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}",
+          "signature": "Redstone.Group",
           "inputs": [
             {
               "name": "in1"
@@ -5028,7 +5028,7 @@
           "key": "b023",
           "class": "assembly",
           "type": "Redstone.Group",
-          "signature": "Redstone.Group{@NamedTuple{a::Main.Synthetic.ContinuousPrimitive{1, 1}, b::Main.Synthetic.ContinuousPrimitive{1, 1}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}",
+          "signature": "Redstone.Group",
           "inputs": [
             {
               "name": "in1"
@@ -6154,7 +6154,7 @@
           "key": "b038",
           "class": "assembly",
           "type": "Redstone.Group",
-          "signature": "Redstone.Group{@NamedTuple{a::Main.Synthetic.ContinuousPrimitive{1, 1}, b::Main.Synthetic.ContinuousPrimitive{1, 1}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}",
+          "signature": "Redstone.Group",
           "inputs": [
             {
               "name": "in1"
@@ -7304,7 +7304,7 @@
           "key": "b053",
           "class": "assembly",
           "type": "Redstone.Group",
-          "signature": "Redstone.Group{@NamedTuple{a::Main.Synthetic.ContinuousPrimitive{1, 1}, b::Main.Synthetic.ContinuousPrimitive{1, 1}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}",
+          "signature": "Redstone.Group",
           "inputs": [
             {
               "name": "in1"
@@ -8350,7 +8350,7 @@
           "key": "b068",
           "class": "assembly",
           "type": "Redstone.Group",
-          "signature": "Redstone.Group{@NamedTuple{a::Main.Synthetic.ContinuousPrimitive{1, 1}, b::Main.Synthetic.ContinuousPrimitive{1, 1}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}",
+          "signature": "Redstone.Group",
           "inputs": [
             {
               "name": "in1"
@@ -9366,7 +9366,7 @@
           "key": "b083",
           "class": "assembly",
           "type": "Redstone.Group",
-          "signature": "Redstone.Group{@NamedTuple{a::Main.Synthetic.ContinuousPrimitive{1, 1}, b::Main.Synthetic.ContinuousPrimitive{1, 1}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}",
+          "signature": "Redstone.Group",
           "inputs": [
             {
               "name": "in1"
@@ -10430,7 +10430,7 @@
           "key": "b098",
           "class": "assembly",
           "type": "Redstone.Group",
-          "signature": "Redstone.Group{@NamedTuple{a::Main.Synthetic.ContinuousPrimitive{1, 1}, b::Main.Synthetic.ContinuousPrimitive{1, 1}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}",
+          "signature": "Redstone.Group",
           "inputs": [
             {
               "name": "in1"
@@ -11487,7 +11487,7 @@
           "key": "b113",
           "class": "assembly",
           "type": "Redstone.Group",
-          "signature": "Redstone.Group{@NamedTuple{a::Main.Synthetic.ContinuousPrimitive{1, 1}, b::Main.Synthetic.ContinuousPrimitive{1, 1}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}",
+          "signature": "Redstone.Group",
           "inputs": [
             {
               "name": "in1"
@@ -12574,7 +12574,7 @@
           "key": "b128",
           "class": "assembly",
           "type": "Redstone.Group",
-          "signature": "Redstone.Group{@NamedTuple{a::Main.Synthetic.ContinuousPrimitive{1, 1}, b::Main.Synthetic.ContinuousPrimitive{1, 1}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}",
+          "signature": "Redstone.Group",
           "inputs": [
             {
               "name": "in1"
@@ -13605,7 +13605,7 @@
           "key": "b143",
           "class": "assembly",
           "type": "Redstone.Group",
-          "signature": "Redstone.Group{@NamedTuple{a::Main.Synthetic.ContinuousPrimitive{1, 1}, b::Main.Synthetic.ContinuousPrimitive{1, 1}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, Tuple{Pair{String, String}}, @NamedTuple{}}",
+          "signature": "Redstone.Group",
           "inputs": [
             {
               "name": "in1"
@@ -15093,28 +15093,28 @@
           "locations": [
             {
               "function": "sample_times",
-              "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-              "line": 1066
+              "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+              "line": 839
             },
             {
               "function": "local_wires",
-              "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-              "line": 1063
+              "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+              "line": 836
             },
             {
               "function": "input_wires",
-              "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-              "line": 1064
+              "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+              "line": 837
             },
             {
               "function": "output_wires",
-              "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-              "line": 1065
+              "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+              "line": 838
             },
             {
               "function": "transparent_container",
-              "file": "<depot>/packages/Redstone/5HNo7/src/assembly.jl",
-              "line": 1067
+              "file": "<depot>/packages/Redstone/aT3dH/src/assembly.jl",
+              "line": 840
             }
           ]
         },
@@ -15125,17 +15125,17 @@
             {
               "function": "u_types",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 31
+              "line": 30
             },
             {
               "function": "y_types",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 33
+              "line": 32
             },
             {
               "function": "s_init",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 41
+              "line": 40
             }
           ]
         },
@@ -15146,17 +15146,17 @@
             {
               "function": "u_types",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 31
+              "line": 30
             },
             {
               "function": "y_types",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 33
+              "line": 32
             },
             {
               "function": "x_init",
               "file": "<repo>/scripts/synthetic.jl",
-              "line": 36
+              "line": 35
             }
           ]
         }

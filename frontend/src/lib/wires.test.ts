@@ -15,7 +15,7 @@ function tally(m: Model, path: string): Record<string, number> {
 const cl = fixtureModel("flight_modes");
 
 describe("wireClass", () => {
-  it("maps kinds' twelve faces by the outer kind, a tuple as a struct", () => {
+  it("maps kinds' ten faces by the outer kind, a tuple as a struct, the abstract entry as invalid", () => {
     const k = fixtureModel("kinds");
     const got: [string, WireClass][] = [];
     for (const n of k.structure!.nodes) {
@@ -23,8 +23,8 @@ describe("wireClass", () => {
       for (const f of [...(n as PrimitiveNode).inputs, ...(n as PrimitiveNode).outputs]) got.push([`${n.path}.${f.name}`, wireClass(f.kind)]);
     }
     expect(Object.fromEntries(got)).toEqual({
-      "i.y": "scalar", "r.y": "scalar", "v.y": "vector", "mat.y": "vector", "nt.y": "struct", "tup.y": "struct", "fn.y": "opaque",
-      "g.gear": "flag", "g.y": "scalar", "s.phase": "flag", "p.phase": "flag", "p.armed": "flag",
+      "i.y": "scalar", "r.y": "scalar", "v.y": "vector", "mat.y": "vector", "nt.y": "struct", "tup.y": "struct",
+      "g.gear": "flag", "g.y": "scalar", "any.v": "invalid", "any.positive": "flag",
     });
   });
 
@@ -37,7 +37,7 @@ describe("wireClass", () => {
 describe("levelWireClasses", () => {
   it("counts flight_modes's root and tracker as the oracle does", () => {
     expect(tally(cl, "")).toEqual({ scalar: 32, flag: 3 });
-    expect(tally(cl, "tracker")).toEqual({ scalar: 13, flag: 1, vector: 7 });
+    expect(tally(cl, "tracker")).toEqual({ scalar: 13, flag: 1, vector: 6 });
   });
 
   it("gives descent's one flag wire, gear's Bool into stop; the StopFlag enum reads flag", () => {
@@ -48,18 +48,24 @@ describe("levelWireClasses", () => {
     expect([stop.outputs[0].type, wireClass(stop.outputs[0].kind)]).toEqual(["Redstone.StopFlag", "flag"]);
   });
 
-  it("gives kinds' root one wire of every class", () => {
+  it("gives kinds' root a wire of every class a build draws, v's into the abstract entry a vector", () => {
     const k = fixtureModel("kinds");
-    expect(tally(k, "")).toEqual({ scalar: 3, flag: 3, vector: 2, struct: 2, opaque: 1 });
+    expect(tally(k, "")).toEqual({ scalar: 3, flag: 2, vector: 3, struct: 2 });
     expect(levelWireClasses(k, level(k, "")).get("⟨out⟩nt|in|nt")).toBe("struct");
     expect(levelWireClasses(k, level(k, "")).get("⟨out⟩tup|in|tup")).toBe("struct");
+    expect(levelWireClasses(k, level(k, "")).get("any|in|v")).toBe("vector");
+  });
+
+  it("gives failure_refused's two wires from refused outputs the invalid class", () => {
+    const f = fixtureModel("failure_refused");
+    expect(Object.fromEntries(levelWireClasses(f, level(f, "")))).toEqual({ "p|in|phase": "invalid", "⟨out⟩fn|in|fn": "invalid", "⟨out⟩armed|in|armed": "flag" });
   });
 });
 
 describe("labelledPorts and fanouts", () => {
-  it("labels flight_modes's root 25 ports and tracker 19, once per port", () => {
+  it("labels flight_modes's root 25 ports and tracker 18, once per port", () => {
     expect(labelledPorts(cl, level(cl, ""))).toHaveLength(25);
-    expect(labelledPorts(cl, level(cl, "tracker"))).toHaveLength(19);
+    expect(labelledPorts(cl, level(cl, "tracker"))).toHaveLength(18);
     const ports = labelledPorts(cl, level(cl, ""));
     expect(ports.find((p) => p.port === "⟨in⟩h_ref|out|h_ref")).toEqual({ port: "⟨in⟩h_ref|out|h_ref", type: "Float64", wires: ["cascade|in|h_ref", "tracker|in|h_ref"] });
     expect(ports.find((p) => p.port === "⟨in⟩mode|out|mode")).toEqual({ port: "⟨in⟩mode|out|mode", type: "RedstoneExamples.FlightMode", wires: ["selection|in|mode"] });
@@ -72,14 +78,14 @@ describe("labelledPorts and fanouts", () => {
     expect(labelledPorts(k, level(k, "")).find((p) => p.port === "nt|out|y")?.type).toBe("@NamedTuple{a::Float64, b::Float64}");
   });
 
-  it("finds flight_modes's eight root fan-outs and cascade's engaged at 4, and none on kinds", () => {
+  it("finds flight_modes's eight root fan-outs and cascade's engaged at 4, and kinds' v at 2", () => {
     const f = fanouts(level(cl, ""));
     expect(f.size).toBe(8);
     expect(f.get("⟨in⟩h_ref|out|h_ref")).toBe(2);
     expect(f.get("sensing|out|h_meas")).toBe(2);
     expect(f.has("⟨in⟩mode|out|mode")).toBe(false);
     expect(fanouts(level(cl, "cascade")).get("⟨in⟩engaged|out|engaged")).toBe(4);
-    expect(fanouts(level(fixtureModel("kinds"), "")).size).toBe(0);
+    expect([...fanouts(level(fixtureModel("kinds"), ""))]).toEqual([["v|out|y", 2]]);
   });
 });
 

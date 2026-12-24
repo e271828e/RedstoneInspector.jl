@@ -109,10 +109,10 @@ async function expectLabels(page: Page, fixture: string): Promise<Map<string, st
   return labels;
 }
 
-test("kinds: one wire of every class, each drawn by its kind; the type labels by y and the toggle, kept across a reload", async ({ page }) => {
+test("kinds: a wire of every class a build draws, each by its kind; the type labels by y and the toggle, kept across a reload", async ({ page }) => {
   await drop(page, "kinds");
-  const kinds = { scalar: 3, flag: 3, vector: 2, struct: 2, opaque: 1 };
-  await expect(page.locator("path.wire")).toHaveCount(11);
+  const kinds = { scalar: 3, flag: 2, vector: 3, struct: 2 };
+  await expect(page.locator("path.wire")).toHaveCount(10);
   for (const [k, n] of Object.entries(kinds)) await expect(page.locator(`path.wire[data-kind="${k}"]`), k).toHaveCount(n);
   // a core over each struct wire, the NamedTuple's and the tuple's; the first's has the same d, drawn after the wire and narrower
   const struct = page.locator('path.wire[data-kind="struct"]').first();
@@ -126,14 +126,6 @@ test("kinds: one wire of every class, each drawn by its kind; the type labels by
   // the line patterns and weights
   for (const w of await page.locator('path.wire[data-kind="flag"]').all()) expect(await w.evaluate((e) => getComputedStyle(e).strokeDasharray)).not.toBe("none");
   for (const w of await page.locator('path.wire[data-kind="scalar"]').all()) expect(await w.evaluate((e) => getComputedStyle(e).strokeDasharray)).toBe("none");
-  const opaqueDash = await style(page, 'path.wire[data-kind="opaque"]', "stroke-dasharray");
-  expect(opaqueDash).not.toBe("none");
-  expect(opaqueDash).not.toBe(await style(page, 'path.wire[data-kind="flag"]', "stroke-dasharray"));
-  // the opaque wire's gray is lighter than a scalar's
-  const channels = (c: string) => c.match(/[\d.]+/g)!.slice(0, 3).map(Number).reduce((a, b) => a + b, 0);
-  const opaqueStroke = await style(page, 'path.wire[data-kind="opaque"]', "stroke"), scalarStroke = await style(page, 'path.wire[data-kind="scalar"]', "stroke");
-  expect(opaqueStroke).not.toBe(scalarStroke);
-  expect(channels(opaqueStroke)).toBeGreaterThan(channels(scalarStroke));
   expect(parseFloat(await style(page, 'path.wire[data-kind="vector"]', "stroke-width")))
     .toBeGreaterThan(parseFloat(await style(page, 'path.wire[data-kind="scalar"]', "stroke-width")));
 
@@ -177,6 +169,21 @@ test("kinds: one wire of every class, each drawn by its kind; the type labels by
   await labelButton(page).click();
   await expect(page.locator("text.type-label")).toHaveCount(0);
   await expect(labelButton(page)).toHaveAttribute("aria-pressed", "false");
+});
+
+test("failure_refused: the wires from refused outputs dotted in the lighter gray, armed's flag dashed; the port s's kind reads refused", async ({ page }) => {
+  await drop(page, "failure_refused");
+  await expect(page.locator("path.wire")).toHaveCount(3);
+  await expect(page.locator('path.wire[data-kind="invalid"]')).toHaveCount(2);
+  await expect(page.locator('path.wire[data-kind="flag"]')).toHaveCount(1);
+  const dash = await style(page, 'path.wire[data-kind="invalid"]', "stroke-dasharray");
+  expect(dash).not.toBe("none");
+  expect(dash).not.toBe(await style(page, 'path.wire[data-kind="flag"]', "stroke-dasharray"));
+  const channels = (c: string) => c.match(/[\d.]+/g)!.slice(0, 3).map(Number).reduce((a, b) => a + b, 0);
+  expect(channels(await style(page, 'path.wire[data-kind="invalid"]', "stroke"))).toBeGreaterThan(channels(await style(page, 'path.wire[data-kind="flag"]', "stroke")));
+  await page.locator('rect.port[data-port="s|out|phase"]').click();
+  await expect(page.locator("aside.detail .type")).toContainText("refused");
+  await shot(page, "failure_refused", "", "wires");
 });
 
 test("flight_modes: the labels by their ports, mode's enum by its short name; cascade's engaged, its four wires' trunk dots on its branches", async ({ page }) => {
