@@ -310,14 +310,20 @@ Open items live in `pending.md`.
       Each is `{"function", "file", "line"}`, the
       file as Julia reports it, uncleaned, since the live session's open-in-
       editor wants it absolute and the hosted copy only displays it.
-    - *Parameter summary.* Per node, `parameters` lists each inert field, the
-      fields that are not components or containers as the walk classifies
-      them, with `repr` under `:compact` and `:limit` cut at 80 characters
-      with an ellipsis. For a `PID` that is one entry, `fixed`.
+    - *Parameter summary.* Per node, `parameters` lists each inert field, with
+      `repr` under `:compact` and `:limit` cut at 80 characters with an
+      ellipsis. An assembly's inert fields are those that hold none of its
+      children. Every field of a primitive is inert. A `NamedTuple`, or a
+      component in a primitive's field, opens into one entry per field,
+      named by the dotted path, a nested one in turn. A `PID` lists
+      `fixed.Kp` and its other fixed values, and a `Discretized` over a
+      transfer function lists `continuous.num`.
 
     *Amended 2026-11-20 (`deployment_overlay.md` answers 7 and 15): the
     docstring was the source unchanged, and `state_events` was not among
-    the located declarations.*
+    the located declarations. Amended 2026-12-25 (the core's D-439 and
+    D-565): a `NamedTuple` was one entry, a `PID`'s `fixed`, and a field
+    holding a component was left out on a primitive too.*
     *Why:* docstrings and locations are per type and summaries per instance,
     which is answer 2's `types` table. The cut exists so a `Constant`
     holding a lookup table never swells the file, and the summary stays

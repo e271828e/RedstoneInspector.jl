@@ -53,8 +53,12 @@ function typeParameters(signature: string): string[] {
   return out;
 }
 
-/** The bare name of the system a `Discretized` wraps, its signature's last type parameter; its icon is the discrete twin's. */
-const wrappedName = (signature: string) => typeParameters(signature).at(-1)?.replace(/\{.*$/, "").split(".").at(-1);
+/** The discrete twin whose icon a `Discretized` takes, by the library system it wraps. */
+const DISCRETE_TWIN: Record<string, string> = { StateSpace: "DiscreteStateSpace", TransferFunction: "DiscreteTransferFunction" };
+
+/** The twin of a `Discretized`, its system the signature's last type parameter, bare where the session imports the name. */
+const twinOf = (signature: string): string | undefined =>
+  DISCRETE_TWIN[(typeParameters(signature).at(-1) ?? "").replace(/\{.*$/, "").replace(LIBRARY, "")];
 
 /** A `Constant`'s value as text: its `value` entry, or its opened `value.*` entries joined. */
 function constantText(n: Node): string {
@@ -68,7 +72,7 @@ export function iconOf(n: Node): Icon | undefined {
   const name = n.alias ?? n.type;
   if (!name.startsWith(LIBRARY)) return undefined;
   const key = name.slice(LIBRARY.length);
-  const entry = ROSTER[key === "Discretized" ? `Discrete${wrappedName(n.signature)}` : key];
+  const entry = ROSTER[key === "Discretized" ? twinOf(n.signature) ?? "" : key];
   if (!entry) return undefined;
   const [id, text] = entry;
   if (key === "Constant") {

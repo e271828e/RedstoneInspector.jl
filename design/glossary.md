@@ -231,12 +231,13 @@ no entry here.
 - **Origin.** The scheme, host and port a page was loaded from, which the
   browser puts in every handshake and the page's code cannot alter
   (`live_session.md` answer 6).
-- **Parameter summary.** A node's inert fields, those that are not
-  components or containers, each as its compact `repr` cut at 80
-  characters, shown in the detail pane and never on the block. It is
-  display text for a human, never a serialization a program rebuilds
-  values from (`descriptor_design.md` answer 10, `visual_grammar.md`
-  answer 1).
+- **Parameter summary.** A node's inert fields, those that hold none of
+  its children, each as its compact `repr` cut at 80 characters. A
+  `NamedTuple`, or a component a primitive holds, opens into one entry per
+  field, named by the dotted path. The summary is shown in the detail pane
+  and never on the block. It is display text for a human, never a
+  serialization a program rebuilds values from (`descriptor_design.md`
+  answer 10, `visual_grammar.md` answer 1).
 - **Parent rule.** The client's rule for a node's parent: the longest node
   path that is a proper prefix of its path, which skips a container's
   non-node path (`descriptor_design.md` answer 4).

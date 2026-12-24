@@ -40,7 +40,9 @@ The user's, on 2026-12-24, each on the coordinator's recommendation.
    legal on a producer.
 4. **`Discretized` takes its wrapped system's icon**, the discrete twin's,
    by the name in the signature. The name can be bare, since a session that
-   imports it prints it so.
+   imports it prints it so. The two library systems alone have a twin, so a
+   user's own system gets no icon. A user's type named `StateSpace` or
+   `TransferFunction` that prints bare cannot be told apart.
 
 The coordinator's, made while building.
 
@@ -80,19 +82,36 @@ The coordinator's, made while building.
 
 ## The mutants
 
-Each page change was undone alone and turned one check red, six in all.
+Each page change was undone alone and turned one check red, seven in all.
 
 - `refused` drawn as `scalar`, `abstract` drawn as `scalar`:
   `wires.test.ts`.
-- `Discretized` looked up by its own key, its wrapped name kept qualified:
-  `icons.test.ts`.
+- `Discretized` looked up by its own key, its wrapped name kept qualified,
+  any wrapped name looked up with `Discrete` in front: `icons.test.ts`.
 - The dotted line dropped, the lighter gray dropped: `wires.spec.ts`'s
   check on `failure_refused`.
 
 ## The gate
 
-On the branch at the final pin, before its commit: 952 unit tests,
+On the branch at the final pin, with the review's fixes: 952 unit tests,
 `npm run check` clean, 890 browser checks passed and 4 skipped over
 Chromium and Firefox, 2 checks in `npm run live` and 131 Julia tests. The
 fixture script run again changes no byte. The 34 fixtures hold 1,779,739
 bytes over 33 structures.
+
+## The cold review
+
+One high-tier agent reviewed `40fe7d6` cold on 2026-12-24, in a worktree
+of its own. It read every changed expected value from the fixtures with
+its own readers, which first reproduced the old pins, and found none
+wrong. It reran the gate and the mutants with the same results. Its three
+findings, each checked at its source, are fixed in one commit.
+
+1. `Discretized` over a user's `Integrator` took the library's icon, since
+   the lookup put `Discrete` before any name. It now knows the two library
+   systems alone (ruling 4).
+2. `rates.test.ts` still asked for `cascade/free`, a block that is gone, so
+   the assertion could not fail. It is deleted. `plant` and
+   `actuators/δe_lag` hold the property.
+3. `descriptor_design.md` answer 10 and the glossary described the
+   parameter rows as they were before D-565. Both are amended.

@@ -90,9 +90,8 @@ describe("blockTriple and the badge", () => {
     expect(texts(cl, "")).toEqual([[undefined, "continuous"], ...BASE.map((l, i) => [i, l])]);
   });
 
-  it("lists cascade's controllers on all three lines, the constant continuous", () => {
+  it("lists cascade's controllers on all three lines, after the continuous one its wires carry", () => {
     expect(texts(cl, "cascade")).toEqual([[undefined, "continuous"], ...BASE.map((l, i) => [i, l])]);
-    expect(blockTriple(cl, "cascade/free")).toBeUndefined();
   });
 
   it("colors selection's latch at step 2 and q_ctl's wire into select_δe at step 0, no line for the INS rate; actuators' limiters both step 0", () => {

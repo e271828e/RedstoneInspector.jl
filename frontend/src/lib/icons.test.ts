@@ -71,7 +71,8 @@ describe("iconOf", () => {
     expect(iconOf(node("library", "zoh_ss"))).toMatchObject({ id: "state-space", text: "ẋ=Ax+Bu", title: "Discretized" });
     expect(iconOf(node("library", "zoh_tf"))).toMatchObject({ id: "transfer-function-z", text: "N(z)/D(z)", title: "Discretized" });
     expect(iconOf(primitive(`${B}Discretized`, { signature: "Discretized{false, TransferFunction{1, false, 1, 2, 1}}" }))?.id).toBe("transfer-function-z");
-    expect(iconOf(primitive(`${B}Discretized`, { signature: `${B}Discretized{true, Main.MySystem}` }))).toBeUndefined();
+    for (const system of ["Main.MySystem", "Main.Integrator", "Integrator{2}", "Main.TransferFunction{1}", "Main.Redstone.Library.StateSpace"])
+      expect(iconOf(primitive(`${B}Discretized`, { signature: `${B}Discretized{true, ${system}}` })), system).toBeUndefined();
   });
 
   it("keys library's seven components added at the pin to 6afd6fb", () => {
