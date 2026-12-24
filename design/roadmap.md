@@ -970,6 +970,33 @@ the eight images answered 200 as PNGs and the about section read 0.1.8
 and major 4; the check is
 `increments/20261210_tutorial_images/probes/hosted.spec.ts`.*
 
+**The pin to the core's `c200f37`, for format 5.0.** From `pending.md`'s
+work order on 2026-12-24, after the core's D-518 moved the descriptor to
+5.0. The kind marker loses `symbol` and `opaque` and gains `abstract`,
+which a build holds on an input entry alone, and `refused`, which a
+failure's structure alone holds. Both draw the dotted line, in the wire
+class `invalid`. `constant-opaque` and its glyph leave the page. The core
+holds one `Discretized` over a continuous system, and the page draws the
+icon of that system's discrete twin. `kinds` trades `fn`, `s` and `p` for
+`any`, a discrete reader of a vector of any length, and the new
+`failure_refused` takes the three. The tutorial's models lose the constants
+that fed the controllers' `saturation` and `engaged`, now parameters, and a
+`Group`'s pane has no signature section. The refused older file is now a
+4.0 one and the newer one 6.0. The bump found two faults that the core
+fixed before the pin settled, the empty parameters of a `Discretized`
+(D-565) and two docstring links. *Landed on 2026-12-25, the pin at
+`40fe7d6` and its review's fixes at `610e0cb`. The notes,
+`increments/20261224_pin_c200f37/notes_pin_c200f37.md`, hold the rulings,
+the findings, the mutants and the review; `probes/pins.py` beside them
+counts what the tests pin. Facts the next briefs take: the gate stands at
+952 unit tests, 890 browser checks passed and 4 skipped, 2 checks in `npm
+run live` and 131 Julia tests; the 34 fixtures hold 1,779,739 bytes over
+33 structures; `flight_modes` has 31 primitives in 9 assemblies, 121 wires
+and 25 feedthrough edges, 9 primitives with a stage 1 port and 22 with a
+stage 2 one, and 13 faces marked `no_feedthrough`, all fed at stage 2;
+`kinds` has 8 children and 10 wires; the icon roster holds 33 ids;
+`library` sends 8 of its 102 bare docstring links to a dead anchor.*
+
 **Parallelism.** The Julia track runs beside the frontend track by
 default: different language, files and suite, no merge risk, and it fills
 the agents' time while the user looks. Inside the frontend the chain is 2,

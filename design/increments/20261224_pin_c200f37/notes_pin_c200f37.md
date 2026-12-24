@@ -40,9 +40,11 @@ The user's, on 2026-12-24, each on the coordinator's recommendation.
    legal on a producer.
 4. **`Discretized` takes its wrapped system's icon**, the discrete twin's,
    by the name in the signature. The name can be bare, since a session that
-   imports it prints it so. The two library systems alone have a twin, so a
-   user's own system gets no icon. A user's type named `StateSpace` or
-   `TransferFunction` that prints bare cannot be told apart.
+   imports it prints it so.
+   *Amended 2026-12-25, after the cold review:* the two library systems
+   alone have a twin, so a user's own system gets no icon. A user's type
+   named `StateSpace` or `TransferFunction` that prints bare cannot be told
+   apart.
 
 The coordinator's, made while building.
 
@@ -102,10 +104,11 @@ bytes over 33 structures.
 ## The cold review
 
 One high-tier agent reviewed `40fe7d6` cold on 2026-12-24, in a worktree
-of its own. It read every changed expected value from the fixtures with
-its own readers, which first reproduced the old pins, and found none
-wrong. It reran the gate and the mutants with the same results. Its three
-findings, each checked at its source, are fixed in one commit.
+of its own. It read the changed counts, orders and links from the fixtures
+with its own readers, which first reproduced the old pins, and found none
+wrong. For some values of the page, such as the order of the pane's
+sections, it relied on the passing suites. It reran the gate and the mutants with the same results. Its three
+findings, each checked at its source, are fixed in `610e0cb`, which it then verified.
 
 1. `Discretized` over a user's `Integrator` took the library's icon, since
    the lookup put `Discrete` before any name. It now knows the two library

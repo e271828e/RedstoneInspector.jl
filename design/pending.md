@@ -10,22 +10,11 @@ makes. `roadmap.md` holds the staging and each landed increment's facts.
 In working order, the first one next. Increments 1 to 11, 8b and 10b, the
 keyboard by family, the look pass, the example link with its fetch on
 mount, the tests' inline copies, the pin bumps to the core's `8f25b20`,
-`ecf2bb7`, `956242b`, `ecc8e52` and `d53fb02`, the cycle breaking by
-block pairs, the `NoFeedthrough` mark in the detail pane, and the
+`ecf2bb7`, `956242b`, `ecc8e52`, `d53fb02` and `c200f37`, the cycle
+breaking by block pairs, the `NoFeedthrough` mark in the detail pane, and the
 tutorial's models, hosted, with their images as the user approved them,
 have landed (`roadmap.md`).
 
-- **The pin bump to format 5.0** (the core's D-518; `descriptor_design.md`
-  answer 6, `visual_grammar.md` answers 4 and 7). The pin moves to the
-  core's `c200f37`. Stage reached: built on the branch `pin-8b190684`,
-  in the worktree `../RedstoneInspector.jl-worktrees/pin-8b190684`. Its
-  notes, `increments/20261224_pin_c200f37/notes_pin_c200f37.md`, hold
-  the rulings, the findings and the gate. The cold review, the user's look
-  and the merge remain. The look sees the dotted line on
-  `failure_refused` and the tutorial's images, whose models lost blocks.
-  The core is unreleased, so a release follows the merge at once, and until
-  it does the released page refuses every file the core writes. The core's
-  announcement waits for that release (the core's `AGENTS.md`).
 - **After the core's first release.** The bundle's docs constant flips
   from `dev/` to `stable/` (`build_release.md` answer 7). The first pin
   bump to the registered core turns the root's `[sources]` revision into a
@@ -111,6 +100,11 @@ have landed (`roadmap.md`).
   the nearest layer and place; whether elkjs 0.12 reads them under the
   declaration-order steering is unprobed. Hand arrangement saved beside
   the code stays refused (`initial_design.md` answer 12).
+- **Folding a parameter's derived rows** (the pin bump to `c200f37`,
+  finding 1). A transfer function lists five `realization` rows computed
+  from its `num` and `den`, and a `Discretized` over one lists seven rows
+  in all. The pane could fold the rows under one dotted name. A look
+  decision for a pass with the user.
 - **Hints** (the keyboard session of 2026-11-25). Vimium's `f`, kept
   free: a label on every clickable thing, typed to press it. Wires, port
   squares and the legend's lines have no keyboard path, and on a build no
