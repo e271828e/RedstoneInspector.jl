@@ -995,7 +995,14 @@ run live` and 131 Julia tests; the 34 fixtures hold 1,779,739 bytes over
 and 25 feedthrough edges, 9 primitives with a stage 1 port and 22 with a
 stage 2 one, and 13 faces marked `no_feedthrough`, all fed at stage 2;
 `kinds` has 8 children and 10 wires; the icon roster holds 33 ids;
-`library` sends 8 of its 102 bare docstring links to a dead anchor.*
+`library` sends 8 of its 102 bare docstring links to a dead anchor. v0.1.9
+released it the same day, at `7646f91` with the bot's `3a832f7`, every job
+of run 51691570041 green. On the hosted page, in Chromium and Firefox, the
+eight example links each loaded and reloaded three times with no page
+error, the eight images answered 200 as PNGs, the about section read 0.1.9
+and major 5, and a dropped `failure_refused` drew its two dotted wires; the
+check is `increments/20261224_pin_c200f37/probes/hosted.spec.ts`. The
+hosted page and the installed bundle read 5.0 from then.*
 
 **Parallelism.** The Julia track runs beside the frontend track by
 default: different language, files and suite, no merge risk, and it fills
