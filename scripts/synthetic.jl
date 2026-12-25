@@ -385,7 +385,7 @@ y_state(::Bouncer, (; x)) = (h = x.h,)
 x_deriv(::Bouncer, (; x)) = (h = x.v, v = -9.81)
 bounce_guard(::Bouncer, (; x)) = -x.h
 bounce_handler(b::Bouncer, (; x)) = (x = (h = 0.0, v = -b.restitution * x.v),)
-state_events(::Bouncer) = (bounce = StateEvent(bounce_guard, bounce_handler),)
+state_events(::Bouncer) = (bounce = StateEvent(bounce_guard, bounce_handler; localized = true),)
 
 "A room heated between two thresholds, two localized events, and a trip latched past a limit, a non-localized one."
 struct Thermostat <: AbstractComponent
@@ -406,9 +406,9 @@ trip_guard(c::Thermostat, (; x, m)) = !m.tripped && x.T > c.limit
 heat_on_handler(::Thermostat, _) = (m = (heating = true,),)
 heat_off_handler(::Thermostat, _) = (m = (heating = false,),)
 trip_handler(::Thermostat, _) = (m = (tripped = true,),)
-state_events(::Thermostat) = (heat_on = StateEvent(heat_on_guard, heat_on_handler),
-                              heat_off = StateEvent(heat_off_guard, heat_off_handler),
-                              trip = StateEvent(trip_guard, trip_handler))
+state_events(::Thermostat) = (heat_on = StateEvent(heat_on_guard, heat_on_handler; localized = true),
+                              heat_off = StateEvent(heat_off_guard, heat_off_handler; localized = true),
+                              trip = StateEvent(trip_guard, trip_handler; localized = false))
 
 "A ball sampled by a hold: a discrete primitive beside an event-declaring one."
 pod(restitution, Δt) = Group((; ball = Bouncer(restitution), hold = ZOH());
