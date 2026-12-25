@@ -59,8 +59,8 @@ names are unchanged, and `roadmap_inspector.md` became `roadmap.md`.
 
 ## Before editing
 
-- A brief or an increment: the core's `design/rules/brief_rules.md` and
-  `design/rules/increment_rules.md` first, then `design/rules.md` here.
+- A brief or an increment: the core's `design/rules/increment_rules.md`
+  first, then `design/rules.md` here.
 - `src/` or `test/`: the core's `design/rules/code_rules.md` whole, then
   `CONTRIBUTING.md`'s "Layout" section.
 - `frontend/`: `frontend/MAP.md` whole, and

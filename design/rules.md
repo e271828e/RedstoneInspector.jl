@@ -1,6 +1,6 @@
 # Rules
 
-The inspector's own rules, read after the core's: `Redstone.jl/design/rules/code_rules.md`, `brief_rules.md` and `increment_rules.md` apply here first, and this file adds the frontend's pipeline, what the frontend's increments taught, the frontend's traps, and how a record is amended. A rule that holds for the core too goes there.
+The inspector's own rules, read after the core's: `Redstone.jl/design/rules/code_rules.md` and `increment_rules.md` apply here first, and this file adds the frontend's pipeline, what the frontend's increments taught, the frontend's traps, and how a record is amended. A rule that holds for the core too goes there.
 
 ## The pipeline for the frontend
 
