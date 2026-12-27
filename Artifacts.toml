@@ -1,6 +1,6 @@
 [bundle]
-git-tree-sha1 = "9c11eb8bda186b3b334417ede953413f7b8a91f2"
+git-tree-sha1 = "77f560fdacb49321a1b108ba74ea416989b606f1"
 
     [[bundle.download]]
-    sha256 = "09412c6c0e54651894e31e298300d9dbaab71b7b50c80cc7cd6a44396c97c477"
-    url = "https://github.com/e271828e/RedstoneInspector.jl/releases/download/v0.1.9/bundle.tar.gz"
+    sha256 = "23d9350ade655c9366e64269bd565da44f6177f80f0cfde4a9a0472eec3ccdf4"
+    url = "https://github.com/e271828e/RedstoneInspector.jl/releases/download/v0.1.10/bundle.tar.gz"
