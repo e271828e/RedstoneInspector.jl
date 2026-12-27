@@ -1,8 +1,9 @@
 # The inspector without the frame: notes
 
 Part 4 of the core's `Redstone.jl/design/increments/roadmap_frame_removal.md`. The core's loop
-runs by steps, and the descriptor's format goes to 6.0. The core's part is on its branch
-`step_loop`. Both are reported together, and one clearance covers both pushes.
+runs by steps, and the descriptor's format goes to 6.0. The core's part was
+pushed on 2026-12-27, at `bd0dfa7d`. This part waits for the user's look at the page, then for
+the clearance of its own push and release.
 
 ## Decisions
 
@@ -43,19 +44,29 @@ Each is the builder's, and the user's look can change it.
    `Δt_frame` goes and none takes its place. Two sentences that used "step" otherwise change: a
    localized event divides the step, where it cut the integration step, and `Δt_base` is no longer
    "the finest step of the discrete schedule".
-7. **The title of the `localized` head keeps "step boundaries",** the words of the core's §10.4.
+7. **The title of the `localized` head says "at boundaries only".** The core's §10.4 now says so, since
+   a `t*` is a boundary inside a step.
 
 ## Found in the core
 
-The schema's `oneOf` on the tolerance has branches with a `required` alone. `json2ts` turns them into
-an index signature on `DeploymentBody`, so the checker accepts any misspelled or retired field of a
-deployment, `dt_frame` among them. Branches that name the property, as the envelope's do, give an
-exact union.
+The schema's `oneOf` on the tolerance had branches with a `required` alone. `json2ts` turned them
+into an index signature on `DeploymentBody`, so the checker accepted any misspelled or retired
+field of a deployment. The core's branches now name the property (`cdf0ba3c`), and the generated
+type has no index signature.
 
 ## Checks
 
-Run on 2026-12-27 against the core's `07057c5f`, under `[sources]` entries that no commit holds: 131
-Julia tests, 939 unit tests, the checker clean, 890 browser checks passed and 4 skipped, the
-clipboard's under Firefox, 2 checks in `npm run live`, and the fixtures written again without a
-change. The fixtures' method locations hold the core's package slug and line numbers, so a core
-commit with another tree rewrites them.
+Run on 2026-12-27. 131 Julia tests, 939 unit tests and the checker pass under the pin at the pushed
+core, `bd0dfa7d`. The browser suites ran just before it, against the core's `cdf0ba3c`, whose `src/`
+is the same: 890 checks passed and 4 skipped, the clipboard's under Firefox, and 2 in `npm run live`.
+Since then the fixtures changed in the core's package folder alone, `VpQLt` for `1pytG`.
+
+## Left
+
+- The user's look at the page. The screenshots are in
+  `../RedstoneInspector.jl-worktrees/step_loop_shots/`.
+- The clearance, then the merge to master, the version in `Project.toml` and the push, which
+  releases (`CONTRIBUTING.md`, "Releasing").
+- The roadmap's entry, and the bullet in `design/pending.md` retired.
+- `design/initial_design.md` speaks of the core's frame in about four places of its stage 2
+  questions, which were left for the user.
