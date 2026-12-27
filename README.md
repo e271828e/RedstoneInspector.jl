@@ -58,7 +58,7 @@ import RedstoneInspector: inspect
 
 inspect(model)                                                          # build the root and draw it
 inspect(model; name = "flight_modes")                                   # the same, labelled flight_modes in its own tab
-inspect(Deployment(build(model); Δt_frame = 1//100, Δt_base = 1//100))  # draw a deployment
+inspect(Deployment(build(model); h_max = 1//100, Δt_base = 1//100))  # draw a deployment
 inspect(broken)                                                         # draw the failure, then rethrow
 inspect(err)                                                            # draw the DiagnosticError in the REPL's last error
 ```

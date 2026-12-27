@@ -1,6 +1,6 @@
 {
   "format_version": {
-    "major": 5,
+    "major": 6,
     "minor": 0
   },
   "redstone_version": "0.1.0",
@@ -185,17 +185,17 @@
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/RedstoneExamples/GzkJj/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/Hxlz1/src/longitudinal.jl",
                 "line": 52
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/RedstoneExamples/GzkJj/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/Hxlz1/src/longitudinal.jl",
                 "line": 53
               },
               {
                 "function": "x_init",
-                "file": "<depot>/packages/RedstoneExamples/GzkJj/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/Hxlz1/src/longitudinal.jl",
                 "line": 51
               }
             ]
@@ -232,10 +232,6 @@
       },
       "warnings": []
     },
-    "dt_frame": {
-      "num": 1,
-      "den": 100
-    },
     "h_max": {
       "num": 1,
       "den": 100
@@ -245,7 +241,7 @@
       "proposes": false
     },
     "firing_budget": 4,
-    "localization_tol": 1.0e-6,
+    "localization_reltol": 1.0e-6,
     "localization_budget": 8,
     "attempt_budget": 7,
     "schedule": {

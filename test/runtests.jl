@@ -60,7 +60,7 @@ const SCHEMA = Schema(JSON.parsefile(joinpath(pkgdir(Redstone), "src", "descript
 
 @testset "RedstoneInspector" begin
     clean_build = build(loop("y"))
-    artifacts = (build = clean_build, deployment = Deployment(clean_build; Δt_frame = 1//1000),
+    artifacts = (build = clean_build, deployment = Deployment(clean_build; h_max = 1//1000),
                  failure = caught(loop("power")))
 
     @testset "the primitive on a $kind" for (kind, artifact) in pairs(artifacts)

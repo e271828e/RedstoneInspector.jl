@@ -1,6 +1,6 @@
 {
   "format_version": {
-    "major": 5,
+    "major": 6,
     "minor": 0
   },
   "redstone_version": "0.1.0",
@@ -438,28 +438,28 @@
             "locations": [
               {
                 "function": "sample_times",
-                "file": "<depot>/packages/Redstone/aRISu/src/assembly.jl",
-                "line": 839
+                "file": "<depot>/packages/Redstone/CP00h/src/assembly.jl",
+                "line": 840
               },
               {
                 "function": "local_wires",
-                "file": "<depot>/packages/Redstone/aRISu/src/assembly.jl",
-                "line": 836
-              },
-              {
-                "function": "input_wires",
-                "file": "<depot>/packages/Redstone/aRISu/src/assembly.jl",
+                "file": "<depot>/packages/Redstone/CP00h/src/assembly.jl",
                 "line": 837
               },
               {
-                "function": "output_wires",
-                "file": "<depot>/packages/Redstone/aRISu/src/assembly.jl",
+                "function": "input_wires",
+                "file": "<depot>/packages/Redstone/CP00h/src/assembly.jl",
                 "line": 838
               },
               {
+                "function": "output_wires",
+                "file": "<depot>/packages/Redstone/CP00h/src/assembly.jl",
+                "line": 839
+              },
+              {
                 "function": "transparent_container",
-                "file": "<depot>/packages/Redstone/aRISu/src/assembly.jl",
-                "line": 840
+                "file": "<depot>/packages/Redstone/CP00h/src/assembly.jl",
+                "line": 841
               }
             ]
           },
@@ -469,17 +469,17 @@
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/RedstoneExamples/GzkJj/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/Hxlz1/src/longitudinal.jl",
                 "line": 52
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/RedstoneExamples/GzkJj/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/Hxlz1/src/longitudinal.jl",
                 "line": 53
               },
               {
                 "function": "x_init",
-                "file": "<depot>/packages/RedstoneExamples/GzkJj/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/Hxlz1/src/longitudinal.jl",
                 "line": 51
               }
             ]
@@ -490,27 +490,27 @@
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/RedstoneExamples/GzkJj/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/Hxlz1/src/longitudinal.jl",
                 "line": 92
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/RedstoneExamples/GzkJj/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/Hxlz1/src/longitudinal.jl",
                 "line": 93
               },
               {
                 "function": "x_init",
-                "file": "<depot>/packages/RedstoneExamples/GzkJj/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/Hxlz1/src/longitudinal.jl",
                 "line": 90
               },
               {
                 "function": "m_init",
-                "file": "<depot>/packages/RedstoneExamples/GzkJj/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/Hxlz1/src/longitudinal.jl",
                 "line": 91
               },
               {
                 "function": "state_events",
-                "file": "<depot>/packages/RedstoneExamples/GzkJj/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/Hxlz1/src/longitudinal.jl",
                 "line": 97
               }
             ]
@@ -521,22 +521,22 @@
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/Redstone/aRISu/src/library/junctions.jl",
+                "file": "<depot>/packages/Redstone/CP00h/src/library/junctions.jl",
                 "line": 428
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/Redstone/aRISu/src/library/junctions.jl",
+                "file": "<depot>/packages/Redstone/CP00h/src/library/junctions.jl",
                 "line": 429
               },
               {
                 "function": "x_init",
-                "file": "<depot>/packages/Redstone/aRISu/src/library/junctions.jl",
+                "file": "<depot>/packages/Redstone/CP00h/src/library/junctions.jl",
                 "line": 427
               },
               {
                 "function": "stop_reason",
-                "file": "<depot>/packages/Redstone/aRISu/src/library/junctions.jl",
+                "file": "<depot>/packages/Redstone/CP00h/src/library/junctions.jl",
                 "line": 431
               }
             ]
@@ -609,10 +609,6 @@
       },
       "warnings": []
     },
-    "dt_frame": {
-      "num": 1,
-      "den": 100
-    },
     "h_max": {
       "num": 1,
       "den": 100
@@ -622,7 +618,7 @@
       "proposes": false
     },
     "firing_budget": 4,
-    "localization_tol": 1.0e-6,
+    "localization_reltol": 1.0e-6,
     "localization_budget": 8,
     "attempt_budget": 7,
     "schedule": {

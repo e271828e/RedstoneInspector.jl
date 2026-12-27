@@ -1,6 +1,6 @@
 {
   "format_version": {
-    "major": 5,
+    "major": 6,
     "minor": 0
   },
   "redstone_version": "0.1.0",
@@ -117,7 +117,7 @@
       },
       "warnings": []
     },
-    "dt_frame": {
+    "h_max": {
       "num": 1,
       "den": 100
     },
@@ -125,16 +125,12 @@
       "num": 1,
       "den": 150
     },
-    "h_max": {
-      "num": 1,
-      "den": 100
-    },
     "algorithm": {
       "text": "RK4()",
       "proposes": false
     },
     "firing_budget": 4,
-    "localization_tol": 1.0e-6,
+    "localization_reltol": 1.0e-6,
     "localization_budget": 8,
     "attempt_budget": 7,
     "schedule": {

@@ -1,6 +1,6 @@
 {
   "format_version": {
-    "major": 5,
+    "major": 6,
     "minor": 0
   },
   "redstone_version": "0.1.0",
@@ -924,28 +924,28 @@
             "locations": [
               {
                 "function": "sample_times",
-                "file": "<depot>/packages/Redstone/aRISu/src/assembly.jl",
-                "line": 839
+                "file": "<depot>/packages/Redstone/CP00h/src/assembly.jl",
+                "line": 840
               },
               {
                 "function": "local_wires",
-                "file": "<depot>/packages/Redstone/aRISu/src/assembly.jl",
-                "line": 836
-              },
-              {
-                "function": "input_wires",
-                "file": "<depot>/packages/Redstone/aRISu/src/assembly.jl",
+                "file": "<depot>/packages/Redstone/CP00h/src/assembly.jl",
                 "line": 837
               },
               {
-                "function": "output_wires",
-                "file": "<depot>/packages/Redstone/aRISu/src/assembly.jl",
+                "function": "input_wires",
+                "file": "<depot>/packages/Redstone/CP00h/src/assembly.jl",
                 "line": 838
               },
               {
+                "function": "output_wires",
+                "file": "<depot>/packages/Redstone/CP00h/src/assembly.jl",
+                "line": 839
+              },
+              {
                 "function": "transparent_container",
-                "file": "<depot>/packages/Redstone/aRISu/src/assembly.jl",
-                "line": 840
+                "file": "<depot>/packages/Redstone/CP00h/src/assembly.jl",
+                "line": 841
               }
             ]
           },
@@ -1083,7 +1083,7 @@
       },
       "warnings": []
     },
-    "dt_frame": {
+    "h_max": {
       "num": 1,
       "den": 100
     },
@@ -1091,16 +1091,12 @@
       "num": 1,
       "den": 300
     },
-    "h_max": {
-      "num": 1,
-      "den": 100
-    },
     "algorithm": {
       "text": "RK4()",
       "proposes": false
     },
     "firing_budget": 4,
-    "localization_tol": 1.0e-6,
+    "localization_reltol": 1.0e-6,
     "localization_budget": 8,
     "attempt_budget": 7,
     "schedule": {
