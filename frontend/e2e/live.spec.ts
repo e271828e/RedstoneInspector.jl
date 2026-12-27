@@ -9,16 +9,16 @@ import { drop, dropOver, expect, fixtureText, live, openSection, readyLevel, row
 
 const connection = (page: import("@playwright/test").Page) => status(page).locator(".connection");
 
-const major4 = () => {
+const major5 = () => {
   const d = JSON.parse(fixtureText("descent"));
-  d.format_version = { major: 4, minor: 0 };
+  d.format_version = { major: 5, minor: 0 };
   return JSON.stringify(d);
 };
 
 test("a live tab greets, draws pushes, saves the bytes, opens locations, and reconnects", async ({ page }) => {
   const mock = await live(page, "/?tab=loop");
   await expect.poll(() => mock.sent.length).toBe(1);
-  expect(JSON.parse(mock.sent[0])).toEqual({ type: "hello", channel: "loop", major: 5 });
+  expect(JSON.parse(mock.sent[0])).toEqual({ type: "hello", channel: "loop", major: 6 });
 
   await expect(connection(page)).toHaveText("connected, waiting for inspect");
   await expect(connection(page)).toHaveAttribute("data-state", "connected");
@@ -61,11 +61,11 @@ test("a live tab greets, draws pushes, saves the bytes, opens locations, and rec
   await expect(connection(page)).toContainText("retrying");
   await expect.poll(() => mock.connections(), { timeout: 3000 }).toBe(2);
   await expect.poll(() => mock.sent.length, { timeout: 3000 }).toBe(3);
-  expect(JSON.parse(mock.sent[2])).toEqual({ type: "hello", channel: "loop", major: 5 });
+  expect(JSON.parse(mock.sent[2])).toEqual({ type: "hello", channel: "loop", major: 6 });
   await expect(connection(page)).toHaveAttribute("data-state", "connected");
 
-  mock.send(major4());
-  await expect(page.locator(".landing pre.outcome")).toContainText("format 4.0");
+  mock.send(major5());
+  await expect(page.locator(".landing pre.outcome")).toContainText("format 5.0");
   await expect(page.locator(".frame")).toHaveCount(0);
 });
 
@@ -103,7 +103,7 @@ test("a control frame from the server is dropped, and so is anything else", asyn
   await page.locator(readyLevel("")).waitFor();
   await page.locator('g.block[data-id="plant"]').click();
   await expect(page.locator('g.block.selected[data-id="plant"]')).toHaveCount(1);
-  mock.send(JSON.stringify({ type: "hello", channel: "loop", major: 5 }));
+  mock.send(JSON.stringify({ type: "hello", channel: "loop", major: 6 }));
   mock.send("[]");
   mock.send("nonsense");
   mock.send(fixtureText("descent"));
@@ -115,7 +115,7 @@ test("a control frame from the server is dropped, and so is anything else", asyn
 test("at / the hello names the default channel", async ({ page }) => {
   const mock = await live(page, "/");
   await expect.poll(() => mock.sent.length).toBe(1);
-  expect(JSON.parse(mock.sent[0])).toEqual({ type: "hello", channel: "", major: 5 });
+  expect(JSON.parse(mock.sent[0])).toEqual({ type: "hello", channel: "", major: 6 });
 });
 
 test("the hosted copy: no connection, no download", async ({ page }) => {

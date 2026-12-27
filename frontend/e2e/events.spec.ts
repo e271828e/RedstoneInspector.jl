@@ -178,9 +178,10 @@ test("events_deployment: the events tab, last, counts 7; its head shows the thre
   expect(await drawer(page).locator("button.tab").evaluateAll((bs) => bs.map((b) => (b as HTMLElement).dataset.tab))).toEqual(["diagnostics", "root-inputs", "timing", "order", "events"]);
   await expect(tab(page).locator(".count")).toHaveText("7");
   await openEvents(page);
-  expect(await items(page)).toEqual(["firing_budget=2", "localization_tol=2.5e-5 × Δt_frame", "localization_budget=16"]);
+  expect(await items(page)).toEqual(["firing_budget=2", "localization_reltol=2.5e-5 × step length", "localization_budget=16"]);
   // the tolerance in one code span (the look pass, 8.2)
-  await expect(drawer(page).locator('.item[data-item="localization_tol"] dd code')).toHaveText(["2.5e-5 × Δt_frame"]);
+  await expect(drawer(page).locator('.item[data-item="localization_reltol"] dd code')).toHaveText(["2.5e-5 × step length"]);
+  await shot(page, "events_deployment", "", "events-tab");
   await expect(drawer(page).locator("table.events thead th")).toHaveText(["path", "#", "event", "localized"]);
   expect(await drawer(page).locator("tbody.group").evaluateAll((gs) => gs.map((g) => (g as HTMLElement).dataset.path))).toEqual(
     ["pods/a/ball", "pods/b/ball", "nest/step", "nest/deep/ball", "heater"]);
@@ -190,16 +191,17 @@ test("events_deployment: the events tab, last, counts 7; its head shows the thre
   ]);
 });
 
-test("approach_deployment and library_deployment: the tab's head and rows; the library's build has no head", async ({ page }) => {
+test("approach_deployment and library_deployment: the tab's head and rows, the tolerance relative on the first and in seconds on the second; the library's build has no head", async ({ page }) => {
   await drop(page, "approach_deployment");
   await expect(tab(page).locator(".count")).toHaveText("1");
   await openEvents(page);
-  expect(await items(page)).toEqual(["firing_budget=4", "localization_tol=1e-6 × Δt_frame", "localization_budget=8"]);
+  expect(await items(page)).toEqual(["firing_budget=4", "localization_reltol=1e-6 × step length", "localization_budget=8"]);
   expect(await tableRows(page)).toEqual(["gear|1|touchdown|yes"]);
   await shot(page, "approach_deployment", "", "events-tab");
   await drop(page, "library_deployment");
   await expect(tab(page).locator(".count")).toHaveText("14");
   await openEvents(page);
+  expect(await items(page)).toEqual(["firing_budget=4", "localization_abstol=5e-7 s", "localization_budget=8"]);
   await expect(drawer(page).locator("tbody.group")).toHaveCount(6);
   await expect(drawer(page).locator("tr.event")).toHaveCount(14);
   // the number restarts at each component

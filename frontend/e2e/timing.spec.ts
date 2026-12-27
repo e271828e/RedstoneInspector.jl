@@ -1,8 +1,7 @@
 // The timing tab and the hyperperiod chart (deployment_overlay.md answers 3, 8, 9 and 11; workspace.md answers 6
 // and 7): a deployment's head list, the base grid's section with the grid report, a deployment's columns, every head a
 // term of the help page's law, the build's closing sentence, the one sentence where nothing is discrete; the chart's rows, swatches and marks, the timeline fitted,
-// scrolled under the labels or omitted, the frame tops drawn at their exact places. Figures from increment 10's
-// oracle (`oracle/<fixture>.txt`); the geometry is a rule each check recomputes from the DOM.
+// scrolled under the labels or omitted. Figures from increment 10's oracle (`oracle/<fixture>.txt`); the geometry is a rule each check recomputes from the DOM.
 import { test, type Page } from "@playwright/test";
 import { drop, expect, fixtureText, press, pressAll, shot } from "./fixtures";
 
@@ -28,11 +27,10 @@ function edited(name: string, edit: (d: any) => void): string {
   return JSON.stringify(d);
 }
 
-/** Each lane's due marks as `[n, cx]`, and its frame tops as `[k, x]`, read from the DOM. */
+/** Each lane's due marks as `[n, cx]`, read from the DOM. */
 const lanes = (page: Page) => body(page).locator(".chart svg.lane").evaluateAll((ls) => ls.map((l) => ({
   D: Number(l.getAttribute("data-d")), phi: Number(l.getAttribute("data-phi")),
   marks: [...l.querySelectorAll("circle.due")].map((c) => [Number(c.getAttribute("data-n")), Number(c.getAttribute("cx"))]),
-  tops: [...l.querySelectorAll("line.frame-top")].map((t) => [Number(t.getAttribute("data-k")), Number(t.getAttribute("x1"))]),
   width: Number(l.getAttribute("width")),
 })));
 
@@ -43,7 +41,7 @@ const baseGrid = (page: Page) => body(page).locator(".grid-report p, .grid-repor
 const pitchOf = (marks: number[][]) => (marks[1][1] - marks[0][1]) / (marks[1][0] - marks[0][0]);
 
 /**
- * The marks' rule: a row is due at base tick n exactly where n mod D₀ = Φ₀, n under the span's ticks, and tick n
+ * The marks' rule: a row is due at base tick n exactly where n mod D₀ = Φ₀, n under the hyperperiod's ticks, and tick n
  * stands n pitches in from the margin.
  */
 function expectMarks(lane: { D: number; phi: number; marks: number[][] }, ticks: number, pitch: number): void {
@@ -56,68 +54,53 @@ function expectMarks(lane: { D: number; phi: number; marks: number[][] }, ticks:
 const head = (page: Page) => body(page).locator("dl.head").evaluateAll((ls) => ls.map((l) =>
   [...l.querySelectorAll(".item")].map((i) => [i.querySelector("dt")!.textContent!, i.querySelector("dd")!.textContent!])));
 
-test("timing_deployment: the head list's three lines, a colon after each name, no h_min, no attempt_budget and no event parameter, the splitting rows an item of their own, their paths alone in the code font", async ({ page }) => {
+test("timing_deployment: the head list's two lines, a colon after each name, no h_min, no attempt_budget and no event parameter, the values in the code font", async ({ page }) => {
   await timingOf(page, "timing_deployment");
   expect(await head(page)).toEqual([
-    [["Δt_frame:", "1/100 s"], ["Δt_base:", "1/300 s"]],
-    [["algorithm:", "RK4()"], ["h_max:", "1/100 s"]],
-    [["steps per unsplit frame:", "1"], ["rows that split frames:", "staggered"]],
+    [["h_max:", "1/100 s"], ["Δt_base:", "1/300 s"]],
+    [["algorithm:", "RK4()"]],
   ]);
-  // three lines on the screen, one under the other
+  // two lines on the screen, one under the other
   const tops = await body(page).locator("dl.head").evaluateAll((ls) => ls.map((l) => [...l.querySelectorAll(".item")].map((i) => Math.round(i.getBoundingClientRect().top))));
-  expect(tops.map((t) => new Set(t).size)).toEqual([1, 1, 1]);
+  expect(tops.map((t) => new Set(t).size)).toEqual([1, 1]);
   expect(tops[1][0]).toBeGreaterThan(tops[0][0]);
-  expect(tops[2][0]).toBeGreaterThan(tops[1][0]);
-  // the code font is the values' and the paths', not the prose's
-  const font = (item: string, sel: string) => body(page).locator(`dl.head .item[data-item="${item}"] ${sel}`).first().evaluate((e) => getComputedStyle(e).fontFamily);
-  expect(await font("rows that split frames", "dd code")).toContain("monospace");
-  for (const item of ["rows that split frames", "steps per unsplit frame"]) {
-    expect(await font(item, "dt"), item).not.toContain("monospace");
-    expect(await font(item, "dd"), item).not.toContain("monospace");
-  }
-  await expect(body(page).locator('dl.head .item[data-item="steps per unsplit frame"] code')).toHaveCount(0);
+  const font = (sel: string) => body(page).locator(`dl.head .item[data-item="h_max"] ${sel}`).evaluate((e) => getComputedStyle(e).fontFamily);
+  expect(await font("dd code")).toContain("monospace");
+  expect(await font("dt")).not.toContain("monospace");
   // the head list comes first, then the chart, then the anchors; the law stays on the help page
   const order = await body(page).evaluate((b) => [...b.querySelectorAll("dl.head, .chart, table, .grid-report")].map((e) => e.className.split(" ")[0]));
-  expect(order).toEqual(["head", "head", "head", "chart", "anchors", "grid-report", "scopes", "components"]);
+  expect(order).toEqual(["head", "head", "chart", "anchors", "grid-report", "scopes", "components"]);
   await expect(body(page)).not.toContainText("Δt(i) = Dₐ(i) · Δt(a)");
   await expect(body(page).locator("dl.head").first()).toBeVisible();
   for (const l of await head(page)) for (const [name] of l) expect(name).not.toMatch(/firing|localization/);
 });
 
-test("many splitting rows (an inline copy of library_deployment on a frame of one and a half base ticks): the item wraps inside the tab, its values under themselves", async ({ page }) => {
-  await timingOf(page, "library_deployment", edited("library_deployment", (d) => (d.deployment.dt_frame = { num: 3, den: 200 })));
-  await page.setViewportSize({ width: 1200, height: 1000 });
-  const item = body(page).locator('dl.head .item[data-item="rows that split frames"]');
-  await expect(item.locator("code")).toHaveCount(13);
-  const m = await item.evaluate((e) => {
-    const dd = e.querySelector("dd")!, codes = [...dd.querySelectorAll("code")].map((c) => c.getBoundingClientRect());
-    const b = e.closest(".tab-body")!;
-    return {
-      lines: new Set(codes.map((c) => Math.round(c.top))).size, right: Math.max(...codes.map((c) => c.right)), edge: b.getBoundingClientRect().left + b.clientWidth,
-      left: Math.min(...codes.map((c) => c.left)), dd: dd.getBoundingClientRect().left,
-    };
-  });
-  expect(m.lines).toBeGreaterThan(1);
-  expect(m.right).toBeLessThanOrEqual(m.edge);
-  expect(m.left).toBeGreaterThanOrEqual(m.dd - 0.5);
+test("every deployment: no word of the core's retired frame on the timing and events tabs, their tooltips included", async ({ page }) => {
+  for (const name of ["timing_deployment", "library_deployment", "rates_deployment", "discrete_root_deployment", "whole_seconds_deployment", "events_deployment", "continuous_deployment"]) {
+    await timingOf(page, name);
+    const text = () => body(page).evaluate((b) => [b.textContent, ...[...b.querySelectorAll("[title]")].map((e) => e.getAttribute("title"))].join("\n"));
+    expect(await text(), name).not.toMatch(/frame|joint/i);
+    await drawer(page).locator('button.tab[data-tab="events"]').click();
+    await expect(drawer(page)).toHaveAttribute("data-tab", "events");
+    expect(await text(), name).not.toMatch(/frame|joint/i);
+  }
 });
 
-test("a proposing algorithm with an h_min (an inline copy of library_deployment): h_min and attempt_budget after h_max, the steps a range as proposed", async ({ page }) => {
+test("a proposing algorithm with an h_min (an inline copy of library_deployment): h_min after Δt_base, attempt_budget after the algorithm", async ({ page }) => {
   await timingOf(page, "library_deployment", edited("library_deployment", (d) => {
     d.deployment.algorithm = { text: "BS3()", proposes: true };
     d.deployment.h_min = { num: 1, den: 400 };
   }));
   expect(await head(page)).toEqual([
-    [["Δt_frame:", "1/100 s"], ["Δt_base:", "1/100 s"]],
-    [["algorithm:", "BS3()"], ["h_max:", "1/100 s"], ["h_min:", "1/400 s"], ["attempt_budget:", "7"]],
-    [["steps per frame:", "1 to 4, as proposed"]],
+    [["h_max:", "1/100 s"], ["Δt_base:", "1/100 s"], ["h_min:", "1/400 s"]],
+    [["algorithm:", "BS3()"], ["attempt_budget:", "7"]],
   ]);
   await shot(page, "library_deployment_proposing", "", "timing-tab");
 });
 
 test("a fixed-step algorithm with h_min set (an inline copy of library_deployment): neither h_min nor attempt_budget", async ({ page }) => {
   await timingOf(page, "library_deployment", edited("library_deployment", (d) => (d.deployment.h_min = { num: 1, den: 400 })));
-  expect((await head(page))[1]).toEqual([["algorithm:", "RK4()"], ["h_max:", "1/100 s"]]);
+  expect(await head(page)).toEqual([[["h_max:", "1/100 s"], ["Δt_base:", "1/100 s"]], [["algorithm:", "RK4()"]]]);
   await expect(body(page).locator('[data-item="h_min"], [data-item="attempt_budget"]')).toHaveCount(0);
 });
 
@@ -234,17 +217,13 @@ test("timing and timing_deployment: the words phase, offset and multiple stand n
   }
 });
 
-test("library_deployment: four chart rows fastest first, (2, 0) with two swatches; every row on frame tops, no lines but the caption; the timeline fitted, each row due where n mod D₀ = Φ₀", async ({ page }) => {
+test("library_deployment: four chart rows fastest first, (2, 0) with two swatches; the timeline fitted, each row due where n mod D₀ = Φ₀", async ({ page }) => {
   await timingOf(page, "library_deployment");
   await expect(body(page).locator("p.hyperperiod")).toHaveText("hyperperiod: 10 base ticks (1/10 s)");
-  await expect(body(page).locator("p.joint")).toHaveCount(0);
   await expect(rows(page).locator(".dphi")).toHaveText(["D₀ 1 · Φ₀ 0", "D₀ 2 · Φ₀ 0", "D₀ 2 · Φ₀ 1", "D₀ 10 · Φ₀ 0"]);
   await expect(rows(page).locator(".count")).toHaveText(["9 primitives", "2 primitives", "1 primitive", "1 primitive"]);
-  await expect(rows(page).locator(".frames")).toHaveText(Array(4).fill("on frame tops"));
   await expect(rows(page).nth(1).locator("button.swatch")).toHaveCount(2);
   expect(await rows(page).nth(1).locator("button.swatch").evaluateAll((b) => b.map((e) => e.getAttribute("data-key")))).toEqual(["0,2,0", "2,1,0"]);
-  await expect(body(page).locator("line.frame-top")).toHaveCount(0);
-  await expect(body(page).locator("p.frame-caption")).toHaveText("every base tick is a frame top: 1 frame in one base tick");
   await expect(body(page).locator(".chart")).toHaveAttribute("data-fit", "fit");
   const ls = await lanes(page);
   expect(ls.map((l) => [l.D, l.phi])).toEqual([[1, 0], [2, 0], [2, 1], [10, 0]]);
@@ -260,50 +239,31 @@ test("library_deployment: four chart rows fastest first, (2, 0) with two swatche
   await shot(page, "library_deployment", "", "timing-tab");
 });
 
-test("rates_deployment: a frame of two base ticks draws a frame top every two ticks over the joint period of 40, 0 to 20; three rows", async ({ page }) => {
+test("rates_deployment: three chart rows over the hyperperiod of 40 base ticks, no line but the marks and the base ticks' strokes", async ({ page }) => {
   await timingOf(page, "rates_deployment");
+  await expect(body(page).locator("p.hyperperiod")).toHaveText("hyperperiod: 40 base ticks (1/5 s)");
   await expect(rows(page).locator(".dphi")).toHaveText(["D₀ 4 · Φ₀ 0", "D₀ 8 · Φ₀ 0", "D₀ 20 · Φ₀ 0"]);
-  await expect(body(page).locator("p.frame-caption")).toHaveCount(0);
   const ls = await lanes(page);
   const pitch = pitchOf(ls[0].marks);
-  for (const l of ls) {
-    expectMarks(l, 40, pitch);
-    expect(l.tops.map((t) => t[0])).toEqual(Array.from({ length: 21 }, (_, k) => k));
-    for (const [k, x] of l.tops) expect(x).toBeCloseTo(PAD + k * 2 * pitch, 6);
-  }
+  for (const l of ls) expectMarks(l, 40, pitch);
+  await expect(body(page).locator(".chart svg.lane line")).toHaveCount(0);
   await shot(page, "rates_deployment", "", "timing-tab");
 });
 
-test("a frame of one and a half base ticks (an inline copy of rates_deployment): the frame tops fall between ticks at k·3/2 pitches over the joint period, every row splits frames", async ({ page }) => {
-  await timingOf(page, "rates_deployment", edited("rates_deployment", (d) => {
-    d.deployment.dt_frame = { num: 3, den: 400 };
-    d.deployment.h_max = { num: 3, den: 400 };
-  }));
-  await expect(body(page).locator("p.joint")).toHaveText("the chart spans the joint period with Δt_frame: 120 base ticks (3/5 s), 80 frames");
-  await expect(rows(page).locator(".frames")).toHaveText(Array(3).fill("splits frames"));
-  await expect(body(page).locator('dl.head .item[data-item="steps per unsplit frame"]')).toHaveCount(1);
-  const ls = await lanes(page);
-  const pitch = pitchOf(ls[0].marks);
-  expectMarks(ls[0], 120, pitch);
-  expect(ls[0].tops).toHaveLength(81);
-  for (const [k, x] of ls[0].tops) expect(x).toBeCloseTo(PAD + k * 1.5 * pitch, 6);
-  // an odd frame top stands halfway between two base ticks
-  const marks = new Set(ls[0].marks.map((m) => m[1]));
-  expect(ls[0].tops.filter(([k]) => k % 2 === 1).every(([, x]) => !marks.has(x))).toBe(true);
-  await shot(page, "rates_deployment_frame_3_400", "", "timing-tab");
+test("discrete_root_deployment: a hyperperiod of one base tick, one mark at the lane's start", async ({ page }) => {
+  await timingOf(page, "discrete_root_deployment");
+  await expect(body(page).locator("p.hyperperiod")).toHaveText("hyperperiod: 1 base tick (1/150 s)");
+  expect((await lanes(page)).map((l) => l.marks)).toEqual([[[0, PAD]]]);
+  await shot(page, "discrete_root_deployment", "", "timing-tab");
 });
 
-test("timing_deployment: the timeline at the minimum pitch scrolls the tab's body sideways under the labels, which stay; z with l and h from the drawer scroll it by the step; staggered's row splits frames", async ({ page }) => {
+test("timing_deployment: the timeline at the minimum pitch scrolls the tab's body sideways under the labels, which stay; z with l and h from the drawer scroll it by the step", async ({ page }) => {
   await timingOf(page, "timing_deployment");
   await expect(rows(page).locator(".dphi")).toHaveText(["D₀ 6 · Φ₀ 0", "D₀ 12 · Φ₀ 6", "D₀ 24 · Φ₀ 18", "D₀ 30 · Φ₀ 1", "D₀ 36 · Φ₀ 18"]);
-  await expect(body(page).locator('.chart-row[data-d="30"] .frames')).toHaveText("splits frames");
-  await expect(body(page).locator('.chart-row[data-splits="true"]')).toHaveCount(1);
   await expect(body(page).locator(".chart")).toHaveAttribute("data-fit", "scroll");
   const ls = await lanes(page);
   expect(pitchOf(ls[0].marks)).toBeCloseTo(PITCH, 6);
   for (const l of ls) expectMarks(l, 360, PITCH);
-  for (const [k, x] of ls[0].tops) expect(x).toBeCloseTo(PAD + k * 3 * PITCH, 6);
-  expect(ls[0].tops).toHaveLength(121);
   const place = () => body(page).evaluate((b) => ({
     left: b.scrollLeft, over: b.scrollWidth > b.clientWidth,
     labels: b.querySelector(".chart .labels")!.getBoundingClientRect().left, lane: b.querySelector(".chart svg.lane")!.getBoundingClientRect().left,
@@ -340,10 +300,9 @@ test("the look pass's chart (9.1 to 9.4): each lane's base ticks one stroke of 6
   await shot(page, "timing_deployment", "", "chart-pitch");
 });
 
-test("past the threshold, whole_seconds_deployment: the timeline omitted with one line of its length, the rows kept", async ({ page }) => {
+test("past the threshold, whole_seconds_deployment: the timeline omitted, the hyperperiod's line saying so, the rows kept", async ({ page }) => {
   await timingOf(page, "whole_seconds_deployment");
-  await expect(body(page).locator("p.hyperperiod")).toHaveText("hyperperiod: 59421119644418864203840873686 base ticks (59421119644418864203840873686 s)");
-  await expect(body(page).locator("p.chart-omitted")).toHaveText("chart omitted: the joint period is 59421119644418864203840873686 base ticks (59421119644418864203840873686 s)");
+  await expect(body(page).locator("p.hyperperiod")).toHaveText("hyperperiod: 59421119644418864203840873686 base ticks (59421119644418864203840873686 s), chart omitted");
   await expect(body(page).locator(".chart")).toHaveAttribute("data-fit", "omitted");
   await expect(rows(page)).toHaveCount(5);
   await expect(body(page).locator(".chart svg.lane")).toHaveCount(0);
@@ -364,16 +323,15 @@ test("no discrete primitive: descent's and failure_probe's tab holds the one sen
   }
 });
 
-test("continuous_deployment, descent keyed as craft at Relative(2, 1): the head list without Δt_base, its three lines, then the one sentence alone, no table, no chart and no closing sentence; the sentence as far under the head list as timing_deployment's first heading", async ({ page }) => {
+test("continuous_deployment, descent keyed as craft at Relative(2, 1): the head list without Δt_base, its two lines, then the one sentence alone, no table, no chart and no closing sentence; the sentence as far under the head list as timing_deployment's first heading", async ({ page }) => {
   await timingOf(page, "timing_deployment");
   await expect(body(page).locator("dl.head").last()).toBeVisible();
   const headingGap = await underHead(page);
   expect(headingGap).toBeGreaterThan(4);
   await timingOf(page, "continuous_deployment");
   expect(await head(page)).toEqual([
-    [["Δt_frame:", "1/100 s"]],
-    [["algorithm:", "RK4()"], ["h_max:", "1/100 s"]],
-    [["steps per frame:", "1"]],
+    [["h_max:", "1/100 s"]],
+    [["algorithm:", "RK4()"]],
   ]);
   await expect(body(page).locator("p.empty")).toHaveText(["No discrete primitives."]);
   await expect(body(page).locator("table, h3, p.deployment-note, .chart, div.grid-report")).toHaveCount(0);
@@ -386,9 +344,8 @@ test("anchored_continuous_deployment, descent keyed as craft at Absolute(1//50):
   expect([d.deployment.schedule.anchors.length, !!d.deployment.build.structure.grid.admissible]).toEqual([1, true]);
   await timingOf(page, "anchored_continuous_deployment");
   expect(await head(page)).toEqual([
-    [["Δt_frame:", "1/100 s"], ["Δt_base:", "1/50 s"]],
-    [["algorithm:", "RK4()"], ["h_max:", "1/100 s"]],
-    [["steps per frame:", "1"]],
+    [["h_max:", "1/100 s"], ["Δt_base:", "1/50 s"]],
+    [["algorithm:", "RK4()"]],
   ]);
   await expect(body(page).locator("p.empty")).toHaveText(["No discrete primitives."]);
   await expect(body(page).locator("table.anchors, div.grid-report, table, p.deployment-note, .chart")).toHaveCount(0);
@@ -399,7 +356,7 @@ test("anchored_continuous_deployment, descent keyed as craft at Absolute(1//50):
 
 test("a given base tick on a continuous-only deployment (an inline copy of continuous_deployment with dt_base): Δt_base in the head list, still the one sentence and no table", async ({ page }) => {
   await timingOf(page, "continuous_deployment", edited("continuous_deployment", (d) => (d.deployment.dt_base = { num: 1, den: 100 })));
-  expect((await head(page))[0]).toEqual([["Δt_frame:", "1/100 s"], ["Δt_base:", "1/100 s"]]);
+  expect((await head(page))[0]).toEqual([["h_max:", "1/100 s"], ["Δt_base:", "1/100 s"]]);
   await expect(body(page).locator("p.empty")).toHaveText(["No discrete primitives."]);
   await expect(body(page).locator("table, h3, p.deployment-note, .chart")).toHaveCount(0);
   await shot(page, "continuous_deployment_dt_base", "", "timing-tab");

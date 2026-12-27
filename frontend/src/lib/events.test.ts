@@ -149,20 +149,21 @@ describe("the pane's facts", () => {
 });
 
 describe("eventHead", () => {
-  it.each(names)("%s: on a deployment firing_budget when an event is declared, the tolerance and the localization budget when a localized one is; nothing on a build or a failure", (name) => {
+  it.each(names)("%s: on a deployment firing_budget when an event is declared, the tolerance the deployment holds and the localization budget when a localized one is; nothing on a build or a failure", (name) => {
     const m = models.get(name)!, d = m.descriptor;
     if (d.kind !== "deployment") return expect(eventHead(m)).toBeUndefined();
     const groups = eventGroups(m)!;
     const localized = groups.some((g) => g.events.some((e) => e.localized));
     expect(eventHead(m)!.map((h) => h.label)).toEqual([
-      ...(groups.length ? ["firing_budget"] : []), ...(localized ? ["localization_tol", "localization_budget"] : []),
+      ...(groups.length ? ["firing_budget"] : []), ...(localized ? ["localization_abstol" in d.deployment ? "localization_abstol" : "localization_reltol", "localization_budget"] : []),
     ]);
   });
 
-  it("the values: approach_deployment's defaults and events_deployment's own, the tolerance in the shortest exponent form times Δt_frame, 2.5e-5 × Δt_frame (the look pass, 8.2)", () => {
-    const values = (n: string) => eventHead(models.get(n)!)!.map((h) => `${h.label}=${h.values.join()}`);
-    expect(values("approach_deployment")).toEqual(["firing_budget=4", "localization_tol=1e-6 × Δt_frame", "localization_budget=8"]);
-    expect(values("events_deployment")).toEqual(["firing_budget=2", "localization_tol=2.5e-5 × Δt_frame", "localization_budget=16"]);
+  it("the values: approach_deployment's defaults and events_deployment's own, the relative tolerance times the step's length; library_deployment's absolute one in seconds; each in the shortest exponent form", () => {
+    const values = (n: string) => eventHead(models.get(n)!)!.map((h) => `${h.label}=${h.value}`);
+    expect(values("approach_deployment")).toEqual(["firing_budget=4", "localization_reltol=1e-6 × step length", "localization_budget=8"]);
+    expect(values("events_deployment")).toEqual(["firing_budget=2", "localization_reltol=2.5e-5 × step length", "localization_budget=16"]);
+    expect(values("library_deployment")).toEqual(["firing_budget=4", "localization_abstol=5e-7 s", "localization_budget=8"]);
     expect(eventHead(models.get("flight_modes_deployment")!)).toEqual([]);
   });
 

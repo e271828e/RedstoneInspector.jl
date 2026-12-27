@@ -10,7 +10,7 @@
   import type { Model } from "../../lib/model";
   import { stepsOf, tripleKey } from "../../lib/rates";
   import {
-    anchorTable, anchorTitle, coarsestLine, componentTable, gridReport, hasDiscrete, headList, jointPeriod, sampleTimesKeyed, scopeTable,
+    anchorTable, anchorTitle, coarsestLine, componentTable, gridReport, hasDiscrete, headList, hyperperiod, sampleTimesKeyed, scopeTable,
     type TimingRow,
   } from "../../lib/timing";
   import Chart from "./Chart.svelte";
@@ -31,7 +31,7 @@
   const deployed = $derived(model.descriptor.kind === "deployment");
   const discrete = $derived(hasDiscrete(model));
   const head = $derived(headList(model));
-  const joint = $derived(jointPeriod(model));
+  const period = $derived(hyperperiod(model));
   const anchors = $derived(anchorTable(model));
   const coarsest = $derived(coarsestLine(model));
   const report = $derived(gridReport(model));
@@ -68,9 +68,9 @@
   {#if !discrete}
     <p class="empty">No discrete primitives.</p>
   {:else}
-    {#if joint}
+    {#if period}
       <h3>Hyperperiod</h3>
-      <Chart {model} {joint} {legendFocus} {onlegend} />
+      <Chart {model} hyperperiod={period} {legendFocus} {onlegend} />
     {/if}
 
     <h3>Anchors</h3>

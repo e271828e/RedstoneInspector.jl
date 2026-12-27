@@ -44,7 +44,7 @@ export const TERMS: Term[] = [
   },
   {
     key: "events", term: "events pill", sample: "events",
-    line: "A count of state events on a component's top edge at the right, in both color modes: the events a primitive declares, or on a closed assembly those of the primitives inside. Its tooltip lists a primitive's events in priority order. A localized event cuts the integration step where its guard crosses zero and fires at that instant; one not localized, `no` in the events tab, fires at the first step boundary that sees its guard come to hold: the step's end, or an earlier localized event's instant in that step.",
+    line: "A count of state events on a component's top edge at the right, in both color modes: the events a primitive declares, or on a closed assembly those of the primitives inside. Its tooltip lists a primitive's events in priority order. A localized event divides the step where its guard crosses zero and fires at that instant; one not localized, `no` in the events tab, fires at the first step boundary that sees its guard come to hold: the step's end, or an earlier localized event's instant in that step.",
   },
   { key: "halo", term: "halo", sample: "halo", line: "The highlight of a shape: a soft wide outline just outside a component, a pin or a port square." },
   { key: "hue", term: "reserved hue", sample: "hue", line: "Red for errors, amber for warnings, blue for highlight, all absent from the rate palette." },
@@ -72,8 +72,7 @@ export const TERMS: Term[] = [
 
 /** The timing notation (deployment_overlay.md answer 3, the core's D-478): each symbol once, `[symbols, meaning]`, in the frames' order. */
 export const NOTATION: [string, string][] = [
-  ["`Δt_base`", "the base tick, the finest step of the discrete schedule. A deployment takes it from its keyword or from the anchors, and has none where neither gives one; a build writes it as a symbol."],
-  ["`Δt_frame`", "a deployment's frame period, the spacing of the frame tops where the run meets the outside."],
+  ["`Δt_base`", "the base tick, of which every period and phase of the discrete schedule is a whole number. A deployment takes it from its keyword or from the anchors, and has none where neither gives one; a build writes it as a symbol."],
   ["`A₁ (key)`", "an anchor by its number, a clock an `Absolute` entry of `sample_times` declares under that key; its tooltip names the declaring scope. `A₀ (base)` is the base grid."],
   ["`Dₛ`, `Φₛ`", "a component's period and phase in ticks of its enclosing rate scope, as its `Relative(D, Φ)` entry declares them."],
   ["`Dₐ`, `Φₐ`", "its period and phase in ticks of its anchor."],

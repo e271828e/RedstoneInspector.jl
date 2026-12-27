@@ -1,8 +1,8 @@
 // A deployment's timing as data (deployment_overlay.md answers 3, 5, 6, 8 to 11
 // and 13): exact fractions over BigInt and their printed form, the schedule's
 // rows joined to the nodes, the timing tab's tables, head list and grid report,
-// the steps per frame, the hyperperiod and the joint period, the chart's rows and
-// fit, the pane's frames table with its chain line, and the legend's line text.
+// the hyperperiod, the chart's rows and fit, the pane's frames table with its
+// chain line, and the legend's line text.
 // The page reads no float from the file and multiplies none. Pure.
 import type { Node, RateLink, Rational, StructureSection, Timing } from "./descriptor";
 import { count } from "./detail";
@@ -29,16 +29,8 @@ export function q(n: bigint | number, d: bigint | number = 1n): Q {
 }
 export const fromRational = (r: Rational): Q => q(r.num, r.den);
 export const mul = (a: Q, b: Q): Q => q(a.n * b.n, a.d * b.d);
-export const div = (a: Q, b: Q): Q => q(a.n * b.d, a.d * b.n);
 export const add = (a: Q, b: Q): Q => q(a.n * b.d + b.n * a.d, a.d * b.d);
-export const isWhole = (a: Q): boolean => a.d === 1n;
 export const lt = (a: Q, b: Q): boolean => a.n * b.d < b.n * a.d;
-export const floorQ = (a: Q): bigint => (a.n >= 0n ? a.n / a.d : -((-a.n + a.d - 1n) / a.d));
-export const ceilQ = (a: Q): bigint => -floorQ(q(-a.n, a.d));
-/** The least common multiple of two positive fractions: lcm of the numerators over gcd of the denominators. */
-export const lcmQ = (a: Q, b: Q): Q => q(lcm(a.n, b.n), gcd(a.d, b.d));
-/** A fraction as a float, for a pixel position alone. */
-export const toNumber = (a: Q): number => Number(a.n) / Number(a.d);
 
 /** Seconds as the page prints them: `0`, `1/50 s`, `3 s`. */
 export const seconds = (a: Q): string => (a.n === 0n ? "0" : a.d === 1n ? `${a.n} s` : `${a.n}/${a.d} s`);
@@ -66,13 +58,12 @@ export const anchorTitle = (s: StructureSection, a: number): string =>
 // --- the deployment ------------------------------------------------------------
 
 /**
- * What binding fixed: the base tick and the frame, exact, and each anchor's `(D₀, Φ₀)`, `A₀` at `(1, 0)` first. The base
- * tick is absent where the file holds none, which the core writes when no keyword gave one and the structure has no
- * anchor (its D-484); the schedule then has no row.
+ * What binding fixed: the base tick and the step's bounds, exact, and each anchor's `(D₀, Φ₀)`, `A₀` at `(1, 0)` first.
+ * The base tick is absent where the file holds none, which the core writes when no keyword gave one and the structure
+ * has no anchor (its D-484); the schedule then has no row.
  */
 export interface Bound {
   base?: Q;
-  frame: Q;
   hMax: Q;
   hMin?: Q;
   anchors: { D: number; phi: number }[];
@@ -83,8 +74,8 @@ export function boundOf(model: Model): Bound | undefined {
   if (d.kind !== "deployment") return undefined;
   const b = d.deployment;
   return {
-    base: b.dt_base && fromRational(b.dt_base), frame: fromRational(b.dt_frame), hMax: fromRational(b.h_max),
-    hMin: b.h_min && fromRational(b.h_min), anchors: [{ D: 1, phi: 0 }, ...b.schedule.anchors],
+    base: b.dt_base && fromRational(b.dt_base), hMax: fromRational(b.h_max), hMin: b.h_min && fromRational(b.h_min),
+    anchors: [{ D: 1, phi: 0 }, ...b.schedule.anchors],
   };
 }
 
@@ -101,10 +92,6 @@ export function scheduleScopes(model: Model): Map<string, { D: number; phi: numb
   return new Map(d.kind === "deployment" ? d.deployment.schedule.scopes.map((r) => [scopeKey(r.path, r.key), { D: r.D, phi: r.phi }]) : []);
 }
 export const scopeRowOf = (model: Model, path: string, key: string) => scheduleScopes(model).get(scopeKey(path, key));
-
-/** Whether a row with these counts splits frames (answer 9): `Δt_frame` fails to divide `D₀·Δt_base` or `Φ₀·Δt_base`. */
-export const splitsFrames = (D: number, phi: number, base: Q, frame: Q): boolean =>
-  !isWhole(div(mul(q(D), base), frame)) || !isWhole(div(mul(q(phi), base), frame));
 
 /** A timing's seconds pair: a build's on `A₀` symbolic, every other exact. */
 function secondsPair(s: StructureSection, t: Timing, bound?: Bound, counts?: { D: number; phi: number }): { dt: string; tau: string } {
@@ -155,14 +142,12 @@ export interface TimingRow {
   phi0?: number;
   dt: string;
   tau: string;
-  /** Whether the row splits frames, on a deployment. */
-  splits?: boolean;
 }
 
 function timingRow(s: StructureSection, path: string, t: Timing, bound?: Bound, counts?: { D: number; phi: number }, key?: string): TimingRow {
   return {
     path, ...(key !== undefined && { key }), triple: [t.anchor, t.D, t.phi], anchor: anchorLabel(s, t.anchor), Da: t.D, phia: t.phi,
-    ...(bound?.base && counts && { D0: counts.D, phi0: counts.phi, splits: splitsFrames(counts.D, counts.phi, bound.base, bound.frame) }),
+    ...(bound?.base && counts && { D0: counts.D, phi0: counts.phi }),
     ...secondsPair(s, t, bound, counts),
   };
 }
@@ -261,101 +246,50 @@ export function gridReport(model: Model): GridReport | undefined {
   return { entries, ...(powers.length && { primes: `Prime factors of the denominator, ${admissible.d} = ${powers.join("·")}` }), attribution };
 }
 
-// --- the head list and the steps per frame (answer 9) ----------------------------
-
-export interface Steps {
-  /** `steps per frame`, or `steps per unsplit frame` where some row splits. */
-  label: string;
-  /** `1`, or a proposing method's `2 to 5, as proposed`. */
-  value: string;
-  /** The rows that split frames, in walk order, named as the components table's path cell names them, the root `/`. */
-  splitting: string[];
-}
-
-export function stepsPerFrame(model: Model): Steps | undefined {
-  const bound = boundOf(model), d = model.descriptor;
-  if (!bound || d.kind !== "deployment") return undefined;
-  const lower = ceilQ(div(bound.frame, bound.hMax));
-  const upper = d.deployment.algorithm.proposes && bound.hMin ? floorQ(div(bound.frame, bound.hMin)) : undefined;
-  const value = upper === undefined ? `${lower}` : `${lower} to ${upper}, as proposed`;
-  const base = bound.base;
-  const splitting = base ? d.deployment.schedule.rows.filter((r) => splitsFrames(r.D, r.phi, base, bound.frame)).map((r) => r.path || "/") : [];
-  return { label: splitting.length ? "steps per unsplit frame" : "steps per frame", value, splitting };
-}
+// --- the head list (answer 9) -----------------------------------------------------
 
 export interface HeadItem {
-  /** The symbol or name: `Δt_frame`, `h_max`, the steps' label, `rows that split frames`. */
+  /** The symbol or name: `h_max`, `algorithm`. */
   label: string;
-  /** One value, or the splitting rows' paths. */
-  values: string[];
-  /** The value is prose, out of the code font: the steps' count. */
-  prose?: true;
+  value: string;
 }
 
 /**
- * The head list of a deployment's tab, three lines: the grids, the algorithm with its parameters, the steps. `h_min`
- * and `attempt_budget` show for a proposing algorithm alone; the three event parameters head the events tab (`events.ts`).
- * Undefined for a build.
+ * The head list of a deployment's tab, two lines in the order of `show`: the step's bounds and the base tick in seconds,
+ * then the algorithm. `h_min` and `attempt_budget` show for a proposing algorithm alone; the event parameters head the
+ * events tab (`events.ts`). Undefined for a build.
  */
 export function headList(model: Model): HeadItem[][] | undefined {
-  const bound = boundOf(model), d = model.descriptor, steps = stepsPerFrame(model);
-  if (!bound || d.kind !== "deployment" || !steps) return undefined;
+  const bound = boundOf(model), d = model.descriptor;
+  if (!bound || d.kind !== "deployment") return undefined;
   const { algorithm, attempt_budget } = d.deployment;
-  const item = (label: string, value: string): HeadItem => ({ label, values: [value] });
   return [
-    [item("Δt_frame", seconds(bound.frame)), ...(bound.base ? [item("Δt_base", seconds(bound.base))] : [])],
     [
-      item("algorithm", algorithm.text), item("h_max", seconds(bound.hMax)),
-      ...(algorithm.proposes && bound.hMin ? [item("h_min", seconds(bound.hMin))] : []),
-      ...(algorithm.proposes ? [item("attempt_budget", `${attempt_budget}`)] : []),
+      { label: "h_max", value: seconds(bound.hMax) },
+      ...(bound.base ? [{ label: "Δt_base", value: seconds(bound.base) }] : []),
+      ...(algorithm.proposes && bound.hMin ? [{ label: "h_min", value: seconds(bound.hMin) }] : []),
     ],
-    [{ ...item(steps.label, steps.value), prose: true }, ...(steps.splitting.length ? [{ label: "rows that split frames", values: steps.splitting }] : [])],
+    [
+      { label: "algorithm", value: algorithm.text },
+      ...(algorithm.proposes ? [{ label: "attempt_budget", value: `${attempt_budget}` }] : []),
+    ],
   ];
 }
 
 // --- the hyperperiod and the chart (answers 8 and 11) ----------------------------
 
-/** The least common multiple of the rows' `D₀`, in base ticks; undefined for a build or a deployment with no rows. */
-export function hyperperiod(model: Model): bigint | undefined {
-  const d = model.descriptor;
-  if (d.kind !== "deployment" || !d.deployment.schedule.rows.length) return undefined;
-  return d.deployment.schedule.rows.reduce((h, r) => lcm(h, BigInt(r.D)), 1n);
-}
-
-/** The span the chart draws: the least common multiple of the hyperperiod and `Δt_frame` taken in time. */
-export interface JointPeriod {
-  hyperperiod: bigint;
-  /** The hyperperiod in seconds. */
-  hyperSeconds: Q;
-  seconds: Q;
+/** The span after which the schedule repeats, which the chart draws: the least common multiple of the rows' `D₀`. */
+export interface Hyperperiod {
   baseTicks: bigint;
-  frames: bigint;
-  /** A frame in base ticks, `Δt_frame / Δt_base`: frame top `k` stands at `k·frameInTicks` base ticks. */
-  frameInTicks: Q;
+  seconds: Q;
 }
 
-export function jointPeriod(model: Model): JointPeriod | undefined {
-  const bound = boundOf(model), H = hyperperiod(model);
-  if (!bound?.base || H === undefined) return undefined;
-  const hyperSeconds = mul(q(H), bound.base), span = lcmQ(hyperSeconds, bound.frame);
-  return { hyperperiod: H, hyperSeconds, seconds: span, baseTicks: div(span, bound.base).n, frames: div(span, bound.frame).n, frameInTicks: div(bound.frame, bound.base) };
-}
-
-/** The frame tops: drawn only where some base tick is not one; otherwise the caption and the frames in one base tick. */
-export interface FrameLines {
-  drawn: boolean;
-  /** `Δt_base / Δt_frame` where it is whole, the lines then not drawn. */
-  framesPerTick?: bigint;
-  /** The caption where no line is drawn: `every base tick is a frame top: 1 frame in one base tick`. */
-  caption?: string;
-}
-
-export function frameLines(model: Model): FrameLines | undefined {
-  const bound = boundOf(model);
-  if (!bound?.base || hyperperiod(model) === undefined) return undefined;
-  const k = div(bound.base, bound.frame);
-  if (!isWhole(k)) return { drawn: true };
-  return { drawn: false, framesPerTick: k.n, caption: `every base tick is a frame top: ${k.n} frame${k.n === 1n ? "" : "s"} in one base tick` };
+/** Undefined for a build or a deployment with no rows, which alone can lack a base tick. */
+export function hyperperiod(model: Model): Hyperperiod | undefined {
+  const base = boundOf(model)?.base, d = model.descriptor;
+  if (!base || d.kind !== "deployment" || !d.deployment.schedule.rows.length) return undefined;
+  const baseTicks = d.deployment.schedule.rows.reduce((h, r) => lcm(h, BigInt(r.D)), 1n);
+  return { baseTicks, seconds: mul(q(baseTicks), base) };
 }
 
 /** A swatch on a chart row: a triple that lands there, with its legend key and palette step. */
@@ -364,7 +298,7 @@ export interface ChartSwatch {
   key: string;
   step: number;
 }
-/** A chart row: everything that ticks together, its swatches in palette order, its count and whether it splits frames. */
+/** A chart row: everything that ticks together, its swatches in palette order and its count. */
 export interface ChartRow {
   D: number;
   phi: number;
@@ -374,7 +308,6 @@ export interface ChartRow {
   count: number;
   /** `1 primitive`, `9 primitives`. */
   countText: string;
-  splits: boolean;
   /** Whether base tick `n` (from 0) is due: `n mod D₀ = Φ₀`. */
   due: (n: bigint) => boolean;
 }
@@ -391,7 +324,7 @@ export function chartRows(model: Model): ChartRow[] {
     const k = `${r.D},${r.phi}`;
     if (!rows.has(k)) {
       const D = BigInt(r.D), phi = BigInt(r.phi);
-      rows.set(k, { D: r.D, phi: r.phi, label: pairText(r).join(" · "), swatches: [], count: 0, countText: "", splits: splitsFrames(r.D, r.phi, bound.base, bound.frame), due: (n) => n % D === phi });
+      rows.set(k, { D: r.D, phi: r.phi, label: pairText(r).join(" · "), swatches: [], count: 0, countText: "", due: (n) => n % D === phi });
     }
     const row = rows.get(k)!;
     row.count++;
@@ -402,31 +335,22 @@ export function chartRows(model: Model): ChartRow[] {
     .sort((a, b) => a.D - b.D || a.phi - b.phi);
 }
 
-/** A span in base ticks with its seconds (answer 8): `10 base ticks (1/10 s)`. */
-const spanText = (baseTicks: bigint, s: Q): string => `${count(baseTicks, "base tick", "base ticks")} (${seconds(s)})`;
+/**
+ * The hyperperiod as the tab states it (answer 8), `hyperperiod: 10 base ticks (1/10 s)`, saying so where the timeline
+ * is omitted.
+ */
+export const hyperperiodLine = (h: Hyperperiod, fit: ChartFit): string =>
+  `hyperperiod: ${count(h.baseTicks, "base tick", "base ticks")} (${seconds(h.seconds)})${fit.kind === "omitted" ? ", chart omitted" : ""}`;
 
-/** The hyperperiod as the tab states it (answer 8): `hyperperiod: 10 base ticks (1/10 s)`. */
-export const hyperperiodLine = (joint: JointPeriod): string => `hyperperiod: ${spanText(joint.hyperperiod, joint.hyperSeconds)}`;
-
-/** The span the chart draws where it outlasts the hyperperiod (answer 11); undefined where the two are equal. */
-export const jointLine = (joint: JointPeriod): string | undefined =>
-  joint.baseTicks === joint.hyperperiod
-    ? undefined
-    : `the chart spans the joint period with Δt_frame: ${spanText(joint.baseTicks, joint.seconds)}, ${count(joint.frames, "frame", "frames")}`;
-
-/** The chart's constants, the look pass's (answer 11, 9.2 and 9.4): the threshold in units of the span, the minimum pitch in px. */
+/** The chart's constants, the look pass's (answer 11, 9.2 and 9.4): the threshold in base ticks, the minimum pitch in px. */
 export const CHART_THRESHOLD = 500;
 export const CHART_PITCH = 10;
 
 /** How the timeline is drawn: omitted past the threshold, else fitted to the width or scrolled at the minimum pitch. */
 export type ChartFit =
-  | { kind: "omitted"; line: string }
+  | { kind: "omitted" }
   | {
       kind: "fit" | "scroll";
-      /** The unit the minimum pitch applies to: the frame where it is finer than the base tick and its tops are drawn. */
-      finer: "base tick" | "frame";
-      /** The finer unit's count over the span. */
-      units: bigint;
       /** Pixels per base tick. */
       tickPx: number;
       /** The timeline's width in pixels. */
@@ -434,38 +358,26 @@ export type ChartFit =
     };
 
 /**
- * The threshold and pitch decision (answer 11, rulings 9 and 16): past `threshold` base ticks over the joint period,
- * or frame tops where `lines` draws them, the timeline is omitted with one line of its length; else the finer unit
- * gets `width / units` pixels when that reaches `pitch`, and `pitch` otherwise, the timeline then scrolling sideways.
- * The frame is a unit only where its tops are drawn: where it divides the base tick, every tick is a frame top.
+ * The threshold and pitch decision (answer 11): past `threshold` base ticks the timeline is omitted; else a tick gets
+ * `width / baseTicks` pixels when that reaches `pitch`, and `pitch` otherwise, the timeline then scrolling sideways.
  */
-export function chartFit(joint: JointPeriod, lines: FrameLines, width: number, threshold = CHART_THRESHOLD, pitch = CHART_PITCH): ChartFit {
-  const limit = BigInt(threshold);
-  if (joint.baseTicks > limit || (lines.drawn && joint.frames > limit)) {
-    return { kind: "omitted", line: `chart omitted: the joint period is ${spanText(joint.baseTicks, joint.seconds)}` };
-  }
-  const frameFiner = lines.drawn && lt(joint.frameInTicks, q(1));
-  const units = frameFiner ? joint.frames : joint.baseTicks;
-  const fitted = width / Number(units);
-  const unitPx = fitted >= pitch ? fitted : pitch;
-  // a frame is `frameInTicks` base ticks, so a frame's pitch is that many ticks' pixels
-  const tickPx = frameFiner ? unitPx / toNumber(joint.frameInTicks) : unitPx;
-  return { kind: fitted >= pitch ? "fit" : "scroll", finer: frameFiner ? "frame" : "base tick", units, tickPx, width: tickPx * Number(joint.baseTicks) };
+export function chartFit({ baseTicks }: Hyperperiod, width: number, threshold = CHART_THRESHOLD, pitch = CHART_PITCH): ChartFit {
+  if (baseTicks > BigInt(threshold)) return { kind: "omitted" };
+  const ticks = Number(baseTicks), fitted = width / ticks;
+  const tickPx = Math.max(fitted, pitch);
+  return { kind: fitted >= pitch ? "fit" : "scroll", tickPx, width: tickPx * ticks };
 }
 
 /** A timeline the chart draws, fitted or scrolled. */
 export type DrawnFit = Exclude<ChartFit, { kind: "omitted" }>;
-/** The timeline's margin at each end in px, so a mark at the span's ends is whole. */
+/** The timeline's margin at each end in px, so a mark at tick 0 is whole. */
 export const CHART_PAD = 4;
 /** Base tick `n`'s x on a drawn timeline: `n` pitches in from the margin. */
 export const tickX = (n: bigint, fit: DrawnFit): number => CHART_PAD + Number(n) * fit.tickPx;
-/** Frame top `k`'s x: `k·Δt_frame / Δt_base` base ticks in, which can fall between two ticks. */
-export const frameTopX = (k: bigint, joint: JointPeriod, fit: DrawnFit): number =>
-  CHART_PAD + toNumber(mul(q(k), joint.frameInTicks)) * fit.tickPx;
-/** The base ticks of the span where a chart row is due: `Φ₀`, `Φ₀ + D₀`, and on. */
-export function dueTicks(row: ChartRow, joint: JointPeriod): bigint[] {
+/** The base ticks of the hyperperiod where a chart row is due: `Φ₀`, `Φ₀ + D₀`, and on. */
+export function dueTicks(row: ChartRow, { baseTicks }: Hyperperiod): bigint[] {
   const out: bigint[] = [];
-  for (let n = BigInt(row.phi); n < joint.baseTicks; n += BigInt(row.D)) out.push(n);
+  for (let n = BigInt(row.phi); n < baseTicks; n += BigInt(row.D)) out.push(n);
   return out;
 }
 

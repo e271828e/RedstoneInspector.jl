@@ -86,20 +86,23 @@ export function eventsPill(model: Model, path: string): { text: string; title: s
 
 /**
  * The events tab's head on a deployment (workspace.md answer 6, ruling 9): `firing_budget` when the model declares an
- * event, `localization_tol` as a fraction of `Δt_frame` and `localization_budget` when it declares a localized one.
- * The tolerance prints in JavaScript's shortest exponent form (the notes' C3), times `Δt_frame`: `2.5e-5 × Δt_frame`
- * (the look pass, 8.2). Undefined on a build and a failure.
+ * event, the localization tolerance and `localization_budget` when it declares a localized one. The tolerance is the one
+ * the deployment holds, in JavaScript's shortest exponent form (the notes' C3): `localization_reltol` times the step's
+ * length, `2.5e-5 × step length`, or `localization_abstol` in seconds, `5e-7 s`. Undefined on a build and a failure.
  */
 export function eventHead(model: Model): HeadItem[] | undefined {
   const d = model.descriptor;
   if (d.kind !== "deployment") return undefined;
   const groups = eventGroups(model)!;
-  const { firing_budget, localization_tol, localization_budget } = d.deployment;
-  const item = (label: string, value: string): HeadItem => ({ label, values: [value] });
+  const { firing_budget, localization_reltol, localization_abstol, localization_budget } = d.deployment;
+  const item = (label: string, value: string): HeadItem => ({ label, value });
+  const tolerance = localization_abstol === undefined
+    ? item("localization_reltol", `${localization_reltol!.toExponential()} × step length`)
+    : item("localization_abstol", `${localization_abstol.toExponential()} s`);
   return [
     ...(groups.length ? [item("firing_budget", `${firing_budget}`)] : []),
     ...(groups.some((g) => g.events.some((e) => e.localized))
-      ? [item("localization_tol", `${localization_tol.toExponential()} × Δt_frame`), item("localization_budget", `${localization_budget}`)]
+      ? [tolerance, item("localization_budget", `${localization_budget}`)]
       : []),
   ];
 }

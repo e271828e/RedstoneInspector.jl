@@ -117,7 +117,7 @@ test("before a drop: the landing's link opens five sections over the inert landi
   await expect(h.locator("p.privacy")).toContainText("The page loads nothing from any other site.");
   const about = h.locator("dl.about");
   await expect(about.locator("dd").nth(0)).toHaveText(VERSION);
-  await expect(about.locator("dd").nth(1)).toHaveText("major 5");
+  await expect(about.locator("dd").nth(1)).toHaveText("major 6");
   await expect(about.locator('a[target="_blank"][rel="noopener"]')).toHaveCount(3);
   await expect(about.locator("a").nth(0)).toHaveAttribute("href", "https://github.com/e271828e/RedstoneInspector.jl");
   await expect(about.locator("a").nth(1)).toHaveAttribute("href", "https://e271828e.github.io/RedstoneInspector.jl/");
@@ -146,7 +146,7 @@ test("before a drop: the landing's link opens five sections over the inert landi
 });
 
 /** The notation's symbols (deployment_overlay.md answer 3), each defined once on the help page. */
-const SYMBOLS = ["Δt_base", "Δt_frame", "A₁ (key)", "Dₛ", "Φₛ", "Dₐ", "Φₐ", "D₀", "Φ₀", "Δt", "τ"];
+const SYMBOLS = ["Δt_base", "A₁ (key)", "Dₛ", "Φₛ", "Dₐ", "Φₐ", "D₀", "Φ₀", "Δt", "τ"];
 
 test("the timing section defines each symbol of the notation once, states the law's four lines and the root inputs' type rule once, holds no retired letter, and its link scrolls to it", async ({ page }) => {
   await page.goto("/#help");

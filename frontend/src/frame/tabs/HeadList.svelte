@@ -1,6 +1,6 @@
 <script lang="ts">
   // A tab's head list (deployment_overlay.md answer 9, workspace.md answer 6): a line each of label and value pairs,
-  // a colon after each name, the value in code unless it is prose. The timing tab's three lines and the events tab's one.
+  // a colon after each name, the value in code. The timing tab's two lines and the events tab's one.
   import type { HeadItem } from "../../lib/timing";
 
   let { lines }: { lines: HeadItem[][] } = $props();
@@ -9,7 +9,7 @@
 {#each lines as line, i (i)}
   <dl class="head">
     {#each line as h (h.label)}
-      <div class="item" data-item={h.label}><dt>{h.label}:</dt><dd>{#each h.values as v, j (v)}{#if j}{", "}{/if}{#if h.prose}{v}{:else}<code>{v}</code>{/if}{/each}</dd></div>
+      <div class="item" data-item={h.label}><dt>{h.label}:</dt><dd><code>{h.value}</code></dd></div>
     {/each}
   </dl>
 {/each}

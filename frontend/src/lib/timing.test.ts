@@ -1,14 +1,13 @@
 // A deployment's timing as data, pinned from increment 10's oracle over the committed fixtures
-// (deployment_overlay.md answers 3, 5, 6, 8 to 11 and 13); inline copies for a frame that is not a whole number
-// of base ticks, a frame finer than the base tick and a proposing algorithm, as answer 16 says.
+// (deployment_overlay.md answers 3, 5, 6, 8 to 11 and 13); an inline copy for a proposing algorithm, as answer 16 says.
 import { describe, expect, it } from "vitest";
 import { parseDescriptor } from "./loader";
 import { fixtureJson, fixtureModel } from "./fixtures";
 import { loadModel, type Model } from "./model";
 import {
   anchorTable, anchorTitle, baseMultiple, boundOf, CHART_PAD, CHART_PITCH, CHART_THRESHOLD, chainLine, chartFit, chartRows, coarsestLine, componentTable, dueTicks,
-  frameLines, frameTopX, framesTable, gridReport, hasDiscrete, headList, hyperperiod, hyperperiodLine, jointLine, jointPeriod, julia,
-  lcmQ, legendText, q, sampleTimesKeyed, scopeFramesTable, scopeTable, seconds, stepsPerFrame, tickX, type DrawnFit,
+  framesTable, gridReport, hasDiscrete, headList, hyperperiod, hyperperiodLine, julia, legendText, q, sampleTimesKeyed, scopeFramesTable, scopeTable,
+  seconds, tickX, type DrawnFit,
 } from "./timing";
 
 /** A fixture's JSON edited, then loaded: an inline copy. */
@@ -30,7 +29,7 @@ const cont = fixtureModel("continuous_deployment");
 const anchoredCont = fixtureModel("anchored_continuous_deployment");
 const timingDep = fixtureModel("timing_deployment");
 const libDep = fixtureModel("library_deployment");
-/** A discrete primitive root deployed at a frame of 1/100 s and a base tick of 1/150 s: one row at the root path, `D₀ = 1`. */
+/** A discrete primitive root deployed at a base tick of 1/150 s: one row at the root path, `D₀ = 1`. */
 const discreteRoot = fixtureModel("discrete_root_deployment");
 /** Anchors in whole seconds, three of them primes near 2³¹, beside the base grid's 2 s and 3 s. */
 const wholeSeconds = fixtureModel("whole_seconds_deployment");
@@ -43,10 +42,6 @@ describe("exact fractions", () => {
     expect([seconds(q(0)), seconds(q(1, 50)), seconds(q(3)), seconds(q(6, 5))]).toEqual(["0", "1/50 s", "3 s", "6/5 s"]);
     expect([baseMultiple(0), baseMultiple(1), baseMultiple(2)]).toEqual(["0", "Δt_base", "2·Δt_base"]);
     expect([julia(q(0)), julia(q(1, 300))]).toEqual(["0//1", "1//300"]);
-  });
-  it("take the lcm of two fractions as the lcm of the numerators over the gcd of the denominators", () => {
-    expect(lcmQ(q(1, 10), q(3, 200))).toEqual(q(3, 10));
-    expect(lcmQ(q(6, 5), q(1, 100))).toEqual(q(6, 5));
   });
 });
 
@@ -119,15 +114,15 @@ describe("the components and scopes tables (answers 3, 5 and 9)", () => {
     const build = componentTable(fixtureModel("library")).find((r) => r.path === "d_pid")!;
     expect(build).toEqual({ path: "d_pid", triple: [0, 2, 1], anchor: "A₀ (base)", Da: 2, phia: 1, dt: "2·Δt_base", tau: "Δt_base" });
     const dep = componentTable(libDep).find((r) => r.path === "d_pid")!;
-    expect(dep).toEqual({ path: "d_pid", triple: [0, 2, 1], anchor: "A₀ (base)", Da: 2, phia: 1, D0: 2, phi0: 1, splits: false, dt: "1/50 s", tau: "1/100 s" });
+    expect(dep).toEqual({ path: "d_pid", triple: [0, 2, 1], anchor: "A₀ (base)", Da: 2, phia: 1, D0: 2, phi0: 1, dt: "1/50 s", tau: "1/100 s" });
   });
-  it("timing_deployment: the five rows in walk order with D₀, Φ₀ and exact seconds; staggered splits frames", () => {
-    expect(componentTable(timingDep).map((r) => [r.path, r.anchor, r.Da, r.phia, r.D0, r.phi0, r.dt, r.tau, r.splits])).toEqual([
-      ["staggered", "A₁ (staggered)", 1, 0, 30, 1, "1/10 s", "1/300 s", true],
-      ["fast/inner", "A₂ (fast)", 1, 0, 6, 0, "1/50 s", "0", false],
-      ["fast/outer/hold", "A₂ (fast)", 6, 3, 36, 18, "3/25 s", "3/50 s", false],
-      ["fast/outer/same", "A₂ (fast)", 2, 1, 12, 6, "1/25 s", "1/50 s", false],
-      ["fast/outer/deep/hold", "A₂ (fast)", 4, 3, 24, 18, "2/25 s", "3/50 s", false],
+  it("timing_deployment: the five rows in walk order with D₀, Φ₀ and exact seconds", () => {
+    expect(componentTable(timingDep).map((r) => [r.path, r.anchor, r.Da, r.phia, r.D0, r.phi0, r.dt, r.tau])).toEqual([
+      ["staggered", "A₁ (staggered)", 1, 0, 30, 1, "1/10 s", "1/300 s"],
+      ["fast/inner", "A₂ (fast)", 1, 0, 6, 0, "1/50 s", "0"],
+      ["fast/outer/hold", "A₂ (fast)", 6, 3, 36, 18, "3/25 s", "3/50 s"],
+      ["fast/outer/same", "A₂ (fast)", 2, 1, 12, 6, "1/25 s", "1/50 s"],
+      ["fast/outer/deep/hold", "A₂ (fast)", 4, 3, 24, 18, "2/25 s", "3/50 s"],
     ]);
   });
   it("timing: a build's seconds from the anchors, τ(i) = τ(a) + Φₐ(i)·Δt(a)", () => {
@@ -194,135 +189,90 @@ describe("the one key of the tab's tables and the pane's TIMING (answers 9 and 1
 });
 
 describe("a deployment with no base tick: continuous_deployment, descent keyed as craft at Relative(2, 1) and deployed with no Δt_base (the core's D-484)", () => {
-  it("reads the file without dt_base: no base tick, the frame and h_max exact, A₀ alone", () => {
-    expect(boundOf(cont)).toEqual({ base: undefined, frame: q(1, 100), hMax: q(1, 100), hMin: undefined, anchors: [{ D: 1, phi: 0 }] });
+  it("reads the file without dt_base: no base tick, h_max exact, A₀ alone", () => {
+    expect(boundOf(cont)).toEqual({ base: undefined, hMax: q(1, 100), hMin: undefined, anchors: [{ D: 1, phi: 0 }] });
   });
-  it("the head list omits Δt_base, one step per frame; no hyperperiod and no chart; the key false", () => {
-    expect(headList(cont)).toEqual([
-      [{ label: "Δt_frame", values: ["1/100 s"] }],
-      [{ label: "algorithm", values: ["RK4()"] }, { label: "h_max", values: ["1/100 s"] }],
-      [{ label: "steps per frame", values: ["1"], prose: true }],
-    ]);
-    expect([hyperperiod(cont), jointPeriod(cont), frameLines(cont), chartRows(cont)]).toEqual([undefined, undefined, undefined, []]);
+  it("the head list omits Δt_base; no hyperperiod and no chart; the key false", () => {
+    expect(headList(cont)).toEqual([[{ label: "h_max", value: "1/100 s" }], [{ label: "algorithm", value: "RK4()" }]]);
+    expect([hyperperiod(cont), chartRows(cont)]).toEqual([undefined, []]);
     expect(hasDiscrete(cont)).toBe(false);
   });
   it("a given base tick on it shows in the head list, and the key stays false (an inline copy with dt_base)", () => {
     const given = edited("continuous_deployment", (d) => (d.deployment.dt_base = { num: 1, den: 100 }));
     expect(boundOf(given)!.base).toEqual(q(1, 100));
-    expect(headList(given)![0]).toEqual([{ label: "Δt_frame", values: ["1/100 s"] }, { label: "Δt_base", values: ["1/100 s"] }]);
+    expect(headList(given)![0]).toEqual([{ label: "h_max", value: "1/100 s" }, { label: "Δt_base", value: "1/100 s" }]);
     expect(hasDiscrete(given)).toBe(false);
   });
 });
 
 describe("a derived base tick over continuous parts: anchored_continuous_deployment, descent keyed as craft at Absolute(1//50) with no Δt_base", () => {
   it("reads the derived base tick and the anchor; the head list holds Δt_base 1/50 s; no hyperperiod and no chart", () => {
-    expect(boundOf(anchoredCont)).toMatchObject({ base: q(1, 50), frame: q(1, 100), anchors: [{ D: 1, phi: 0 }, { D: 1, phi: 0 }] });
-    expect(headList(anchoredCont)![0]).toEqual([{ label: "Δt_frame", values: ["1/100 s"] }, { label: "Δt_base", values: ["1/50 s"] }]);
-    expect([hyperperiod(anchoredCont), jointPeriod(anchoredCont), frameLines(anchoredCont), chartRows(anchoredCont)]).toEqual([undefined, undefined, undefined, []]);
+    expect(boundOf(anchoredCont)).toMatchObject({ base: q(1, 50), hMax: q(1, 100), anchors: [{ D: 1, phi: 0 }, { D: 1, phi: 0 }] });
+    expect(headList(anchoredCont)![0]).toEqual([{ label: "h_max", value: "1/100 s" }, { label: "Δt_base", value: "1/50 s" }]);
+    expect([hyperperiod(anchoredCont), chartRows(anchoredCont)]).toEqual([undefined, []]);
   });
 });
 
-describe("the head list and the steps per frame (answer 9)", () => {
-  it("timing_deployment: three lines, no h_min and no attempt_budget, the splitting rows an item of their own", () => {
+describe("the head list (answer 9)", () => {
+  it("timing_deployment: two lines, the step bound with the base tick, then the algorithm; no h_min and no attempt_budget", () => {
     expect(headList(timingDep)).toEqual([
-      [{ label: "Δt_frame", values: ["1/100 s"] }, { label: "Δt_base", values: ["1/300 s"] }],
-      [{ label: "algorithm", values: ["RK4()"] }, { label: "h_max", values: ["1/100 s"] }],
-      [{ label: "steps per unsplit frame", values: ["1"], prose: true }, { label: "rows that split frames", values: ["staggered"] }],
+      [{ label: "h_max", value: "1/100 s" }, { label: "Δt_base", value: "1/300 s" }],
+      [{ label: "algorithm", value: "RK4()" }],
     ]);
-    expect(stepsPerFrame(timingDep)).toEqual({ label: "steps per unsplit frame", value: "1", splitting: ["staggered"] });
   });
-  it("a build has no head list and no steps", () => {
+  it("a build has no head list", () => {
     expect(headList(fixtureModel("timing"))).toBeUndefined();
-    expect(stepsPerFrame(fixtureModel("timing"))).toBeUndefined();
   });
-  it("names a splitting row at the root path as the components table's path cell does, /: discrete_root_deployment", () => {
-    expect(componentTable(discreteRoot).map((r) => [r.path, r.splits])).toEqual([["", true]]);
-    expect(stepsPerFrame(discreteRoot)).toEqual({ label: "steps per unsplit frame", value: "1", splitting: ["/"] });
-    expect(headList(discreteRoot)!.at(-1)!.at(-1)).toEqual({ label: "rows that split frames", values: ["/"] });
-  });
-  it("library_deployment: one step per frame, no row splitting", () => {
-    expect(stepsPerFrame(libDep)).toEqual({ label: "steps per frame", value: "1", splitting: [] });
-    expect(headList(libDep)!.at(-1)).toEqual([{ label: "steps per frame", values: ["1"], prose: true }]);
-  });
-  it("a proposing method takes a range up to ⌊Δt_frame / h_min⌋ and the list shows h_min and attempt_budget after h_max (an inline copy)", () => {
+  it("a proposing method's list shows h_min after Δt_base and attempt_budget after the algorithm (an inline copy)", () => {
     const proposing = edited("library_deployment", (d) => {
       d.deployment.algorithm = { text: "BS3(reltol = 1.0e-6, abstol = 1.0e-9)", proposes: true };
       d.deployment.h_min = { num: 1, den: 400 };
     });
-    expect(stepsPerFrame(proposing)!.value).toBe("1 to 4, as proposed");
-    expect(headList(proposing)!.map((l) => l.map((x) => x.label))).toEqual([
-      ["Δt_frame", "Δt_base"], ["algorithm", "h_max", "h_min", "attempt_budget"], ["steps per frame"],
+    expect(headList(proposing)).toEqual([
+      [{ label: "h_max", value: "1/100 s" }, { label: "Δt_base", value: "1/100 s" }, { label: "h_min", value: "1/400 s" }],
+      [{ label: "algorithm", value: "BS3(reltol = 1.0e-6, abstol = 1.0e-9)" }, { label: "attempt_budget", value: "7" }],
     ]);
-    expect(headList(proposing)![1].map((x) => x.values[0])).toEqual(["BS3(reltol = 1.0e-6, abstol = 1.0e-9)", "1/100 s", "1/400 s", "7"]);
   });
   it("a fixed-step method with h_min set shows neither h_min nor attempt_budget (an inline copy)", () => {
     const m = edited("library_deployment", (d) => (d.deployment.h_min = { num: 1, den: 400 }));
-    expect(headList(m)![1].map((x) => x.label)).toEqual(["algorithm", "h_max"]);
-  });
-  it("the range meets at h_min = h_max / 2: h_max 1/120 and h_min 1/240 at the 1/100 frame read 2 to 2 (an inline copy)", () => {
-    const equal = edited("library_deployment", (d) => {
-      d.deployment.algorithm = { text: "BS3()", proposes: true };
-      d.deployment.h_max = { num: 1, den: 120 };
-      d.deployment.h_min = { num: 1, den: 240 };
-    });
-    expect(stepsPerFrame(equal)!.value).toBe("2 to 2, as proposed");
-  });
-  it("a frame of one and a half base ticks: ⌈Δt_frame / h_max⌉ steps, and every row splits (an inline copy)", () => {
-    const m = edited("library_deployment", (d) => (d.deployment.dt_frame = { num: 3, den: 200 }));
-    const steps = stepsPerFrame(m)!;
-    expect(steps.label).toBe("steps per unsplit frame");
-    expect(steps.value).toBe("2");
-    expect(steps.splitting).toHaveLength(13);
+    expect(headList(m)!.flat().map((x) => x.label)).toEqual(["h_max", "Δt_base", "algorithm"]);
   });
 });
 
-describe("the hyperperiod and the joint period (answers 8 and 11)", () => {
-  it("is the lcm of the rows' D: 360, 10 and 40; none for a build", () => {
-    expect(hyperperiod(timingDep)).toBe(360n);
-    expect(hyperperiod(libDep)).toBe(10n);
-    expect(hyperperiod(fixtureModel("rates_deployment"))).toBe(40n);
+describe("the hyperperiod (answer 8)", () => {
+  it("is the lcm of the rows' D₀ in base ticks, 360, 10 and 40, and in seconds; none for a build", () => {
+    expect(hyperperiod(timingDep)).toEqual({ baseTicks: 360n, seconds: q(6, 5) });
+    expect(hyperperiod(libDep)).toEqual({ baseTicks: 10n, seconds: q(1, 10) });
+    expect(hyperperiod(fixtureModel("rates_deployment"))).toEqual({ baseTicks: 40n, seconds: q(1, 5) });
     expect(hyperperiod(fixtureModel("timing"))).toBeUndefined();
   });
   it("is exact past 2^53: whole_seconds_deployment's three primes near 2³¹ beside 2 and 3", () => {
-    expect(hyperperiod(wholeSeconds)).toBe(6n * 2147483647n * 2147483629n * 2147483587n);
+    expect(hyperperiod(wholeSeconds)!.baseTicks).toBe(6n * 2147483647n * 2147483629n * 2147483587n);
   });
-  it("spans the lcm of the hyperperiod and the frame in time: timing 6/5 s, rates 1/5 s, a 3/200 s frame 3/10 s", () => {
-    expect(jointPeriod(timingDep)).toEqual({ hyperperiod: 360n, hyperSeconds: q(6, 5), seconds: q(6, 5), baseTicks: 360n, frames: 120n, frameInTicks: q(3) });
-    expect(jointPeriod(fixtureModel("rates_deployment"))).toMatchObject({ seconds: q(1, 5), baseTicks: 40n, frames: 20n, frameInTicks: q(2) });
-    const m = edited("library_deployment", (d) => (d.deployment.dt_frame = { num: 3, den: 200 }));
-    expect(jointPeriod(m)).toMatchObject({ hyperperiod: 10n, seconds: q(3, 10), baseTicks: 30n, frames: 20n, frameInTicks: q(3, 2) });
+  it("reads in base ticks with the seconds in parentheses, a count of one in the singular, and says where the chart is omitted", () => {
+    const line = (m: Model) => hyperperiodLine(hyperperiod(m)!, chartFit(hyperperiod(m)!, 1000));
+    expect(line(libDep)).toBe("hyperperiod: 10 base ticks (1/10 s)");
+    expect(line(timingDep)).toBe("hyperperiod: 360 base ticks (6/5 s)");
+    expect(line(discreteRoot)).toBe("hyperperiod: 1 base tick (1/150 s)");
+    expect(line(wholeSeconds)).toBe("hyperperiod: 59421119644418864203840873686 base ticks (59421119644418864203840873686 s), chart omitted");
   });
 });
 
-describe("the frame lines and the chart's rows (answer 11)", () => {
-  it("draws the frame tops only where some base tick is not one; else the caption gives the frames in one base tick", () => {
-    expect(frameLines(fixtureModel("rates_deployment"))).toEqual({ drawn: true });
-    expect(frameLines(timingDep)).toEqual({ drawn: true });
-    expect(frameLines(libDep)).toEqual({ drawn: false, framesPerTick: 1n, caption: "every base tick is a frame top: 1 frame in one base tick" });
-    expect(frameLines(fixtureModel("autopilot_deployment"))).toEqual({ drawn: false, framesPerTick: 2n, caption: "every base tick is a frame top: 2 frames in one base tick" });
-    const fine = edited("library_deployment", (d) => {
-      d.deployment.dt_frame = { num: 1, den: 200 };
-      d.deployment.h_max = { num: 1, den: 200 };
-    });
-    expect(frameLines(fine)).toEqual({ drawn: false, framesPerTick: 2n, caption: "every base tick is a frame top: 2 frames in one base tick" });
-    expect(frameLines(fixtureModel("library"))).toBeUndefined();
-  });
+describe("the chart's rows (answer 11)", () => {
   it("library_deployment: four rows by D₀ then Φ₀, (2, 0) with two swatches in palette order", () => {
-    expect(chartRows(libDep).map((r) => [r.label, r.swatches.map((s) => s.key), r.countText, r.splits])).toEqual([
-      ["D₀ 1 · Φ₀ 0", ["0,1,0"], "9 primitives", false],
-      ["D₀ 2 · Φ₀ 0", ["0,2,0", "2,1,0"], "2 primitives", false],
-      ["D₀ 2 · Φ₀ 1", ["0,2,1"], "1 primitive", false],
-      ["D₀ 10 · Φ₀ 0", ["1,1,0"], "1 primitive", false],
+    expect(chartRows(libDep).map((r) => [r.label, r.swatches.map((s) => s.key), r.countText])).toEqual([
+      ["D₀ 1 · Φ₀ 0", ["0,1,0"], "9 primitives"],
+      ["D₀ 2 · Φ₀ 0", ["0,2,0", "2,1,0"], "2 primitives"],
+      ["D₀ 2 · Φ₀ 1", ["0,2,1"], "1 primitive"],
+      ["D₀ 10 · Φ₀ 0", ["1,1,0"], "1 primitive"],
     ]);
     expect(chartRows(libDep)[1].swatches.map((s) => s.step)).toEqual([1, 3]);
   });
-  it("flight_modes_deployment: a row per D₀ on the base anchor, one swatch each; timing_deployment's staggered row splits frames", () => {
+  it("flight_modes_deployment: a row per D₀ on the base anchor, one swatch each; timing_deployment's five by D₀", () => {
     expect(chartRows(fixtureModel("flight_modes_deployment")).map((r) => [r.label, r.swatches.length, r.count])).toEqual([
       ["D₀ 1 · Φ₀ 0", 1, 6], ["D₀ 4 · Φ₀ 0", 1, 5], ["D₀ 20 · Φ₀ 0", 1, 7],
     ]);
-    expect(chartRows(timingDep).map((r) => [r.label, r.splits])).toEqual([
-      ["D₀ 6 · Φ₀ 0", false], ["D₀ 12 · Φ₀ 6", false], ["D₀ 24 · Φ₀ 18", false], ["D₀ 30 · Φ₀ 1", true], ["D₀ 36 · Φ₀ 18", false],
-    ]);
+    expect(chartRows(timingDep).map((r) => r.label)).toEqual(["D₀ 6 · Φ₀ 0", "D₀ 12 · Φ₀ 6", "D₀ 24 · Φ₀ 18", "D₀ 30 · Φ₀ 1", "D₀ 36 · Φ₀ 18"]);
   });
   it("a row is due at base tick n where n mod D₀ = Φ₀", () => {
     const row = chartRows(libDep)[2];
@@ -330,95 +280,33 @@ describe("the frame lines and the chart's rows (answer 11)", () => {
   });
 });
 
-describe("the chart's fit (answer 11, rulings 9 and 16)", () => {
-  /** The fit of a model's chart at a width, the frame lines read from the model. */
-  const fitOf = (m: Model, width: number, threshold?: number) => chartFit(jointPeriod(m)!, frameLines(m)!, width, threshold);
+describe("the chart's fit and geometry (answer 11)", () => {
+  const fitOf = (m: Model, width: number, threshold?: number) => chartFit(hyperperiod(m)!, width, threshold);
   it("fits the width while a base tick gets at least the pitch, else scrolls at the pitch", () => {
-    expect(fitOf(libDep, 1000)).toEqual({ kind: "fit", finer: "base tick", units: 10n, tickPx: 100, width: 1000 });
-    expect(fitOf(timingDep, 1000)).toEqual({ kind: "scroll", finer: "base tick", units: 360n, tickPx: 10, width: 3600 });
+    expect(fitOf(libDep, 1000)).toEqual({ kind: "fit", tickPx: 100, width: 1000 });
+    expect(fitOf(libDep, 100)).toEqual({ kind: "fit", tickPx: 10, width: 100 });
+    expect(fitOf(libDep, 99)).toEqual({ kind: "scroll", tickPx: 10, width: 100 });
+    expect(fitOf(timingDep, 1000)).toEqual({ kind: "scroll", tickPx: 10, width: 3600 });
   });
-  it("takes the look pass's constants: a threshold of 500 units and a minimum pitch of 10 px (9.2 and 9.4)", () => {
+  it("takes the look pass's constants, a threshold of 500 base ticks and a minimum pitch of 10 px (9.2 and 9.4): a hyperperiod of exactly the threshold is drawn, one a tick longer omitted", () => {
     expect([CHART_THRESHOLD, CHART_PITCH]).toEqual([500, 10]);
-    expect(fitOf(wholeSeconds, 1000)).toEqual({
-      kind: "omitted", line: "chart omitted: the joint period is 59421119644418864203840873686 base ticks (59421119644418864203840873686 s)",
-    });
+    const of = (n: number) => ({ baseTicks: BigInt(n), seconds: q(n) });
+    expect(chartFit(of(CHART_THRESHOLD), 1000)).toEqual({ kind: "scroll", tickPx: 10, width: 5000 });
+    expect(chartFit(of(CHART_THRESHOLD + 1), 1000)).toEqual({ kind: "omitted" });
+    expect(fitOf(wholeSeconds, 1000)).toEqual({ kind: "omitted" });
   });
-  it("by default draws a joint period of exactly the threshold in base ticks and omits one a tick longer", () => {
-    const joint = (n: number) => ({ hyperperiod: BigInt(n), hyperSeconds: q(n), seconds: q(n), baseTicks: BigInt(n), frames: BigInt(n), frameInTicks: q(1) });
-    expect(chartFit(joint(CHART_THRESHOLD), { drawn: false }, 1000)).toEqual({ kind: "scroll", finer: "base tick", units: 500n, tickPx: 10, width: 5000 });
-    expect(chartFit(joint(CHART_THRESHOLD + 1), { drawn: false }, 1000).kind).toBe("omitted");
-  });
-  it("past the threshold omits the timeline with one line of its length in base ticks and seconds", () => {
-    expect(fitOf(timingDep, 1000, 100)).toEqual({ kind: "omitted", line: "chart omitted: the joint period is 360 base ticks (6/5 s)" });
-    expect(fitOf(timingDep, 1000, 360).kind).toBe("scroll");
-  });
-  it("counts the frame tops too, and gives the pitch to the frame where it is finer than the base tick and does not divide it", () => {
-    const fine = edited("library_deployment", (d) => {
-      d.deployment.dt_frame = { num: 1, den: 250 };
-      d.deployment.h_max = { num: 1, den: 250 };
-    });
-    const joint = jointPeriod(fine)!;
-    expect([joint.baseTicks, joint.frames, frameLines(fine)!.drawn]).toEqual([10n, 25n, true]);
-    expect(fitOf(fine, 100)).toEqual({ kind: "scroll", finer: "frame", units: 25n, tickPx: 25, width: 250 });
-    expect(fitOf(fine, 1000)).toEqual({ kind: "fit", finer: "frame", units: 25n, tickPx: 100, width: 1000 });
-    expect(fitOf(fine, 1000, 15).kind).toBe("omitted");
-  });
-  it("counts no frame where Δt_frame divides Δt_base, no frame top being drawn: timing at a tenth of its tick keeps its 360 ticks (an inline copy)", () => {
-    const fine = edited("timing_deployment", (d) => {
-      d.deployment.dt_frame = { num: 1, den: 3000 };
-      d.deployment.h_max = { num: 1, den: 3000 };
-    });
-    expect([jointPeriod(fine)!.baseTicks, jointPeriod(fine)!.frames]).toEqual([360n, 3600n]);
-    expect(frameLines(fine)).toEqual({ drawn: false, framesPerTick: 10n, caption: "every base tick is a frame top: 10 frames in one base tick" });
-    expect(fitOf(fine, 1000)).toEqual({ kind: "scroll", finer: "base tick", units: 360n, tickPx: 10, width: 3600 });
-  });
-  it("gives the pitch to the base tick where Δt_frame divides it: library at a tenth of its tick fits 10 ticks in 300 px (an inline copy)", () => {
-    const fine = edited("library_deployment", (d) => {
-      d.deployment.dt_frame = { num: 1, den: 1000 };
-      d.deployment.h_max = { num: 1, den: 1000 };
-    });
-    expect(jointPeriod(fine)!.frames).toBe(100n);
-    expect(frameLines(fine)!.caption).toBe("every base tick is a frame top: 10 frames in one base tick");
-    expect(fitOf(fine, 300)).toEqual({ kind: "fit", finer: "base tick", units: 10n, tickPx: 30, width: 300 });
-  });
-});
-
-describe("the chart's lines and geometry (answers 8 and 11)", () => {
-  it("states the hyperperiod in base ticks with the seconds in parentheses, and the joint period only where it outlasts the hyperperiod", () => {
-    expect(hyperperiodLine(jointPeriod(libDep)!)).toBe("hyperperiod: 10 base ticks (1/10 s)");
-    expect(hyperperiodLine(jointPeriod(timingDep)!)).toBe("hyperperiod: 360 base ticks (6/5 s)");
-    expect(jointLine(jointPeriod(timingDep)!)).toBeUndefined();
-    expect(jointLine(jointPeriod(fixtureModel("rates_deployment"))!)).toBeUndefined();
-    const m = edited("library_deployment", (d) => (d.deployment.dt_frame = { num: 3, den: 200 }));
-    expect(hyperperiodLine(jointPeriod(m)!)).toBe("hyperperiod: 10 base ticks (1/10 s)");
-    expect(jointLine(jointPeriod(m)!)).toBe("the chart spans the joint period with Δt_frame: 30 base ticks (3/10 s), 20 frames");
-  });
-  it("reads a count of one in the singular: a hyperperiod of 1 base tick, a joint period of 1 frame (discrete_root_deployment, then its frame 1/50 s in an inline copy)", () => {
-    expect(hyperperiodLine(jointPeriod(discreteRoot)!)).toBe("hyperperiod: 1 base tick (1/150 s)");
-    expect(jointLine(jointPeriod(discreteRoot)!)).toBe("the chart spans the joint period with Δt_frame: 3 base ticks (1/50 s), 2 frames");
-    const one = edited("discrete_root_deployment", (d) => {
-      d.deployment.dt_frame = { num: 1, den: 50 };
-      d.deployment.h_max = { num: 1, den: 50 };
-    });
-    expect(jointLine(jointPeriod(one)!)).toBe("the chart spans the joint period with Δt_frame: 3 base ticks (1/50 s), 1 frame");
-  });
-  it("puts base tick n at n pitches from the margin, and frame top k at k·Δt_frame/Δt_base ticks, between ticks when that is no whole", () => {
-    const fit = chartFit(jointPeriod(timingDep)!, frameLines(timingDep)!, 1000) as DrawnFit;
+  it("puts base tick n at n pitches from the margin", () => {
+    const fit = fitOf(timingDep, 1000) as DrawnFit;
     expect([tickX(0n, fit), tickX(5n, fit)]).toEqual([CHART_PAD, CHART_PAD + 5 * CHART_PITCH]);
-    expect(frameTopX(2n, jointPeriod(timingDep)!, fit)).toBe(tickX(6n, fit));
-    const m = edited("library_deployment", (d) => (d.deployment.dt_frame = { num: 3, den: 200 }));
-    const joint = jointPeriod(m)!, half = chartFit(joint, frameLines(m)!, 600) as DrawnFit;
-    expect(half.tickPx).toBe(20);
-    expect([frameTopX(1n, joint, half), frameTopX(2n, joint, half)]).toEqual([CHART_PAD + 30, tickX(3n, half)]);
   });
-  it("marks a row due from Φ₀ every D₀ base ticks over the joint period", () => {
-    const joint = jointPeriod(libDep)!, rows = chartRows(libDep);
-    expect(rows.map((r) => dueTicks(r, joint))).toEqual([
+  it("marks a row due from Φ₀ every D₀ base ticks over the hyperperiod", () => {
+    const h = hyperperiod(libDep)!;
+    expect(chartRows(libDep).map((r) => dueTicks(r, h))).toEqual([
       [0n, 1n, 2n, 3n, 4n, 5n, 6n, 7n, 8n, 9n], [0n, 2n, 4n, 6n, 8n], [1n, 3n, 5n, 7n, 9n], [0n],
     ]);
-    const tj = jointPeriod(timingDep)!, staggered = chartRows(timingDep).find((r) => r.D === 30)!;
-    expect(dueTicks(staggered, tj)).toEqual(Array.from({ length: 12 }, (_, i) => BigInt(1 + 30 * i)));
-    for (const r of chartRows(timingDep)) for (const k of dueTicks(r, tj)) expect(r.due(k)).toBe(true);
+    const ht = hyperperiod(timingDep)!, staggered = chartRows(timingDep).find((r) => r.D === 30)!;
+    expect(dueTicks(staggered, ht)).toEqual(Array.from({ length: 12 }, (_, i) => BigInt(1 + 30 * i)));
+    for (const r of chartRows(timingDep)) for (const k of dueTicks(r, ht)) expect(r.due(k)).toBe(true);
   });
 });
 
