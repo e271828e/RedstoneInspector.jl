@@ -1021,7 +1021,15 @@ at `9b2f37d`. The notes,
 readings and the look. Facts the next briefs take: the gate stands at 939
 unit tests, 890 browser checks passed and 4 skipped, 2 checks in `npm run
 live` and 131 Julia tests; the 34 fixtures hold 1,778,808 bytes;
-`library_deployment` alone holds `localization_abstol`.*
+`library_deployment` alone holds `localization_abstol`. v0.1.10 released it
+the same day, at `ee16d0c` with the bot's `8496d56`, every job of run
+52164872393 green. On the hosted page, in Chromium and Firefox, the eight
+example links each loaded and reloaded three times with no page error, the
+eight images answered 200 as PNGs, the about section read 0.1.10 and major
+6, and a dropped `library_deployment` and `events_deployment` showed the
+timing tab's head and the two forms of the tolerance; the check is
+`increments/20261227_step_loop/probes/hosted.spec.ts`. The hosted page and
+the installed bundle read 6.0 from then.*
 
 **Parallelism.** The Julia track runs beside the frontend track by
 default: different language, files and suite, no merge risk, and it fills

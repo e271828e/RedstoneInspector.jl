@@ -82,4 +82,5 @@ pass, 890 with the same 4 skipped. The Julia tests and `npm run live` were not r
 
 ## Left
 
-- The core's `show(::Deployment)` in the order of the look's ruling 1.
+- The core's `show(::Deployment)` in the order of the look's ruling 1, built on the core's branch
+  `show_deployment` and not merged yet.
