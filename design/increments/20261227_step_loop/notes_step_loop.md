@@ -56,7 +56,7 @@ On 2026-12-27.
    on the head list's first line. `Δt_base` goes below them or in the "Hyperperiod" section, and the
    REPL conforms. It is built below them: the section is absent where nothing is discrete, and such a
    deployment can still hold a base tick. It then has no second line where it holds none. The core's
-   `show(::Deployment)` is still to change.
+   `show(::Deployment)` conforms since its `78b722a1`.
 2. **Readings 2 and 3 stand.**
 3. **The help page's sentence on `Δt_base` changes.** It now says that every period and phase of the
    discrete schedule is a whole number of base ticks.
@@ -78,9 +78,5 @@ is the same: 890 checks passed and 4 skipped, the clipboard's under Firefox, and
 Since then the fixtures changed in the core's package folder alone, `VpQLt` for `1pytG`.
 
 After the changes of the user's look, the same day: 939 unit tests, the checker and the browser checks
-pass, 890 with the same 4 skipped. The Julia tests and `npm run live` were not run again.
-
-## Left
-
-- The core's `show(::Deployment)` in the order of the look's ruling 1, built on the core's branch
-  `show_deployment` and not merged yet.
+pass, 890 with the same 4 skipped. The whole gate passed again on the release's commit, `ee16d0c`, the
+131 Julia tests, the fixtures' drift check and the 2 checks of `npm run live` included.
