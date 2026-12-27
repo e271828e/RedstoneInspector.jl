@@ -503,7 +503,7 @@ stage 1 built can follow a running simulation and, in stage 4, command it.
   Added 2026-12-14: under the core's D-518 every leaf is an isbits `Real`
   or an enum, so no opaque leaf remains, and a snapshot can cross a
   process boundary as bytes.
-- The log-tail view: a per-frame copy of the reference vector, or a bounded
+- The log-tail view: a per-step copy of the reference vector, or a bounded
   tail accessor, with its torn-free guarantee against the loop's append and
   compaction (§11.2). Whether the compiled `Reader` of §14.4 is the right
   per-snapshot extractor, and what it costs to hold one per subscribed
@@ -535,7 +535,7 @@ stage 1 built can follow a running simulation and, in stage 4, command it.
   door to the next and refuses `attach!` in `initialized` (D-522), so
   `inspect(sim)` is legal while `built` or `stopped`. On an open run the
   way round is `stop!(sim)` and `step!(sim)`, which close the run with no
-  frame advanced, then `inspect(sim)` and a door, `init!` again or
+  step taken, then `inspect(sim)` and a door, `init!` again or
   `restore!` of a checkpoint taken first. Whether the sugar names that
   sequence itself or passes the core's refusal on is open. Added
   2026-12-14.
@@ -546,16 +546,17 @@ stage 1 built can follow a running simulation and, in stage 4, command it.
   session of that day and unverified:
   1. The client numbers its writes, and the bridge stages them.
   2. The bridge later reads its staging cell empty. Every write so far was
-     drained at some frame top.
+     drained at some step's start.
   3. The next snapshot the bridge receives was published after that drain,
      so it carries those writes.
   4. With that snapshot the bridge names the last number applied, and the
      client drops its entries up to it.
 
-  A loop that orders its two reads has no window between a drain and that
-  frame's publication, which §11.7 admits for an in-process peek. For a
-  device that stages from one task the fact is one atomic load of the
-  cell's word, with no allocation. Open in it:
+  A loop that orders its two reads has no window between a drain and the
+  publication that follows it, at that step's first boundary, which §11.7
+  admits for an in-process peek. For a device that stages from one task
+  the fact is one atomic load of the cell's word, with no allocation.
+  Open in it:
   - An empty cell is not always an applied write. A door drops a pending
     batch and replay discards it, and the candidate does not say what the
     bridge tells the client across a door.

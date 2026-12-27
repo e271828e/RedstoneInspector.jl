@@ -464,16 +464,16 @@ the user away): both stood open in the core's `pending.md`.*
 
 9. **The timing tab: the notation's home, a deployment filling the
    tables in.** At the head, for a deployment, a short list on two lines, a colon
-   after each name, in the order `show(::Deployment)` prints them:
+   after each name, the method's quantities on the first and the base
+   tick on the second:
 
    ```
-   h_max: 1/100 s   Δt_base: 1/300 s
-   algorithm: RK4()
+   algorithm: BS3(reltol = 1.0e-6, abstol = 1.0e-9)   h_max: 1/100 s   h_min: 1/400 s   attempt_budget: 7
+   Δt_base: 1/100 s
    ```
 
-   Under an algorithm that proposes its steps, and no other, `h_min` ends
-   the first line and `attempt_budget` the second, since a fixed-step
-   method uses neither. The three event parameters head the events tab
+   `h_min` and `attempt_budget` show under an algorithm that proposes its
+   steps, and no other, since a fixed-step method uses neither. The three event parameters head the events tab
    (`workspace.md` answer 6). The chart
    of answer 11 stands under the list. The equations of answer 3 are the
    help page's alone. A deployment adds columns to the tables a build has and
@@ -535,8 +535,8 @@ the user away): both stood open in the core's `pending.md`.*
    Where the model has no discrete primitive, the tab holds no table and
    no Base grid section. It reads "No discrete primitives.", under the
    head list on a deployment and alone otherwise, without the build's
-   closing sentence. The head list omits `Δt_base` where the file holds
-   no `dt_base`. The core leaves it out when no keyword gave a base tick
+   closing sentence. The head list has no `Δt_base` line where the file
+   holds no `dt_base`. The core leaves it out when no keyword gave a base tick
    and the structure has no anchor, which implies that nothing is
    discrete (its D-484).
    *Amended 2026-11-23 (the record at the new pin, the user away): the
@@ -599,7 +599,12 @@ the user away): both stood open in the core's `pending.md`.*
    `h_min` and `attempt_budget` after the algorithm on the second, and on
    the third the steps per frame with the rows that split frames. The
    core has no frame, and gives no count of the steps between ticks in
-   its place.*
+   its place. Amended 2026-12-27 (the user's look at that increment, its
+   ruling 1): the list as first built without the frame had `h_max`,
+   `Δt_base` and `h_min` on one line, `show`'s order of that day, and the
+   algorithm with `attempt_budget` on the other. `Δt_base` keeps a line in
+   the head and does not move to the chart's section, which a model with
+   no discrete primitive lacks.*
    *Why:* the build's `2·Δt_base` and the deployment's `1/50 s` are one
    cell before and after binding, which is the relation the notation
    exists to show. The list sits beside what depends on it: `Δt_base` is

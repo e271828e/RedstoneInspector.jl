@@ -193,14 +193,14 @@ describe("a deployment with no base tick: continuous_deployment, descent keyed a
     expect(boundOf(cont)).toEqual({ base: undefined, hMax: q(1, 100), hMin: undefined, anchors: [{ D: 1, phi: 0 }] });
   });
   it("the head list omits Δt_base; no hyperperiod and no chart; the key false", () => {
-    expect(headList(cont)).toEqual([[{ label: "h_max", value: "1/100 s" }], [{ label: "algorithm", value: "RK4()" }]]);
+    expect(headList(cont)).toEqual([[{ label: "algorithm", value: "RK4()" }, { label: "h_max", value: "1/100 s" }]]);
     expect([hyperperiod(cont), chartRows(cont)]).toEqual([undefined, []]);
     expect(hasDiscrete(cont)).toBe(false);
   });
   it("a given base tick on it shows in the head list, and the key stays false (an inline copy with dt_base)", () => {
     const given = edited("continuous_deployment", (d) => (d.deployment.dt_base = { num: 1, den: 100 }));
     expect(boundOf(given)!.base).toEqual(q(1, 100));
-    expect(headList(given)![0]).toEqual([{ label: "h_max", value: "1/100 s" }, { label: "Δt_base", value: "1/100 s" }]);
+    expect(headList(given)![1]).toEqual([{ label: "Δt_base", value: "1/100 s" }]);
     expect(hasDiscrete(given)).toBe(false);
   });
 });
@@ -208,34 +208,37 @@ describe("a deployment with no base tick: continuous_deployment, descent keyed a
 describe("a derived base tick over continuous parts: anchored_continuous_deployment, descent keyed as craft at Absolute(1//50) with no Δt_base", () => {
   it("reads the derived base tick and the anchor; the head list holds Δt_base 1/50 s; no hyperperiod and no chart", () => {
     expect(boundOf(anchoredCont)).toMatchObject({ base: q(1, 50), hMax: q(1, 100), anchors: [{ D: 1, phi: 0 }, { D: 1, phi: 0 }] });
-    expect(headList(anchoredCont)![0]).toEqual([{ label: "h_max", value: "1/100 s" }, { label: "Δt_base", value: "1/50 s" }]);
+    expect(headList(anchoredCont)![1]).toEqual([{ label: "Δt_base", value: "1/50 s" }]);
     expect([hyperperiod(anchoredCont), chartRows(anchoredCont)]).toEqual([undefined, []]);
   });
 });
 
 describe("the head list (answer 9)", () => {
-  it("timing_deployment: two lines, the step bound with the base tick, then the algorithm; no h_min and no attempt_budget", () => {
+  it("timing_deployment: two lines, the algorithm with its step bound, then the base tick; no h_min and no attempt_budget", () => {
     expect(headList(timingDep)).toEqual([
-      [{ label: "h_max", value: "1/100 s" }, { label: "Δt_base", value: "1/300 s" }],
-      [{ label: "algorithm", value: "RK4()" }],
+      [{ label: "algorithm", value: "RK4()" }, { label: "h_max", value: "1/100 s" }],
+      [{ label: "Δt_base", value: "1/300 s" }],
     ]);
   });
   it("a build has no head list", () => {
     expect(headList(fixtureModel("timing"))).toBeUndefined();
   });
-  it("a proposing method's list shows h_min after Δt_base and attempt_budget after the algorithm (an inline copy)", () => {
+  it("a proposing method's line ends in h_min and attempt_budget (an inline copy)", () => {
     const proposing = edited("library_deployment", (d) => {
       d.deployment.algorithm = { text: "BS3(reltol = 1.0e-6, abstol = 1.0e-9)", proposes: true };
       d.deployment.h_min = { num: 1, den: 400 };
     });
     expect(headList(proposing)).toEqual([
-      [{ label: "h_max", value: "1/100 s" }, { label: "Δt_base", value: "1/100 s" }, { label: "h_min", value: "1/400 s" }],
-      [{ label: "algorithm", value: "BS3(reltol = 1.0e-6, abstol = 1.0e-9)" }, { label: "attempt_budget", value: "7" }],
+      [
+        { label: "algorithm", value: "BS3(reltol = 1.0e-6, abstol = 1.0e-9)" }, { label: "h_max", value: "1/100 s" },
+        { label: "h_min", value: "1/400 s" }, { label: "attempt_budget", value: "7" },
+      ],
+      [{ label: "Δt_base", value: "1/100 s" }],
     ]);
   });
   it("a fixed-step method with h_min set shows neither h_min nor attempt_budget (an inline copy)", () => {
     const m = edited("library_deployment", (d) => (d.deployment.h_min = { num: 1, den: 400 }));
-    expect(headList(m)!.flat().map((x) => x.label)).toEqual(["h_max", "Δt_base", "algorithm"]);
+    expect(headList(m)!.flat().map((x) => x.label)).toEqual(["algorithm", "h_max", "Δt_base"]);
   });
 });
 

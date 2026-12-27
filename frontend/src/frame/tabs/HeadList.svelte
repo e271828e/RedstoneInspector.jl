@@ -1,6 +1,6 @@
 <script lang="ts">
   // A tab's head list (deployment_overlay.md answer 9, workspace.md answer 6): a line each of label and value pairs,
-  // a colon after each name, the value in code. The timing tab's two lines and the events tab's one.
+  // a colon after each name, the value in code. The timing tab's one or two lines and the events tab's one.
   import type { HeadItem } from "../../lib/timing";
 
   let { lines }: { lines: HeadItem[][] } = $props();

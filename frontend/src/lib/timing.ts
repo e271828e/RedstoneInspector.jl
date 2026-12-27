@@ -255,9 +255,9 @@ export interface HeadItem {
 }
 
 /**
- * The head list of a deployment's tab, two lines in the order of `show`: the step's bounds and the base tick in seconds,
- * then the algorithm. `h_min` and `attempt_budget` show for a proposing algorithm alone; the event parameters head the
- * events tab (`events.ts`). Undefined for a build.
+ * The head list of a deployment's tab: the method's line, the algorithm with its step bounds and budget, then the base
+ * tick's, absent where the file holds none. `h_min` and `attempt_budget` show for a proposing algorithm alone; the event
+ * parameters head the events tab (`events.ts`). Undefined for a build.
  */
 export function headList(model: Model): HeadItem[][] | undefined {
   const bound = boundOf(model), d = model.descriptor;
@@ -265,14 +265,12 @@ export function headList(model: Model): HeadItem[][] | undefined {
   const { algorithm, attempt_budget } = d.deployment;
   return [
     [
-      { label: "h_max", value: seconds(bound.hMax) },
-      ...(bound.base ? [{ label: "Δt_base", value: seconds(bound.base) }] : []),
-      ...(algorithm.proposes && bound.hMin ? [{ label: "h_min", value: seconds(bound.hMin) }] : []),
-    ],
-    [
       { label: "algorithm", value: algorithm.text },
+      { label: "h_max", value: seconds(bound.hMax) },
+      ...(algorithm.proposes && bound.hMin ? [{ label: "h_min", value: seconds(bound.hMin) }] : []),
       ...(algorithm.proposes ? [{ label: "attempt_budget", value: `${attempt_budget}` }] : []),
     ],
+    ...(bound.base ? [[{ label: "Δt_base", value: seconds(bound.base) }]] : []),
   ];
 }
 

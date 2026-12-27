@@ -57,8 +57,8 @@ const head = (page: Page) => body(page).locator("dl.head").evaluateAll((ls) => l
 test("timing_deployment: the head list's two lines, a colon after each name, no h_min, no attempt_budget and no event parameter, the values in the code font", async ({ page }) => {
   await timingOf(page, "timing_deployment");
   expect(await head(page)).toEqual([
-    [["h_max:", "1/100 s"], ["Δt_base:", "1/300 s"]],
-    [["algorithm:", "RK4()"]],
+    [["algorithm:", "RK4()"], ["h_max:", "1/100 s"]],
+    [["Δt_base:", "1/300 s"]],
   ]);
   // two lines on the screen, one under the other
   const tops = await body(page).locator("dl.head").evaluateAll((ls) => ls.map((l) => [...l.querySelectorAll(".item")].map((i) => Math.round(i.getBoundingClientRect().top))));
@@ -86,21 +86,21 @@ test("every deployment: no word of the core's retired frame on the timing and ev
   }
 });
 
-test("a proposing algorithm with an h_min (an inline copy of library_deployment): h_min after Δt_base, attempt_budget after the algorithm", async ({ page }) => {
+test("a proposing algorithm with an h_min (an inline copy of library_deployment): h_min and attempt_budget end the algorithm's line, Δt_base below", async ({ page }) => {
   await timingOf(page, "library_deployment", edited("library_deployment", (d) => {
     d.deployment.algorithm = { text: "BS3()", proposes: true };
     d.deployment.h_min = { num: 1, den: 400 };
   }));
   expect(await head(page)).toEqual([
-    [["h_max:", "1/100 s"], ["Δt_base:", "1/100 s"], ["h_min:", "1/400 s"]],
-    [["algorithm:", "BS3()"], ["attempt_budget:", "7"]],
+    [["algorithm:", "BS3()"], ["h_max:", "1/100 s"], ["h_min:", "1/400 s"], ["attempt_budget:", "7"]],
+    [["Δt_base:", "1/100 s"]],
   ]);
   await shot(page, "library_deployment_proposing", "", "timing-tab");
 });
 
 test("a fixed-step algorithm with h_min set (an inline copy of library_deployment): neither h_min nor attempt_budget", async ({ page }) => {
   await timingOf(page, "library_deployment", edited("library_deployment", (d) => (d.deployment.h_min = { num: 1, den: 400 })));
-  expect(await head(page)).toEqual([[["h_max:", "1/100 s"], ["Δt_base:", "1/100 s"]], [["algorithm:", "RK4()"]]]);
+  expect(await head(page)).toEqual([[["algorithm:", "RK4()"], ["h_max:", "1/100 s"]], [["Δt_base:", "1/100 s"]]]);
   await expect(body(page).locator('[data-item="h_min"], [data-item="attempt_budget"]')).toHaveCount(0);
 });
 
@@ -323,16 +323,13 @@ test("no discrete primitive: descent's and failure_probe's tab holds the one sen
   }
 });
 
-test("continuous_deployment, descent keyed as craft at Relative(2, 1): the head list without Δt_base, its two lines, then the one sentence alone, no table, no chart and no closing sentence; the sentence as far under the head list as timing_deployment's first heading", async ({ page }) => {
+test("continuous_deployment, descent keyed as craft at Relative(2, 1): the head list without Δt_base, its one line, then the one sentence alone, no table, no chart and no closing sentence; the sentence as far under the head list as timing_deployment's first heading", async ({ page }) => {
   await timingOf(page, "timing_deployment");
   await expect(body(page).locator("dl.head").last()).toBeVisible();
   const headingGap = await underHead(page);
   expect(headingGap).toBeGreaterThan(4);
   await timingOf(page, "continuous_deployment");
-  expect(await head(page)).toEqual([
-    [["h_max:", "1/100 s"]],
-    [["algorithm:", "RK4()"]],
-  ]);
+  expect(await head(page)).toEqual([[["algorithm:", "RK4()"], ["h_max:", "1/100 s"]]]);
   await expect(body(page).locator("p.empty")).toHaveText(["No discrete primitives."]);
   await expect(body(page).locator("table, h3, p.deployment-note, .chart, div.grid-report")).toHaveCount(0);
   expect(await underHead(page)).toBeCloseTo(headingGap, 1);
@@ -344,8 +341,8 @@ test("anchored_continuous_deployment, descent keyed as craft at Absolute(1//50):
   expect([d.deployment.schedule.anchors.length, !!d.deployment.build.structure.grid.admissible]).toEqual([1, true]);
   await timingOf(page, "anchored_continuous_deployment");
   expect(await head(page)).toEqual([
-    [["h_max:", "1/100 s"], ["Δt_base:", "1/50 s"]],
-    [["algorithm:", "RK4()"]],
+    [["algorithm:", "RK4()"], ["h_max:", "1/100 s"]],
+    [["Δt_base:", "1/50 s"]],
   ]);
   await expect(body(page).locator("p.empty")).toHaveText(["No discrete primitives."]);
   await expect(body(page).locator("table.anchors, div.grid-report, table, p.deployment-note, .chart")).toHaveCount(0);
@@ -356,7 +353,7 @@ test("anchored_continuous_deployment, descent keyed as craft at Absolute(1//50):
 
 test("a given base tick on a continuous-only deployment (an inline copy of continuous_deployment with dt_base): Δt_base in the head list, still the one sentence and no table", async ({ page }) => {
   await timingOf(page, "continuous_deployment", edited("continuous_deployment", (d) => (d.deployment.dt_base = { num: 1, den: 100 })));
-  expect((await head(page))[0]).toEqual([["h_max:", "1/100 s"], ["Δt_base:", "1/100 s"]]);
+  expect((await head(page))[1]).toEqual([["Δt_base:", "1/100 s"]]);
   await expect(body(page).locator("p.empty")).toHaveText(["No discrete primitives."]);
   await expect(body(page).locator("table, h3, p.deployment-note, .chart")).toHaveCount(0);
   await shot(page, "continuous_deployment_dt_base", "", "timing-tab");

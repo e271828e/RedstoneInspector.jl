@@ -27,7 +27,8 @@ Each is the builder's, and the user's look can change it.
 1. **The head list has two lines,** the step's bounds with the base tick, then the algorithm. They
    stand in the order of `show(::Deployment)`. `h_min` ends the first line and `attempt_budget` the
    second, under a proposing method alone. *Rejected:* `Δt_base` alone on the first line, as the
-   removal left it. A deployment with no base tick would then have an empty line.
+   removal left it. A deployment with no base tick would then have an empty line. *Changed by the
+   user's look, ruling 1 below.*
 2. **An omitted chart is said on the hyperperiod's line,** `hyperperiod: … (… s), chart omitted`, as
    `show(::Schedule)` says it. *Rejected:* the line of its own, which would give the hyperperiod's
    length a second time now that the joint period is gone.
@@ -47,6 +48,21 @@ Each is the builder's, and the user's look can change it.
 7. **The title of the `localized` head says "at boundaries only".** The core's §10.4 now says so, since
    a `t*` is a boundary inside a step.
 
+## The user's look
+
+On 2026-12-27.
+
+1. **The method's quantities stand together,** the algorithm, `h_max`, `h_min` and `attempt_budget`
+   on the head list's first line. `Δt_base` goes below them or in the "Hyperperiod" section, and the
+   REPL conforms. It is built below them: the section is absent where nothing is discrete, and such a
+   deployment can still hold a base tick. It then has no second line where it holds none. The core's
+   `show(::Deployment)` is still to change.
+2. **Readings 2 and 3 stand.**
+3. **The help page's sentence on `Δt_base` changes.** It now says that every period and phase of the
+   discrete schedule is a whole number of base ticks.
+4. **`design/initial_design.md` speaks of steps** in the four places of its stage 2 questions that
+   spoke of the core's frame.
+
 ## Found in the core
 
 The schema's `oneOf` on the tolerance had branches with a `required` alone. `json2ts` turned them
@@ -61,12 +77,12 @@ core, `bd0dfa7d`. The browser suites ran just before it, against the core's `cdf
 is the same: 890 checks passed and 4 skipped, the clipboard's under Firefox, and 2 in `npm run live`.
 Since then the fixtures changed in the core's package folder alone, `VpQLt` for `1pytG`.
 
+After the changes of the user's look, the same day: 939 unit tests, the checker and the browser checks
+pass, 890 with the same 4 skipped. The Julia tests and `npm run live` were not run again.
+
 ## Left
 
-- The user's look at the page. The screenshots are in
-  `../RedstoneInspector.jl-worktrees/step_loop_shots/`.
+- The core's `show(::Deployment)` in the order of the look's ruling 1.
 - The clearance, then the merge to master, the version in `Project.toml` and the push, which
   releases (`CONTRIBUTING.md`, "Releasing").
 - The roadmap's entry, and the bullet in `design/pending.md` retired.
-- `design/initial_design.md` speaks of the core's frame in about four places of its stage 2
-  questions, which were left for the user.
