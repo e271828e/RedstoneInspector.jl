@@ -15,6 +15,11 @@ breaking by block pairs, the `NoFeedthrough` mark in the detail pane, and the
 tutorial's models, hosted, with their images as the user approved them,
 have landed (`roadmap.md`).
 
+- **The inspector without the core's frame**, for format 6.0, built on the
+  branch `step_loop` against the core's branch of that name
+  (`increments/20261227_step_loop/notes_step_loop.md`). Left: the user's
+  look at the timing and events tabs, the core's push, then the pin, the
+  fixtures' drift check and the release.
 - **After the core's first release.** The bundle's docs constant flips
   from `dev/` to `stable/` (`build_release.md` answer 7). The first pin
   bump to the registered core turns the root's `[sources]` revision into a

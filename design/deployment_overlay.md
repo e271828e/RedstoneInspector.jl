@@ -35,8 +35,8 @@ the user away): both stood open in the core's `pending.md`.*
    `show` prints of a `Build` or a `Deployment`, or the facts from which a
    client derives it exactly, and no internals. The second clause covers
    what the client already derives, the feedthrough edges and the routes,
-   and now the hyperperiod, the steps per frame, each schedule row's
-   exact seconds and the chart over the joint period. One printed thing
+   and now the hyperperiod, each schedule row's exact seconds and the
+   chart of the ticks over one hyperperiod. One printed thing
    stays out: the build's activation list, which is the state of a cache.
    The rule replaces §13.9's sentence that version one carries "what a
    client needs to draw and explain the component tree". The rule binds
@@ -51,7 +51,10 @@ the user away): both stood open in the core's `pending.md`.*
    a deployment with no base tick): the page had no case where it shows
    less than `show`. Amended 2026-11-29 (the review of the pin bump to
    the core's `ecae8cb`): the case named the tables and the pane alone,
-   where an anchor over continuous parts also gives a grid report.*
+   where an anchor over continuous parts also gives a grid report.
+   Amended 2026-12-27 (the core's D-585,
+   `increments/20261227_step_loop/`): the clause named the steps per
+   frame, and the chart ran over the joint period.*
    *Why:* `initial_design.md` answer 5 already titles the content "the
    artifacts' facts plus instance context", and answer 9 has the page
    "turn what `show` prints today into something to navigate", so the
@@ -70,9 +73,10 @@ the user away): both stood open in the core's `pending.md`.*
    been made, so the rules bind. The core's D-493 moved the format to 2.0,
    and its D-500 to 3.0, a major bump since a 2.0 reader would draw
    feedthrough edges into the faces 3.0 marks. Its D-512 moved it to 4.0,
-   and its D-518 to 5.0, whose `abstract` and `refused` kinds a 4.0
-   reader does not know. The page reads 5.0 since the pin bump to
-   the core's `c200f37`. A file that an older core
+   its D-518 to 5.0, whose `abstract` and `refused` kinds a 4.0 reader
+   does not know, and its D-585 to 6.0, which drops two fields a 5.0
+   reader requires, `dt_frame` and `localization_tol`. The page reads
+   6.0. A file that an older core
    wrote states an older major, so the header's major
    alone refuses it, in the words it uses for any other major
    (`workspace.md` answer 10). The page keeps no check by structure and
@@ -111,7 +115,9 @@ the user away): both stood open in the core's `pending.md`.*
    `increments/20261202_pin_8f25b20/`). Amended 2026-12-04 (the pin bump
    to the core's `956242b`, the user away): the format stood at 2.0.
    Amended 2026-12-14 (the core's D-518): the answer named the moves to
-   2.0 and 3.0 alone, and said an older file read 1.0 or 2.0.*
+   2.0 and 3.0 alone, and said an older file read 1.0 or 2.0. Amended
+   2026-12-27 (the core's D-585): the page read 5.0 since the pin bump
+   to the core's `c200f37`.*
    *Why:* D-433's annotation, D-434 and D-437 each added to version one
    unbumped, "no reader to protect while unreleased", and a rule replaces
    the repeated exception. A minor bump only adds fields, so a 1.1 schema
@@ -205,13 +211,12 @@ the user away): both stood open in the core's `pending.md`.*
    ```json
    "deployment": {
      "build":     { … },
-     "dt_frame":  {"num": 1, "den": 100},
-     "dt_base":   {"num": 1, "den": 100},
      "h_max":     {"num": 1, "den": 100},
+     "dt_base":   {"num": 1, "den": 100},
      "h_min":     {"num": 1, "den": 100000},
      "algorithm": {"text": "BS3(reltol = 1.0e-6, abstol = 1.0e-9)", "proposes": true},
      "firing_budget": 4,
-     "localization_tol": 1.0e-6,
+     "localization_reltol": 1.0e-6,
      "localization_budget": 8,
      "attempt_budget": 7,
      "schedule":  { … },
@@ -219,14 +224,19 @@ the user away): both stood open in the core's `pending.md`.*
    }
    ```
 
-   `h_max` is the resolved bound. `dt_base` is present only where the
+   `h_max` is the longest step, which every deployment gives (the core's
+   D-578). `dt_base` is present only where the
    deployment binds a base tick: the core leaves it out when no keyword
    gave one and the structure has no anchor, and then nothing is
    discrete (its D-484). `h_min` is present only when set. A
    proposing method requires one, and a fixed-step method may carry one
    that it does not use. The
    algorithm is the text its `show` prints and one flag, `proposes`, which
-   decides whether the steps per frame are a count or a range. `warnings`
+   says whether `h_max` sets the steps or only bounds them. The
+   localization tolerance stands under the name of the form the
+   deployment holds, `localization_reltol`, a fraction of the step's
+   length, or `localization_abstol`, in seconds, and never both (the
+   core's D-582). `warnings`
    holds the deployment's own, encoded as the build's are, an empty array
    when there are none, as it always is since the core's D-485 retired
    the one kind that filled it. The diagnostics tab lists them after the build's
@@ -245,7 +255,12 @@ the user away): both stood open in the core's `pending.md`.*
    2026-11-29 (the pin bump to the core's `ecae8cb`): `dt_base` was
    always present, and `GridUtilization` filled `warnings` on a derived
    base tick. The checks now show a deployment's own warning on an inline
-   copy of `timing_deployment` (answer 16).*
+   copy of `timing_deployment` (answer 16). Amended 2026-12-27 (the
+   core's D-578, D-582 and D-585, `increments/20261227_step_loop/`): the
+   body opened with `dt_frame`, `h_max` was the bound resolved against
+   it, `proposes` decided whether the steps per frame were a count or a
+   range, and the tolerance was `localization_tol`, a fraction of
+   `Δt_frame`.*
    *Why:* the two periods are the `Deployment`'s fields, where the
    `Schedule` holds neither. The frame positions the frame tops against
    the schedule, which the chart draws. The algorithm, the step bounds
@@ -394,8 +409,8 @@ the user away): both stood open in the core's `pending.md`.*
    symbols as `show` prints them. Increment 10 drew none of it. Increment
    10b draws the events in three places: a pill on the block
    (`visual_grammar.md` answer 11), a section in the pane and a fifth
-   drawer tab, whose head holds `firing_budget`, `localization_tol` and
-   `localization_budget` (`workspace.md` answers 4 and 6). The drawing
+   drawer tab, whose head holds `firing_budget`, the localization
+   tolerance and `localization_budget` (`workspace.md` answers 4 and 6). The drawing
    asks nothing more of the format. The guard and handler locations wait
    with the stage functions' (`pending.md`).
    *Amended 2026-11-27 (increment 10b's design session,
@@ -427,14 +442,19 @@ the user away): both stood open in the core's `pending.md`.*
 
 8. **The hyperperiod: derived by the client.** The page computes the
    least common multiple of the rows' `D₀` with `BigInt` and shows it in
-   base ticks with the seconds in parentheses, `360 base ticks (6/5 s)`,
-   as it shows the two spans of answer 11. A deployment with no discrete primitive
+   base ticks with the seconds in parentheses, `360 base ticks (6/5 s)`.
+   Where the timeline is omitted (answer 11) the line ends in "chart
+   omitted". A deployment with no discrete primitive
    has no rows, and the page then shows no hyperperiod and no chart.
    *Amended 2026-11-23 (the record at the new pin, the user away): the
    case with no rows was unstated. `show(::Deployment)` prints "no rows"
    there and no chart. Amended 2026-11-24 (increment 10's look, 1.3): the
    seconds followed a comma. Amended 2026-11-24 (the pin bump to the
-   core's `fcd3660`, the user away): the rows' `D₀` was written `D`.*
+   core's `fcd3660`, the user away): the rows' `D₀` was written `D`.
+   Amended 2026-12-27 (the core's D-585,
+   `increments/20261227_step_loop/`): the joint period of answer 11
+   showed in the same form, and an omitted timeline had a line of its
+   own, which gave the joint period's length.*
    *Why:* the core holds it as a `BigInt`, since coprime periods take it
    past `Int`, and a JSON number is exact in JavaScript only below
    `2^53`. The derivation is one lcm over integers the file holds, and
@@ -443,18 +463,17 @@ the user away): both stood open in the core's `pending.md`.*
    string.
 
 9. **The timing tab: the notation's home, a deployment filling the
-   tables in.** At the head, for a deployment, a short list on three lines, a colon
-   after each name:
+   tables in.** At the head, for a deployment, a short list on two lines, a colon
+   after each name, in the order `show(::Deployment)` prints them:
 
    ```
-   Δt_frame: 1/100 s   Δt_base: 1/300 s
-   algorithm: RK4()   h_max: 1/100 s
-   steps per unsplit frame: 1   rows that split frames: staggered
+   h_max: 1/100 s   Δt_base: 1/300 s
+   algorithm: RK4()
    ```
 
-   `h_min` and `attempt_budget` follow `h_max` under an algorithm that
-   proposes its steps, and no other, since a fixed-step method uses
-   neither. The three event parameters head the events tab
+   Under an algorithm that proposes its steps, and no other, `h_min` ends
+   the first line and `attempt_budget` the second, since a fixed-step
+   method uses neither. The three event parameters head the events tab
    (`workspace.md` answer 6). The chart
    of answer 11 stands under the list. The equations of answer 3 are the
    help page's alone. A deployment adds columns to the tables a build has and
@@ -508,16 +527,7 @@ the user away): both stood open in the core's `pending.md`.*
    path. A build's tab ends with a sentence saying that the columns
    in base ticks and the chart need a deployment.
 
-   The steps per frame are derived, as `show(::Deployment)` prints them.
-   A fixed-step method takes `⌈Δt_frame / h_max⌉`. A proposing one takes
-   from that count up to `⌊Δt_frame / h_min⌋`, which is never below the
-   lower count, since the core refuses an `h_min` above half of `h_max`
-   (its D-463). A row's ticks all land on frame tops when
-   `Δt_frame` divides both `D₀·Δt_base` and `Φ₀·Δt_base`, and the row
-   splits frames otherwise. Where some row splits, the list calls the
-   count the steps per unsplit frame and names the rows that split, in
-   an item of their own, each by its path as the components' table shows it,
-   the root's as `/`. That table sorts on request by `Δt`, by the exact
+   The components' table sorts on request by `Δt`, by the exact
    value on a deployment and in the palette's order on a build, where an
    `A₀` row's `Δt` is a symbol. This
    amends `workspace.md` answer 6.
@@ -583,7 +593,13 @@ the user away): both stood open in the core's `pending.md`.*
    report, which the tab hides too. Amended 2026-11-30 (the inline copies
    unit, `increments/20261129_inline_copies/notes_inline_copies.md`,
    ruling 3): the page held the upper count at the lower one, a guard for
-   an `h_min` above half of `h_max`, which no file holds.*
+   an `h_min` above half of `h_max`, which no file holds. Amended
+   2026-12-27 (the core's D-585, `increments/20261227_step_loop/`): the
+   list had three lines, `Δt_frame` and `Δt_base` on the first, `h_max`,
+   `h_min` and `attempt_budget` after the algorithm on the second, and on
+   the third the steps per frame with the rows that split frames. The
+   core has no frame, and gives no count of the steps between ticks in
+   its place.*
    *Why:* the build's `2·Δt_base` and the deployment's `1/50 s` are one
    cell before and after binding, which is the relation the notation
    exists to show. The list sits beside what depends on it: `Δt_base` is
@@ -693,8 +709,8 @@ the user away): both stood open in the core's `pending.md`.*
     nearest scope row; the fold's code was not read, and the oracle
     compares against the core's own rate links.
 
-11. **The chart: one row per distinct `(D₀, Φ₀)`, whole or omitted, the
-    frame tops over the joint period.** A row is everything that ticks
+11. **The chart: one row per distinct `(D₀, Φ₀)` over one hyperperiod,
+    whole or omitted.** A row is everything that ticks
     together under this deployment: its `D₀` and `Φ₀`, the swatch of every
     triple that lands on it, the count of primitives, and a mark at each
     base tick where it is due. The rows run fastest first, by `D₀` and
@@ -713,27 +729,13 @@ the user away): both stood open in the core's `pending.md`.*
     the tab's width when a tick then gets a minimum pitch, and scrolls
     sideways at that pitch otherwise. The tab's own body scrolls then,
     the rows' labels staying in view, so the drawer's keys reach it. Past the threshold it is omitted,
-    one line gives the length in base ticks and in seconds, and the rows
+    the hyperperiod's line says so, and the rows
     stay. The threshold is 500 base ticks and the minimum pitch 10 px, so
     the longest timeline drawn is a 5000 px scroll. Each base tick is a
     6 px stroke on the lane in the lighter text color, under the marks.
 
-    A mark sits at its tick's instant. One line gives the hyperperiod,
-    and a second the joint period where the span outlasts the
-    hyperperiod.
-    Vertical lines mark the frame tops at their exact positions, which
-    can fall between base ticks, the top that closes the last frame
-    among them. The timeline then spans the joint
-    period, the least common multiple of the hyperperiod and `Δt_frame`
-    taken in time, and the threshold applies to that span, to its base
-    ticks and to its frame tops alike, and the minimum pitch to the
-    finer of the base tick and the frame. Both read the frame only
-    where frame tops are drawn, and the base ticks alone otherwise. The lines
-    are drawn only when some base tick is not a frame top. Where
-    `Δt_frame` divides `Δt_base`, every base tick is one: no lines are
-    drawn, and the caption says so and gives the frames in one base
-    tick, which is 1 by default. Each row says whether its ticks all land on frame tops
-    or split frames, by answer 9's rule, as `show` does. This amends
+    A mark sits at its tick's instant, and the timeline spans the
+    hyperperiod, whose line stands above the rows (answer 8). This amends
     `workspace.md` answer 7, which had a row per triple.
     *Amended 2026-11-23 (the record at the new pin, the user away): the
     threshold counted base ticks alone, which bounds no frame tops where
@@ -755,7 +757,14 @@ the user away): both stood open in the core's `pending.md`.*
     away): the counts were written `D` and `Φ` (the core's D-478).
     Amended 2026-11-27 (the look pass, 9.1 to 9.4): the two constants
     were left to the look pass, at 1000 base ticks and 6 px, and the base
-    ticks' strokes were 4 px in the border color.*
+    ticks' strokes were 4 px in the border color. Amended 2026-12-27 (the
+    core's D-585, `increments/20261227_step_loop/`): the timeline spanned
+    the joint period, the least common multiple of the hyperperiod and
+    `Δt_frame`, with a line for it where it outlasted the hyperperiod.
+    Vertical lines marked the frame tops where some base tick was not
+    one, and a caption gave the frames in one base tick elsewhere. The
+    threshold and the pitch counted the frame where its tops were drawn.
+    Each row said whether its ticks split frames.*
     *Why:* §9.2 has the schedule answer "what coincides with what", and
     `visual_grammar.md` answer 6 keys color on the triple because where
     an anchored clock lands is the deployment's fact, which a row per
@@ -1001,26 +1010,23 @@ the user away): both stood open in the core's `pending.md`.*
 
     | fixture | what it shows |
     |---|---|
-    | `flight_modes_deployment`, `Δt_frame = 1//400`, `Δt_base = 1//200` | the tutorial's last model, the examples' largest: 20 rows on the base grid alone, on three periods under three rate scopes, three chart rows of one swatch; two frames in one base tick; two root inputs pinned by tier, and an enum root input |
-    | `library_deployment`, `Δt_frame = 1//100`, `Δt_base = 1//100` | 13 rows on 4 distinct `(D₀, Φ₀)`, `(2, 1)` among them and `(2, 0)` from two triples; a grid report with two pool entries; a base tick finer than the coarsest admissible `1//50`; events |
-    | `rates_deployment`, `Δt_frame = 1//100`, `Δt_base = 1//200` | rate scopes on anchors alone: 3 rows, 3 scope rows and a hyperperiod of 40; a frame of two base ticks, so the frame tops are drawn |
-    | `approach_deployment`, `Δt_frame = 1//400`, `Δt_base = 1//200` | chapter 7's model as the chapter deploys it, on the base grid alone: 17 rows on three periods under three rate scopes, and the examples' one event, `gear`'s `touchdown`, which 10b draws; two frames in one base tick |
-    | `events_deployment`, `Δt_frame = 1//100`, `Δt_base = 1//100`, `firing_budget = 2`, `localization_tol = 2.5e-5`, `localization_budget = 16` | the events' cases: 7 events over 5 primitives, localized and not, two keyed members and one nested two deep, a primitive with three; the event parameters off their defaults |
-    | `autopilot_deployment`, `Δt_frame = 1//400`, `Δt_base = 1//200` | chapter 5's loop, the README's pictures: 14 rows on three periods under three rate scopes, three rates at `cascade`; two frames in one base tick |
-    | `continuous_deployment`, `Δt_frame = 1//100` | `descent` keyed as `craft` at `Relative(2, 1)`, with no `Δt_base`: no `dt_base`, no schedule row and one scope row over continuous parts, so the head list without `Δt_base`, the tab's one sentence and no pane's TIMING |
-    | `anchored_continuous_deployment`, `Δt_frame = 1//100` | `descent` keyed as `craft` at `Absolute(1//50)`, with no `Δt_base`: an anchor, a grid report and a derived `Δt_base` of `1//50` with nothing discrete, so the head list with `Δt_base` and the tab's one sentence, no anchors table and no Base grid section |
-    | `whole_seconds_deployment`, `Δt_frame = 1//100`, `Δt_base = 1//1` | a grid whose coarsest tick is a whole second, so no prime line; six rows, three of them on anchors of 2147483647, 2147483629 and 2147483587 s, so a hyperperiod past `2^53` and the chart omitted at the default threshold; a component on the base grid slower than one on a 2 s anchor, so the sort by exact `Δt` leaves the palette's order |
-    | `discrete_root_deployment`, `Δt_frame = 1//100`, `Δt_base = 1//150` | a discrete primitive as the root: one row, `/`, which splits frames; a hyperperiod of one base tick; the root's own input pinned by tier; the pane's scope row reading "the root" at `(1, 0)` |
-    | `fine_base_deployment`, `Δt_frame = 1//100`, `Δt_base = 1//100` | one sample-and-hold keyed at `Absolute(1//50)`, the one anchor and the one row: a base tick finer than the coarsest admissible `1//50` with every pool factor 1, so the base grid's first line names both ticks and no sentence follows it |
+    | `flight_modes_deployment`, `h_max = 1//400`, `Δt_base = 1//200` | the tutorial's last model, the examples' largest: 20 rows on the base grid alone, on three periods under three rate scopes, three chart rows of one swatch; two root inputs pinned by tier, and an enum root input |
+    | `library_deployment`, `h_max = 1//100`, `Δt_base = 1//100`, `localization_abstol = 5e-7` | 13 rows on 4 distinct `(D₀, Φ₀)`, `(2, 1)` among them and `(2, 0)` from two triples; a grid report with two pool entries; a base tick finer than the coarsest admissible `1//50`; events, localized to a width in seconds |
+    | `rates_deployment`, `h_max = 1//100`, `Δt_base = 1//200` | rate scopes on anchors alone: 3 rows, 3 scope rows and a hyperperiod of 40 |
+    | `approach_deployment`, `h_max = 1//400`, `Δt_base = 1//200` | chapter 7's model as the chapter deploys it, on the base grid alone: 17 rows on three periods under three rate scopes, and the examples' one event, `gear`'s `touchdown`, which 10b draws |
+    | `events_deployment`, `h_max = 1//100`, `Δt_base = 1//100`, `firing_budget = 2`, `localization_reltol = 2.5e-5`, `localization_budget = 16` | the events' cases: 7 events over 5 primitives, localized and not, two keyed members and one nested two deep, a primitive with three; the event parameters off their defaults |
+    | `autopilot_deployment`, `h_max = 1//400`, `Δt_base = 1//200` | chapter 5's loop, the README's pictures: 14 rows on three periods under three rate scopes, three rates at `cascade` |
+    | `continuous_deployment`, `h_max = 1//100` | `descent` keyed as `craft` at `Relative(2, 1)`, with no `Δt_base`: no `dt_base`, no schedule row and one scope row over continuous parts, so the head list without `Δt_base`, the tab's one sentence and no pane's TIMING |
+    | `anchored_continuous_deployment`, `h_max = 1//100` | `descent` keyed as `craft` at `Absolute(1//50)`, with no `Δt_base`: an anchor, a grid report and a derived `Δt_base` of `1//50` with nothing discrete, so the head list with `Δt_base` and the tab's one sentence, no anchors table and no Base grid section |
+    | `whole_seconds_deployment`, `h_max = 1//100`, `Δt_base = 1//1` | a grid whose coarsest tick is a whole second, so no prime line; six rows, three of them on anchors of 2147483647, 2147483629 and 2147483587 s, so a hyperperiod past `2^53` and the chart omitted at the default threshold; a component on the base grid slower than one on a 2 s anchor, so the sort by exact `Δt` leaves the palette's order |
+    | `discrete_root_deployment`, `h_max = 1//100`, `Δt_base = 1//150` | a discrete primitive as the root: one row, `/`; a hyperperiod of one base tick; the root's own input pinned by tier; the pane's scope row reading "the root" at `(1, 0)` |
+    | `fine_base_deployment`, `h_max = 1//100`, `Δt_base = 1//100` | one sample-and-hold keyed at `Absolute(1//50)`, the one anchor and the one row: a base tick finer than the coarsest admissible `1//50` with every pool factor 1, so the base grid's first line names both ticks and no sentence follows it |
 
     A case no model shows is served in one of two ways. An inline copy,
     a committed fixture edited in the test, serves where the edit
     cannot make the file disagree with itself: it edits the fields of
-    one object, and nothing else in the file follows from them. A frame
-    that is not a
-    whole number of base ticks edits `dt_frame`, and `h_max` with it
-    where the frame falls below it, since the file holds `h_max`
-    resolved. A proposing algorithm edits `algorithm` and adds an
+    one object, and nothing else in the file follows from them.
+    A proposing algorithm edits `algorithm` and adds an
     `h_min` of at most half of `h_max`. A warning edits its path and its
     message. The writer's output serves where an edit would reach a
     second object or a second section, whatever a probe says of the
@@ -1046,10 +1052,9 @@ the user away): both stood open in the core's `pending.md`.*
       1 and subtracts a `Φₐ(s)` above 0.
 
     `timing` is committed as a build and as a deployment,
-    `timing_deployment`, at `Δt_frame = 1//100` with no `Δt_base`, so
+    `timing_deployment`, at `h_max = 1//100` with no `Δt_base`, so
     that the core derives `gcd(pool)`, `1//300`. The deployment adds an
-    anchor with `Φ₀(a) = 1`, a frame of three base ticks and a row that
-    splits frames. A deployment's own warning, which no core kind raises
+    anchor with `Φ₀(a) = 1`. A deployment's own warning, which no core kind raises
     since the core's D-485, is an inline copy's. The timeline past the threshold needs no file: a
     unit test passes a small threshold.
 
@@ -1059,7 +1064,7 @@ the user away): both stood open in the core's `pending.md`.*
     - `continuous_deployment` is `descent` as the child `craft` of a
       `Group` keyed `sample_times = (craft = Relative(2, 1),)`, its two
       inputs wired to `craft/δe` and `craft/δt`, deployed at
-      `Δt_frame = 1//100` with no `Δt_base`. Its file has no `dt_base`,
+      `h_max = 1//100` with no `Δt_base`. Its file has no `dt_base`,
       no anchor and no schedule row, and one scope row, `craft` at
       `(2, 1)`. Each primitive beneath the key takes its timing
       `(0, 2, 1)` and one rate link, and the root's `sample_times`
@@ -1171,7 +1176,12 @@ the user away): both stood open in the core's `pending.md`.*
     `approach_deployment` ran at `Δt_frame = 1//200`, the examples' frame,
     and its row called it the tutorial's model on the base grid alone. No
     check rested on its frame equal to its base tick, which
-    `library_deployment` and `events_deployment` still show.*
+    `library_deployment` and `events_deployment` still show. Amended
+    2026-12-27 (the core's D-578, D-582 and D-585,
+    `increments/20261227_step_loop/`): each deployment gave a `Δt_frame`,
+    which its `h_max` now takes. The table told the frames in a base tick
+    and the rows that split frames, an inline copy edited `dt_frame`, and
+    `library_deployment` held the default tolerance.*
     *Why:* `descent` has three primitives and about twenty test files
     read it, where `approach` has 19 under a child `vehicle`, so the move
     would rewrite every assertion on a path or a count for nothing. Each

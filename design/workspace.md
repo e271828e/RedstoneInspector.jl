@@ -258,7 +258,7 @@ Open items live in `pending.md`.
    discrete primitive in walk order with its anchor, `Dₐ`, `Φₐ`, `Δt` and
    `τ`,
    sortable by period, with its rate-mode swatch. A deployment heads the
-   tab with its parameters and the steps per frame, adds `D₀` and `Φ₀` to
+   tab with its parameters, adds `D₀` and `Φ₀` to
    the anchors, the scopes and the components, and draws
    the hyperperiod chart, which a build descriptor says needs a
    deployment (`deployment_overlay.md` answers 9 and 11). Execution
@@ -277,10 +277,11 @@ Open items live in `pending.md`.
    pane's alone (answer 4). A component with all its rows is one stop
    with the cursor's ring around the group, and a click on any of its
    rows selects it. A deployment heads the tab with `firing_budget` when
-   the model declares an event, and with `localization_tol`, as a
-   fraction of `Δt_frame` written `2.5e-5 × Δt_frame` in one code span,
-   and `localization_budget` when it declares a
-   localized one. A model with no events says so, and a failure says that
+   the model declares an event, and with the localization tolerance and
+   `localization_budget` when it declares a localized one. The tolerance
+   is the one the deployment holds, in one code span:
+   `localization_reltol` as a fraction of the step's length, written
+   `2.5e-5 × step length`, or `localization_abstol` in seconds, `5e-7 s`. A model with no events says so, and a failure says that
    the build did not reach them. The drawer opens on load
    only when a diagnostic exists, on that tab, and otherwise stays
    collapsed to its tab strip with the counts readable; a push or a
@@ -320,7 +321,11 @@ Open items live in `pending.md`.
    `increments/inspector_10b_events/notes_inspector_10b.md`): the drawer
    had four tabs and listed no events, and the deployment's three event
    parameters showed nowhere. Amended 2026-11-27 (the look pass, 8.2): the
-   tolerance read `2.5e-5 of Δt_frame`, the form 10b's notes ruled.*
+   tolerance read `2.5e-5 of Δt_frame`, the form 10b's notes ruled.
+   Amended 2026-12-27 (the core's D-582 and D-585,
+   `increments/20261227_step_loop/`): the timing tab's head gave the steps
+   per frame, and the tolerance was `localization_tol`, written
+   `2.5e-5 × Δt_frame`.*
    *Why:* the tables are a second navigator, not a listing, and a quarter
    of the canvas's height is too much to spend on tables most sessions
    never open. *Rejected:* one mixed log instead of tabs; the drawer open
@@ -344,8 +349,8 @@ Open items live in `pending.md`.
    pair, in its order, and adds the hyperperiod chart to the drawer's
    timing tab: a
    row per distinct `(D₀, Φ₀)` with the swatch of every triple on it and a
-   mark per tick, the timeline whole or omitted, and the frame tops over
-   the joint period (`deployment_overlay.md` answers 11 and 13).
+   mark per tick over one hyperperiod, the timeline whole or omitted
+   (`deployment_overlay.md` answers 11 and 13).
    *Amended 2026-11-11 (increment 8's look pass, 1.7): every primitive
    carried its position in `outputs.order`, stage 1 primitives among them,
    though the core runs stage 1 in any order. Amended 2026-11-12 (increment
@@ -364,7 +369,9 @@ Open items live in `pending.md`.
    badge they met; the user ruled that a mark drawn whenever its data
    exists never covers another, and a mark the reader turns on draws on
    top. The look pass first moved the route's and the loop's pills off the
-   edge, and the user reverted them.*
+   edge, and the user reverted them. Amended 2026-12-27 (the core's
+   D-585, `increments/20261227_step_loop/`): the timeline drew the frame
+   tops over the joint period.*
    *Why:* the order is global and the badge's question, whether this block
    runs before that one, crosses levels. *Rejected:* badges numbered per
    level; a toolbar carrying every toggle the page has.

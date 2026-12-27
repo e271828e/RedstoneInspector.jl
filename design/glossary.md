@@ -122,8 +122,8 @@ no entry here.
   (`initial_design.md` answer 7,
   `descriptor_design.md` answer 1, `deployment_overlay.md` answer 2).
 - **Frame.** The grid of tree, canvas, detail pane and drawer with its
-  splitters, replaced by stage 4's dock while the panes stay. Not the
-  core's frame, one iteration of the loop (`workspace.md` answer 1).
+  splitters, replaced by stage 4's dock while the panes stay
+  (`workspace.md` answer 1).
 - **Frames table.** The detail pane's rendering of a discrete
   primitive's timing: one row per frame, its rate scope, its anchor, the
   base grid and seconds, each with a period and a phase, and under it
@@ -172,10 +172,6 @@ no entry here.
 - **Job, workflow.** GitHub Actions' units: a workflow is one file run on
   a trigger, a job one machine's sequence of steps inside it, and `needs`
   orders jobs (`build_release.md` answer 6).
-- **Joint period.** The shortest time after which both the schedule and
-  the frame tops repeat: the least common multiple of the hyperperiod and
-  `Δt_frame`, taken in time. It is the span of the chart's timeline when
-  the frame tops are drawn (`deployment_overlay.md` answer 11).
 - **Key family.** The keys that share one meaning in every region: the
   cursor's `h j k l`, the level's with Shift, the view's under `z` with
   `d` and `u`, and go's under `g` (`workspace.md` answer 11).

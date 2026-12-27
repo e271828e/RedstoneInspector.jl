@@ -51,3 +51,11 @@ The schema's `oneOf` on the tolerance has branches with a `required` alone. `jso
 an index signature on `DeploymentBody`, so the checker accepts any misspelled or retired field of a
 deployment, `dt_frame` among them. Branches that name the property, as the envelope's do, give an
 exact union.
+
+## Checks
+
+Run on 2026-12-27 against the core's `07057c5f`, under `[sources]` entries that no commit holds: 131
+Julia tests, 939 unit tests, the checker clean, 890 browser checks passed and 4 skipped, the
+clipboard's under Firefox, 2 checks in `npm run live`, and the fixtures written again without a
+change. The fixtures' method locations hold the core's package slug and line numbers, so a core
+commit with another tree rewrites them.
