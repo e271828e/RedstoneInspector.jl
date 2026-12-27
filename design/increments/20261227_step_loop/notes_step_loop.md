@@ -2,8 +2,8 @@
 
 Part 4 of the core's `Redstone.jl/design/increments/roadmap_frame_removal.md`. The core's loop
 runs by steps, and the descriptor's format goes to 6.0. The core's part was
-pushed on 2026-12-27, at `bd0dfa7d`. This part waits for the user's look at the page, then for
-the clearance of its own push and release.
+pushed on 2026-12-27, at `bd0dfa7d`. The user looked at the page and cleared this part's
+release the same day.
 
 ## Decisions
 
@@ -83,6 +83,3 @@ pass, 890 with the same 4 skipped. The Julia tests and `npm run live` were not r
 ## Left
 
 - The core's `show(::Deployment)` in the order of the look's ruling 1.
-- The clearance, then the merge to master, the version in `Project.toml` and the push, which
-  releases (`CONTRIBUTING.md`, "Releasing").
-- The roadmap's entry, and the bullet in `design/pending.md` retired.

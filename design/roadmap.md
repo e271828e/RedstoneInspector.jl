@@ -1004,6 +1004,25 @@ and major 5, and a dropped `failure_refused` drew its two dotted wires; the
 check is `increments/20261224_pin_c200f37/probes/hosted.spec.ts`. The
 hosted page and the installed bundle read 5.0 from then.*
 
+**The inspector without the core's frame, for format 6.0.** Part 4 of the
+core's `Redstone.jl/design/increments/roadmap_frame_removal.md`, after its
+D-585 made the loop run by steps. The deployment's body loses `dt_frame`,
+and holds `localization_reltol` or `localization_abstol` in place of
+`localization_tol`. The timing tab loses the steps per frame, the chart's
+frame tops and the joint period, so the chart spans the hyperperiod. Its
+head puts the method's quantities on one line and `Δt_base` below them.
+The events tab shows the tolerance that the deployment holds, as a
+fraction of the step's length or in seconds. The refused older file is now
+a 5.0 one. The unit found one fault in the core's schema, fixed before the
+pin settled: a `oneOf` that gave the generated deployment type an index
+signature. *Landed on 2026-12-27, the pin at `e170dbc` and the user's look
+at `9b2f37d`. The notes,
+`increments/20261227_step_loop/notes_step_loop.md`, hold the decisions, the
+readings and the look. Facts the next briefs take: the gate stands at 939
+unit tests, 890 browser checks passed and 4 skipped, 2 checks in `npm run
+live` and 131 Julia tests; the 34 fixtures hold 1,778,808 bytes;
+`library_deployment` alone holds `localization_abstol`.*
+
 **Parallelism.** The Julia track runs beside the frontend track by
 default: different language, files and suite, no merge risk, and it fills
 the agents' time while the user looks. Inside the frontend the chain is 2,
