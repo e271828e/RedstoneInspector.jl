@@ -357,7 +357,7 @@ test("library_deployment, the drawer at its 80 px minimum: j, k, gg and G onto a
 });
 
 /** events.ts's `LOCALIZED_TITLE`, copied: an e2e check imports no app module. */
-const LOCALIZED_TITLE = "yes: the event is located in time inside a step; no: its guard is checked at step boundaries only";
+const LOCALIZED_TITLE = "yes: the event is located in time inside a step; no: its guard is checked at boundaries only";
 
 test("events_deployment: the localized head carries one title in the tab and in the pane, saying what yes and no mean", async ({ page }) => {
   await drop(page, "events_deployment");
