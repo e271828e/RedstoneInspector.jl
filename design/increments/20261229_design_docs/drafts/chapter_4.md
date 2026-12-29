@@ -33,8 +33,8 @@ that a symbol belongs to, as in `D₀(i)` and `Δt(A₁)`. A table, a legend lin
 and a chart label leave the argument out, since the row says whose value it
 is.
 
-One law links the four pairs, for a component or a scope `i` on an anchor `a` (the
-core's D-478):
+One law links the four pairs, for a component or a scope `i` on an anchor `a`
+(the core's D-478):
 
 ```
 in seconds:      Δt(i) = Dₐ(i) · Δt(a)      τ(i)  = τ(a)  + Φₐ(i) · Δt(a)

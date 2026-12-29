@@ -7,6 +7,62 @@ The eight design records, the glossary, the roadmap, `rules.md`,
 `frontend/MAP.md`, `frontend/PROTOCOL.md` and `CONTRIBUTING.md` give way to
 the core's structure: one spec, one log, `pending.md` and `design/rules/`.
 
+## Handover, 2026-12-29
+
+From the session `redstone-design-docs`, at about 400k tokens of context.
+This section is the successor's starting point. Rewrite it at the next
+handover.
+
+**Read, in order:** this file, `outline.md`, `brief_writers.md`,
+`answers_map.md`, then `drafts/chapter_4.md` and `drafts/log_4.md`. The
+core's `Redstone.jl/design/rules/increment_rules.md` rules the pipeline and
+the context limits. Leave the old records to the writers, since they are 500 KB.
+
+**State.** Everything is committed. The branch `design-docs` is not pushed.
+Master is three commits ahead of `origin/master`, also not pushed. One of
+them, `c33ac75`, is this work's bullet in `pending.md`, and the other two were
+there before. No agent runs, and no source or test has changed.
+
+**Next step.** Launch the writers of stage 3, three or four at a time, by the
+brief's table. The user has approved them. Neighbours share sources, so A, C,
+E and then B, D, F, G is one good order. A prompt gives the writer's letter,
+the worktree's path, the brief's path, and what the brief does not hold:
+
+- The core is read only. It is ahead of the pin, `bd0dfa7` in `Project.toml`,
+  so the page's present behaviour is what the spec states.
+- No Julia, Node, browser or test run, no commit, no agents of its own, and
+  no edit outside `drafts/`.
+- The Write tool may refuse a `.md` file. The pilot wrote one so and three
+  through a shell heredoc.
+
+After each wave, read the drafts, rule on the reports in this file, correct
+the brief for the next wave, and commit.
+
+**The user's approvals, 2026-12-29.** The outline, the six proposals, the
+`pending.md` bullet and the pilot: "Yes to all." The chapter's style, the nine
+log entries, the seven writers, the page's wording (C5) and this handover:
+"Yes to both." Nothing else is approved. The merge, any push and any commit in
+the core's repo wait for a clearance of their own.
+
+**Open for the user.** Nothing today. The disagreements that the writers find
+go to the user in one list, at stage 4.
+
+**Not checked.** No test ran in this work. The pilot cites tests as evidence
+because they exist and say so. The coordinator checked its worked example, its
+constants, the head list and its citations of the core, and did not recheck
+its 79 claims one by one. That is the cold review's.
+
+**Other sessions.** `implicit-sandbox-opus-5` takes timings on this machine
+and was promised that no Julia process, docs battery or docs build starts
+while the word `quiet` stands in
+`/Users/miguel/.julia/dev/Redstone.jl-worktrees/machine.lock/holder`. At the
+handover it held the lock without that word. The writers do not disturb it.
+The gate of stage 7 does, so look at the lock first. Every worktree under
+`Redstone.jl-worktrees/` belongs to others.
+
+**To clear at the end.** `drafts/`, this branch and its worktree,
+`/Users/miguel/.julia/dev/RedstoneInspector.jl-worktrees/design_docs`.
+
 ## Files in this folder
 
 - `outline.md`: the spec's sections and the other files.
@@ -48,12 +104,12 @@ the core's structure: one spec, one log, `pending.md` and `design/rules/`.
 | Stage | Who | State |
 |---|---|---|
 | 1. The outline, the table, the brief | coordinator | done, approved by the user on 2026-12-29 |
-| 2. The pilot, chapter 4 | one high-tier agent | drafted on 2026-12-29, for the user's review |
-| 3. The other chapters | seven high-tier agents, A to G in the brief, three or four at a time | |
+| 2. The pilot, chapter 4 | one high-tier agent | done, approved by the user on 2026-12-29 |
+| 3. The other chapters | seven high-tier agents, A to G in the brief, three or four at a time | **next**, approved, none launched |
 | 4. Assembly and rulings | coordinator, user | |
 | 5. The rules files and the facts that go to the source | one high-tier agent | |
 | 6. The cold review, for rules lost or changed | one fresh high-tier agent | |
-| 7. The citations, the check tool, then the gate | one mid-tier agent | |
+| 7. The citations, the check tool, then the gate | one mid-tier agent; the page's wording of C5 lands here | |
 | 8. The closing | coordinator, user | |
 
 The coordinator hands over to a fresh session after stage 2. An agent answers
@@ -79,6 +135,14 @@ limits, and what it says of `show` at the pin. Rulings on the agent's report:
   4.6. `deployment_overlay.md` answer 1 counts one.
 - **C4.** An alternative with no recorded reason stays out of the log. The
   chart's zoomable timeline left the draft so.
+- **C5.** The page still says "frame" of timing to its users, and the user
+  approved the change on 2026-12-29. Two texts are in
+  `frontend/src/lib/help.ts`, `NOTATION_LEAD` and `LAW_LEAD`, and one in
+  `lib/detail.ts`, `TIMING_TITLE`. The names follow in the same commit:
+  `FramesTable`, `FramesRow`, `FRAME_TITLES`, `framesTable`,
+  `scopeFramesTable`, the `EQUATIONS` rows' `frame`, the class `frames` with
+  its `data-frame`, and the tests that use them, `e2e/frames.spec.ts` among
+  them. Grep for the rest. It is the only change to the page in this work.
 
 For later stages:
 
