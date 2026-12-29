@@ -167,8 +167,9 @@ No test ran. Rulings:
 - **C14.** An alternative is rejected in one entry. The feedthrough edges on
   the canvas stay in the entry of 5.11, and left that of 3.13.
 - **C15.** The privacy statement is quoted in 5.1 alone.
-- **C16.** The spec and the log have no contents list and no index, which
-  nothing would keep in step. The core generates its own.
+- **C16.** Reversed by the user the same day. The spec has its contents and the
+  log an index, which `design/tools/contents.jl` writes and `check_refs.jl`
+  checks.
 
 ## Stage 5's results
 

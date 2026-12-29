@@ -7,12 +7,15 @@
 # - Every bold ruling's entry is cited by the spec, and an entry's **Spec.** field
 #   names a section that cites it.
 # - No file outside the past increments names a file that the spec replaced.
+# - The contents of the spec and the index of the log match their headings.
 #
 # A test that quotes a message of the core keeps its sections, so the strings
 # after `message:` and `title:` are skipped in the tests.
 #
 # A citation of the core reads "the core's §N", and the check skips it, with the
 # list that follows it ("the core's §13.2 and §13.9").
+
+include("contents.jl")
 
 const ROOT = normpath(joinpath(@__DIR__, "..", ".."))
 const RETIRED = r"\b(?:initial_design|descriptor_design|visual_grammar|workspace|live_session|failure_descriptor|build_release|deployment_overlay|glossary|roadmap|rules|MAP|PROTOCOL|CONTRIBUTING)\.md\b"
@@ -77,6 +80,10 @@ function main()
         named = Set(s[1] for s in eachmatch(SECTION, field[1]))
         isdisjoint(named, cited[m[1]]) &&
             push!(faults, "design/log.md: $(m[1]) names $(join(sort!(collect(named)), ", ")), and the spec cites it in $(join(sort!(collect(cited[m[1]])), ", "))")
+    end
+
+    for name in ("spec.md", "log.md")
+        stale(name) && push!(faults, "design/$name: its list of headings is out of date, run design/tools/contents.jl")
     end
 
     foreach(println, faults)

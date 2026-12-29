@@ -1,9 +1,11 @@
 -- Turns the bare citations of the spec and the log into links inside the PDF.
 -- `§5.3` leads to its section and `I-012` to its entry, where the document holds
 -- them. A citation of the core, "the core's §13.9", stays plain, with the list
--- that follows it.
+-- that follows it. A link of the contents or the index follows its heading's new
+-- name, and a heading holds no link.
 
 local known = {}
+local renamed = {}  -- the anchor on GitHub to the name here
 
 local function key(header)
   local text = pandoc.utils.stringify(header)
@@ -16,6 +18,7 @@ end
 local function name(header)
   local k = key(header)
   if not k then return nil end
+  renamed[header.identifier] = k
   header.identifier = k
   known[k] = true
   return header
@@ -55,4 +58,15 @@ local function link(inlines)
   return out
 end
 
-return { { Header = name }, { Inlines = link } }
+local function follow(el)
+  local new = renamed[el.target:match("^#(.*)$")]
+  if new then el.target = "#" .. new end
+  return el, false
+end
+
+local function skip(el) return el, false end
+
+return {
+  { Header = name },
+  { traverse = "topdown", Inlines = link, Link = follow, Header = skip },
+}

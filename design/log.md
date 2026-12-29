@@ -7,6 +7,104 @@ in git. Entries follow the template of the core's
 reused. The first 92 were written together on 2026-12-29, in the order of the
 spec, from the design records that the spec replaced.
 
+## Index
+
+| ID | Title | Status |
+|---|---|---|
+| [I-001](#i-001--never-write-model-structure-from-the-page) | Never write model structure from the page | ratified |
+| [I-002](#i-002--load-nothing-from-another-site) | Load nothing from another site | ratified |
+| [I-003](#i-003--keep-the-cores-terms-in-the-interface) | Keep the core's terms in the interface | ratified |
+| [I-004](#i-004--check-the-header-at-run-time-and-nothing-else) | Check the header at run time, and nothing else | ratified |
+| [I-005](#i-005--let-a-link-name-an-example-never-an-address) | Let a link name an example, never an address | ratified |
+| [I-006](#i-006--ask-for-the-example-without-waiting-for-the-socket) | Ask for the example without waiting for the socket | ratified |
+| [I-007](#i-007--keep-no-list-of-recent-files) | Keep no list of recent files | ratified |
+| [I-008](#i-008--name-every-element-by-path-and-face-never-by-its-index) | Name every element by path and face, never by its index | ratified |
+| [I-009](#i-009--compute-every-layout-and-store-none) | Compute every layout and store none | ratified |
+| [I-010](#i-010--break-a-feedback-loop-by-declaration-order-counting-pairs-of-blocks) | Break a feedback loop by declaration order, counting pairs of blocks | ratified |
+| [I-011](#i-011--let-the-layout-order-the-blocks-of-a-column-to-save-crossings) | Let the layout order the blocks of a column to save crossings | ratified |
+| [I-012](#i-012--write-face-names-inside-the-block) | Write face names inside the block | ratified |
+| [I-013](#i-013--draw-the-open-levels-faces-as-pins) | Draw the open level's faces as pins | ratified |
+| [I-014](#i-014--state-a-values-kind-by-the-wires-weight-and-pattern) | State a value's kind by the wire's weight and pattern | ratified |
+| [I-015](#i-015--reserve-the-type-labels-room-in-every-layout) | Reserve the type labels' room in every layout | ratified |
+| [I-016](#i-016--outline-a-keyed-container-and-leave-a-name-transparent-one-unmarked) | Outline a keyed container and leave a name-transparent one unmarked | ratified |
+| [I-017](#i-017--draw-icons-for-the-library-alone-chosen-by-the-page) | Draw icons for the library alone, chosen by the page | ratified |
+| [I-018](#i-018--use-the-systems-sans-serif-for-all-canvas-text) | Use the system's sans-serif for all canvas text | ratified |
+| [I-019](#i-019--never-cut-a-name-that-the-author-chose) | Never cut a name that the author chose | ratified |
+| [I-020](#i-020--drop-text-by-level-as-the-view-zooms-out) | Drop text by level as the view zooms out | ratified |
+| [I-021](#i-021--color-a-discrete-primitive-by-its-triple) | Color a discrete primitive by its triple | ratified |
+| [I-022](#i-022--give-a-closed-assembly-the-color-that-its-primitives-share) | Give a closed assembly the color that its primitives share | ratified |
+| [I-023](#i-023--assign-the-colors-over-the-whole-model-from-the-build) | Assign the colors over the whole model, from the build | ratified |
+| [I-024](#i-024--space-eight-hues-evenly-and-number-the-clocks-past-them) | Space eight hues evenly, and number the clocks past them | ratified |
+| [I-025](#i-025--give-a-legend-line-the-clocks-pair-and-its-anchor) | Give a legend line the clock's pair and its anchor | ratified |
+| [I-026](#i-026--give-each-badge-its-own-end-of-an-edge) | Give each badge its own end of an edge | ratified |
+| [I-027](#i-027--count-the-state-events-in-a-pill-of-their-own-in-both-color-modes) | Count the state events in a pill of their own, in both color modes | ratified |
+| [I-028](#i-028--let-only-a-badge-that-the-reader-turns-on-cover-another) | Let only a badge that the reader turns on cover another | ratified |
+| [I-029](#i-029--draw-every-diagnostic-on-what-it-names-in-one-color-for-each-severity) | Draw every diagnostic on what it names, in one color for each severity | ratified |
+| [I-030](#i-030--draw-a-loop-on-the-declared-wires-of-every-level-that-it-crosses) | Draw a loop on the declared wires of every level that it crosses | ratified |
+| [I-031](#i-031--highlight-with-a-halo-or-a-casing-in-one-blue) | Highlight with a halo or a casing, in one blue | ratified |
+| [I-032](#i-032--dim-for-one-focus-at-a-time) | Dim for one focus at a time | ratified |
+| [I-033](#i-033--keep-the-legend-on-the-canvas-and-fit-the-drawing-beside-it) | Keep the legend on the canvas and fit the drawing beside it | ratified |
+| [I-034](#i-034--name-every-timing-quantity-by-its-symbol) | Name every timing quantity by its symbol | ratified |
+| [I-035](#i-035--derive-the-seconds-and-the-hyperperiod-in-the-page-as-exact-fractions) | Derive the seconds and the hyperperiod in the page, as exact fractions | ratified |
+| [I-036](#i-036--let-a-deployment-add-columns-to-a-builds-tables) | Let a deployment add columns to a build's tables | ratified |
+| [I-037](#i-037--show-the-steps-floor-and-the-attempt-budget-only-where-the-method-uses-them) | Show the step's floor and the attempt budget only where the method uses them | ratified |
+| [I-038](#i-038--give-the-grid-report-a-section-of-its-own-in-sentences) | Give the grid report a section of its own, in sentences | ratified |
+| [I-039](#i-039--give-the-chart-a-row-for-each-distinct-pair-in-base-ticks) | Give the chart a row for each distinct pair in base ticks | ratified |
+| [I-040](#i-040--draw-the-timeline-whole-or-omit-it-past-500-base-ticks) | Draw the timeline whole, or omit it past 500 base ticks | ratified |
+| [I-041](#i-041--state-a-components-timing-in-the-pane-as-a-table-of-its-four-pairs) | State a component's timing in the pane as a table of its four pairs | ratified |
+| [I-042](#i-042--show-no-clock-in-a-model-with-no-discrete-primitive) | Show no clock in a model with no discrete primitive | ratified |
+| [I-043](#i-043--lay-the-panes-out-in-a-fixed-grid) | Lay the panes out in a fixed grid | ratified |
+| [I-044](#i-044--give-the-tree-rows-for-nodes-and-folders-alone) | Give the tree rows for nodes and folders alone | ratified |
+| [I-045](#i-045--select-with-one-click-and-open-with-two) | Select with one click and open with two | ratified |
+| [I-046](#i-046--give-the-browsers-history-an-entry-for-an-opened-level-and-none-for-a-selection) | Give the browser's history an entry for an opened level and none for a selection | ratified |
+| [I-047](#i-047--select-one-element-at-a-time) | Select one element at a time | ratified |
+| [I-048](#i-048--show-the-open-level-in-the-pane-when-nothing-is-selected) | Show the open level in the pane when nothing is selected | ratified |
+| [I-049](#i-049--keep-one-open-state-for-each-section-over-all-nodes) | Keep one open state for each section over all nodes | ratified |
+| [I-050](#i-050--state-pinning-on-a-primitives-face-and-a-root-input-alone) | State pinning on a primitive's face and a root input alone | ratified |
+| [I-051](#i-051--let-a-docstring-put-only-text-and-web-links-on-the-page) | Let a docstring put only text and web links on the page | ratified |
+| [I-052](#i-052--resolve-an-ref-link-by-its-target) | Resolve an `@ref` link by its target | ratified |
+| [I-053](#i-053--match-a-search-as-a-plain-substring-over-paths-types-and-face-names) | Match a search as a plain substring over paths, types and face names | ratified |
+| [I-054](#i-054--list-the-results-in-the-outlines-place-while-the-field-has-the-focus) | List the results in the outline's place while the field has the focus | ratified |
+| [I-055](#i-055--give-each-kind-of-model-wide-fact-a-tab-of-the-drawer) | Give each kind of model-wide fact a tab of the drawer | ratified |
+| [I-056](#i-056--open-the-drawer-by-itself-for-a-diagnostic-alone) | Open the drawer by itself for a diagnostic alone | ratified |
+| [I-057](#i-057--show-a-diagnostics-message-whole) | Show a diagnostic's message whole | ratified |
+| [I-058](#i-058--link-each-wire-of-a-loop-to-the-method-that-declares-it) | Link each wire of a loop to the method that declares it | ratified |
+| [I-059](#i-059--name-the-consumers-that-pin-a-root-input-with-the-cause) | Name the consumers that pin a root input, with the cause | ratified |
+| [I-060](#i-060--list-the-execution-order-in-two-groups-and-number-the-second) | List the execution order in two groups and number the second | ratified |
+| [I-061](#i-061--list-the-presumed-feedthrough-edges-in-the-order-tab-and-not-on-the-canvas) | List the presumed feedthrough edges in the order tab and not on the canvas | ratified |
+| [I-062](#i-062--give-the-events-tab-a-row-for-each-event) | Give the events tab a row for each event | ratified |
+| [I-063](#i-063--head-the-events-tab-with-the-parameters-that-the-models-events-use) | Head the events tab with the parameters that the model's events use | ratified |
+| [I-064](#i-064--start-a-route-by-a-trace-alone-and-draw-all-of-it) | Start a route by a trace alone, and draw all of it | ratified |
+| [I-065](#i-065--keep-the-readers-place-in-memory-and-their-preferences-in-the-browser) | Keep the reader's place in memory and their preferences in the browser | ratified |
+| [I-066](#i-066--keep-a-levels-zoom-and-pan-only-while-its-blocks-are-the-same) | Keep a level's zoom and pan only while its blocks are the same | ratified |
+| [I-067](#i-067--show-the-help-page-over-the-frame-which-stays-as-it-is) | Show the help page over the frame, which stays as it is | ratified |
+| [I-068](#i-068--give-the-help-page-an-entry-in-the-browsers-history) | Give the help page an entry in the browser's history | ratified |
+| [I-069](#i-069--group-the-keys-in-families-that-hold-in-every-pane) | Group the keys in families that hold in every pane | ratified |
+| [I-070](#i-070--make-the-cursor-of-a-pane-the-browsers-focus-on-a-control) | Make the cursor of a pane the browser's focus on a control | ratified |
+| [I-071](#i-071--give-each-pane-one-key-laid-out-as-the-screen-is) | Give each pane one key, laid out as the screen is | ratified |
+| [I-072](#i-072--resize-the-focused-pane-with--and-) | Resize the focused pane with `<` and `>` | ratified |
+| [I-073](#i-073--move-to-the-nearest-block-by-the-gap-between-edges) | Move to the nearest block by the gap between edges | ratified |
+| [I-074](#i-074--let-a-prefix-wait-without-a-time-limit-and-show-it) | Let a prefix wait without a time limit, and show it | ratified |
+| [I-075](#i-075--ring-the-focused-pane-always-and-the-canvas-for-the-keyboard-alone) | Ring the focused pane always, and the canvas for the keyboard alone | ratified |
+| [I-076](#i-076--keep-the-focus-in-its-pane-when-its-element-goes) | Keep the focus in its pane when its element goes | ratified |
+| [I-077](#i-077--use-plain-letters-and-leave-cmd-and-ctrl-to-the-browser) | Use plain letters, and leave Cmd and Ctrl to the browser | ratified |
+| [I-078](#i-078--let-inspect-take-the-root-an-artifact-or-an-error) | Let `inspect` take the root, an artifact or an error | ratified |
+| [I-079](#i-079--change-the-page-only-on-a-call) | Change the page only on a call | ratified |
+| [I-080](#i-080--give-the-file-the-push-and-the-download-the-same-bytes) | Give the file, the push and the download the same bytes | ratified |
+| [I-081](#i-081--listen-on-a-fixed-port-8601) | Listen on a fixed port, 8601 | ratified |
+| [I-082](#i-082--bind-the-loopback-alone) | Bind the loopback alone | ratified |
+| [I-083](#i-083--let-any-number-of-tabs-listen-on-a-channel) | Let any number of tabs listen on a channel | ratified |
+| [I-084](#i-084--let-the-page-learn-where-it-runs-by-asking-for-a-socket) | Let the page learn where it runs by asking for a socket | ratified |
+| [I-085](#i-085--send-a-descriptor-as-its-own-text) | Send a descriptor as its own text | ratified |
+| [I-086](#i-086--open-a-location-with-julias-own-edit) | Open a location with Julia's own `edit` | ratified |
+| [I-087](#i-087--accept-a-socket-only-from-the-servers-own-pages) | Accept a socket only from the server's own pages | ratified |
+| [I-088](#i-088--ship-the-page-as-an-artifact-of-the-packages-own-release) | Ship the page as an artifact of the package's own release | ratified |
+| [I-089](#i-089--release-when-projecttoml-states-an-untagged-version) | Release when `Project.toml` states an untagged version | ratified |
+| [I-090](#i-090--install-from-a-branch-that-follows-the-releases) | Install from a branch that follows the releases | ratified |
+| [I-091](#i-091--serve-one-build-at-both-addresses) | Serve one build at both addresses | ratified |
+| [I-092](#i-092--deploy-the-examples-and-the-images-with-the-page) | Deploy the examples and the images with the page | ratified |
+| [I-093](#i-093--draw-the-canvas-as-svg-of-the-pages-own) | Draw the canvas as SVG of the page's own | ratified |
+
 ### I-001 — Never write model structure from the page
 
 **Status.** ratified

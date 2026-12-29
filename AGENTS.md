@@ -74,7 +74,8 @@ under `design/inspector/`.
 - The pin, the workflow or a release: `design/rules/release_rules.md`.
 - The spec or the log: the core's `design/rules/spec_rules.md` and
   `log_rules.md`, less what they say of links, the battery and Part I.
-  `design/tools/check_refs.jl` runs after every edit.
+  `design/tools/contents.jl` runs after a heading
+  changes, and `design/tools/check_refs.jl` after every edit.
 
 ## Conventions
 
