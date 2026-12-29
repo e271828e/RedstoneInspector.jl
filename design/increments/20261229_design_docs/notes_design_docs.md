@@ -40,10 +40,8 @@ in the core's repo. The text for
 the core's §13.9 and its commit, not pushed: "Yes". Nothing else is approved. The merge, any push and any commit in
 the core's repo wait for a clearance of their own.
 
-**Open for the user.** Nothing. The text for the core's §13.9 is approved, in
-`draft_core_13_9.md`, for one commit on the core's local master with the
-description in `src/descriptor.json`. It waits for the word `quiet` to leave the
-machine's lock, since the core's battery runs Julia. The 13 faults are a bullet
+**Open for the user.** Nothing. The text for the core's §13.9 landed on the core's local
+master at `17eeb993`, its battery passed, not pushed. The 13 faults are a bullet
 of `pending.md`.
 
 **Not checked.** No test ran in this work. The pilot cites tests as evidence
