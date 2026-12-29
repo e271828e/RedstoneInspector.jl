@@ -13,15 +13,14 @@ binds it in a third. The reader must see which of them each number is.
 
 **The page names every timing quantity by its symbol** (I-one-notation). The
 symbols are those of the core's §6.3, which `show` prints too. The pair is
-stated in four frames. A frame here is the unit a pair is stated in, such as
-the ticks of an anchor.
+counted in the ticks of one of three references, or stated in seconds.
 
-| frame | pair | unit | known to |
+| reference | pair | unit | known to |
 |---|---|---|---|
 | rate scope | `(Dₛ, Φₛ)` | ticks of the enclosing rate scope, as declared | a build |
 | anchor | `(Dₐ, Φₐ)` | ticks of the anchor | a build |
 | base grid | `(D₀, Φ₀)` | base ticks | a deployment |
-| seconds | `(Δt, τ)` | seconds | a build, except on the base grid |
+| none | `(Δt, τ)` | seconds | a build, except on the base grid |
 
 A rate scope here is an assembly that a `sample_times` entry keys. The
 `Relative` entries of its children count its ticks. An anchor is the exact
@@ -34,7 +33,7 @@ that a symbol belongs to, as in `D₀(i)` and `Δt(A₁)`. A table, a legend lin
 and a chart label leave the argument out, since the row says whose value it
 is.
 
-One law links the frames, for a component or a scope `i` on an anchor `a` (the
+One law links the four pairs, for a component or a scope `i` on an anchor `a` (the
 core's D-478):
 
 ```
@@ -52,7 +51,7 @@ and the declaring assembly, as `hold at pods/a` or `fast at the root`, and
 
 The notation holds on the timing tab, in the detail pane, in the legend and in
 their hover titles. The words "phase", "offset" and "multiple" do not stand
-there. The one exception is the heads of the frames table (§4.5). The help
+there. The one exception is the heads of the pane's timing table (§4.5). The help
 page defines each symbol in words and states the law (§5.15).
 
 This declaration serves as an example below. The root's scope holds a
@@ -263,15 +262,15 @@ is the complete pattern, and a part of it is a sample.
 - Past 500 base ticks the timeline is omitted and the rows stay. The
   hyperperiod's line then ends in "chart omitted".
 
-## 4.5 The frames table
+## 4.5 The pane's timing table
 
 The timing tab compares clocks and leaves out the pair in scope ticks, which
 is what the author wrote. A reader who asks when one component runs needs all
-four frames, beside the declaration they come from. The detail pane gives them
+four pairs, beside the declaration they come from. The detail pane gives them
 in its section TIMING (§5.5).
 
-**The pane states a clock as a table with a row for each frame**
-(I-frames-table). A deployment shows `hold`, of the example in §4.1, as:
+**The pane states a clock as a table with a row for each pair of §4.1**
+(I-timing-table). A deployment shows `hold`, of the example in §4.1, as:
 
 ```
                      period        phase

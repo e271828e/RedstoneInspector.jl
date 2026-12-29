@@ -11,7 +11,7 @@ Sources: `do` is `deployment_overlay.md`, `ws` is `workspace.md`, `map` is
 
 | # | rule | source | section | evidence |
 |---|---|---|---|---|
-| 1 | four frames, their pairs and units | do 3 | 4.1 | fr 34, `ts` `FRAME_TITLES` |
+| 1 | four pairs, their references and units | do 3 | 4.1 | fr 34, `ts` `FRAME_TITLES` |
 | 2 | a subscript names the ticks, an argument the node, left out in a table, a legend line and a chart label | do 3 | 4.1 | ut 72, 265; `e2e/help.spec.ts` 151 |
 | 3 | the law, four lines, with `A₀` as an anchor | do 3 | 4.1 | `e2e/help.spec.ts` 151; ut 128, 389 |
 | 4 | the symbol is the name on the tab, the pane, the legend, the hover titles | do 3 | 4.1 | e2e 208; `e2e/legend.spec.ts` 47 |
@@ -20,7 +20,7 @@ Sources: `do` is `deployment_overlay.md`, `ws` is `workspace.md`, `map` is
 | 7 | an anchor reads `A₁ (key)`, the base grid `A₀ (base)`; the number is the identity | do 3, 9 | 4.1 | ut 49, 56 |
 | 8 | the hover title gives the declaring key and scope | do 3, 10 | 4.1 | ut 157; fr 34 |
 | 9 | `τ(i)` is the time from `t₀` to the first tick | do 3 | 4.1 | the core's §6.3 |
-| 10 | `0 ≤ Φ < D` in every frame | do 3 | dropped: the core's §6.3 rules it | |
+| 10 | `0 ≤ Φ < D` against every reference | do 3 | dropped: the core's §6.3 rules it | |
 | 11 | `Absolute(Δt, τ)` takes exact numbers of seconds; the JSON keys `dt`, `D`, `phi` | do 3 | dropped: the core's §8.7 and §13.9 | |
 
 ## Derived quantities
@@ -89,11 +89,11 @@ Sources: `do` is `deployment_overlay.md`, `ws` is `workspace.md`, `map` is
 | 61 | a mark sits at its tick's instant | do 11 | 4.4 | ut 301; e2e 253 |
 | 62 | the chart stands under the head list | do 9 | 4.3, 4.4 | e2e 57 |
 
-## The frames table
+## The pane's timing table
 
 | # | rule | source | section | evidence |
 |---|---|---|---|---|
-| 63 | a row for each frame, two columns, no sentence, in the section TIMING | do 10, ws 4 | 4.5 | fr 34; ut 318 |
+| 63 | a row for each pair, two columns, no sentence, in the section TIMING | do 10, ws 4 | 4.5 | fr 34; ut 318 |
 | 64 | the heads "period" and "phase"; a row's head titled with its pair and unit | do 10 | 4.5 | fr 34 |
 | 65 | no base grid row on a build | do 10 | 4.5 | ut 327; fr 68 |
 | 66 | the root's scope row, "the root" and "base ticks" | do 10 | 4.5 | ut 354; fr 87 |

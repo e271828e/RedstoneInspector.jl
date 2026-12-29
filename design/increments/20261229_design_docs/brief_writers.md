@@ -92,6 +92,9 @@ links, linkification, the battery and Part I do not apply.
   as 4.3's tables.
 - Introduce an example model once in the chapter, in the core's `Group` terms,
   and cite that section later. Never name a fixture.
+- "Frame" means the grid of panes and nothing else. The old records and the
+  code also use it for timing, where the spec says "reference" and "timing
+  table" as 4.1 and 4.5 do.
 - Wrap at 80 columns, tables and code apart.
 
 ## The log

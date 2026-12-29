@@ -9,7 +9,7 @@ core's D-478 gives it, and by no word beside it.
 
 - The rule covers the timing tab, the detail pane, the legend and their hover
   titles. The help page defines each symbol in words and states the law.
-- The words "period" and "phase" stand only as the heads of the frames table.
+- The words "period" and "phase" stand only as the heads of the pane's timing table.
 - An anchor reads `A₁ (key)`, and the base grid `A₀ (base)`.
 
 **Spec.** §4.1, §4.5, §5.15
@@ -171,12 +171,12 @@ its limit is higher. Ticks closer than 10 px do not read apart.
 - *Superseded position — a limit of 1000 base ticks at 6 px each:* the user
   found the ticks too close to read and 1000 of them absurd.
 
-### I-frames-table — State a component's timing in the pane as a table of four frames
+### I-timing-table — State a component's timing in the pane as a table of its four pairs
 
 **Status.** ratified
 
 **Position.** The detail pane states the timing of a discrete primitive or a
-rate scope as a table with a row for each frame, and no sentence. The chain of
+rate scope as a table with a row for each pair, and no sentence. The chain of
 `sample_times` entries stands under it.
 
 - A component with an `Absolute` entry of its own has no scope row.
@@ -190,7 +190,7 @@ the table, since an explicit `Relative(1)` changes no value.
 
 **Rejected.**
 - *Superseded position — the rate as a phrase, "every 4th base tick, offset
-  1":* it gives one frame and hides the others in a hover title.
+  1":* it gives one pair and hides the others in a hover title.
 - *The phrase kept above the table:* the seconds row repeats it.
 - *The scope pair inside a sentence:* the pair loses its place beside the
   other three.

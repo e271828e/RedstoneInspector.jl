@@ -70,8 +70,11 @@ The coordinator read the chapter whole and checked its worked example, its
 limits, and what it says of `show` at the pin. Rulings on the agent's report:
 
 - **C1.** Bold marks only a ruling with a log entry here.
-- **C2.** "Frame" means a frame of timing. The grid of panes becomes the
-  page's layout, 5.1.
+- **C2.** The user ruled on 2026-12-29 that "frame" goes from timing, as it
+  went from the core. The core's §6.3 counts a pair in the ticks of a
+  reference: the rate scope, the anchor or the base grid. The seconds pair
+  has none. The pane's frames table is now its timing table. "Frame" keeps
+  one sense, the grid of panes.
 - **C3.** The page shows less than `show` in two cases, 4.3's head list and
   4.6. `deployment_overlay.md` answer 1 counts one.
 - **C4.** An alternative with no recorded reason stays out of the log. The

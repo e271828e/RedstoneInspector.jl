@@ -76,7 +76,7 @@ exists to keep the writers from carrying the records over whole.
 
 The pilot.
 
-- **4.1 The notation.** The four frames, the symbols, the law, how an
+- **4.1 The notation.** The three references and seconds, the symbols, the law, how an
   anchor is named.
 - **4.2 Derived quantities.** Exact fractions, the seconds of a row, a
   component's pair in its scope's ticks, the hyperperiod. 4.5 cites them.
@@ -85,14 +85,14 @@ The pilot.
   deployment.
 - **4.4 The chart.** Its rows, swatches and marks, and when the timeline
   fits, scrolls or is omitted.
-- **4.5 The frames table.** The detail pane's TIMING section and the chain
+- **4.5 The pane's timing table.** The detail pane's TIMING section and the chain
   line.
 - **4.6 Models with nothing discrete.** What the tab, the pane and the
   legend leave out.
 
 ## 5. The workspace (42k)
 
-- **5.1 The page's layout.** Panes, splitters, the breadcrumb row's three controls,
+- **5.1 The frame.** Panes, splitters, the breadcrumb row's three controls,
   the status bar, the landing panel.
 - **5.2 The tree.** Rows, labels, marks and counts, expansion, a click and a
   double-click.
@@ -162,8 +162,8 @@ The pilot.
 ## Appendix A. Glossary (10k)
 
 The terms this spec coins. A term of the core's Appendix D gets no entry.
-"Frame" means a frame of timing alone (4.1). The grid of panes is the page's
-layout. "Hyperperiod" and "triple" get entries, since the core's Appendix D
+"Frame" means the grid of panes alone (5.1), never a part of timing.
+"Hyperperiod" and "triple" get entries, since the core's Appendix D
 lacks them.
 A term used only in the rules files gets none either.
 
