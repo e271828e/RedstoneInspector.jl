@@ -1,4 +1,4 @@
-// The live tab (live_session.md answers 4 to 6, workspace.md answer 10) over a
+// The live tab (§7.4 to §7.6, §2.2) over a
 // mock socket: the greeting with the tab's channel, the connection's states in
 // the status bar, a pushed descriptor drawn and saved byte for byte, a location
 // sent to the editor, a second push replacing the model, a lost server retried

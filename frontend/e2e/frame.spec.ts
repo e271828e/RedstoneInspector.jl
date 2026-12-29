@@ -1,4 +1,4 @@
-// The frame (workspace.md answers 1, 6, 10 and 11): the status bar's kind, totals and help link,
+// The frame (§5.1, §5.8 and §6.2): the status bar's kind, totals and help link,
 // the drawer's strip, counts and open rule, the splitters and the collapsed panes
 // kept per browser across a reload and a new drop; `m` and `i` collapsing the side
 // panes, and the ring fixed on a focused pane's box while its body scrolls (increment 8b);

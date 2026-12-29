@@ -1,10 +1,10 @@
-// The no-CDN rule (build_release.md answer 5): every request the page makes
+// The no-CDN rule (§1.2): every request the page makes
 // while loading, dropping flight_modes, opening sensing and showing the help page
 // has the page's origin; the page makes exactly one WebSocket attempt, to its own
 // host at `/ws`, which the preview server refuses. The favicon, the loop icon,
 // loads relatively with no failed request (the polish batch). Under a base path,
 // as GitHub Pages serves the hosted copy, every file loads relatively and the page
-// draws (build_release.md answer 7).
+// draws (§8.2).
 import { test } from "@playwright/test";
 import { drop, expect, readyLevel, shot } from "./fixtures";
 

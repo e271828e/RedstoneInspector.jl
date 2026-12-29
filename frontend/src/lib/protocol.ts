@@ -1,5 +1,5 @@
-// The live session's messages (frontend/PROTOCOL.md; live_session.md answers 4
-// to 6): the greeting, the open-in-editor request, the rule telling a
+// The live session's messages (§7.4 to
+// §7.6): the greeting, the open-in-editor request, the rule telling a
 // descriptor frame from a control message, the reconnect's backoff and the
 // download's name.
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-  // The detail pane (workspace.md answer 4): one layout per element kind over
+  // The detail pane (§5.5): one layout per element kind over
   // detail.ts's facts, the open level's when nothing is selected. Links select
   // through the session; nothing here is truncated, the pane scrolls. A node's
   // pane has seven collapsible sections, their state the session's. A pin, a port
@@ -198,7 +198,7 @@
     {@render frames(f.timing!.table)}
     {#if f.timing!.chain}<p class="chain"><code>{f.timing!.chain}</code></p>{/if}
   {/snippet}
-  <!-- The events in priority order, none a stop (workspace.md answer 4), and the bundle's fields as `show` prints them. -->
+  <!-- The events in priority order, none a stop (§5.5, §6.1), and the bundle's fields as `show` prints them. -->
   {#snippet events()}
     <table class="events">
       <thead><tr><th title="The priority within the component: the first eligible event fires">#</th><th>event</th><th title={LOCALIZED_TITLE}>localized</th></tr></thead>
@@ -225,13 +225,13 @@
 {/snippet}
 
 {#if !facts}
-  <!-- svelte-ignore a11y_no_noninteractive_tabindex (a region root, one of Tab's four stops by answer 11) -->
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex (a region root, one of Tab's four stops by §6.4) -->
   <aside class="detail" class:focused data-kind="level" data-id="" tabindex="0">
     <h2><span class="segment">{model.label}</span> <span class="name">{model.kind}</span></h2>
     <p class="facts">{model.kind} descriptor, no structure</p>
   </aside>
 {:else}
-  <!-- svelte-ignore a11y_no_noninteractive_tabindex (a region root, one of Tab's four stops by answer 11) -->
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex (a region root, one of Tab's four stops by §6.4) -->
   <aside class="detail" class:focused data-kind={facts.kind} data-id={dataId} tabindex="0">
     {#if "signature" in facts}
       <!-- the open level and a block share the branch, so a stop keeps the cursor between them; a primitive root's level
@@ -321,7 +321,7 @@
   td, th { padding: 2px 6px 2px 0; vertical-align: top; text-align: left; }
   th { font-weight: 400; color: var(--text-light); font-size: 11px; }
   .parameters td { overflow-wrap: anywhere; }
-  /* The frames table (deployment_overlay.md answer 10): a row per frame, the frame's word light, the pair in two columns. */
+  /* The frames table (§4.5): a row per frame, the frame's word light, the pair in two columns. */
   .frames th.frame { color: var(--text); font-size: 13px; cursor: help; }
   .frames .word { color: var(--text-light); font-size: 11px; }
   .frames :is(th, td) { padding: 1px 4px 1px 0; }
@@ -346,7 +346,7 @@
   .faces .row { padding: 0; border: 0; background: none; font: inherit; color: inherit; overflow-wrap: anywhere; text-align: left; cursor: pointer; }
   .faces .face-type { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; overflow-wrap: anywhere; min-width: 8ch; }
   .face-kind { color: var(--text-light); }
-  /* A narrow pane (workspace.md answer 4 as amended): each parameter's summary under its name, each face a small block. */
+  /* A narrow pane (§5.5): each parameter's summary under its name, each face a small block. */
   @container (max-width: 420px) {
     .parameters, .parameters tbody, .parameters tr, .parameters td { display: block; }
     .parameters tr { padding: 2px 0; }

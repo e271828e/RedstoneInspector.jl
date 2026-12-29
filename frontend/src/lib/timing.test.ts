@@ -1,5 +1,6 @@
 // A deployment's timing as data, pinned from increment 10's oracle over the committed fixtures
-// (deployment_overlay.md answers 3, 5, 6, 8 to 11 and 13); an inline copy for a proposing algorithm, as answer 16 says.
+// (§3.11, §4.1 to §4.6); an inline copy for a proposing algorithm, as
+// `design/rules/code_rules.md`, "The fixtures", allows.
 import { describe, expect, it } from "vitest";
 import { parseDescriptor } from "./loader";
 import { fixtureJson, fixtureModel } from "./fixtures";
@@ -45,7 +46,7 @@ describe("exact fractions", () => {
   });
 });
 
-describe("the anchors table (answers 6 and 9)", () => {
+describe("the anchors table (§4.3)", () => {
   it("library: the base grid first, a build's A₀ symbolic, no pool factor in a row", () => {
     expect(anchorTable(fixtureModel("library"))).toEqual([
       { index: 0, label: "A₀ (base)", dt: "Δt_base", tau: "0" },
@@ -68,7 +69,7 @@ describe("the anchors table (answers 6 and 9)", () => {
   });
 });
 
-describe("the grid report (answers 6 and 9)", () => {
+describe("the grid report (§4.3)", () => {
   it("timing, as a build and as a deployment: the offset's factor with its alternatives, then the denominator's factors and a row per prime power by anchor and kind", () => {
     for (const m of [fixtureModel("timing"), timingDep]) expect(gridReportLines(m)).toEqual([
       "τ(A₁) = 1/300 s (staggered) makes the grid 6× finer. With τ(A₁) = 0 or 1/50 s, the coarsest admissible Δt_base would be 1/50 s.",
@@ -109,7 +110,7 @@ describe("the grid report (answers 6 and 9)", () => {
   });
 });
 
-describe("the components and scopes tables (answers 3, 5 and 9)", () => {
+describe("the components and scopes tables (§4.1 to §4.3)", () => {
   it("library: d_pid's cell before and after binding, 2·Δt_base and 1/50 s", () => {
     const build = componentTable(fixtureModel("library")).find((r) => r.path === "d_pid")!;
     expect(build).toEqual({ path: "d_pid", triple: [0, 2, 1], anchor: "A₀ (base)", Da: 2, phia: 1, dt: "2·Δt_base", tau: "Δt_base" });
@@ -174,7 +175,7 @@ describe("the components and scopes tables (answers 3, 5 and 9)", () => {
   });
 });
 
-describe("the one key of the tab's tables and the pane's TIMING (answers 9 and 10)", () => {
+describe("the one key of the tab's tables and the pane's TIMING (§4.6)", () => {
   it("is that the model has a discrete primitive: on a build, a deployment and a failure; not on descent, aircraft, failure_probe or a structureless failure", () => {
     expect(["timing", "timing_deployment", "kinds", "failure_cycle", "descent", "aircraft", "failure_probe", "failure_structure"].map((f) => hasDiscrete(fixtureModel(f))))
       .toEqual([true, true, true, true, false, false, false, false]);
@@ -213,7 +214,7 @@ describe("a derived base tick over continuous parts: anchored_continuous_deploym
   });
 });
 
-describe("the head list (answer 9)", () => {
+describe("the head list (§4.3)", () => {
   it("timing_deployment: two lines, the algorithm with its step bound, then the base tick; no h_min and no attempt_budget", () => {
     expect(headList(timingDep)).toEqual([
       [{ label: "algorithm", value: "RK4()" }, { label: "h_max", value: "1/100 s" }],
@@ -242,7 +243,7 @@ describe("the head list (answer 9)", () => {
   });
 });
 
-describe("the hyperperiod (answer 8)", () => {
+describe("the hyperperiod (§4.2)", () => {
   it("is the lcm of the rows' D₀ in base ticks, 360, 10 and 40, and in seconds; none for a build", () => {
     expect(hyperperiod(timingDep)).toEqual({ baseTicks: 360n, seconds: q(6, 5) });
     expect(hyperperiod(libDep)).toEqual({ baseTicks: 10n, seconds: q(1, 10) });
@@ -261,7 +262,7 @@ describe("the hyperperiod (answer 8)", () => {
   });
 });
 
-describe("the chart's rows (answer 11)", () => {
+describe("the chart's rows (§4.4)", () => {
   it("library_deployment: four rows by D₀ then Φ₀, (2, 0) with two swatches in palette order", () => {
     expect(chartRows(libDep).map((r) => [r.label, r.swatches.map((s) => s.key), r.countText])).toEqual([
       ["D₀ 1 · Φ₀ 0", ["0,1,0"], "9 primitives"],
@@ -283,7 +284,7 @@ describe("the chart's rows (answer 11)", () => {
   });
 });
 
-describe("the chart's fit and geometry (answer 11)", () => {
+describe("the chart's fit and geometry (§4.4)", () => {
   const fitOf = (m: Model, width: number, threshold?: number) => chartFit(hyperperiod(m)!, width, threshold);
   it("fits the width while a base tick gets at least the pitch, else scrolls at the pitch", () => {
     expect(fitOf(libDep, 1000)).toEqual({ kind: "fit", tickPx: 100, width: 1000 });
@@ -313,9 +314,9 @@ describe("the chart's fit and geometry (answer 11)", () => {
   });
 });
 
-describe("the pane's frames table and the chain line (answer 10)", () => {
+describe("the pane's frames table and the chain line (§4.5)", () => {
   const rows = (m: Model, p: string) => framesTable(m, p)!.rows.map((r) => [r.frame, r.name, r.period, r.phase, r.unit]);
-  it("timing_deployment's fast/outer/hold is answer 10's example, its chain the core's", () => {
+  it("timing_deployment's fast/outer/hold is §4.5's example, its chain the core's", () => {
     expect(rows(timingDep, "fast/outer/hold")).toEqual([
       ["scope", "fast/outer", "Dₛ = 3", "Φₛ = 1", "ticks of fast/outer"],
       ["anchor", "A₂ (fast)", "Dₐ = 6", "Φₐ = 3", "ticks of A₂"],
@@ -379,7 +380,7 @@ describe("the pane's frames table and the chain line (answer 10)", () => {
   });
 });
 
-describe("the legend's line (answer 13)", () => {
+describe("the legend's line (§3.11)", () => {
   it("library: a build's Δt and τ with the bare anchor, the A₀ lines in Δt_base; the tooltip the key, the scope, Dₐ and Φₐ", () => {
     const lib = fixtureModel("library");
     expect(legendText(lib, [0, 1, 0])).toEqual({ period: "Δt_base", phase: "τ 0", dt: "Δt_base", anchor: "A₀", title: "the base grid; Dₐ 1 · Φₐ 0" });
@@ -391,7 +392,7 @@ describe("the legend's line (answer 13)", () => {
     expect(legendText(timingDep, [1, 1, 0])).toEqual({ period: "D₀ 30", phase: "Φ₀ 1", dt: "1/10 s", anchor: "A₁", title: "staggered at the root; Dₐ 1 · Φₐ 0 · τ 1/300 s" });
     expect(legendText(timingDep, [2, 6, 3])).toEqual({ period: "D₀ 36", phase: "Φ₀ 18", dt: "3/25 s", anchor: "A₂", title: "fast at the root; Dₐ 6 · Φₐ 3 · τ 3/50 s" });
   });
-  it("a deployment's pair is its chart row's label, for every swatch of every deployment fixture (answer 11)", () => {
+  it("a deployment's pair is its chart row's label, for every swatch of every deployment fixture (§3.11)", () => {
     for (const m of [libDep, timingDep, fixtureModel("rates_deployment"), fixtureModel("flight_modes_deployment")]) {
       for (const r of chartRows(m)) for (const w of r.swatches) {
         const t = legendText(m, w.triple);

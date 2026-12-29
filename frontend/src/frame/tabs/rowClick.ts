@@ -1,4 +1,4 @@
-// An analysis row's click (workspace.md answer 6): a pointer's click selects nothing when it finds a selection, not
+// An analysis row's click (§5.8): a pointer's click selects nothing when it finds a selection, not
 // collapsed, that touches the row and differs from the one its press began with, so a drag that made or changed it is
 // blocked (the second look's 1.8). Chromium keeps a selection through a click on it, so a plain click leaves it as it
 // was and acts. A key's click on the row's button has `detail` 0 and always acts.

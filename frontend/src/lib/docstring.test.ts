@@ -29,7 +29,7 @@ describe("refLink", () => {
   });
 });
 
-// deployment_overlay.md answer 15, as amended 2026-11-23: the target read, the joining kept for a bare link
+// §5.6: the target read, the joining kept for a bare link
 describe("refLink reads the target", () => {
   it("links a target under Redstone. whatever the type's module, never joined", () => {
     expect(refLink("`Pinned`", "Redstone.Pinned", "Main.Plant")).toBe(`${DOCS_URL}api/#Redstone.Pinned`);

@@ -1,4 +1,4 @@
-// What the detail pane shows, as data (workspace.md answer 4): one function per
+// What the detail pane shows, as data (§5.5): one function per
 // selectable element, each a function of the model and the element's key.
 import type { KindMarker, Location, Parameter, PrimitiveFace } from "./descriptor";
 import { inPinId, levelOf, outPinId, portId } from "./level";
@@ -62,7 +62,7 @@ export const FACT_TITLES = {
   member: "Where the node sits in its parent: the field holding it and its key in that field's container.",
 } as const;
 
-/** The pane's collapsible sections, in order (workspace.md answer 4). */
+/** The pane's collapsible sections, in order (§5.5). */
 export type Section = "signature" | "docstring" | "locations" | "timing" | "events" | "parameters" | "faces";
 /** Whether the signature says more than the type: not when it is the type, or the type less its module prefix as a session importing the name prints it. */
 export const signatureAdds = (type: string, signature: string): boolean =>
@@ -80,8 +80,8 @@ export interface FaceFacts {
   /** The kind marker as a phrase. */
   phrase?: string;
   /**
-   * On a primitive's own face, where the marker is declared, and on a root input, the fan-out meet's (deployment_overlay.md
-   * answer 14); none on an assembly's face, which declares none.
+   * On a primitive's own face, where the marker is declared, and on a root input, the fan-out meet's (§5.5);
+   * none on an assembly's face, which declares none.
    */
   pinned?: boolean;
   /** A primitive output's stage, from `outputs.components`. */
@@ -94,7 +94,7 @@ export interface FaceFacts {
   consumers?: Face[];
 }
 
-/** The open level: its node's facts as a closed assembly's (workspace.md answer 4). */
+/** The open level: its node's facts as a closed assembly's (§5.5). */
 export interface LevelFacts extends Omit<NodeFacts, "kind"> {
   kind: "level";
 }
@@ -105,7 +105,7 @@ export interface NodeFacts {
   segment: string;
   displayName: string;
   tier?: "continuous" | "discrete";
-  /** A discrete primitive's or a rate scope's frames table; a primitive's chain line, none on an empty chain (deployment_overlay.md answer 10). */
+  /** A discrete primitive's or a rate scope's frames table; a primitive's chain line, none on an empty chain (§4.5). */
   timing?: { table: FramesTable; chain?: string };
   membership?: { how: Membership | undefined; field: string; key: string };
   alias?: string;

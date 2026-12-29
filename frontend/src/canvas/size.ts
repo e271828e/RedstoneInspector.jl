@@ -1,5 +1,5 @@
-// Block sizes and port positions from measured text (visual_grammar.md answers
-// 1 to 3 and 10). DOM: text is measured with a 2D canvas context, nothing else.
+// Block sizes and port positions from measured text (§3.2 to
+// §3.4, §3.9). DOM: text is measured with a 2D canvas context, nothing else.
 import type { Block, BlockSize, ChildBlock, EdgeLabel, Level, PortPosition } from "../lib/level";
 import { eventsPill } from "../lib/events";
 import { iconOf, type Icon } from "../lib/icons";
@@ -22,11 +22,11 @@ export const LABEL_HEIGHT = 11;
 export const BADGE_FONT = `9px ${FONT_STACK}`;
 /**
  * The badge pill: its inset from the block's edge, its height and its text's side padding. The rate pill straddles
- * the top edge at the left, so it never covers the segment, which answer 10 never truncates, and the events pill
- * the top edge at the right (answer 11). The order badge straddles the bottom edge at the left, as far below as the
+ * the top edge at the left, so it never covers the segment, which §3.9 never truncates, and the events pill
+ * the top edge at the right (§3.12). The order badge straddles the bottom edge at the left, as far below as the
  * rate pill rises above, and the overlay's pills the same row, stacked leftward from the right end `BADGE_GAP`
  * apart, the diagnostic's text cut so it and the loop's end short of the order badge, which draws above them; the
- * route's may run over it, drawn on top (answers 8 and 9). A block's size depends on the top edge's pills alone, and
+ * route's may run over it, drawn on top (§3.12). A block's size depends on the top edge's pills alone, and
  * only where the events pill stands (`topPillsWidth`).
  */
 export const BADGE_INSET = 4, BADGE_HEIGHT = 12, BADGE_PAD = 4, BADGE_TOP = -7, BADGE_GAP = 2;
@@ -40,7 +40,7 @@ export interface TopPills {
   events?: string;
 }
 /**
- * The width the top edge's pills need with their insets and the gap between them (answer 11, the notes' C2): only a
+ * The width the top edge's pills need with their insets and the gap between them (§3.2, the notes' C2): only a
  * block with the events pill reserves it, the rate pill counted whatever the mode, so the layout outlives a change of
  * mode; 0 for a block without the events pill, whose size the pills never set.
  */
@@ -49,14 +49,14 @@ export const topPillsWidth = (top: TopPills): number =>
 
 /** The display name's fixed width, past which it is cut with an ellipsis. */
 export const DISPLAY_NAME_WIDTH = 120;
-/** An icon's fixed width, standing in for the display name's in the sizing rule (visual_grammar.md answer 7). */
+/** An icon's fixed width, standing in for the display name's in the sizing rule (§3.8). */
 export const ICON_WIDTH = 44;
 /** An icon's height, the second line's. */
 export const ICON_HEIGHT = 12;
-/** A `Constant`'s value text's width, past which it is cut, shorter than a display name (answer 10). */
+/** A `Constant`'s value text's width, past which it is cut, shorter than a display name (§3.9). */
 export const CONSTANT_WIDTH = 60;
 /**
- * The legibility floor (visual_grammar.md answer 10): the scales, screen pixels per world unit, below which a
+ * The legibility floor (§3.9): the scales, screen pixels per world unit, below which a
  * text level drops, face names first, then the display name with its icon, the segment last; the look pass's values
  * (4.1).
  */

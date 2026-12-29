@@ -1,4 +1,4 @@
-// The keyboard's prefixes (workspace.md answer 11): `z`, the view, and `g`, go, each waiting for a second key
+// The keyboard's prefixes (§6.3): `z`, the view, and `g`, go, each waiting for a second key
 // without a timeout, and a held `z` acting on every key under it.
 
 /** A prefix waiting for its second key. `held` while `z` stays down; `used` once a key came under that hold. */

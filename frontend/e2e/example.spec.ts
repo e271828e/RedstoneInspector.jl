@@ -1,4 +1,4 @@
-// An example opened by a link (workspace.md answer 10): the page fetches the example its URL names from
+// An example opened by a link (§2.2): the page fetches the example its URL names from
 // its own `examples/` folder and draws it as a file of that name; the hash opens a level of it and the parameter
 // stays in the address; a name with no file is refused on the landing, and a name that could leave the folder
 // makes no request; the example leaves without asking, a file dropped over it asks, and one dropped while it

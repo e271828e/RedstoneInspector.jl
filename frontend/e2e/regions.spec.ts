@@ -1,5 +1,5 @@
-// Regions for keyed containers (visual_grammar.md answer 5, workspace.md answer
-// 2): a dashed frame captioned with the field around the elements, each labelled
+// Regions for keyed containers (§3.7, §5.2):
+// a dashed frame captioned with the field around the elements, each labelled
 // by its key, the frame derived from its members' boxes, the region the tree's
 // folder selected both ways. From the oracle (`grammar.py`).
 import { test, type Page } from "@playwright/test";

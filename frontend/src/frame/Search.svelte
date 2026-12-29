@@ -1,6 +1,6 @@
 <script lang="ts">
-  // The search field at the top of the tree pane and its results (workspace.md
-  // answer 5): the list stands in the outline's place while the field has focus
+  // The search field at the top of the tree pane and its results (§5.7):
+  // the list stands in the outline's place while the field has focus
   // and a query stands; arrows move, Enter selects as a tree click does, Escape
   // clears.
   import { tick } from "svelte";

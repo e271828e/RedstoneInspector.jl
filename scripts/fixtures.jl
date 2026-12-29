@@ -53,7 +53,7 @@ function write_failure_fixture(base_name, root)
 end
 
 # The core's examples dropped these two models, so the script builds them
-# (deployment_overlay.md answer 16). The types stay qualified: a name imported
+# (`design/rules/code_rules.md`, "The fixtures"). The types stay qualified: a name imported
 # here would print bare in `signature`. The aircraft behind the root's two
 # controls, the smallest group over a real model, written without a name.
 aircraft() = Redstone.Group((; plant = RedstoneExamples.Longitudinal()); input_wires = ("δe" => "plant/δe", "δt" => "plant/δt"))
@@ -83,7 +83,7 @@ write_fixture("flight_modes_deployment", Deployment(build(modes); h_max = 1//400
 for base_name in ("large", "containers", "primitive", "kinds", "rates", "library", "warning", "timing", "anchors")
     write_fixture(base_name, getfield(Synthetic, Symbol(base_name))())
 end
-# deployment_overlay.md answer 16: each deployment shows what no other does.
+# `design/rules/code_rules.md`, "The fixtures": each deployment shows what no other does.
 write_fixture("timing_deployment", Deployment(build(Synthetic.timing()); h_max = 1//100))
 write_fixture("library_deployment", Deployment(build(Synthetic.library()); h_max = 1//100, Δt_base = 1//100, localization_abstol = 5e-7))
 write_fixture("rates_deployment", Deployment(build(Synthetic.rates()); h_max = 1//100, Δt_base = 1//200))
@@ -96,7 +96,7 @@ write_fixture("events_deployment", Deployment(build(Synthetic.events()); h_max =
 # tutorial's `loop_deployment` (the core's examples/test/test_longitudinal.jl).
 write_fixture("autopilot_deployment", Deployment(build(autopilot(report.solution)); h_max = 1//400, Δt_base = 1//200))
 # The chapter-end models of the core tutorial's chapters 1, 4 and 6, deployed as each chapter deploys them, hosted
-# beside the three above (build_release.md answer 6). Chapter 1's is labelled as a reader's own unnamed `inspect` labels it.
+# beside the three above (§8.3). Chapter 1's is labelled as a reader's own unnamed `inspect` labels it.
 write_fixture("longitudinal_deployment", Deployment(build(RedstoneExamples.Longitudinal()); h_max = 1//100); name = "Longitudinal")
 write_fixture("pitch_hold_deployment", Deployment(build(pitch_hold(discrete = true)); h_max = 1//200))
 write_fixture("piloted_deployment", Deployment(build(piloted(report.solution)); h_max = 1//400, Δt_base = 1//200))

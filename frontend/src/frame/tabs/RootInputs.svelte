@@ -1,6 +1,6 @@
 <script lang="ts">
-  // The root inputs tab (workspace.md answer 6): name, type, kind phrase, the pinned mark and terminal consumers one to
-  // a line, those that pin it marked with the cause (deployment_overlay.md answer 14), a row's click selecting the root
+  // The root inputs tab (§5.10): name, type, kind phrase, the pinned mark and terminal consumers one to
+  // a line, those that pin it marked with the cause, a row's click selecting the root
   // tag (reading 11). The whole row takes the click; its button is there for the keyboard
   // (look pass 1.1 and 1.2). Stage 2's claim column and stage 3's widgets join here.
   import { pinCause, rootInputRows, rowTarget, type PinCause, type RootInputRow } from "../../lib/analysis";

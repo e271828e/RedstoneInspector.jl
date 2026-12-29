@@ -1,4 +1,4 @@
-// The state events (visual_grammar.md answer 11, workspace.md answers 4 and 6, deployment_overlay.md answer 7):
+// The state events (§3.12, §5.5 and §5.12):
 // everything the page derives from a build body's `events` section, a row per primitive in walk order, its events
 // in priority order. A failure carries no section, so every function here reads none on one.
 import { count } from "./detail";
@@ -64,7 +64,7 @@ export const localizedWord = (localized: boolean): string => (localized ? "yes" 
 export const LOCALIZED_TITLE = "yes: the event is located in time inside a step; no: its guard is checked at boundaries only";
 
 /**
- * The events pill of a block (visual_grammar.md answer 11, the notes' C4): on a primitive its count, titled with a
+ * The events pill of a block (§3.12, the notes' C4): on a primitive its count, titled with a
  * line per event in priority order; on a closed assembly the count beneath it, titled with the declaring primitives'
  * number. Undefined with none.
  */
@@ -85,7 +85,7 @@ export function eventsPill(model: Model, path: string): { text: string; title: s
 }
 
 /**
- * The events tab's head on a deployment (workspace.md answer 6, ruling 9): `firing_budget` when the model declares an
+ * The events tab's head on a deployment (§5.12, ruling 9): `firing_budget` when the model declares an
  * event, the localization tolerance and `localization_budget` when it declares a localized one. The tolerance is the one
  * the deployment holds, in JavaScript's shortest exponent form (the notes' C3): `localization_reltol` times the step's
  * length, `2.5e-5 × step length`, or `localization_abstol` in seconds, `5e-7 s`. Undefined on a build and a failure.

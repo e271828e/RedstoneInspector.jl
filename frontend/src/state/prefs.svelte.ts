@@ -1,10 +1,10 @@
-// The per-browser presentation state (workspace.md answers 1, 7 and 9): the
+// The per-browser presentation state (§5.1, §5.14): the
 // splitters, the collapsed side panes, the color mode, the type labels and the
 // order badges, one versioned key in local storage.
 
 export type Side = "tree" | "detail";
 export type Splitter = Side | "drawer";
-/** The canvas's color mode (visual_grammar.md answer 6). */
+/** The canvas's color mode (§3.10). */
 export type Mode = "tier" | "rate";
 
 export interface Prefs {

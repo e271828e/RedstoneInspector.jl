@@ -194,7 +194,7 @@ export const overlayPills = (page: Page) => page.evaluate(() => {
 }) as Promise<Record<string, { kind: "child" | "in" | "out"; box: Edges; pills: (Edges & { role: string; text: string })[] }>>;
 
 /**
- * The rows of visual_grammar.md answers 8 and 9 at every pill on the drawn level, recomputed from the DOM, and the
+ * The rows of §3.12 at every pill on the drawn level, recomputed from the DOM, and the
  * rows returned: each pill straddles its block's bottom edge, at most one per role; on a child and an input pin the
  * row runs leftward from the right end 4 in, on an output pin rightward from the left end 4 in, 2 apart, the
  * diagnostic's first, then the loop's, then the route's.

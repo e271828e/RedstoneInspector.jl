@@ -1,9 +1,9 @@
 <script lang="ts">
-  // One line (workspace.md answers 1, 3 and 10; live_session.md answer 4): the
+  // One line (§5.1, §7.5): the
   // kind word, the model's totals, the loader's note, the push's fallback note,
-  // the standing route with its clear control (workspace.md answer 8); in the
+  // the standing route with its clear control (§5.13); in the
   // live tab the connection's state and the descriptor's download; the help
-  // link at its right end. A prefix waiting for its second key shows (answer 11). Under the landing panel it shows the connection
+  // link at its right end. A prefix waiting for its second key shows (§6.3). Under the landing panel it shows the connection
   // and the link. The one-off notice and the focus note join; each text ends in
   // an ellipsis when long, titled whole, the route's clear control kept beside it.
   import type { Model } from "../lib/model";

@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { defineConfig } from "@playwright/test";
 
 // The browser checks run headless against the built bundle, served by `vite preview`
-// over dist/; `npm run build` runs first (build_release.md answer 5). Two projects:
+// over dist/; `npm run build` runs first (`design/rules/code_rules.md`, "The checks"). Two projects:
 // Chromium and Firefox, both blocking in CI. The README's images are Chromium's alone.
 const PORT = 4319;
 const CI = !!process.env.CI;

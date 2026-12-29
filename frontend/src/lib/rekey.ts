@@ -1,4 +1,4 @@
-// The push's rekeying (workspace.md answers 3 and 9): what of the per-tab state
+// The push's rekeying (§5.14): what of the per-tab state
 // survives a new model, keyed by path and name, never by index.
 import type { Selection } from "./detail";
 import { inPinId, levelOf, outPinId, parsePortId } from "./level";
@@ -71,7 +71,7 @@ export function sameBlocks(a: Model, b: Model, path: string): boolean {
  * What survives a new model: the level by path or its longest prefix still a level, noted when it falls; the
  * expansion's existing paths; the selection by its key; the views of surviving levels, a fallen
  * level's and the fallback's views dropped so the canvas fits, and, given the previous model, a view whose level's
- * blocks changed (workspace.md answer 9); the query whole.
+ * blocks changed (§5.14); the query whole.
  */
 export function rekey(previous: PerTab, model: Model, from?: Model): Rekeyed {
   const tree = model.tree;

@@ -1,4 +1,4 @@
-# The release's pack (build_release.md answer 6): the built bundle as a Pkg
+# The release's pack (`design/rules/release_rules.md`, "What the workflow does"): the built bundle as a Pkg
 # artifact. It binds `bundle` in the root's `Artifacts.toml` to the tree hash and
 # to the tarball on the GitHub Release `v<version>` of `repo`, and leaves that
 # tarball, `bundle.tar.gz`, at the root. A second pack of the same files gives

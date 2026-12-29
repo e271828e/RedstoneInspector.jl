@@ -1,5 +1,5 @@
-// The state events' data (visual_grammar.md answer 11, workspace.md answers 4 and 6, deployment_overlay.md answers 7
-// and 9; increment 10b's notes, rulings 1 to 9 and C1 to C6), tabled over every fixture where a rule applies to all.
+// The state events' data (§3.12, §5.5 and §5.12;
+// increment 10b's notes, rulings 1 to 9 and C1 to C6), tabled over every fixture where a rule applies to all.
 // The counts beneath are recomputed here over the tree's children, not the paths' prefixes the module reads.
 import { describe, expect, it } from "vitest";
 import { levelFacts, nodeFacts } from "./detail";

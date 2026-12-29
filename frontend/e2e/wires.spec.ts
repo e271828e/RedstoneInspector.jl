@@ -1,5 +1,5 @@
-// Wire styles by kind, the trunks' dots and the type labels (visual_grammar.md
-// answers 4 and 10, workspace.md answer 7). Counts from the oracle (`grammar.py`).
+// Wire styles by kind, the trunks' dots and the type labels (§3.5, §3.6,
+// §3.9 and §5.1). Counts from the oracle (`grammar.py`).
 // The type labels ignore the pointer (the polish batch).
 import { test, type Page } from "@playwright/test";
 import { shortType } from "../src/lib/wires";
@@ -54,7 +54,7 @@ const transforms = (page: Page) => page.evaluate(() =>
   Object.fromEntries([...document.querySelectorAll("svg.canvas g.block")].map((g) => [g.getAttribute("data-id")!, g.getAttribute("transform")!])));
 
 /**
- * The root's type labels against the rule (visual_grammar.md answer 4 as amended): one label per producer port, its
+ * The root's type labels against the rule (§3.6): one label per producer port, its
  * `data-wire` the port's first wire, start-anchored a few units right of the port's point and below the wire leaving
  * it, the unqualified type of its producer face whole, no title; the labels' group after the blocks. The port's point is
  * the first wire's first point. The place reads the first character's box, since Firefox pads a text's `getBBox`.

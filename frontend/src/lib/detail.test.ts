@@ -62,8 +62,8 @@ describe("signatureAdds", () => {
   });
 });
 
-describe("a primitive's timing (deployment_overlay.md answer 10)", () => {
-  it("timing_deployment's fast/outer/hold: the four frames of the record's example, and the chain under them, outermost first", () => {
+describe("a primitive's timing (§4.5)", () => {
+  it("timing_deployment's fast/outer/hold: the four frames of §4.5's example, and the chain under them, outermost first", () => {
     const r = nodeFacts(fixtureModel("timing_deployment"), "fast/outer/hold").timing!;
     expect(cells(r.table)).toEqual([
       ["scope", "fast/outer", "Dₛ = 3", "Φₛ = 1", "ticks of fast/outer"],

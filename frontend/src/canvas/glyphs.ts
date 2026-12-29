@@ -1,4 +1,4 @@
-// The glyph icons' artwork (visual_grammar.md answer 7), drawn by the canvas as
+// The glyph icons' artwork (§3.8), drawn by the canvas as
 // one `<symbol>` each, `icon-<id>`, in the text color: a stroked path, with a
 // short text for the integrators. Each is ICON_HEIGHT (12) high and at most
 // ICON_WIDTH (44) wide; the look pass tunes them. Also the root tag's outline,

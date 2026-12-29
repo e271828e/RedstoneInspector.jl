@@ -1,4 +1,4 @@
-// One level as the canvas draws it (visual_grammar.md answers 3 and 4), and
+// One level as the canvas draws it (§3.4, §3.5), and
 // the ELK graph over it. Sizes come from the caller: nothing here measures text.
 import type { ElkExtendedEdge, ElkNode } from "elkjs/lib/elk-api";
 import type { Region } from "./regions";
@@ -12,7 +12,7 @@ export interface InPin {
   name: string;
   /** A pin of the root: a root input, drawn as a tag. */
   rootInput: boolean;
-  /** A root input that some consumer pins, the `root_inputs` row's `pinned` (deployment_overlay.md answer 14). */
+  /** A root input that some consumer pins, the `root_inputs` row's `pinned` (§3.4). */
   pinned: boolean;
 }
 /** An output face of the opened level, drawn as a pin with one input port. */

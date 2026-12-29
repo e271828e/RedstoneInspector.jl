@@ -1,4 +1,4 @@
-// The keyboard table (workspace.md answers 11 and 3) on flight_modes's root: h j k l
+// The keyboard table (§6.2, §3.15) on flight_modes's root: h j k l
 // move the selection by quadrant and center distance with the view following,
 // the arrows pan, Shift-h and Shift-l walk the levels back and forward, Shift-j and
 // Shift-k open and climb, zz centres the selection, z with h j k l pans and zi zo zoom,

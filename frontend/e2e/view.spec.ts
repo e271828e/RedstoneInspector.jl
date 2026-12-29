@@ -1,4 +1,4 @@
-// Pan, zoom and fit (workspace.md answer 3) on flight_modes's root, read through
+// Pan, zoom and fit (§3.15) on flight_modes's root, read through
 // the SVG's own coordinate transform.
 import { test, type Page } from "@playwright/test";
 import { blockBoxes, drop, expect, openPath, shot, viewBox } from "./fixtures";

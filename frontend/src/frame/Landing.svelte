@@ -1,5 +1,5 @@
 <script lang="ts">
-  // What the page shows before a model loads (workspace.md answer 10): the
+  // What the page shows before a model loads (§5.1): the
   // privacy statement, the open control, the drop hint, the help link; a refusal below them.
   import { PRIVACY } from "../lib/help";
   let { outcome, onfile }: { outcome?: string; onfile: (file: File | undefined) => void } = $props();

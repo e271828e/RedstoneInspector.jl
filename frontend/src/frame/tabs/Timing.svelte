@@ -1,8 +1,8 @@
 <script lang="ts">
-  // The timing tab (workspace.md answer 6, deployment_overlay.md answers 3, 6, 8, 9 and 11): a deployment's head list and
+  // The timing tab (§4.3, §4.4, §5.8): a deployment's head list and
   // hyperperiod chart; the anchors; the base grid's section, the grid report; the rate scopes and the components in the
   // same columns, sortable by period, a deployment adding D₀ and Φ₀. A build's tab ends saying what needs a deployment.
-  // Where the model has no discrete primitive, the head list and one sentence alone (answer 9). A row's click selects its scope's
+  // Where the model has no discrete primitive, the head list and one sentence alone (§4.6). A row's click selects its scope's
   // or primitive's node (reading 12); the whole row takes it, its button there for the keyboard (look pass 1.2).
   import { stepPair } from "../../canvas/palette";
   import { rowTarget } from "../../lib/analysis";

@@ -1,4 +1,4 @@
-// Wire styles by kind (visual_grammar.md answer 4): each wire's class from its
+// Wire styles by kind (§3.5, §3.6): each wire's class from its
 // terminal producer's kind marker, the producer ports a type label marks with
 // its unqualified type, the fan-outs ELK draws as trunks.
 import type { KindMarker } from "./descriptor";

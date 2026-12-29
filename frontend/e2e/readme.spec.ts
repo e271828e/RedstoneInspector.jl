@@ -1,4 +1,4 @@
-// The README's images and the core tutorial's (build_release.md answer 6, increment 11's ruling 4, C2 and
+// The README's images and the core tutorial's (§8.3, increment 11's ruling 4, C2 and
 // C3, the notes of the pin to d53fb02 and of the tutorial's images), Chromium alone: 1200 by 750 at double
 // density, one side pane folded before the drop or both, the detail pane unless an image says otherwise, the
 // pointer and the focus off the canvas, then a fit. The page takes no key before a model, so the folds, the

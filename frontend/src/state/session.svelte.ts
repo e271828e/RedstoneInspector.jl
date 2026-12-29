@@ -1,4 +1,4 @@
-// The per-tab state in memory (workspace.md answer 9's second lifetime): the
+// The per-tab state in memory (§5.14's second lifetime): the
 // model, the open level and its hash, each visited level's view and layout, the
 // selection, the tree's expansion, the query, the legend's focus, the focused
 // diagnostic, the standing route, the drawer, the detail pane's open sections, the
@@ -193,7 +193,7 @@ export function load(m: Model | undefined) {
   if (!help) replaceHash();
 }
 
-/** Rows expanded; a node expanding brings its folders with it (workspace.md answer 2), a node already expanded does not. */
+/** Rows expanded; a node expanding brings its folders with it (§5.2), a node already expanded does not. */
 function expand(paths: string[]) {
   const added = paths.filter((p) => !expanded.has(p));
   if (!added.length) return;

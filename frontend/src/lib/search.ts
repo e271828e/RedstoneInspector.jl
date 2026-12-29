@@ -1,4 +1,4 @@
-// Search over the model (workspace.md answer 5): case-insensitive substrings over
+// Search over the model (§5.7): case-insensitive substrings over
 // paths, types with their aliases and face names, never a regular expression and
 // never a parse of a name. Docstrings and parameters are not searched.
 import type { Node } from "./descriptor";
@@ -49,7 +49,7 @@ const PREFIXES: Field[] = ["path", "type", "face"];
 /**
  * Space-separated terms, lower-cased; `path:`, `type:` and `face:` taken when spelled exactly, else the whole word
  * bare. A prefix standing alone applies to the next word when that word is bare, so `face: out` reads as `face:out`
- * (workspace.md answer 5 as amended by the look pass, 2.1); a prefix with no such word after it is no term.
+ * (§5.7; the look pass, 2.1); a prefix with no such word after it is no term.
  */
 export function parseQuery(text: string): Term[] {
   const terms: Term[] = [];

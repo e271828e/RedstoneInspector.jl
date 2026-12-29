@@ -1,4 +1,4 @@
-// Face routes (workspace.md answer 8, visual_grammar.md answer 9): the face a
+// Face routes (§3.14, §5.13): the face a
 // selection traces, its route through resolve.ts, what each level draws of it,
 // the status line, the tree's levels and the origin kept across a push.
 import { count, type Selection } from "./detail";

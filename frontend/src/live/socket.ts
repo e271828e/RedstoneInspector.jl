@@ -1,5 +1,4 @@
-// The one module that touches `WebSocket` (live_session.md answer 5,
-// frontend/PROTOCOL.md): a socket to `/ws` at the page's origin, greeting on
+// The one module that touches `WebSocket` (§7.5): a socket to `/ws` at the page's origin, greeting on
 // every open; a close before any open is the hosted copy, a close after one a
 // lost server retried with a backoff. No keepalive.
 import { backoff, classifyFrame, helloMessage, openLocationMessage } from "../lib/protocol";

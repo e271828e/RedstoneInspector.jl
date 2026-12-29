@@ -1,5 +1,5 @@
-// A deployment's timing as data (deployment_overlay.md answers 3, 5, 6, 8 to 11
-// and 13): exact fractions over BigInt and their printed form, the schedule's
+// A deployment's timing as data (§3.11, §4.1 to
+// §4.6): exact fractions over BigInt and their printed form, the schedule's
 // rows joined to the nodes, the timing tab's tables, head list and grid report,
 // the hyperperiod, the chart's rows and fit, the pane's frames table with its
 // chain line, and the legend's line text.
@@ -79,7 +79,7 @@ export function boundOf(model: Model): Bound | undefined {
   };
 }
 
-/** The schedule's rows joined to their nodes by path (answer 5), relying on no order; empty for a build. */
+/** The schedule's rows joined to their nodes by path (§4.2), relying on no order; empty for a build. */
 export function scheduleRows(model: Model): Map<string, { D: number; phi: number }> {
   const d = model.descriptor;
   return new Map(d.kind === "deployment" ? d.deployment.schedule.rows.map((r) => [r.path, { D: r.D, phi: r.phi }]) : []);
@@ -101,7 +101,7 @@ function secondsPair(s: StructureSection, t: Timing, bound?: Bound, counts?: { D
   return { dt: seconds(mul(q(t.D), dt)), tau: seconds(add(fromRational(a.tau), mul(q(t.phi), dt))) };
 }
 
-// --- the timing tab's tables (answer 9) ----------------------------------------
+// --- the timing tab's tables (§4.3) --------------------------------------------
 
 /** An anchors table row: the base grid first; a deployment adds `D₀`, `Φ₀`. */
 export interface AnchorTableRow {
@@ -179,8 +179,8 @@ export function scopeTable(model: Model): TimingRow[] {
 }
 
 /**
- * Whether the model has a discrete primitive, the one key of the timing tab's tables and the pane's TIMING (answers 9
- * and 10): without one, nothing ticks, whatever the base tick.
+ * Whether the model has a discrete primitive, the one key of the timing tab's tables and the pane's TIMING
+ * (§4.6): without one, nothing ticks, whatever the base tick.
  */
 export const hasDiscrete = (model: Model): boolean => !!model.structure?.nodes.some(isDiscretePrimitive);
 
@@ -188,7 +188,7 @@ export const hasDiscrete = (model: Model): boolean => !!model.structure?.nodes.s
 export const sampleTimesKeyed = (model: Model): boolean =>
   !!model.structure?.nodes.some((n) => n.class === "primitive" && n.rates.length > 0);
 
-// --- the grid report (answers 6 and 9) ------------------------------------------
+// --- the grid report (§4.3) -----------------------------------------------------
 
 /** The base grid section's first line: a build's coarsest admissible tick, or a deployment's `Δt_base` beside it. */
 export function coarsestLine(model: Model): string | undefined {
@@ -246,7 +246,7 @@ export function gridReport(model: Model): GridReport | undefined {
   return { entries, ...(powers.length && { primes: `Prime factors of the denominator, ${admissible.d} = ${powers.join("·")}` }), attribution };
 }
 
-// --- the head list (answer 9) -----------------------------------------------------
+// --- the head list (§4.3) ---------------------------------------------------------
 
 export interface HeadItem {
   /** The symbol or name: `h_max`, `algorithm`. */
@@ -274,7 +274,7 @@ export function headList(model: Model): HeadItem[][] | undefined {
   ];
 }
 
-// --- the hyperperiod and the chart (answers 8 and 11) ----------------------------
+// --- the hyperperiod and the chart (§4.2, §4.4) ----------------------------------
 
 /** The span after which the schedule repeats, which the chart draws: the least common multiple of the rows' `D₀`. */
 export interface Hyperperiod {
@@ -334,13 +334,13 @@ export function chartRows(model: Model): ChartRow[] {
 }
 
 /**
- * The hyperperiod as the tab states it (answer 8), `hyperperiod: 10 base ticks (1/10 s)`, saying so where the timeline
+ * The hyperperiod as the tab states it (§4.2, §4.4), `hyperperiod: 10 base ticks (1/10 s)`, saying so where the timeline
  * is omitted.
  */
 export const hyperperiodLine = (h: Hyperperiod, fit: ChartFit): string =>
   `hyperperiod: ${count(h.baseTicks, "base tick", "base ticks")} (${seconds(h.seconds)})${fit.kind === "omitted" ? ", chart omitted" : ""}`;
 
-/** The chart's constants, the look pass's (answer 11, 9.2 and 9.4): the threshold in base ticks, the minimum pitch in px. */
+/** The chart's constants, the look pass's (§4.4; 9.2 and 9.4): the threshold in base ticks, the minimum pitch in px. */
 export const CHART_THRESHOLD = 500;
 export const CHART_PITCH = 10;
 
@@ -356,7 +356,7 @@ export type ChartFit =
     };
 
 /**
- * The threshold and pitch decision (answer 11): past `threshold` base ticks the timeline is omitted; else a tick gets
+ * The threshold and pitch decision (§4.4): past `threshold` base ticks the timeline is omitted; else a tick gets
  * `width / baseTicks` pixels when that reaches `pitch`, and `pitch` otherwise, the timeline then scrolling sideways.
  */
 export function chartFit({ baseTicks }: Hyperperiod, width: number, threshold = CHART_THRESHOLD, pitch = CHART_PITCH): ChartFit {
@@ -379,9 +379,9 @@ export function dueTicks(row: ChartRow, { baseTicks }: Hyperperiod): bigint[] {
   return out;
 }
 
-// --- the pane's frames table (answer 10) -----------------------------------------
+// --- the pane's frames table (§4.5) ---------------------------------------------
 
-/** One frame of answer 3: its head, its period and phase cells, its unit. */
+/** One frame of §4.1: its head, its period and phase cells, its unit. */
 export interface FramesRow {
   frame: "scope" | "anchor" | "base grid" | "seconds";
   /** The scope's or the anchor's name: `fast/outer`, `the root`, `A₂ (fast)`; empty on the last two. */
@@ -397,7 +397,7 @@ export interface FramesTable {
   rows: FramesRow[];
 }
 
-/** Each frame's tooltip: its pair and unit, answer 3's table. */
+/** Each frame's tooltip: its pair and unit, §4.1's table. */
 export const FRAME_TITLES: Record<FramesRow["frame"], string> = {
   scope: "Its rate scope: Dₛ and Φₛ in ticks of the enclosing scope, as declared",
   anchor: "Its anchor: Dₐ and Φₐ in ticks of the anchor",
@@ -458,7 +458,7 @@ export function chainLine(model: Model, path: string): string | undefined {
   return n?.class === "primitive" && n.rates.length ? n.rates.map(linkText).join(" → ") : undefined;
 }
 
-// --- the legend's line (answer 13) -------------------------------------------------
+// --- the legend's line (§3.11) -----------------------------------------------------
 
 export interface LegendText {
   /** The line's pair: a deployment's `D₀ 2` and `Φ₀ 1`, as its chart row's label; a build's `Δt`, bare, and `τ 0`. */

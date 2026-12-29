@@ -1,5 +1,5 @@
-// The diagnostics overlay as data (visual_grammar.md answer 8, workspace.md
-// answers 2 and 6): the drawer's rows, a loop's chain of declared wires by the
+// The diagnostics overlay as data (§3.13, §5.2,
+// §5.9): the drawer's rows, a loop's chain of declared wires by the
 // resolution in reverse, what each level draws, the tree's propagated marks,
 // where a row's click goes and what a focused diagnostic lights.
 import type { BuildBody, Cycle, Diagnostic, Endpoint, FailureBody, Location, Wire } from "./descriptor";
@@ -21,7 +21,7 @@ const bodyOf = (m: Model): BuildBody | FailureBody => {
 
 /**
  * The body's diagnostics then its warnings, one list, each with its index in it; a deployment's own warnings after
- * its build's (deployment_overlay.md answer 4).
+ * its build's (§5.9).
  */
 export function diagnosticsOf(model: Model): Indexed[] {
   const b = bodyOf(model), d = model.descriptor;

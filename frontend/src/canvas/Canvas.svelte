@@ -4,18 +4,18 @@
 </script>
 
 <script lang="ts">
-  // The level's canvas: ELK's layout drawn as SVG (visual_grammar.md answers 1
-  // to 4), the view as the SVG's viewBox, opening and selection (workspace.md
-  // answers 3 and 4), halos and casings in the one highlight hue (answer 9), the
-  // tier or rate colors with the badge and the legend (answer 6), wire styles by
-  // kind with the trunks' dots and the type labels above the blocks (answer 4),
+  // The level's canvas: ELK's layout drawn as SVG (§3.2 to
+  // §3.6), the view as the SVG's viewBox, opening and selection (§5.3,
+  // §5.4), halos and casings in the one highlight hue (§3.14), the
+  // tier or rate colors with the badge and the legend (§3.10 to §3.12), wire styles by
+  // kind with the trunks' dots and the type labels above the blocks (§3.5, §3.6),
   // the diagnostics overlay above everything in the error and warning hues
-  // (answer 8), a standing route's casings, origin, terminals and badges with the
-  // right-click menu that traces one (answer 9, workspace.md answer 8), one
+  // (§3.13), a standing route's casings, origin, terminals and badges with the
+  // right-click menu that traces one (§3.14, §5.13), one
   // dimming for whichever focus stands, and the execution-order badges
-  // (workspace.md answer 7).
+  // (§3.12, §5.11).
   // The view and the layout are the session's: restored on a revisit, reported
-  // on every change; the layout is ELK's alone (initial_design.md answer 12).
+  // on every change; the layout is ELK's alone (§3.1).
   import { tick, untrack } from "svelte";
   import type { Block, BlockSize, ChildBlock, Level, LevelEnd, LevelWire } from "../lib/level";
   import { levelOf, parsePortId, portId, REGION_PADDING } from "../lib/level";
@@ -446,7 +446,7 @@
     "route-terminal": !!routeDrawn?.terminals.has(id),
   });
 
-  // The diagnostics overlay (answer 8), in the level's coordinates.
+  // The diagnostics overlay (§3.13), in the level's coordinates.
   const byId = $derived(new Map((shown?.level.blocks ?? []).map((b) => [b.id, b])));
   /** A port square's center, by port id. */
   function portAt(id: string): Point | undefined {
@@ -455,7 +455,7 @@
     return box && p ? { x: box.x + p.x, y: box.y + p.y } : undefined;
   }
   /**
-   * The overlay's pills (visual_grammar.md answers 8 and 9). On a child, one row on the bottom edge from the right
+   * The overlay's pills (§3.12). On a child, one row on the bottom edge from the right
    * inset leftward, `BADGE_GAP` apart: a node diagnostic's, a loop's, the route's. The fixed two never cover another
    * mark, so the diagnostic's text is cut until both end at the left inset, or short of the order badge while it
    * shows; the route's, which the reader turns on, stacks after them and may run over the order badge or past the
@@ -553,7 +553,7 @@
 
 <svelte:window onkeydowncapture={menuKey} onpointerdowncapture={menuPress} />
 
-<!-- svelte-ignore a11y_no_noninteractive_tabindex (a region root, one of Tab's four stops by answer 11) -->
+<!-- svelte-ignore a11y_no_noninteractive_tabindex (a region root, one of Tab's four stops by §6.4) -->
 <div
   class="viewport" class:focused tabindex="0" role="region" aria-label="the canvas" bind:clientWidth={width} bind:clientHeight={height}
   style="--wire:{palette.wire};--text:{palette.text};--text-light:{palette.textLight};--port:{palette.port};--bg:{palette.background};--highlight:{palette.highlight};--dim:{palette.dim};--dash:{palette.dash};--error:{palette.error};--warning:{palette.warning}"
@@ -678,7 +678,7 @@
                 {@const cx = SLOT + (box.width - SLOT - POINT - mark) / 2}
                 <text x={cx} y={15} text-anchor="middle" style="font:{PIN_FONT}">{b.name}</text>
                 {#if mark}
-                  <!-- a pinned root input's mark after its name, the tag widened by it (deployment_overlay.md answer 14) -->
+                  <!-- a pinned root input's mark after its name, the tag widened by it (§3.4) -->
                   <path class="pinned" data-port={pid} d={markD(cx + textWidth(b.name, PIN_FONT) / 2 + MARK / 2, p.y)}>
                     <title>{b.name} pinned</title>
                   </path>
@@ -771,7 +771,7 @@
       {/if}
       <!-- `shown` holds the old level while a new one is laid out, and the overlay is the new one's -->
       {#if (overlay || routeDrawn) && shown.level.path === path}
-        <!-- last, so the error hue composes over every halo and casing (answer 9); never dimmed -->
+        <!-- last, so the error hue composes over every halo and casing (§3.14); never dimmed -->
         <g class="overlay">
           {#each overlay?.wires ?? [] as [id, severity] (id)}
             {@const route = g.routes.get(id)}
@@ -801,7 +801,7 @@
         </g>
       {/if}
       {#if orders.size}
-        <!-- above the overlay's fixed pills, which end short of them; dimmed with their blocks (workspace.md answer 7) -->
+        <!-- above the overlay's fixed pills, which end short of them; dimmed with their blocks (§3.14) -->
         <g class="order-badges">
           {#each shown.level.blocks as b (b.id)}
             {@const text = orders.get(b.id)}
@@ -826,7 +826,7 @@
         </g>
       {/if}
       {#if routeDrawn && shown.level.path === path}
-        <!-- last: the route's pills, turned on by a trace, may run over an order badge (visual_grammar.md answer 9) -->
+        <!-- last: the route's pills, turned on by a trace, may run over an order badge (§3.14) -->
         <g class="route-pills">
           {#each overlayBadges.filter((q) => q.role === "route") as q (q.block + q.role)}
             {@render pill(q)}
@@ -919,7 +919,7 @@
     box-sizing: border-box; max-height: calc(100% - 16px); overflow: auto;
     background: color-mix(in srgb, var(--bg) 90%, transparent); border: 1px solid var(--wire); border-radius: 4px; pointer-events: auto;
   }
-  /* The line (deployment_overlay.md answer 13): the marks, the pair, a deployment's Δt and the anchor, each a column
+  /* The line (§3.11): the marks, the pair, a deployment's Δt and the anchor, each a column
      across the lines; the continuous line's word spans them. */
   .legend ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, auto); column-gap: 6px; }
   .legend.deployed ul { grid-template-columns: repeat(5, auto); }
@@ -937,15 +937,15 @@
   .legend .swatch { width: 12px; height: 10px; border: 1px solid; border-radius: 2px; }
   .legend .number { min-width: 20px; padding: 0 2px; border: 1px solid; border-radius: 6px; font-size: 9px; line-height: 10px; text-align: center; }
   .badge-pill rect { fill: var(--bg); stroke-width: 1; }
-  /* The order badge (workspace.md answer 7): the text color on the background; it carries its title, a click on it
+  /* The order badge (§3.12): the text color on the background; it carries its title, a click on it
      selecting the block. */
   .order-badge { cursor: pointer; }
   .order-badge rect { fill: var(--bg); stroke: var(--text); stroke-width: 1; }
-  /* The events pill (visual_grammar.md answer 11): the text color on the background in both modes, no click of its own. */
+  /* The events pill (§3.12): the text color on the background in both modes, no click of its own. */
   .events-pill rect { fill: var(--bg); stroke: var(--text); stroke-width: 1; }
 
   .wire { fill: none; stroke: var(--wire); stroke-width: 1; pointer-events: none; }
-  /* The kind as line weight and pattern (visual_grammar.md answer 4); the struct's double line is a wide stroke under a core in the background color. */
+  /* The kind as line weight and pattern (§3.5); the struct's double line is a wide stroke under a core in the background color. */
   .wire[data-kind="flag"] { stroke-dasharray: 4 3; }
   .wire[data-kind="vector"] { stroke-width: 3; }
   .wire[data-kind="invalid"] { stroke-dasharray: 1 3; }
@@ -964,7 +964,7 @@
   .route-casings { opacity: 0.4; }
   .casing.route { stroke-width: 7; }
 
-  /* A region (visual_grammar.md answer 5): a thin dashed frame captioned with the field; its frame and caption select the folder. */
+  /* A region (§3.7): a thin dashed frame captioned with the field; its frame and caption select the folder. */
   .region > .shape { fill: none; stroke: var(--wire); stroke-width: 1; stroke-dasharray: 3 3; pointer-events: stroke; cursor: pointer; }
   .region > .halo { fill: none; stroke: var(--highlight); stroke-width: 5; opacity: 0; pointer-events: stroke; cursor: pointer; }
   .region.selected > .halo { opacity: 0.5; }
@@ -986,18 +986,18 @@
   .port-halo.on { opacity: 0.5; }
   .pinned { fill: var(--port); }
 
-  /* Search (visual_grammar.md answer 9): hits take a dashed halo, everything else dims by opacity. */
+  /* Search (§3.14): hits take a dashed halo, everything else dims by opacity. */
   .block > .halo.dashed { opacity: 0.9; stroke-width: 2; stroke-dasharray: var(--dash); }
   .port-halo.dashed { fill: none; stroke: var(--highlight); stroke-width: 1.5; stroke-dasharray: var(--dash); opacity: 1; }
   .searching :is(.wire, .wire-core, .junction, .type-label) { opacity: var(--dim); }
   .searching .block:not(.search-hit):not(.search-under) > :not(.halo):not(.port-halo):not(.port.search-hit) { opacity: var(--dim); }
   .searching .order-badge:not(.search-hit):not(.search-under) { opacity: var(--dim); }
-  /* A focus, a legend line's (answer 6 as amended), a diagnostic's or a route's (answer 9): the same dimming, what it lights kept. */
+  /* A focus, a legend line's, a diagnostic's or a route's (§3.14): the same dimming, what it lights kept. */
   :is(.legend-focus, .diagnostic-focus, .route-focus) :is(.wire, .wire-core, .junction, .type-label):not(.lit) { opacity: var(--dim); }
   :is(.legend-focus, .diagnostic-focus, .route-focus) .block:not(.lit) > :not(.halo):not(.port-halo):not(.port.lit) { opacity: var(--dim); }
   :is(.legend-focus, .diagnostic-focus, .route-focus) .order-badge:not(.lit) { opacity: var(--dim); }
 
-  /* The diagnostics overlay (answer 8): the error hue, amber for a warning, above everything. */
+  /* The diagnostics overlay (§3.13): the error hue, amber for a warning, above everything. */
   .overlay [data-severity="error"] { --hue: var(--error); }
   .overlay [data-severity="warning"] { --hue: var(--warning); }
   .route-pills .badge { --hue: var(--highlight); }
@@ -1009,7 +1009,7 @@
   text.badge-text { fill: var(--bg); }
   text { fill: var(--text); user-select: none; pointer-events: none; }
   text.display { fill: var(--text-light); }
-  /* The text levels (visual_grammar.md answer 10): below each floor one level drops; wires, ports, pins' labels and captions stay. */
+  /* The text levels (§3.9): below each floor one level drops; wires, ports, pins' labels and captions stay. */
   svg:not([data-detail="full"]) text.face { display: none; }
   svg:is([data-detail="segments"], [data-detail="frames"]) :is(text.display, .icon) { display: none; }
   svg[data-detail="frames"] text.segment { display: none; }

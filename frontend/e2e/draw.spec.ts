@@ -1,5 +1,5 @@
-// Every fixture draws each level with the oracle's counts (visual_grammar.md
-// answers 1 to 4, build_release.md answer 5); a primitive root's block labelled
+// Every fixture draws each level with the oracle's counts (§3.2 to
+// §3.6, `design/rules/code_rules.md`, "Tests"); a primitive root's block labelled
 // with the model's label (the polish batch).
 import { readdirSync } from "node:fs";
 import { test } from "@playwright/test";
@@ -10,7 +10,7 @@ const row = (blocks: number, wires: number, inPins: number, outPins: number, clo
   ({ blocks, wires, inPins, outPins, closed, stage1, pinned });
 
 // From the per-level oracle over the committed fixtures; blocks count pins plus children, the pinned marks a pinned
-// root input's tag with a primitive's pinned faces (deployment_overlay.md answer 14).
+// root input's tag with a primitive's pinned faces (§3.3, §3.4).
 const FLIGHT_MODES: Record<string, Pins> = {
   "": row(11, 35, 5, 0, 5, 6, 2),
   sensing: row(13, 10, 5, 5, 3, 0, 0),

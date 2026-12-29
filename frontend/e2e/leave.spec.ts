@@ -1,4 +1,4 @@
-// The leave prompt (workspace.md answer 10): a model from a dropped file asks before
+// The leave prompt (§2.2): a model from a dropped file asks before
 // the page unloads, so a back past the first level does not lose it; a model pushed
 // over the socket does not ask. Chromium asks only after a real interaction, which
 // the canvas click is. Each check opens a page before the inspector, so a back has

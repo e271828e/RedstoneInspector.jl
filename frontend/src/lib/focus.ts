@@ -1,4 +1,4 @@
-// The legend's focus (visual_grammar.md answer 6 as amended in increment 6's
+// The legend's focus (§3.11, §3.14; increment 6's
 // look pass): a legend line's key, a triple's or the continuous color's, lights
 // the blocks on it, the closed assemblies with a primitive of it beneath and the
 // wires it tints, and marks the tree's rows on it.

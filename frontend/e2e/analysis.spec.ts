@@ -1,4 +1,4 @@
-// The drawer's analysis tabs (workspace.md answer 6, the pending bullet): the
+// The drawer's analysis tabs (§5.8 to §5.11, the pending bullet): the
 // execution order's two groups with their stage ports and the presumed
 // feedthrough edges, the root inputs with their consumers one to a line, the
 // timing tables with the rate swatches and the sort by Δt (timing.spec.ts holds the rest of the timing tab);
@@ -368,7 +368,7 @@ test("a push keeps the open tab and redraws it from the new model", async ({ pag
   await expect(drawer(page)).toHaveAttribute("data-tab", "timing");
 });
 
-// deployment_overlay.md answer 14: the pinned mark again, and the pinning consumers marked with the cause
+// §5.10: the pinned mark again, and the pinning consumers marked with the cause
 test("flight_modes: h_ref's PID consumer marked pinned by tier, its LQR consumer and mode unmarked, the mark titled by its cause", async ({ page }) => {
   await drop(page, "flight_modes");
   await openTab(page, "root-inputs");

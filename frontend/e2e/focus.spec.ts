@@ -1,4 +1,4 @@
-// The legend's focus (visual_grammar.md answers 6 and 9, workspace.md answer 11,
+// The legend's focus (§3.11, §3.14 and §6.2,
 // as amended in increment 6's look pass): a legend line lights its blocks, the
 // closed assemblies with a primitive of it beneath and the wires it tints, dims the
 // rest as a search does and marks the tree; a second click, Escape and tier mode

@@ -1,5 +1,5 @@
-// The color modes (visual_grammar.md answer 6, workspace.md answers 1, 7, 9 and
-// 11): tier by default, `c` and the breadcrumb's switch to rate mode, the steps
+// The color modes (§3.10 to §3.12, §5.1, §5.14 and
+// §6.2): tier by default, `c` and the breadcrumb's switch to rate mode, the steps
 // in the model's palette order, the badges, the legend, the tree's dots, the
 // mode kept per browser. Every count is the oracle's (`grammar.py`), the continuous
 // line's the look fixer's (`continuous.py`); those the assembly rule of 2026-11-02
@@ -12,7 +12,7 @@ const block = (page: Page, id: string) => page.locator(`g.block[data-id="${id}"]
 const shape = (page: Page, id: string) => block(page, id).locator(".shape");
 const badge = (page: Page, id: string) => block(page, id).locator("text.badge");
 const badgeTitle = (page: Page, id: string) => block(page, id).locator("g.badge-pill > title");
-/** A legend line's anchor, bare (deployment_overlay.md answer 13); each of large's triples has its own. */
+/** A legend line's anchor, bare (§3.11); each of large's triples has its own. */
 const anchorOf = (a: number) => `A${[...String(a)].map((c) => "₀₁₂₃₄₅₆₇₈₉"[+c]).join("")}`;
 /** The computed fill and stroke of a block's shape. */
 const look = (page: Page, id: string) => shape(page, id).evaluate((e) => [getComputedStyle(e).fill, getComputedStyle(e).stroke]);
@@ -144,7 +144,7 @@ test("large: the extras past the eighth step, their badges, legend numbers and o
   }
   await expect(page.locator(".legend li .number")).toHaveCount(35);
   await expect(page.locator(".legend li .number").first()).toHaveText("#9");
-  // the first four extras take their own colors (answer 6 as amended): the two extras' fills differ from each
+  // the first four extras take their own colors (§3.10): the two extras' fills differ from each
   // other, from a continuous primitive's and from the shared neutral the number pills keep; each legend swatch
   // matches its block
   const lookAt = (sel: string) => page.locator(sel).first().evaluate((e) => {
@@ -195,7 +195,7 @@ test("rates: fast gray with two clocks whatever its scope row, slow on its primi
   await expect(legendLines(page).locator("button.line")).toHaveText(["continuous", "1/50 s · τ 0 A₁", "1/25 s · τ 0 A₁"]);
 });
 
-test("nothing yields: failure_nested's ctl shows its clock pill with its loop pill; rates' fast and slow keep their clock pills and order badges under a route; the overlay drawn after the blocks, the order badges after the overlay, the route's pills last (visual_grammar.md answer 9 as amended by the look pass, 11.3)", async ({ page }) => {
+test("nothing yields: failure_nested's ctl shows its clock pill with its loop pill; rates' fast and slow keep their clock pills and order badges under a route; the overlay drawn after the blocks, the order badges after the overlay, the route's pills last (§3.12, §3.14; the look pass, 11.3)", async ({ page }) => {
   // failure_nested: ctl, 60 wide, carries "1 clock" on its top edge and the loop's pill on its bottom edge
   await drop(page, "failure_nested");
   await press(page, "c");

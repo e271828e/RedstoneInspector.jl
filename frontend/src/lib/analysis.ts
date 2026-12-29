@@ -1,4 +1,4 @@
-// The drawer's analysis tabs as data (workspace.md answer 6 and 7): the execution
+// The drawer's analysis tabs as data (§5.8 to §5.11): the execution
 // order with its stage ports and the presumed feedthrough edges, the order badges,
 // the root inputs with their terminal consumers, and what a row's click selects.
 // The timing tab's tables are `timing.ts`'s.
@@ -34,12 +34,12 @@ export interface Stage2Row {
   edges: EdgeRow[];
 }
 export type OrderRow = Stage1Row | Stage2Row;
-/** The execution order's two groups, as the core runs a sweep (spec §5.3): stage 1 in any order, then stage 2 in order. */
+/** The execution order's two groups, as the core runs a sweep (the core's §5.3): stage 1 in any order, then stage 2 in order. */
 export interface OrderGroups {
   stage1: Stage1Row[];
   stage2: Stage2Row[];
 }
-/** Why a consumer's entry pins a root input (deployment_overlay.md answer 14): a discrete consumer by its tier, a continuous one by its declaration. */
+/** Why a consumer's entry pins a root input (§5.10): a discrete consumer by its tier, a continuous one by its declaration. */
 export type PinCause = "tier" | "declaration";
 export interface RootInputRow {
   kind: "root-input";
@@ -93,7 +93,7 @@ export function ranges(positions: number[]): string {
 }
 
 /**
- * A block's order badge (answer 7): a primitive's position among the stage 2 rows, a closed assembly's the positions
+ * A block's order badge (§5.11): a primitive's position among the stage 2 rows, a closed assembly's the positions
  * of the primitives beneath it as ranges; `undefined` for a primitive with no stage 2 port, an assembly with none
  * beneath it and a model without `outputs`.
  */

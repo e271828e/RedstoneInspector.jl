@@ -1,5 +1,5 @@
-// The legend's line, its box and the fit around it (deployment_overlay.md answer 13, amending visual_grammar.md answer
-// 6): a build's line is the swatch, `Δt · τ` and the anchor, a deployment's `D₀ · Φ₀`, `Δt` and the anchor, the anchor's
+// The legend's line, its box and the fit around it (§3.11):
+// a build's line is the swatch, `Δt · τ` and the anchor, a deployment's `D₀ · Φ₀`, `Δt` and the anchor, the anchor's
 // key and scope, `Dₐ`, `Φₐ` and a deployment's `τ` in the line's tooltip; a deployment's lines by `D₀` and `Φ₀`, the
 // palette's order the build's alone. The box stops at the viewport's height less its insets and scrolls inside. The fit
 // leaves it clear, taking the larger of two candidates, its height free at the bottom or its width free at the left: a
@@ -19,7 +19,7 @@ const INSET = 8;
 const PADDING = 24;
 const MAX_SCALE = 2;
 
-test("library and library_deployment: a build's line Δt · τ and the anchor, a deployment's D₀ · Φ₀, Δt and the anchor by D₀ then Φ₀, the steps the build's, the key, scope, Dₐ, Φₐ and a deployment's τ in the tooltip (answer 13)", async ({ page }) => {
+test("library and library_deployment: a build's line Δt · τ and the anchor, a deployment's D₀ · Φ₀, Δt and the anchor by D₀ then Φ₀, the steps the build's, the key, scope, Dₐ, Φₐ and a deployment's τ in the tooltip (§3.11)", async ({ page }) => {
   await drop(page, "library");
   await press(page, "c");
   expect(await read(page)).toEqual([
@@ -72,7 +72,7 @@ const box = (page: Page) => page.evaluate(() => {
   return { top: r.top - vp.top, bottom: vp.bottom - r.bottom, over: el.scrollHeight - el.clientHeight, side: el.scrollWidth - el.clientWidth, at: el.scrollTop };
 });
 
-test("large at 1100 by 700: the legend stops at the viewport's height less its insets, a wheel over it scrolls it and zooms nothing, and the fit leaves its box free at the left (answer 13)", async ({ page }) => {
+test("large at 1100 by 700: the legend stops at the viewport's height less its insets, a wheel over it scrolls it and zooms nothing, and the fit leaves its box free at the left (§3.11, §3.15)", async ({ page }) => {
   await page.setViewportSize({ width: 1100, height: 700 });
   await drop(page, "large");
   await press(page, "c");
@@ -90,7 +90,7 @@ test("large at 1100 by 700: the legend stops at the viewport's height less its i
   await shot(page, "large", "", "legend-scrolled");
 });
 
-test("library_deployment in a low window: a chart swatch's press scrolls its line into the legend's view (answer 13)", async ({ page }) => {
+test("library_deployment in a low window: a chart swatch's press scrolls its line into the legend's view (§3.11)", async ({ page }) => {
   await page.setViewportSize({ width: 1600, height: 330 });
   await drop(page, "library_deployment");
   await press(page, "c");

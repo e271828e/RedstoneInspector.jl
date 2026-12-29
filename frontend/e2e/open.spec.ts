@@ -1,4 +1,4 @@
-// Opening and climbing (workspace.md answer 3): double-click or Enter opens a
+// Opening and climbing (§5.3): double-click or Enter opens a
 // closed assembly, Backspace or Alt-Up goes to the parent, a breadcrumb link opens
 // its level, a primitive does not open.
 import { test } from "@playwright/test";
@@ -65,7 +65,7 @@ test("flight_modes: actuators draws its pins and its two chains in declared orde
   for (const ids of byType.values()) expect(topDown(ids)).toEqual(ids);
 });
 
-// lqr is declared first among tracker's children, ahead of every feeder (rules.md, ELK's cycle breaking)
+// lqr is declared first among tracker's children, ahead of every feeder (`design/rules/code_rules.md`, "ELK")
 test("flight_modes: tracker runs every wire left to right, lqr after its feeders though declared before them", async ({ page }) => {
   await drop(page, "flight_modes");
   await openPath(page, "tracker");

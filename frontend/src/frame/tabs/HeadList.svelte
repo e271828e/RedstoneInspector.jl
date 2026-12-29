@@ -1,5 +1,5 @@
 <script lang="ts">
-  // A tab's head list (deployment_overlay.md answer 9, workspace.md answer 6): a line each of label and value pairs,
+  // A tab's head list (§4.3, §5.12): a line each of label and value pairs,
   // a colon after each name, the value in code. The timing tab's one or two lines and the events tab's one.
   import type { HeadItem } from "../../lib/timing";
 

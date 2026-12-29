@@ -1,4 +1,4 @@
-// The second and third lifetimes (workspace.md answers 3 and 9): the open level
+// The second and third lifetimes (§5.3, §5.14): the open level
 // in the URL's hash with back and forward, each visited level's view kept for the
 // session and its layout not run again, a selection pushing no history entry, the
 // hash winning on load, and a drop over a loaded model rekeying by path, the query

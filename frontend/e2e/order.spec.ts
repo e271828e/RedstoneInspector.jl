@@ -1,4 +1,4 @@
-// The execution-order badges (workspace.md answers 7, 9 and 11): off at load, `o`
+// The execution-order badges (§3.12, §5.11, §5.14 and §6.2): off at load, `o`
 // and the breadcrumb's toggle turning them on, a primitive's position among the
 // stage 2 rows and a closed assembly's ranges over the whole model, none on a
 // primitive with stage 1 outputs alone and none on large, straddling the bottom edge

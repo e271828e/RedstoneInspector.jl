@@ -46,7 +46,7 @@ describe("sizeLabels", () => {
   });
 });
 
-describe("the top edge's pills (visual_grammar.md answer 11, the notes' C2)", () => {
+describe("the top edge's pills (§3.2, the notes' C2)", () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it("only the events pill reserves width: its insets and its own, the rate pill's and the gap counted beside it", () => {

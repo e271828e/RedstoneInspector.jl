@@ -1,4 +1,4 @@
-# --- the live session (live_session.md answers 3 to 8) ---------------------------
+# --- the live session (§7.3 to §7.8) ---------------------------------------------
 # One server per process serves the page's bundle and its socket at `/ws`. A push
 # stores the descriptor text on its channel and sends it to the channel's sockets;
 # a page greets with its channel and receives the stored text.

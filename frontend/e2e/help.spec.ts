@@ -1,9 +1,8 @@
-// The help page (workspace.md answers 11 and 10; initial_design.md answer 15;
-// build_release.md answers 7 and 8): reached from the landing's link, `?` and the
+// The help page (§5.15): reached from the landing's link, `?` and the
 // status bar's link; its five sections with the lead paragraph, the legend's fifteen
-// drawn terms, the timing notation and the root inputs' type rule (deployment_overlay.md
-// answers 3 and 14), the vocabulary of look_inspector_08.md's 7.2, the keyboard table as
-// long as the map's with the search's prefixes under it, both Vimium patterns, the privacy statement and the versions;
+// drawn terms, the timing notation and the root inputs' type rule (§4.1, §5.15),
+// the vocabulary of look_inspector_08.md's 7.2, the keyboard table as
+// long as §6.2's with the search's prefixes under it, both Vimium patterns, the privacy statement and the versions;
 // shown over the frame or the landing, kept mounted and inert, the focus, the tree's
 // scroll and the drawer's sort surviving it; a history entry `#help` over the
 // level's, closed by its button, Escape, `?` and back, a link-opened page too; a
@@ -16,9 +15,9 @@ import { drop, expect, fixtureText, hash, openPath, press, pressAll, readyLevel,
 
 /** The inspector's version, read from the package's `Project.toml` as the build reads it. */
 const VERSION = /^version\s*=\s*"([^"]+)"/m.exec(readFileSync(new URL("../../Project.toml", import.meta.url), "utf8"))![1];
-/** The rows of the map's keyboard table, its header row left out. */
-const MAP_KEYS = readFileSync(new URL("../MAP.md", import.meta.url), "utf8")
-  .split("\n## The keyboard\n")[1].split("\n## ")[0]
+/** The rows of the spec's keyboard table, §6.2, its header row left out. */
+const SPEC_KEYS = readFileSync(new URL("../../design/spec.md", import.meta.url), "utf8")
+  .split("\n## 6.2 The keys\n")[1].split("\n## ")[0]
   .split("\n").filter((l) => l.startsWith("| ")).length - 1;
 
 const help = (page: Page) => page.locator("article.help");
@@ -44,7 +43,7 @@ async function dropUnder(page: Page, name: string) {
   await expect(page).toHaveTitle(`${name} – Redstone inspector`);
 }
 
-test("before a drop: the landing's link opens five sections over the inert landing, the lead, fifteen drawn terms, nineteen Simulink rows and the map's keys; the close button the landing again", async ({ page }) => {
+test("before a drop: the landing's link opens five sections over the inert landing, the lead, fifteen drawn terms, nineteen Simulink rows and the spec's keys; the close button the landing again", async ({ page }) => {
   await page.goto("/");
   await page.locator(".landing a.help").click();
   await expect(help(page)).toHaveCount(1);
@@ -98,8 +97,8 @@ test("before a drop: the landing's link opens five sections over the inert landi
   await expect(vocabulary.first().locator("td").nth(0)).toHaveText("block");
   await expect(vocabulary.first().locator("td").nth(1)).toHaveText("primitive");
   for (const gone of ["virtual subsystem", "rate scope"]) await expect(vocabulary.filter({ hasText: gone })).toHaveCount(0);
-  expect(MAP_KEYS).toBeGreaterThan(10);
-  await expect(h.locator("table.keys tr")).toHaveCount(MAP_KEYS);
+  expect(SPEC_KEYS).toBeGreaterThan(10);
+  await expect(h.locator("table.keys tr")).toHaveCount(SPEC_KEYS);
   await expect(h.locator("table.keys tr").nth(4)).toContainText("select the nearest component or pin in that direction");
   await expect(h.locator('table.keys kbd:text-is("?")')).toHaveCount(1);
   await expect(h.locator('table.keys kbd:text-is("o")')).toHaveCount(1);
@@ -145,7 +144,7 @@ test("before a drop: the landing's link opens five sections over the inert landi
   expect(await hash(page)).toBe("");
 });
 
-/** The notation's symbols (deployment_overlay.md answer 3), each defined once on the help page. */
+/** The notation's symbols (§4.1), each defined once on the help page. */
 const SYMBOLS = ["Δt_base", "A₁ (key)", "Dₛ", "Φₛ", "Dₐ", "Φₐ", "D₀", "Φ₀", "Δt", "τ"];
 
 test("the timing section defines each symbol of the notation once, states the law's four lines and the root inputs' type rule once, holds no retired letter, and its link scrolls to it", async ({ page }) => {
@@ -165,7 +164,7 @@ test("the timing section defines each symbol of the notation once, states the la
   const spans = (await h.locator("code").allTextContents()).filter((x) => !["Relative(D, Φ)", "0 ≤ Φ < D"].includes(x)).flatMap((x) => x.split(/[\s,·()=+]+/));
   expect(spans.filter((x) => ["Aₖ", "Dₖ", "Φₖ", "K", "φ", "m", "c", "D", "Φ"].includes(x) || /^(Δt|τ)[₀-₉ₖ]/.test(x))).toEqual([]);
   expect(await h.textContent()).not.toContain("`");
-  // §14.10's type rule, stated once on the whole page
+  // the core's §14.10's type rule, stated once on the whole page
   const rule = "a Float64 reached by at most one index step";
   await expect(t.locator("p.type-rule")).toContainText(rule);
   expect((await h.textContent())!.split(rule).length - 1).toBe(1);

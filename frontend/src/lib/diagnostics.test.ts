@@ -41,7 +41,7 @@ describe("diagnosticsOf", () => {
     expect(diagnosticsOf(fixtureModel("flight_modes"))).toEqual([]);
   });
 
-  // deployment_overlay.md answer 4: a deployment's own warnings after its build's
+  // §5.9: a deployment's own warnings after its build's
   it("a deployment's own warning at the root, three lines, as the one row (an inline copy of timing_deployment; the core writes no such file today)", () => {
     const rows = diagnosticsOf(withOwnWarning(""));
     expect(rows.map((d) => [d.index, d.severity, d.kind, d.path])).toEqual([[0, "warning", "EmptyFaceSelection", ""]]);
@@ -124,7 +124,7 @@ describe("overlayOf", () => {
     expect(overlayOf(fixtureModel("failure_cycle"), "").leaves.size).toBe(0);
   });
 
-  it("failure_probe: t's badge reads the function, titled with the function whole, then the message's first line (visual_grammar.md answer 8); s/g amber at s", () => {
+  it("failure_probe: t's badge reads the function, titled with the function whole, then the message's first line (§3.12); s/g amber at s", () => {
     const m = fixtureModel("failure_probe");
     const root = overlayOf(m, "");
     expect(root.blocks.get("t")).toEqual({

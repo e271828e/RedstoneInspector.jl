@@ -49,7 +49,7 @@ describe("tripleOrder", () => {
     expect(tripleOrder(fixtureModel("anchors"))).toEqual([[4, 1, 0], [3, 2, 1], [1, 1, 0], [1, 3, 0], [2, 1, 0]]);
   });
 
-  it("keeps the build's palette order under a deployment: each deployment's steps are its build's (deployment_overlay.md answer 13)", () => {
+  it("keeps the build's palette order under a deployment: each deployment's steps are its build's (§3.10)", () => {
     for (const f of ["flight_modes", "library", "rates", "timing"]) expect([...stepsOf(fixtureModel(`${f}_deployment`))], f).toEqual([...stepsOf(fixtureModel(f))]);
   });
 
@@ -165,7 +165,7 @@ describe("the continuous line", () => {
     expect(texts(m, "")).toEqual([[1, "2·Δt_base · τ 0 A₀"]]);
   });
 
-  it("comes first on a deployment too, its lines then by D₀ and Φ₀, ties in palette order, the steps the build's (answer 13)", () => {
+  it("comes first on a deployment too, its lines then by D₀ and Φ₀, ties in palette order, the steps the build's (§3.11)", () => {
     expect(texts(fixtureModel("library_deployment"), "")).toEqual([
       [undefined, "continuous"], [0, "D₀ 1 · Φ₀ 0 A₀"], [1, "D₀ 2 · Φ₀ 0 A₀"], [3, "D₀ 2 · Φ₀ 0 A₂"], [2, "D₀ 2 · Φ₀ 1 A₀"], [4, "D₀ 10 · Φ₀ 0 A₁"],
     ]);

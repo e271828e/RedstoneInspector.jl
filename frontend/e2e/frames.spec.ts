@@ -1,5 +1,5 @@
-// The pane's frames table (deployment_overlay.md answer 10, amending workspace.md answer 4 and visual_grammar.md
-// answer 6): a discrete primitive's timing is one table in the section TIMING, a row per frame of answer 3 with the
+// The pane's frames table (§4.5):
+// a discrete primitive's timing is one table in the section TIMING, a row per frame of §4.1 with the
 // period and phase columns and no sentence, a build's without the base grid row; the scope row derived against the
 // nearest enclosing rate scope, the root's in base ticks, none for a component with its own anchor, whose name is
 // titled with the declaring key and scope; the chain line under it, none on an empty chain; a keyed assembly's the same
@@ -31,7 +31,7 @@ const paneWidth = (page: Page, detail: number) => page.evaluate((detail) => loca
 /** How far the pane's body scrolls sideways. */
 const over = (page: Page) => page.locator('.pane[data-pane="detail"] .body').evaluate((e) => e.scrollWidth - e.clientWidth);
 
-test("timing_deployment's fast/outer/hold: the section TIMING, collapsed at first under its word alone, is answer 10's table, the period and phase heads, four frames with their titles, no sentence, and the chain under it", async ({ page }) => {
+test("timing_deployment's fast/outer/hold: the section TIMING, collapsed at first under its word alone, is §4.5's table, the period and phase heads, four frames with their titles, no sentence, and the chain under it", async ({ page }) => {
   await drop(page, "timing_deployment");
   await openPath(page, "fast/outer");
   await selectBlock(page, "fast/outer/hold");

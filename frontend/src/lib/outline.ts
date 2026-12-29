@@ -1,4 +1,4 @@
-// The tree pane's rows (workspace.md answer 2): one row per node in walk order,
+// The tree pane's rows (§5.2): one row per node in walk order,
 // nested by the parent rule, a keyed container's elements under a folder row.
 import type { Selection } from "./detail";
 import { displayName, type Tree } from "./tree";
@@ -116,7 +116,7 @@ export function rowSelection(tree: Tree, level: string, r: Row): Selection {
 }
 
 /**
- * The tree's `h j k l` from the selected row (workspace.md answer 2): `j` and `k` the next and previous visible
+ * The tree's `h j k l` from the selected row (§6.2): `j` and `k` the next and previous visible
  * row, the first when none is selected; `l` expands a collapsed row, steps into an expanded one's first child;
  * `h` collapses an expanded row, steps from a collapsed one or a primitive to its parent's row. Nothing when no row fits.
  */

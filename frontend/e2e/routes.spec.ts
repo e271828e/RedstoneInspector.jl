@@ -1,4 +1,4 @@
-// Face routes (workspace.md answers 8, 11, 9 and 3, visual_grammar.md answer 9):
+// Face routes (§3.14, §5.3, §5.13 and §5.14):
 // started by `t`, the pane's trace button or the canvas's right-click menu, drawn
 // as casings with the origin's halo, the terminal ports marked and a badge on each
 // child entered and each pin crossed, the level dimmed, the status bar naming it;
@@ -238,7 +238,7 @@ test("rates: src/out traced from the menu, fast and slow badged, fast opened by 
   expect(await routeRows(page)).toEqual(["", "fast", "fast/outer", "slow"]);
 });
 
-test("rates' fast: an input pin's route pill on its bottom edge from the bottom-right corner, src/out traced, and an output pin's from the bottom-left, the root output outer traced (visual_grammar.md answer 9 as amended by the look pass, 11.2)", async ({ page }) => {
+test("rates' fast: an input pin's route pill on its bottom edge from the bottom-right corner, src/out traced, and an output pin's from the bottom-left, the root output outer traced (§3.12; the look pass, 11.2)", async ({ page }) => {
   await drop(page, "rates");
   await page.locator('rect.port[data-port="src|out|out"]').click();
   await press(page, "t");

@@ -1,17 +1,17 @@
-// The detail pane (workspace.md answer 4): each layout read field by field on
+// The detail pane (§5.5): each layout read field by field on
 // flight_modes, the labelled facts with their titles, the open button beside the copy
 // button, the links and face rows that select, the copy button; the six collapsible
 // sections, their order, headings, states and keys (increment 10's look, 8.1); rates'
 // TIMING, containers' folder keys and keyed member; the narrow pane's stacked rows;
-// the docstring rendered from Markdown with the `@ref` link rule (build_release.md
-// answer 7), its code blocks scrolling sideways (the look pass's 3.2), a hostile
+// the docstring rendered from Markdown with the `@ref` link rule (§5.6),
+// its code blocks scrolling sideways (the look pass's 3.2), a hostile
 // source's HTML, image and script link inert; the open level in the assembly
-// layout (answer 4 as amended by the look pass's 3.5), "open level" where a closed
+// layout (§5.5; the look pass's 3.5), "open level" where a closed
 // assembly has its Open button, its wires among the facts (the second look's 3.1 and
 // 3.2); pinning stated on a primitive's own
 // face alone (3.4); a location's file name kept whole with its line number (3.5);
 // the pane's own keys, h j k l and the arrows scrolling it (increment 8b); a primitive
-// root's "open level" mark (answer 4 as amended by the polish batch); every header at
+// root's "open level" mark (§5.5; the polish batch); every header at
 // the narrowest pane, its path broken after a slash (the look pass of 2026-11-27, 1.1); a
 // stacked parameter's name in the lighter color (3.2 and 4.4).
 import { test, type Page } from "@playwright/test";
@@ -821,7 +821,7 @@ test("primitive: with nothing selected the pane takes the open level's mark wher
   await expect(pane(page).locator("span.level-mark")).toHaveCount(0);
 });
 
-// deployment_overlay.md answer 15: the page reads a link's target; no fixture has a rewritten link, so a copy
+// §5.6: the page reads a link's target; no fixture has a rewritten link, so a copy
 test("a copy of flight_modes with a rewritten link in Longitudinal's docstring: the target under Redstone. linked, a foreign one and a bare one text", async ({ page }) => {
   const d = JSON.parse(fixtureText("flight_modes"));
   const row = d.build.structure.types.find((t: { name: string }) => t.name === "RedstoneExamples.Longitudinal");

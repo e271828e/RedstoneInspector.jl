@@ -1,5 +1,5 @@
 <script lang="ts">
-  // The help page at `#help` (workspace.md answer 11), over the frame or the
+  // The help page at `#help` (§5.15), over the frame or the
   // landing, which the shell keeps mounted and inert beneath it: the lead paragraph
   // and the legend of the diagram's terms with small static drawings in the canvas's
   // shapes and colors, the timing notation and the root inputs' type rule, the
@@ -285,7 +285,7 @@
   /* The addresses and the Vimium patterns break anywhere, so a narrow window does not scroll sideways (the second look's 4.9). */
   dl.about dd, p.vimium code { overflow-wrap: anywhere; }
 
-  /* The samples, in the canvas's shapes and colors (visual_grammar.md answers 1 to 9). */
+  /* The samples, in the canvas's shapes and colors (§3). */
   .sample { display: block; overflow: visible; }
   .sample text { fill: var(--text); }
   .sample text.display { fill: var(--text-light); }

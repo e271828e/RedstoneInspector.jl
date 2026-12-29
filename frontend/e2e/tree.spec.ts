@@ -1,4 +1,4 @@
-// The model tree (workspace.md answer 2): rows and folders, the default
+// The model tree (§5.2): rows and folders, the default
 // expansion, selection shared both ways, the chevron expanding, the double-click
 // opening, the open level's row, the tree's own h j k l and arrows; the polish
 // batch's drawn chevron, a folder under a non-root node expanding with it, and a

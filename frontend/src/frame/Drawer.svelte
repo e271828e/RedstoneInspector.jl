@@ -1,5 +1,5 @@
 <script lang="ts">
-  // The drawer (workspace.md answer 6): five tabs with their counts, open on load
+  // The drawer (§5.8): five tabs with their counts, open on load
   // only when a diagnostic exists. The diagnostics tab lists every diagnostic and
   // warning with a text filter, a row's click focusing it and selecting what it
   // names, its location link under its message; a loop's row lists its wires,
@@ -117,7 +117,7 @@
   >{fileLabel(file, line)}</a>{#if copied === fileLabel(file, line)} <span class="copied">copied</span>{/if}
 {/snippet}
 
-<!-- svelte-ignore a11y_no_noninteractive_tabindex (a region root, one of Tab's four stops by answer 11) -->
+<!-- svelte-ignore a11y_no_noninteractive_tabindex (a region root, one of Tab's four stops by §6.4) -->
 <section
   class="drawer" class:focused data-open={open ? "true" : "false"} data-tab={tab} tabindex="0" aria-label="the drawer"
   style="--error:{palette.error};--warning:{palette.warning}"

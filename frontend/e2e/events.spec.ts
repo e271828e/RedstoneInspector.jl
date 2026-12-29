@@ -1,5 +1,5 @@
-// The state events (visual_grammar.md answer 11, workspace.md answers 4, 6 and 11, deployment_overlay.md answers 7
-// and 9; increment 10b's notes, rulings 1 to 14 and C1 to C9): the pill on a block's top edge at the right in both
+// The state events (§3.12, §5.5, §5.12 and §6.1;
+// increment 10b's notes, rulings 1 to 14 and C1 to C9): the pill on a block's top edge at the right in both
 // modes, beside the rate pill on an assembly; the pane's EVENTS section and an assembly's fact; the drawer's fifth tab
 // with its head, groups and empty states, a group one stop; the help page's term.
 import { test, type Page } from "@playwright/test";

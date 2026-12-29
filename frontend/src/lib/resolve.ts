@@ -1,4 +1,4 @@
-// The client's resolution (initial_design.md answer 18): every face to its
+// The client's resolution (§2.4): every face to its
 // terminal producer and through every fan-out to its terminal consumers, built
 // once on load from the wires as declared.
 import type { PrimitiveFace, PrimitiveInputFace, StructureSection, Wire } from "./descriptor";
@@ -111,7 +111,7 @@ export interface RouteWire {
   to: Face;
 }
 /**
- * A face route (workspace.md answer 8): a tree rooted at the terminal producer. It holds no chain, which depends on
+ * A face route (§2.4): a tree rooted at the terminal producer. It holds no chain, which depends on
  * the face a walk starts from and would differ between a wire and its producer's face.
  */
 export interface Route {

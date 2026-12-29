@@ -1,5 +1,5 @@
 <script lang="ts">
-  // The hyperperiod chart (deployment_overlay.md answers 8 and 11): the hyperperiod, then one row per distinct (D₀, Φ₀),
+  // The hyperperiod chart (§4.4): the hyperperiod, then one row per distinct (D₀, Φ₀),
   // fastest first, with every triple's swatch, its count and a mark at each base tick where it is due. The timeline is
   // drawn whole or omitted (`chartFit`): fitted to the tab, else at the minimum pitch with the tab's body scrolling
   // sideways under the labels, which stay. A swatch toggles the legend's focus; the row takes no click.

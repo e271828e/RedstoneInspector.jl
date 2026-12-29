@@ -1,5 +1,5 @@
-// ajv over every fixture against the schema copy, then descriptor_design.md
-// answer 16's content assertions on every structure.
+// ajv over every fixture against the schema copy, then the content
+// assertions of the core's §13.9 on every structure.
 import { describe, expect, it } from "vitest";
 import Ajv from "ajv";
 import type { RedstoneDescriptor, StructureSection } from "./descriptor";

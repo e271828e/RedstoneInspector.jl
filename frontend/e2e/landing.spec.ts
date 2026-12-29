@@ -1,4 +1,4 @@
-// The landing panel and the label in the window's title (workspace.md answer 10):
+// The landing panel and the label in the window's title (§2.2, §5.1):
 // the privacy statement and the help link before a drop, a refusal on the landing, the frame once a
 // model loads, a structureless failure in the frame; Cmd-O and Ctrl-O picking a file
 // wherever the page shows (increment 8b).

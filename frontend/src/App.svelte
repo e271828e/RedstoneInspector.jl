@@ -3,11 +3,11 @@
   // before a model, the frame over the session once one loads; the window's
   // title, the hash and back and forward, the help page over either, which stays
   // mounted and inert beneath it, and
-  // the keyboard table outside text fields (workspace.md answer 11), its families
+  // the keyboard table outside text fields (§6.2), its families
   // by the focused region and the cursor on a pane's stops, Cmd-O's file input of its own; the live
   // tab's socket, its descriptors fed
-  // to the loader a dropped file goes through (live_session.md answer 5); the example its URL
-  // names, asked for on mount (workspace.md answer 10).
+  // to the loader a dropped file goes through (§7.5); the example its URL
+  // names, asked for on mount (§2.2).
   import Canvas, { type Target } from "./canvas/Canvas.svelte";
   import { palette } from "./canvas/palette";
   import Breadcrumb from "./frame/Breadcrumb.svelte";
@@ -123,7 +123,7 @@
   });
 
   // A model from a dropped or picked file asks before the page unloads; the socket serves its model again, a reload
-  // fetches the example again, and the development server reloads freely (workspace.md answer 10).
+  // fetches the example again, and the development server reloads freely (§2.2).
   $effect(() => {
     if (!model || source !== "file" || import.meta.env.DEV) return;
     const ask = (e: BeforeUnloadEvent) => e.preventDefault();
@@ -219,7 +219,7 @@
   });
 
   // A pane's keyed rows move a stop when the selection, the level or the model changes, and the browser blurs a moved
-  // focused element; the stop gets the focus back while it stands (answer 11). A removed one is the removal rule's.
+  // focused element; the stop gets the focus back while it stands (§6.4). A removed one is the removal rule's.
   $effect.pre(() => {
     void session.selection;
     void session.level;
@@ -348,7 +348,7 @@
     canvasView?.follow(to);
   }
 
-  /** The tree's `h j k l` (workspace.md answer 2): a row selected as a click selects it, or a row toggled. */
+  /** The tree's `h j k l` (§6.2): a row selected as a click selects it, or a row toggled. */
   function treeMove(key: Direction) {
     const tree = model?.tree;
     if (!tree) return;
@@ -548,7 +548,7 @@
    * A click on a stop, or on a row elsewhere than on its button, puts the cursor on it, before the click acts: WebKit
    * focuses no button and no link, and no browser a row. An events group is one row, its button on its first. A click
    * that only left a text selection on the row moves nothing, since WebKit's `focus()` would clear it before the row
-   * reads it (answer 6).
+   * reads it (§6.4).
    */
   function onclick(e: MouseEvent) {
     const t = e.target instanceof Element ? e.target : null;

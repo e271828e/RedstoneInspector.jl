@@ -341,7 +341,7 @@ local_wires(::Scale) = ()
 input_wires(::Scale) = ("e" => "taps/c/e",)
 output_wires(::Scale) = ("taps/c/out" => "out",)
 
-# --- timing: the cases that need the writer (deployment_overlay.md answer 16) -------
+# --- timing: the cases that need the writer (`design/rules/code_rules.md`, "The fixtures") ---
 
 "A gain whose input entry is `Pinned`: continuous, its output direct."
 struct PinnedGain <: AbstractComponent end

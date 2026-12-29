@@ -79,7 +79,7 @@ describe("centreOn", () => {
   });
 });
 
-describe("fitBeside (deployment_overlay.md answer 13)", () => {
+describe("fitBeside (§3.15)", () => {
   const box = { width: 200, height: 300 };
   /** The extent's screen rectangle under a view. */
   const onScreen = (e: { x: number; y: number; width: number; height: number }, v: View) =>

@@ -1,8 +1,8 @@
 <script lang="ts">
-  // The open level's path as links (workspace.md answer 3), the root labelled as
-  // the tree labels it, the open control at the left end (answer 10), the
+  // The open level's path as links (§5.3), the root labelled as
+  // the tree labels it, the open control at the left end, the
   // color mode's segmented switch, the type labels' toggle and the order badges'
-  // toggle at the right end (answer 7).
+  // toggle at the right end (§5.1).
   import type { Model } from "../lib/model";
   import type { Mode } from "../state/prefs.svelte";
 

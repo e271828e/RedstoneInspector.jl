@@ -1,5 +1,5 @@
 // The feedthrough edges the execution order was computed over, derived as the
-// core's `_feedthrough` derives them (descriptor_design.md answer 8): a face
+// core's `_feedthrough` derives them (§2.5): a face
 // marked `no_feedthrough` adds none, as the core's `feedthrough_faces` drops it.
 import type { OutputsSection } from "./descriptor";
 import { terminalProducer, type Face, type Resolution } from "./resolve";

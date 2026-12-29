@@ -1,4 +1,4 @@
-// The drawer's diagnostics tab (workspace.md answers 6 and 2): one row per
+// The drawer's diagnostics tab (§5.9, §5.2): one row per
 // diagnostic and warning, errors first, with kind, path, message and the type's
 // location; the filter; a row's click focusing it and selecting what it names
 // on its level; the empty states; the tree's propagated marks; a push dropping
@@ -261,7 +261,7 @@ test("large: with the drawer focused, z with j k scrolls its body by the step, w
   await expect(page.locator("aside.detail.focused")).toHaveCount(1);
 });
 
-// deployment_overlay.md answer 4: a deployment's own warnings after its build's, under the same rules. The core fills
+// §5.9: a deployment's own warnings after its build's, under the same rules. The core fills
 // no deployment's warnings today (its D-485), so the row is invented, no kind existing to copy, and it borrows a
 // warning kind.
 /** `timing_deployment` with a warning of its own at `path`, three lines long. */

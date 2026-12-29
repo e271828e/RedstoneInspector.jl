@@ -1,5 +1,5 @@
 <script lang="ts">
-  // The events tab (workspace.md answer 6, increment 10b's rulings 6 to 9): a deployment's head of the event parameters
+  // The events tab (§5.12, increment 10b's rulings 6 to 9): a deployment's head of the event parameters
   // under their conditions, then a row per event, grouped by the primitive declaring it in walk order, the path on a
   // group's first row alone and the priority number restarting at each. A group is one stop: its one button, on the
   // first row, takes the keyboard, and the ring wraps the group's `tbody` (the notes' C8). A click on any of its rows
@@ -56,7 +56,7 @@
   tbody.group:hover { background: var(--strip); }
   tbody.group:hover .row code { text-decoration: underline; }
   .row { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; text-align: left; }
-  /* The stop is the group's button; its ring is drawn around the whole group instead (workspace.md answer 11). */
+  /* The stop is the group's button; its ring is drawn around the whole group instead (§6.4). */
   table.events tbody.group button.row:focus { outline: none; }
   tbody.group:has(button.row:focus) { outline: 2px solid var(--highlight); outline-offset: 1px; }
   .empty { margin: 0; color: var(--text-light); }

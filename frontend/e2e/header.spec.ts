@@ -1,4 +1,4 @@
-// The header check through the drop (workspace.md answer 10): another major is
+// The header check through the drop (§2.2): another major is
 // refused in words, a newer minor loads with its note.
 import { test } from "@playwright/test";
 import { drop, expect, fixtureText, readyLevel, shot } from "./fixtures";

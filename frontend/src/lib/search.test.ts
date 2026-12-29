@@ -22,7 +22,7 @@ describe("parseQuery", () => {
   });
 });
 
-describe("a prefix standing alone (workspace.md answer 5 as amended by the look pass, 2.1)", () => {
+describe("a prefix standing alone (§5.7; the look pass, 2.1)", () => {
   it("applies to the next word when that word is bare, so face: out reads as face:out", () => {
     expect(parseQuery("face: out")).toEqual(parseQuery("face:out"));
     expect(parseQuery("face:  H path:x")).toEqual([{ field: "face", text: "h" }, { field: "path", text: "x" }]);

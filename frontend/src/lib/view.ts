@@ -1,4 +1,4 @@
-// The viewport math (workspace.md answer 3). A view is the world point at the
+// The viewport math (§3.15). A view is the world point at the
 // SVG's top-left corner and the scale in screen pixels per world unit; with the
 // viewport's size it gives the world rectangle the SVG shows, its `viewBox`.
 
@@ -42,7 +42,7 @@ export function fitView(extent: Rect, viewport: Size, padding: number, maxScale 
 }
 
 /**
- * The fit leaving a box in the bottom-left corner clear (deployment_overlay.md answer 13): of two candidates, the
+ * The fit leaving a box in the bottom-left corner clear (§3.15): of two candidates, the
  * box's height left free at the bottom or its width left free at the left, the larger scale, the bottom on a tie.
  * Without a box, or with neither candidate room for the padding, `fitView` over the whole viewport.
  */

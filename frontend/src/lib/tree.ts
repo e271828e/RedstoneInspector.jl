@@ -1,4 +1,4 @@
-// The component tree, read off the node paths (descriptor_design.md answer 4).
+// The component tree, read off the node paths (§2.3).
 import type { Node, StructureSection } from "./descriptor";
 
 export type Membership = "field" | "keyed" | "transparent";

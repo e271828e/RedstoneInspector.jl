@@ -1,5 +1,5 @@
-// The timing tab and the hyperperiod chart (deployment_overlay.md answers 3, 8, 9 and 11; workspace.md answers 6
-// and 7): a deployment's head list, the base grid's section with the grid report, a deployment's columns, every head a
+// The timing tab and the hyperperiod chart (§4.3, §4.4 and §5.8):
+// a deployment's head list, the base grid's section with the grid report, a deployment's columns, every head a
 // term of the help page's law, the build's closing sentence, the one sentence where nothing is discrete; the chart's rows, swatches and marks, the timeline fitted,
 // scrolled under the labels or omitted. Figures from increment 10's oracle (`oracle/<fixture>.txt`); the geometry is a rule each check recomputes from the DOM.
 import { test, type Page } from "@playwright/test";

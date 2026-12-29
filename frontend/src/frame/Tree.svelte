@@ -1,5 +1,5 @@
 <script lang="ts">
-  // The model tree (workspace.md answers 2 and 5): the outline's rows, selection
+  // The model tree (§5.2, §5.7): the outline's rows, selection
   // shared with the canvas, the chevron expanding and the double-click opening;
   // the search field on top, its results in the outline's place while listing,
   // the hits' dashed markers on the rows otherwise; a red or amber dot on a row
@@ -88,7 +88,7 @@
     + (m.own ? "" : ", beneath");
 </script>
 
-<!-- svelte-ignore a11y_no_noninteractive_tabindex (a region root, one of Tab's four stops by answer 11) -->
+<!-- svelte-ignore a11y_no_noninteractive_tabindex (a region root, one of Tab's four stops by §6.4) -->
 <nav class="tree" class:focused bind:this={nav} aria-label="the model tree" tabindex="0">
   {@render search?.()}
   {#each listing ? [] : rows as r (r.path)}

@@ -1,5 +1,5 @@
 // The settled palette, the canvas's and the frame's, the only file that names a
-// color (visual_grammar.md answers 6 and 9). The values are the look pass's to
+// color (§3.10, §3.14). The values are the look pass's to
 // tune; the checks pin mechanisms, never a value.
 
 /** A block's fill and stroke. */
@@ -37,13 +37,13 @@ export const palette = {
   dash: "4 3",
 
   /**
-   * Rate mode's eight steps, fastest first (visual_grammar.md answer 6, amended 2026-11-02). Constructed, not
+   * Rate mode's eight steps, fastest first (§3.10, I-024). Constructed, not
    * searched: eight hues evenly spread round the OKLCh hue circle at one chroma, the fills alternating two lightness
    * bands by step, the strokes the same hue darkened. Fills color the wires too, so they keep clear of the error,
    * warning, highlight and wire colors under every vision; every fill pair is CIEDE2000 12 or more apart under
    * normal vision and, under the simulations, never identical (4 and up), the legend focus telling any two apart.
    * Step 0 is the warm peach opposite the continuous blue, the first triple in palette order and nothing more
-   * (deployment_overlay.md answer 13); the order is the build's alone, so a deployed model keeps its colors.
+   * (§3.10); the order is the build's alone, so a deployed model keeps its colors.
    */
   rate: [
     { fill: "#f8bc91", stroke: "#8d4900" }, // peach, brown
@@ -56,7 +56,7 @@ export const palette = {
     { fill: "#ce8eb2", stroke: "#8b3e6d" }, // rose, plum
   ] as readonly Pair[],
   /**
-   * The first four extras, steps 8 to 11, numbered #9 to #12 (visual_grammar.md answer 6 as amended): distinct
+   * The first four extras, steps 8 to 11, numbered #9 to #12 (§3.10): distinct
    * under normal vision only, picked greedily at a lower chroma from the hues left, their badges telling them
    * apart for every reader.
    */

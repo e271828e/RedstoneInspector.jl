@@ -1,4 +1,4 @@
-// The header check and the label rule (workspace.md answer 10). The page
+// The header check and the label rule (§2.2). The page
 // validates nothing else at runtime. The example a link names is read as a file is.
 import type { OutputsSection, RedstoneDescriptor, StructureSection } from "./descriptor";
 import { MAJOR } from "./protocol";

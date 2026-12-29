@@ -1,4 +1,4 @@
-// Rate mode's data (visual_grammar.md answer 6): each drawn block's timing
+// Rate mode's data (§3.10 to §3.12): each drawn block's timing
 // triple, the model's palette order, a level's legend lines and the rate pill.
 import type { Node } from "./descriptor";
 import { levelOf, producerFace, type LevelWire } from "./level";
@@ -29,7 +29,7 @@ function primitiveTriples(model: Model, path: string): Triple[] {
 }
 
 /**
- * A block's triple in rate mode (visual_grammar.md answer 6, amended 2026-11-02): a discrete primitive's own timing; a
+ * A block's triple in rate mode (§3.10): a discrete primitive's own timing; a
  * closed assembly's the one triple its discrete primitives share, since an assembly ticks on nothing itself and its
  * `scopes` row, a frame for its `Relative` children, plays no part; `undefined` for a continuous primitive and an
  * assembly with no discrete primitive, which take the continuous color, and for a mixed assembly, which takes the
@@ -77,7 +77,7 @@ export const stepsOf = (model: Model): Map<string, number> => new Map(tripleOrde
 
 /** The continuous line's key, beside the triples' keys. */
 export const CONTINUOUS = "continuous";
-/** The continuous line's tooltip; a triple's line reads `legendText` (deployment_overlay.md answer 13). */
+/** The continuous line's tooltip; a triple's line reads `legendText` (§3.11). */
 export const CONTINUOUS_TITLE = "No rate: continuous primitives, assemblies with no discrete primitive, and their wires";
 
 /** A legend line: a triple's, or the continuous color's, which has no triple and no step. */
@@ -95,10 +95,10 @@ function drawnPaths(model: Model, level: string): string[] {
 }
 
 /**
- * The continuous line first (visual_grammar.md answer 6, amended 2026-11-02), when a block takes the continuous
+ * The continuous line first, when a block takes the continuous
  * color or a wire the continuous wire color, a root input's wires being neutral; then the triples visible on the
  * level, each drawn block's and each wire's: a build's in palette order, a deployment's by `D₀` and then `Φ₀`, ties in
- * palette order (deployment_overlay.md answer 13).
+ * palette order (§3.11).
  */
 export function legend(model: Model, level: string, steps = stepsOf(model)): LegendLine[] {
   const visible = new Map<string, Triple>();

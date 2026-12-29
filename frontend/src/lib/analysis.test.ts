@@ -143,7 +143,7 @@ describe("rootInputRows", () => {
     expect(rootInputRows(fixtureModel("kinds"))).toEqual([]);
     expect(rootInputRows(prim).map((r) => [r.name, r.consumers])).toEqual([["u", []], ["d", []]]);
   });
-  // deployment_overlay.md answer 14, from the oracle's root inputs
+  // §5.10, from the oracle's root inputs
   it("flight_modes: h_ref and V_ref pinned by tier through their PID consumers, the LQR's not pinning; mode not pinned", () => {
     const rows = rootInputRows(cl);
     expect(rows.map((r) => [r.name, r.pinned])).toEqual([["h_ref", true], ["V_ref", true], ["δe_pilot", false], ["δt_pilot", false], ["mode", false]]);

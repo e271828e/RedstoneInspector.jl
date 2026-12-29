@@ -15,7 +15,7 @@ describe("the drawer's open rule on load", () => {
     expect(diagnosticCount(m)).toBe(1);
   });
 
-  it("a deployment's own warning alone leaves the drawer closed and counts on the tab (an inline copy of timing_deployment; the core writes no such file today; deployment_overlay.md answer 4)", () => {
+  it("a deployment's own warning alone leaves the drawer closed and counts on the tab (an inline copy of timing_deployment; the core writes no such file today; §5.8, §5.9)", () => {
     // The core fills no deployment's warnings today (its D-485), so the row is invented, no kind existing to copy.
     const d = fixtureJson("timing_deployment") as any;
     d.deployment.warnings = [{ kind: "EmptyFaceSelection", severity: "warning", path: "", message: "the deployment's own" }];
@@ -56,7 +56,7 @@ describe("load: a replacement rekeys, a refusal unloads", () => {
     expect(session.level).toBe("");
   });
 
-  it("the detail pane's sections: events, parameters and faces open at first, each state kept across selections, levels, a push and a refusal (workspace.md answer 9)", () => {
+  it("the detail pane's sections: events, parameters and faces open at first, each state kept across selections, levels, a push and a refusal (§5.14)", () => {
     expect([...session.sections]).toEqual(["events", "parameters", "faces"]);
     load(fixtureModel("flight_modes"));
     setSection("timing", true);
@@ -228,7 +228,7 @@ describe("the standing route", () => {
   });
 });
 
-describe("a folder under a non-root node (workspace.md answer 2 as amended by the polish batch)", () => {
+describe("a folder under a non-root node (§5.2, the polish batch)", () => {
   it("expands with its node, by the chevron, by opening and by a selection beneath; a node already expanded leaves a collapsed folder alone", () => {
     load(undefined);
     load(fixtureModel("containers"));

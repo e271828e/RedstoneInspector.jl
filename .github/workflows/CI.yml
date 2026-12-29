@@ -141,8 +141,8 @@ jobs:
         run: npm run live
         working-directory: frontend
   release:
-    # The release (build_release.md answers 1 and 6, increment 11 rulings 2 and 7, C1): when `v<version>` is
-    # untagged and this run's commit is master's tip, pack the tested `dist`, draft the GitHub Release with the
+    # The release (`design/rules/release_rules.md`, "What the workflow does"; increment 11 rulings 2 and 7, C1):
+    # when `v<version>` is untagged and this run's commit is master's tip, pack the tested `dist`, draft the GitHub Release with the
     # tarball, push the commit binding it to master, `release` and the tag at once, then publish the draft.
     # A re-run after that push finds the tag on a child of its own commit and resumes at the publish. Only a run
     # on master releases.
@@ -282,7 +282,8 @@ jobs:
             served == read("frontend/dist/index.html") || error("the installed bundle serves another index.html than dist")
             println("the installed bundle serves dist/index.html")'
   pages:
-    # The hosted copy, deployed from the release only (build_release.md answer 1), even when the last check failed.
+    # The hosted copy, deployed from the release only (`design/rules/release_rules.md`, "What the workflow does"),
+    # even when the last check failed.
     name: Pages
     needs: release
     if: ${{ !cancelled() && needs.release.outputs.deploy == 'true' }}

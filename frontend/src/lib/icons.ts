@@ -1,4 +1,4 @@
-// Library icons (visual_grammar.md answer 7): keyed on the alias, then the
+// Library icons (§3.8): keyed on the alias, then the
 // type, for `Redstone.Library` types alone; a user type gets none. Pure: the
 // canvas draws the text or its own `<symbol>` of the glyph's id.
 import type { Node } from "./descriptor";

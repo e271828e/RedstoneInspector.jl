@@ -1,4 +1,4 @@
-// The live tab's connection (live_session.md answers 4 and 5), per tab and
+// The live tab's connection (§7.4, §7.5), per tab and
 // apart from the model: the handshake's outcome, the raw descriptor text last
 // received and the reconnect count. Set only by `src/live/socket.ts`.
 

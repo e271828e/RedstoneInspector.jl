@@ -1,4 +1,4 @@
-// Library icons (visual_grammar.md answers 7 and 1): the glyph or the short text
+// Library icons (§3.8, §3.2): the glyph or the short text
 // in place of the display name, keyed on the alias, then the type; the icon's
 // fixed width in the sizing rule. Ids from the oracle (`grammar.py`).
 import { test, type Page } from "@playwright/test";

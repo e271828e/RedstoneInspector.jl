@@ -1,5 +1,5 @@
 <script lang="ts">
-  // The grid (workspace.md answer 1), the one component that knows where the
+  // The grid (§5.1), the one component that knows where the
   // panes sit: the tree and the detail pane run the full height at the sides;
   // between them the breadcrumb, the canvas, the drawer and the status bar.
   // Three splitters and two collapse buttons write the per-browser prefs.
@@ -120,14 +120,14 @@
   .splitter.active[data-pane="drawer"] { cursor: row-resize; }
   .splitter.active:hover { background: var(--border); }
   .splitter:not(.active) { pointer-events: none; }
-  /* The four regions take focus at their roots; the one holding it shows the ring, the halo's hue (answer 11). */
+  /* The four regions take focus at their roots; the one holding it shows the ring, the halo's hue (§6.4). */
   .frame :global([tabindex="0"]:focus) { outline: none; }
   /* A pane holding the focus, the mouse's or the keyboard's, shows the ring on its own box, still while its body
-     scrolls; the canvas shows it for keyboard focus only (workspace.md answer 11). */
+     scrolls; the canvas shows it for keyboard focus only (§6.4). */
   .pane:has(:global(.focused[tabindex="0"])), .frame :global(.viewport.focused:focus-visible) {
     outline: 2px solid var(--highlight); outline-offset: -2px;
   }
-  /* A focused stop shows the ring on itself, the mouse's or the keyboard's (answer 11). */
+  /* A focused stop shows the ring on itself, the mouse's or the keyboard's (§6.4). */
   .frame :global(:is(aside.detail, section.drawer .tab-body) :is(summary, button, a):focus) {
     outline: 2px solid var(--highlight); outline-offset: var(--ring-offset, 1px); scroll-margin: 8px;
   }

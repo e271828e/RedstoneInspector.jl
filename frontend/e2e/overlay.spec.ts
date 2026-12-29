@@ -1,9 +1,9 @@
-// The diagnostics overlay (visual_grammar.md answers 8 and 9, workspace.md
-// answers 10 and 3): member halos and the chain's wires in the error hue above
+// The diagnostics overlay (§3.13, §3.14 and
+// §5.3): member halos and the chain's wires in the error hue above
 // every halo, the continuation badge opening the child, a probe failure's
 // badge reading the function, amber for a warning, the port and wire marks on
 // a synthetic descriptor, no dimming until a badge focuses its diagnostic. Counts from the oracle (`overlay.py`); geometry read off the DOM.
-// A loop's badge on a pin it leaves through (answer 8 as amended by the polish batch),
+// A loop's badge on a pin it leaves through (§3.12; the polish batch),
 // on its bottom edge at the inner end (the look pass of 2026-11-27, 11.2); a long
 // diagnostic pill cut to its room, the loop's beside it included, its title opening
 // with the whole text (6.1 and 11.3); the route's pill above an order badge it meets.
@@ -67,7 +67,7 @@ test("failure_nested: plant and the root's two hops, ctl's loop badge opening ct
   await expect(halo(page, "ctl/pi")).toHaveAttribute("data-severity", "error");
   await expect(page.locator("rect.mark-halo")).toHaveCount(1);
   expect(await markWires(page)).toEqual(["ctl/pi|in|y", "⟨out⟩u|in|u"]);
-  // the chain leaves ctl through its two pins, each with the loop's badge (answer 8 as amended by the polish batch)
+  // the chain leaves ctl through its two pins, each with the loop's badge (§3.12; the polish batch)
   expect(await page.locator("g.badge").evaluateAll((bs) => bs.map((b) => [b.getAttribute("data-id"), b.getAttribute("data-role")]).sort())).toEqual([
     ["⟨in⟩y", "continues"], ["⟨out⟩u", "continues"],
   ]);
@@ -78,7 +78,7 @@ test("failure_nested: plant and the root's two hops, ctl's loop badge opening ct
   await expect(mark("")).toHaveAttribute("title", "1 error, beneath");
 });
 
-test("failure_nested: inside ctl the pins the chain leaves through take the loop badge on their bottom edge at the inner end, the input pin's from its bottom-right corner, the output pin's from its bottom-left, as ctl's stands at its bottom edge's right end at the root (answer 8 as amended by the look pass, 11.1 and 11.2); a click climbs to the root with the chain drawn", async ({ page }) => {
+test("failure_nested: inside ctl the pins the chain leaves through take the loop badge on their bottom edge at the inner end, the input pin's from its bottom-right corner, the output pin's from its bottom-left, as ctl's stands at its bottom edge's right end at the root (§3.12; the look pass, 11.1 and 11.2); a click climbs to the root with the chain drawn", async ({ page }) => {
   await drop(page, "failure_nested");
   expect(Object.keys(await expectPillRows(page))).toEqual(["ctl"]);
   await openPath(page, "ctl");
@@ -97,7 +97,7 @@ test("failure_nested: inside ctl the pins the chain leaves through take the loop
   await expect(page.locator('g.badge[data-id^="⟨"]')).toHaveCount(0);
 });
 
-test("failure_nested, plant's power traced: ctl's row reads the loop's pill, then the route's; inside ctl the input pin y carries both, the loop's nearest its bottom-right corner (visual_grammar.md answers 8 and 9 as amended by the look pass, 11.1 and 11.2)", async ({ page }) => {
+test("failure_nested, plant's power traced: ctl's row reads the loop's pill, then the route's; inside ctl the input pin y carries both, the loop's nearest its bottom-right corner (§3.12; the look pass, 11.1 and 11.2)", async ({ page }) => {
   await drop(page, "failure_nested");
   await page.locator('rect.port[data-port="plant|out|power"]').dispatchEvent("click");
   await press(page, "t");
@@ -182,7 +182,7 @@ const diagnosticPill = (page: Page, id: string) => page.locator(`g.badge[data-ro
   };
 }, id);
 
-test("a long diagnostic pill is cut with an ellipsis to end at the block's left inset, or 2 short of the order badge with the badges on; its title opens with the whole text (visual_grammar.md answer 8 as amended by the look pass, 6.1)", async ({ page }) => {
+test("a long diagnostic pill is cut with an ellipsis to end at the block's left inset, or 2 short of the order badge with the badges on; its title opens with the whole text (§3.12; the look pass, 6.1)", async ({ page }) => {
   await drop(page, "failure_probe");
   await openPath(page, "s");
   const p = await diagnosticPill(page, "s/g");
@@ -207,7 +207,7 @@ test("a long diagnostic pill is cut with an ellipsis to end at the block's left 
   await shot(page, "warning", "", "diagnostic-cut-order");
 });
 
-test("failure_nested with a warning on ctl, edited in: the diagnostic's text cut so that it and the loop's pill end at the left inset, or 2 short of the order badge, the loop's 2 left of it (visual_grammar.md answer 8 as amended by the look pass, 11.3)", async ({ page }) => {
+test("failure_nested with a warning on ctl, edited in: the diagnostic's text cut so that it and the loop's pill end at the left inset, or 2 short of the order badge, the loop's 2 left of it (§3.12; the look pass, 11.3)", async ({ page }) => {
   const d = JSON.parse(fixtureText("failure_nested"));
   d.failure.warnings = [...(d.failure.warnings ?? []), {
     kind: "EmptyFaceSelection", severity: "warning", path: "ctl", message: "`input_passthrough` at `ctl`: `select` accepted no face of the child, so nothing passes through — its input faces are `ref`, `y` (§8.8)",
@@ -224,7 +224,7 @@ test("failure_nested with a warning on ctl, edited in: the diagnostic's text cut
   await shot(page, "failure_nested_warning_ctl", "", "diagnostic-cut-loop");
 });
 
-test("flight_modes, h_ref traced with the order badges on: where tracker's route pill meets its order badge, the route's pill is on top (visual_grammar.md answer 9 as amended by the look pass, 11.3)", async ({ page }) => {
+test("flight_modes, h_ref traced with the order badges on: where tracker's route pill meets its order badge, the route's pill is on top (§3.12; the look pass, 11.3)", async ({ page }) => {
   await drop(page, "flight_modes");
   await press(page, "o");
   await page.locator('g.block[data-id="⟨in⟩h_ref"]').click();

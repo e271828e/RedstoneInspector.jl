@@ -1,4 +1,4 @@
-// The keyboard's cursor (workspace.md answer 11): on the diagram the nearest box
+// The keyboard's cursor (§6.1, §6.2): on the diagram the nearest box
 // in a direction, and the least pan that brings a box into view; in the detail
 // pane and the drawer the next stop.
 import { viewRect, type Rect, type Size, type View } from "./view";
@@ -12,7 +12,7 @@ export type Direction = "h" | "j" | "k" | "l";
 const center = (b: Rect) => ({ x: b.x + b.width / 2, y: b.y + b.height / 2 });
 
 /**
- * The box nearest to `from` in a direction (workspace.md answer 11, as settled 2026-11-02): among the boxes whose
+ * The box nearest to `from` in a direction (§6.2): among the boxes whose
  * center lies beyond the origin's far edge in that direction, so a box in the origin's own layer never counts, the
  * least score, the gap between the facing edges (clamped at zero) plus twice the perpendicular offset between
  * centers; ties by the lower id; undefined when none. Edges along the direction, since that is how far the eye
@@ -72,7 +72,7 @@ export interface Stop {
 }
 
 /**
- * A pane's `h j k l` from the focused stop, -1 for none (workspace.md answer 11): `j` and `k` the next and previous
+ * A pane's `h j k l` from the focused stop, -1 for none (§6.1): `j` and `k` the next and previous
  * stop but a row's further controls, the first when none is focused; `l` opens a closed heading, steps from an open
  * one to its first row and along a row's controls; `h` steps back along them, from a section's row to its heading,
  * and collapses an open heading. Nothing when no stop fits.

@@ -1,4 +1,4 @@
-// Regions for keyed containers (visual_grammar.md answer 5): a keyed
+// Regions for keyed containers (§3.7): a keyed
 // container's elements draw inside one frame captioned with the field, each
 // labelled by its key; a transparent container draws none. The region is the
 // tree's folder: the same path, `parent/field`, the field alone under the root.

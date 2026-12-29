@@ -1,4 +1,4 @@
-// The text levels (visual_grammar.md answer 10): zoomed out past each floor of
+// The text levels (§3.9): zoomed out past each floor of
 // legibility one level of text drops, face names first, then the display name
 // with its icon, the segment last; wires and port squares never drop. The floors
 // are the look pass's (2026-11-27, 4.1), so library loads below the segment's.

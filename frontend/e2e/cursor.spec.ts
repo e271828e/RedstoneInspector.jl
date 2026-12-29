@@ -1,4 +1,4 @@
-// The cursor in the panes (workspace.md answer 11, the keyboard session's rulings 7 to 28): the browser's focus on a
+// The cursor in the panes (§6.1, the keyboard session's rulings 7 to 28): the browser's focus on a
 // stop of the detail pane or the drawer, walked by h j k l and the arrows; Enter pressing it; a click putting it there;
 // its ring; what keeps it across a redraw and a push, and the region's root once it is removed. Then the keys of the
 // other families by region: q w e s and Q E S, gg and G, gt and gT, zz, z with h j k l, d and u, / in the drawer, and
@@ -518,7 +518,7 @@ test("zz brings the selected row or the focused stop to the middle of its pane, 
   expect((await viewBox(page)).width).toBeCloseTo(view.width, 3);
 });
 
-test("/ in the drawer on its diagnostics tab goes to the filter, its text selected; Escape gives the focus back to the drawer and keeps the text; with no filter shown / is the model's search, as Cmd-K is from everywhere (answer 5)", async ({ page }) => {
+test("/ in the drawer on its diagnostics tab goes to the filter, its text selected; Escape gives the focus back to the drawer and keeps the text; with no filter shown / is the model's search, as Cmd-K is from everywhere (§6.2)", async ({ page }) => {
   await drop(page, "failure_probe");
   const filter = page.locator("input.filter");
   const on = (sel: string) => page.locator(sel).evaluate((e) => e === document.activeElement);

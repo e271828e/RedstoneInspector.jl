@@ -35,7 +35,7 @@ describe("the fixtures", () => {
     expect(loaded(fixtureText(name)).label).toBe(name);
   });
 
-  it("labels longitudinal_deployment Longitudinal, as it would a reader's own with no name, the root's display name (build_release.md answer 6)", () => {
+  it("labels longitudinal_deployment Longitudinal, as it would a reader's own with no name, the root's display name (§8.3)", () => {
     expect(loaded(fixtureText("longitudinal_deployment"), "longitudinal_deployment.json").label).toBe("Longitudinal");
     expect(loaded(edit("longitudinal_deployment", (d) => delete d.name)).label).toBe("Longitudinal");
   });

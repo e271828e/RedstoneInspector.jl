@@ -1,4 +1,4 @@
-// Single selection and hover (workspace.md answer 4, visual_grammar.md answer 9)
+// Single selection and hover (§5.4, §3.14)
 // on flight_modes's root.
 import { test } from "@playwright/test";
 import { clickWire, drop, expect, selected, shot, wirePoint } from "./fixtures";

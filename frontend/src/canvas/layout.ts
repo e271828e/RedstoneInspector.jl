@@ -1,5 +1,5 @@
-// ELK over one level, on the main thread as the spike ran it (initial_design.md
-// answer 12). DOM-free: the sizes come measured from `size.ts`.
+// ELK over one level, on the main thread as the spike ran it (§3.1).
+// DOM-free: the sizes come measured from `size.ts`.
 import ELK from "elkjs/lib/elk.bundled.js";
 import type { ElkExtendedEdge, ElkLabel, ElkNode } from "elkjs/lib/elk-api";
 import { elkGraph, regionNodeId, type BlockSize, type EdgeLabel, type Level } from "../lib/level";
