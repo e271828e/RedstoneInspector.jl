@@ -1668,8 +1668,8 @@ The open level is the hash of the page's address. The level `ctl` reads
 has no hash. A link can so name a level, and a reload reopens it once the model
 is loaded again. The file is never in the address, apart from the example of
 §2.2. A hash that names no level of the model opens the root, and the hash is
-dropped. A failure without a structure (§2.7) has no levels to check it against,
-so the address stays as it is.
+dropped. A push of a failure without a structure (§2.7) leaves the address as it
+is, since the failure has no levels to check it against.
 
 **Opening a level adds an entry to the browser's history, and a selection adds
 none** (I-046). Back and forward move between levels. A selection that shows
@@ -1810,9 +1810,11 @@ stage, and the faces at the other end of its wires.
 - A click elsewhere on the row selects the face itself. On the open level it
   selects the level's pin.
 - In the stage column an output shows `1` or `2`, and an assembly's output the
-  stage of the primitive's output that feeds it, as its square does (§3.3). An
-  input with a `NoFeedthrough` mark shows `no feedthrough`, and any other input
-  shows nothing, since its feedthrough edges are presumed (§2.5).
+  stage of the primitive's output that feeds it (I-096). A primitive's input
+  with a `NoFeedthrough` mark shows `no feedthrough`, and any other shows
+  nothing, since its feedthrough edges are presumed (§2.5). An assembly's input
+  shows nothing even where every input that it feeds is marked, since the mark
+  is stated only where a component declares it.
 - An assembly declares no type for its faces, so the type and the kind are those
   of the terminal producer.
 
@@ -2282,9 +2284,11 @@ new model by its name (§2.6), and drops what the model lacks (I-008).
 - **A failure without a structure keeps the reader's place for the next push**
   (I-094). It has no levels and no elements (§2.7), so while it shows, the page
   has no open level, no selection, no route and no legend's focus. Escape
-  clears none of them. The next model with a structure is compared with the last
-  one that had one, however many failures came between. The address keeps the
-  level meanwhile, and back and forward change which level that model opens.
+  clears none of them, though tier colors still clear the legend's focus
+  (§3.11). The next model with a structure is compared with the last one that
+  had one, however many failures came between. The address keeps the level
+  meanwhile. Back, forward and an edit of the hash change which level that model
+  opens, among the levels of the last one.
 - A route whose origin is gone clears, and the status bar says "the route from
   `plant/h` no longer resolves in this model; cleared".
 - The rate of the legend's focus is known by its anchor's key and scope, with
@@ -3177,8 +3181,9 @@ level that it crosses (§3.13).
 **Open level.** The one level that the canvas draws, named by the page's address
 (§5.3).
 
-**Open square, filled square.** The port of a stage 1 output, or of an
-assembly's output that one feeds, and that of any other face (§3.3).
+**Open square, filled square.** The square of a block's output that stage 1
+computes, in the block or inside it, and that of any other face, pins included
+(§3.3).
 
 **Order badge.** The badge with a component's place in the execution order, on a
 block's bottom edge at the left (§3.12, §5.11).

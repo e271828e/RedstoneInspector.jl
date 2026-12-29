@@ -169,6 +169,23 @@ describe("a push of a failure without a structure", () => {
     expect(session.notice).toBe("the route from `h_ref` no longer resolves in this model; cleared");
   });
 
+  it("finds the legend line's anchor by the last model that had a structure, whatever its number in the next", () => {
+    load(undefined);
+    load(fixtureModel("rates"));
+    toggleLegendFocus("1,1,0");
+    load(failure);
+    load(fixtureModel("timing"));
+    expect(session.legendFocus).toBe("2,1,0");
+  });
+
+  it("drops the note of a level lost before it", () => {
+    place();
+    load(fixtureModel("rates"));
+    expect(session.note).toBeDefined();
+    load(failure);
+    expect(session.note).toBeUndefined();
+  });
+
   it("Escape clears what shows and leaves the hidden place", () => {
     place();
     load(failure);

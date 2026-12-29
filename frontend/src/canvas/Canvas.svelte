@@ -12,7 +12,7 @@
   // the diagnostics overlay above everything in the error and warning hues
   // (§3.13), a standing route's casings, origin, terminals and badges with the
   // right-click menu that traces one (§3.14, §5.13), one
-  // dimming for whichever focus stands, and the execution-order badges
+  // dimming for the one focus that dims the level, and the execution-order badges
   // (§3.12, §5.11).
   // The view and the layout are the session's: restored on a revisit, reported
   // on every change; the layout is ELK's alone (§3.1).
@@ -64,9 +64,9 @@
     layout?: Geometry;
     /** A standing query's hits on this level: drawn with the dashed halo, the rest dimmed. */
     hits?: LevelHits;
-    /** The standing focus's sets on this level: its blocks, wires and ports lit, the rest dimmed as for a search. */
+    /** The dimming focus's sets on this level: its blocks, wires and ports lit, the rest dimmed as for a search. */
     lit?: Lit;
-    /** Which standing focus `lit` belongs to, one at a time. */
+    /** Which focus `lit` belongs to, one at a time. */
     focus?: "route" | "diagnostic" | "legend";
     /** The focus's key, `data-focus`: the legend line's key, the diagnostic's index. */
     focusKey?: string;

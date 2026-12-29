@@ -140,3 +140,28 @@ test("flight_modes: Escape clears the focus before the query, tier mode clears i
   await page.locator(readyLevel("")).waitFor();
   await expect(svg(page)).not.toHaveClass(/legend-focus/);
 });
+
+test("flight_modes: the continuous line on sensing, whose blocks are all mixed or discrete, lights wires alone and still dims the rest", async ({ page }) => {
+  await drop(page, "flight_modes");
+  await press(page, "c");
+  await openPath(page, "sensing");
+  await line(page, ".continuous").click();
+  await expect(svg(page)).toHaveClass(/\blegend-focus\b/);
+  expect(await litBlocks(page)).toEqual([]);
+  expect((await litWires(page)).length).toBeGreaterThan(0);
+  expect(await effectiveOpacity(page, 'g.block[data-id="sensing/imu"] > .shape')).toBeCloseTo(0.35, 5);
+  await expect(page.locator("footer.status span.focus-note")).toHaveCount(0);
+});
+
+test("failure_nested: a focused diagnostic comes before a legend line, which takes over once it is cleared", async ({ page }) => {
+  const loop = page.locator('li.diagnostic[data-index="0"] .kind');
+  await drop(page, "failure_nested");
+  await press(page, "c");
+  await line(page, "").first().click();
+  await expect(svg(page)).toHaveClass(/\blegend-focus\b/);
+  await loop.click();
+  await expect(svg(page)).toHaveClass(/\bdiagnostic-focus\b/);
+  await expect(svg(page)).not.toHaveClass(/legend-focus/);
+  await loop.click();
+  await expect(svg(page)).toHaveClass(/\blegend-focus\b/);
+});

@@ -243,12 +243,19 @@ test("large: with the drawer focused, z with j k scrolls its body by the step, w
   const state = async () => ({ view: await viewBox(page), selected: await page.locator("svg.canvas .selected").count(), id: await page.locator("aside.detail").getAttribute("data-id") });
   const tab = page.locator('button.tab[data-tab="order"]');
   await tab.click();
+  /** The view follows the canvas once its new size is read back. */
+  const settled = () => expect.poll(() => svg(page).evaluate((s: SVGSVGElement) => {
+    const v = s.viewBox.baseVal;
+    const box = s.parentElement!;
+    return Math.abs(v.width / v.height - box.clientWidth / box.clientHeight) < 1e-6;
+  })).toBe(true);
   const body = page.locator("section.drawer .tab-body");
   await widen(body);
   // the strip's empty end: the drawer's root takes the focus
   const strip = (await page.locator("section.drawer .strip").boundingBox())!;
   await page.mouse.click(strip.x + strip.width - 10, strip.y + strip.height / 2);
   await expect(page.locator("section.drawer.focused")).toHaveCount(1);
+  await settled();
   const before = await state();
   await expectScrollKeys(page, body);
   expect(await state(), "open").toEqual(before);
@@ -256,12 +263,7 @@ test("large: with the drawer focused, z with j k scrolls its body by the step, w
   await tab.click();
   await expect(drawer(page)).toHaveAttribute("data-open", "false");
   await expect(page.locator("section.drawer.focused")).toHaveCount(1);
-  // the canvas grew, its view with it once its size is read back
-  await expect.poll(() => svg(page).evaluate((s: SVGSVGElement) => {
-    const v = s.viewBox.baseVal;
-    const box = s.parentElement!;
-    return Math.abs(v.width / v.height - box.clientWidth / box.clientHeight) < 1e-6;
-  })).toBe(true);
+  await settled();
   const closed = await state();
   for (const key of ["j", "k", "h", "l", "ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight", "z", "j", "z", "l", "z", "z", "d", "u", "g", "g", "Shift+G"]) await press(page, key);
   expect(await state(), "closed").toEqual(closed);

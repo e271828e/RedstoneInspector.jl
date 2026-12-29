@@ -28,7 +28,7 @@ See also `Redstone.descriptor`.
 write_descriptor(io::IO, x::Union{Build, Deployment, DiagnosticError}; name = nothing) =
     _write_envelope(io, _envelope(x; name))
 
-# The text is made before the file opens, so a call that is cut short leaves the old file whole.
+# The text is made before the file opens, so a call cut short before the write leaves the old file whole.
 function write_descriptor(path::AbstractString, x::Union{Build, Deployment, DiagnosticError}; name = nothing)
     text = sprint(_write_envelope, _envelope(x; name))
     write(path, text)
