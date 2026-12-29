@@ -3,7 +3,7 @@
 The work order and the open items, the state of each on its bullet and
 nowhere else. The core's `Redstone.jl/design/pending.md` holds what the
 spec owes the inspector's later stages and the descriptor changes the core
-makes. `roadmap.md` holds the staging and each landed increment's facts.
+makes. A landed increment's facts are in its folder's notes.
 
 ## The work order
 
@@ -13,17 +13,9 @@ mount, the tests' inline copies, the pin bumps to the core's `8f25b20`,
 `ecf2bb7`, `956242b`, `ecc8e52`, `d53fb02` and `c200f37`, the cycle
 breaking by block pairs, the `NoFeedthrough` mark in the detail pane, the
 tutorial's models, hosted, with their images as the user approved them, and
-the inspector without the core's frame have landed (`roadmap.md`).
+the inspector without the core's frame have landed. So has the design
+documentation's restructuring into one spec, one log and `rules/`.
 
-- **The design documentation's restructuring**, on the branch
-  `design-docs`. One spec, one log and `design/rules/` replace the eight
-  records, the glossary, the roadmap, `rules.md`, `frontend/MAP.md`,
-  `frontend/PROTOCOL.md` and `CONTRIBUTING.md`. Stage reached: the outline
-  and the pilot chapter, timing, are approved, and the seven writers of the
-  other chapters are next. The branch's
-  `design/increments/20261229_design_docs/notes_design_docs.md` holds the
-  rulings and the stages. Until it merges, the old files stand, and a change
-  to one of them on master is carried to the branch.
 - **After the core's first release.** The bundle's docs constant flips
   from `dev/` to `stable/` (`DOCS_URL` in `frontend/src/lib/docstring.ts`).
   The first pin bump to the registered core turns the root's `[sources]`

@@ -23,9 +23,17 @@ Master is four commits ahead of `origin/master`, also not pushed. Two of them,
 `c33ac75` and `d2b401f`, are this work's bullet in `pending.md`, and the other
 two were there before. No agent runs, and no source or test has changed.
 
-**Next step.** Stage 7: the citations in the source, C5, P5, the deletion of the
-old files and the gate. Then stage 8, which merges nothing before the user's
-clearance. The two reviews are `review_findings.md` and `review_findings_2.md`.
+**Next step.** The user's clearance of the report. Then delete `drafts/`,
+fast-forward master to the branch, push if the user says so, and clear the
+worktree and the branch. The gate passed on `cb432ff`, with 131 Julia tests, 939
+unit tests, 890 browser checks and 4 skipped, 2 checks in `npm run live` and no
+drift of the fixtures. It ran again on the branch's tip after master was merged
+in.
+
+About 30 comments in `frontend/` cite a ruling or a reading of an increment
+without naming it, as they did before this work. They stay.
+
+The two reviews are `review_findings.md` and `review_findings_2.md`.
 Every finding was applied but G13, whose two reasons have sources, at
 `live_session.md` line 131 and in the notes of `inspector_07_overlays`, reading
 1. F7 and G2 are also in `pending.md`, as faults of the page. The reviews did not
@@ -107,8 +115,8 @@ The gate of stage 7 does, so look at the lock first. Every worktree under
 | 4. Assembly and rulings | coordinator, user | done; the user ruled on the list |
 | 5. The rules files and the facts that go to the source | one high-tier agent | done |
 | 6. The cold review, for rules lost or changed | one fresh high-tier agent | done in two parts, 24 findings, all settled |
-| 7. The citations, the check tool, then the gate | one mid-tier agent; the page's wording of C5 lands here | **running**; the tool is written |
-| 8. The closing | coordinator, user | |
+| 7. The citations, the check tool, then the gate | one mid-tier agent; the page's wording of C5 lands here | done |
+| 8. The closing | coordinator, user | **waiting for the user's clearance** |
 
 The coordinator hands over to a fresh session after stage 2. An agent answers
 only the session that launched it, so the break falls between stages.

@@ -8,13 +8,18 @@
 #   names a section that cites it.
 # - No file outside the past increments names a file that the spec replaced.
 #
+# A test that quotes a message of the core keeps its sections, so the strings
+# after `message:` and `title:` are skipped in the tests.
+#
 # A citation of the core reads "the core's §N", and the check skips it, with the
 # list that follows it ("the core's §13.2 and §13.9").
 
 const ROOT = normpath(joinpath(@__DIR__, "..", ".."))
-const RETIRED = r"\b(?:initial_design|descriptor_design|visual_grammar|workspace|live_session|failure_descriptor|build_release|deployment_overlay|glossary|roadmap|MAP|PROTOCOL|CONTRIBUTING)\.md\b"
+const RETIRED = r"\b(?:initial_design|descriptor_design|visual_grammar|workspace|live_session|failure_descriptor|build_release|deployment_overlay|glossary|roadmap|rules|MAP|PROTOCOL|CONTRIBUTING)\.md\b"
 const SECTION = r"§(\d+(?:\.\d+)?)"
 const CORE = r"core(?:'s|’s)\s+§\d+(?:\.\d+)?(?:(?:,\s+|\s+and\s+|,\s+and\s+|\s+to\s+)§\d+(?:\.\d+)?)*"
+
+const QUOTED = r"\b(?:message|title): \"[^\"]*\""
 
 # The past increments and the retired prototype keep the citations of their day.
 checked(path) = path == "design/increments/roadmap_later_stages.md" ||
@@ -37,6 +42,9 @@ function main()
         line(offset) = Base.count(==('\n'), SubString(text, 1, prevind(text, offset + 1))) + 1
         # Spaces of the same length keep the offsets.
         own = replace(text, CORE => s -> replace(s, '§' => "  "))
+        if endswith(path, ".spec.ts") || endswith(path, ".test.ts")
+            own = replace(own, QUOTED => s -> replace(s, '§' => "  "))
+        end
         for m in eachmatch(SECTION, own)
             count += 1
             m[1] in sections || push!(faults, "$path:$(line(m.offset)): §$(m[1]) is no section")
