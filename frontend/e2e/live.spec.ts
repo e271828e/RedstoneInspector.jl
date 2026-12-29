@@ -80,6 +80,26 @@ test("a file dropped over a pushed model offers no download, the bytes held bein
   await expect(page.locator("button.download")).toHaveCount(0);
 });
 
+test("a file dropped on a live tab has its locations copied, never sent, and a push has them sent again", async ({ page }) => {
+  const mock = await live(page, "/");
+  await expect.poll(() => mock.sent.length).toBe(1);
+  mock.send(fixtureText("flight_modes"));
+  await page.locator(readyLevel("")).waitFor();
+  await dropOver(page, "flight_modes_deployment");
+  await expect(connection(page)).toHaveText("connected");
+  await page.locator('g.block[data-id="plant"]').click();
+  await openSection(page, "locations");
+  const location = page.locator("aside.detail .locations li button.location").first();
+  await expect(location).toHaveAttribute("title", "Copy the file label");
+  await location.click();
+  mock.send(fixtureText("flight_modes"));
+  await expect(location).toHaveAttribute("title", "Open in the editor");
+  await location.click();
+  // one message after the greeting: the pushed model's, and none for the dropped file's
+  await expect.poll(() => mock.sent.length).toBe(2);
+  expect(JSON.parse(mock.sent[1]).type).toBe("open_location");
+});
+
 test("a push keeps the keyboard's focus in the region that held it", async ({ page }) => {
   const mock = await live(page, "/?tab=loop");
   await expect.poll(() => mock.sent.length).toBe(1);

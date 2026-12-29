@@ -128,9 +128,6 @@ documentation's restructuring into one spec, one log and `rules/`.
   too.
   - An output of a closed assembly has a filled square even where a stage 1
     output feeds it (§3.3), and a filled square elsewhere means stage 2.
-  - On a connected tab that shows a dropped file, a click on a source location
-    does nothing. The page asks the server, which refuses a file that nobody
-    pushed (`App.svelte`, `editor`). Read in the code, not reproduced.
   - With `face:` alone in the search field the tree goes blank, with neither
     the outline nor a result (`Search.svelte`, `listing`).
   - The note of a lost level (§5.14) stays when a selection shows another

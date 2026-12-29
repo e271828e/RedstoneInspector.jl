@@ -1770,8 +1770,9 @@ it has content.
 compares the parameters of ten blocks opens the section once. A reload restores
 the states in the column "at first" (§5.14).
 
-A click on a location opens the file in the editor on a connected live tab
-(§7.6). Elsewhere it copies the location as `file:line`.
+A click on a location opens the file in the editor on a connected live tab that
+shows a pushed model (§7.6). Elsewhere, and with a dropped file on such a tab,
+it copies the location as `file:line`.
 
 ### Events
 
@@ -2855,7 +2856,8 @@ The state of the connection stands at the right of the status bar (§5.1):
 
 The page names the methods that declare a component, each with its file and line
 (§5.5). A reader who wants to change one needs it in an editor, which a page
-cannot start. On a live page a click on a location sends a request:
+cannot start. On a live page that shows a pushed model, a click on a location
+sends a request:
 
 ```json
 {"type": "open_location", "file": "/home/me/src/Plant.jl", "line": 12}

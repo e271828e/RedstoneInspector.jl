@@ -231,8 +231,10 @@
     });
   });
 
-  /** A location click: sent to the editor while connected, else false and the pane copies it. */
-  const onlocation = (file: string, line: number) => sendOpenLocation(file, line);
+  /** The server opens a location of the pushed descriptor alone, so a dropped file's are copied (§7.6). */
+  const editor = $derived(live.state === "connected" && source === "socket");
+  /** A location click: sent to the editor, else false and the pane copies it. */
+  const onlocation = (file: string, line: number) => editor && sendOpenLocation(file, line);
 
   const typing = (t: EventTarget | null) =>
     t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement || t instanceof HTMLSelectElement
@@ -676,7 +678,7 @@
       {#snippet detail()}
         <Detail
           {model} level={session.level} selection={session.selection} focused={session.focus === "detail"}
-          editor={live.state === "connected"} onselect={select} onopen={open} {onlocation}
+          {editor} onselect={select} onopen={open} {onlocation}
           origin={selectionOrigin} tracing={sameFace(selectionOrigin, session.route)} ontrace={traceFrom}
           sections={session.sections} onsection={setSection}
         />
@@ -684,7 +686,7 @@
       {#snippet drawer()}
         <Drawer
           {model} open={session.drawer.open} tab={session.drawer.tab} focused={session.focus === "drawer"} {diagnostics}
-          current={session.diagnosticFocus} editor={live.state === "connected"} ontab={toggleDrawer} ondiagnostic={diagnostic} {onlocation}
+          current={session.diagnosticFocus} {editor} ontab={toggleDrawer} ondiagnostic={diagnostic} {onlocation}
           onrow={select} {legendFocus} onlegend={chartSwatch}
         />
       {/snippet}
