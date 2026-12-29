@@ -99,7 +99,7 @@ test("a docstring's links are stops in reading order (ruling 10); a timing table
   await section(page, "docstring").locator("summary").focus();
   expect(await walk(page, "l")).toEqual(["docstring"]);
   const links = await section(page, "docstring").locator("div.docstring a").evaluateAll((as) => as.map((a) => a.textContent!));
-  expect(links).toHaveLength(14);
+  expect(links).toHaveLength(11);
   const walked = await walk(page, ...links.map(() => "j"));
   expect(walked.map((w) => w.split(" ").slice(1).join(" "))).toEqual(links.map((l) => l.replace(/\s+/g, " ")));
   expect(await walk(page, "l", "h")).toEqual([walked.at(-1), "docstring"]);

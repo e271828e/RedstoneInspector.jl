@@ -1,7 +1,7 @@
 // The header check and the label rule (§2.2). The page
 // validates nothing else at runtime. The example a link names is read as a file is.
 import type { OutputsSection, RedstoneDescriptor, StructureSection } from "./descriptor";
-import { MAJOR } from "./protocol";
+import { MAJOR, MINOR } from "./protocol";
 import { displayName } from "./tree";
 
 export interface Loaded {
@@ -32,10 +32,10 @@ export function parseDescriptor(text: string, fileName?: string): Loaded | Refus
     return refuse(`This file is not JSON: ${(e as Error).message}.`);
   }
   const fv = d?.format_version;
-  if (typeof fv?.major !== "number") return refuse(`This file carries no format_version; this page reads format ${MAJOR}.0.`);
+  if (typeof fv?.major !== "number") return refuse(`This file carries no format_version; this page reads format ${MAJOR}.${MINOR}.`);
   const minor = typeof fv.minor === "number" ? fv.minor : 0;
   if (fv.major !== MAJOR) {
-    return refuse(`This file is in descriptor format ${fv.major}.${minor}, which this page cannot read; it reads format ${MAJOR}.0.`);
+    return refuse(`This file is in descriptor format ${fv.major}.${minor}, which this page cannot read; it reads format ${MAJOR}.${MINOR}.`);
   }
   if (!KINDS.includes(d.kind)) {
     return refuse(`This file's kind is ${JSON.stringify(d.kind)}, none of build, deployment and failure.`);
@@ -53,7 +53,7 @@ export function parseDescriptor(text: string, fileName?: string): Loaded | Refus
   const descriptor = d as RedstoneDescriptor;
   const loaded: Loaded = { ok: true, descriptor, label: labelOf(descriptor, fileName) };
   const notes: string[] = [];
-  if (minor > 0) notes.push(`format ${MAJOR}.${minor}, newer than this page's ${MAJOR}.0; unknown fields ignored`);
+  if (minor > MINOR) notes.push(`format ${MAJOR}.${minor}, newer than this page's ${MAJOR}.${MINOR}; unknown fields ignored`);
   if (rounded) notes.push("an integer past 2⁵³; timing values may show rounded");
   if (notes.length > 0) loaded.note = notes.join(" · ");
   return loaded;

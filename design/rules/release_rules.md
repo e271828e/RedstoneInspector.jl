@@ -12,12 +12,12 @@ the same revision:
 ```toml
 # Project.toml, the package
 [sources]
-Redstone = {url = "https://github.com/e271828e/Redstone.jl", rev = "bd0dfa7…"}
+Redstone = {url = "https://github.com/e271828e/Redstone.jl", rev = "04b967a…"}
 
 # scripts/Project.toml, the fixture script
 [sources]
 RedstoneInspector = {path = ".."}
-RedstoneExamples = {url = "https://github.com/e271828e/Redstone.jl", subdir = "examples", rev = "bd0dfa7…"}
+RedstoneExamples = {url = "https://github.com/e271828e/Redstone.jl", subdir = "examples", rev = "04b967a…"}
 ```
 
 The core's examples are a second package in its repository. They stay out of the

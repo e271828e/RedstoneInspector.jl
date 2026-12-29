@@ -5,6 +5,8 @@
 
 /** The descriptor format's major this bundle reads. */
 export const MAJOR = __FORMAT_MAJOR__;
+/** The newest minor whose fields it knows, stated here since the schema fixes the major alone; `loader.test.ts` holds it to the fixtures. */
+export const MINOR = 1;
 
 /** The greeting: the channel from the `tab` parameter of a URL's search text, `""` without one. */
 export function helloMessage(search: string): string {

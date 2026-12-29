@@ -55,27 +55,26 @@ describe("refLink reads the target", () => {
     expect(hrefs(html)).toEqual([`${DOCS_URL}api/#Redstone.Pinned`]);
     expect(html).toContain("<code>helper</code>; see entry and <code>init!</code>.");
   });
-  it("library: 249 glossary links, 102 joined and 4 targets read, as the oracle classes them", () => {
+  it("library: 191 glossary links, 90 joined and 15 targets read, as the oracle classes them", () => {
     const all = lib.structure!.types.flatMap((t) => hrefs(renderDocstring(t.docstring ?? "", t.name)));
-    expect(all.filter((h) => h.startsWith(`${DOCS_URL}glossary/`))).toHaveLength(249);
-    expect(all.filter((h) => h.startsWith(`${DOCS_URL}api/`))).toHaveLength(106);
-    expect(all.filter((h) => h === `${DOCS_URL}api/#Redstone.trim!` || h === `${DOCS_URL}api/#Redstone.linearize`)).toHaveLength(2);
-    expect(all).toHaveLength(355);
+    expect(all.filter((h) => h.startsWith(`${DOCS_URL}glossary/`))).toHaveLength(191);
+    expect(all.filter((h) => h.startsWith(`${DOCS_URL}api/`))).toHaveLength(105);
+    expect(all.filter((h) => h === `${DOCS_URL}api/#Redstone.trim!` || h === `${DOCS_URL}api/#Redstone.linearize`)).toHaveLength(9);
+    expect(all).toHaveLength(296);
   });
 });
 
 describe("rewriteRefs", () => {
-  it("rewrites the Integrator row's eleven glossary links and three bare ones", () => {
+  it("rewrites the Integrator row's eight glossary links and three bare ones", () => {
     const out = rewriteRefs(integrator.docstring!, integrator.name);
     expect(out).not.toContain("@ref");
-    for (const g of ["primitive", "library-component", "stage-function", "feedthrough", "activation", "face", "state-event",
-      "non-localized", "boundary", "edge-semantics", "boundary-zero"]) {
+    for (const g of ["primitive", "feedthrough", "algebraic-loop", "face", "boundary-zero", "boundary", "step", "localized"]) {
       expect(out).toContain(`](${DOCS_URL}glossary/#g-${g})`);
     }
     expect(out).toContain(`[\`Comparator\`](${DOCS_URL}api/#Redstone.Library.Comparator)`);
     expect(out).toContain(`[\`LimitedIntegrator\`](${DOCS_URL}api/#Redstone.Library.LimitedIntegrator)`);
     expect(out).toContain(`[\`DiscreteIntegrator\`](${DOCS_URL}api/#Redstone.Library.DiscreteIntegrator)`);
-    expect(out.match(/\]\(https:/g)).toHaveLength(14);
+    expect(out.match(/\]\(https:/g)).toHaveLength(11);
   });
   it("qualifies the LQRTracker row's explicit target as written", () => {
     const r = row(lib, "Redstone.Library.LQRTracker");
@@ -97,15 +96,15 @@ describe("renderDocstring", () => {
     expect(html).not.toContain("<a");
     expect(html).toContain("<pre><code>");
   });
-  it("renders the Integrator source: the signature a code block, fourteen links in a new tab, no raw tag", () => {
+  it("renders the Integrator source: the signature a code block, eleven links in a new tab, no raw tag", () => {
     const html = renderDocstring(integrator.docstring!, integrator.name);
     expect(html.startsWith("<pre><code>Integrator(; x0 = 0.0, reset::Bool = false) -&gt; Integrator")).toBe(true);
     const links = hrefs(html);
-    expect(links).toHaveLength(14);
-    expect(links.filter((h) => h.startsWith(`${DOCS_URL}glossary/#g-`))).toHaveLength(11);
+    expect(links).toHaveLength(11);
+    expect(links.filter((h) => h.startsWith(`${DOCS_URL}glossary/#g-`))).toHaveLength(8);
     expect(links).toContain(`${DOCS_URL}api/#Redstone.Library.LimitedIntegrator`);
     expect(links).toContain(`${DOCS_URL}api/#Redstone.Library.DiscreteIntegrator`);
-    expect(html.match(/<a [^>]*target="_blank" rel="noopener"/g)).toHaveLength(14);
+    expect(html.match(/<a [^>]*target="_blank" rel="noopener"/g)).toHaveLength(11);
     expect(html).not.toContain("@ref");
   });
   it("shows a hostile source's raw HTML as text, its image as its text and its javascript link as text", () => {

@@ -167,12 +167,12 @@ behind each face, the feedthrough edges, and the drawing's elements.
 The format's home is the core's §13.9 and the schema `descriptor.json` that the
 core ships. The format has a version of its own, a major and a minor number.
 
-The page reads one major version, 6. It follows the core's two rules for a
-reader (the core's D-432):
+The page reads one major version, 6, and knows its fields up to 6.1. It follows
+the core's two rules for a reader (the core's D-432):
 
 - A file with a newer minor loads. The page ignores the fields it does not know
-  and says so in the status bar, as "format 6.1, newer than this page's 6.0;
-  unknown fields ignored".
+  and says so in the status bar, as "format 6.2, newer than this page's 6.1;
+  unknown fields ignored". A file with an older minor loads without a word.
 - A file with any other major, older or newer, is refused. The page keeps no
   path for an older format.
 
@@ -203,8 +203,8 @@ thing that fails, and names it:
 | the file | the refusal |
 |---|---|
 | is not JSON | "This file is not JSON", with the browser's reason |
-| has no version | "This file carries no format_version; this page reads format 6.0." |
-| has another major | "This file is in descriptor format 5.0, which this page cannot read; it reads format 6.0." |
+| has no version | "This file carries no format_version; this page reads format 6.1." |
+| has another major | "This file is in descriptor format 5.0, which this page cannot read; it reads format 6.1." |
 | has an unknown kind | `This file's kind is "simulation", none of build, deployment and failure.` |
 | lacks the body its kind names | "This build descriptor has no build body." |
 | has a body with no list of components | "This build descriptor has no build.structure.nodes." |
@@ -2697,7 +2697,7 @@ holds it right after `kind`, and without one the header has no such field:
 {
   "format_version": {
     "major": 6,
-    "minor": 0
+    "minor": 1
   },
   "redstone_version": "0.1.0",
   "kind": "build",

@@ -1,7 +1,7 @@
 {
   "format_version": {
     "major": 6,
-    "minor": 0
+    "minor": 1
   },
   "redstone_version": "0.1.0",
   "kind": "deployment",
@@ -185,17 +185,17 @@
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/RedstoneExamples/Hxlz1/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/Iif38/src/longitudinal.jl",
                 "line": 52
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/RedstoneExamples/Hxlz1/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/Iif38/src/longitudinal.jl",
                 "line": 53
               },
               {
                 "function": "x_init",
-                "file": "<depot>/packages/RedstoneExamples/Hxlz1/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/Iif38/src/longitudinal.jl",
                 "line": 51
               }
             ]

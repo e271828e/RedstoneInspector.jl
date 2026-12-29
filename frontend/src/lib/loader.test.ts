@@ -22,7 +22,7 @@ describe("the fixtures", () => {
   it.each(fixtureNames())("%s loads with no note", (name) => {
     const r = loaded(fixtureText(name), `${name}.json`);
     expect(r.note).toBeUndefined();
-    expect(r.descriptor.format_version).toEqual({ major: 6, minor: 0 });
+    expect(r.descriptor.format_version).toEqual({ major: 6, minor: 1 });
   });
 
   it("labels aircraft by its file name, else by the root's display name", () => {
@@ -69,9 +69,9 @@ describe("the fixtures", () => {
 
 describe("the header check", () => {
   it("refuses another major version, naming both: a 5.0 file, the format before the core's D-585, and a 7.0 one", () => {
-    const reason = refusal(edit("descent", (d) => (d.format_version.major = 5)));
-    expect(reason).toBe("This file is in descriptor format 5.0, which this page cannot read; it reads format 6.0.");
-    expect(refusal(edit("descent", (d) => (d.format_version.major = 7)))).toMatch(/format 7\.0\b.*format 6\.0\b/);
+    const reason = refusal(edit("descent", (d) => (d.format_version = { major: 5, minor: 0 })));
+    expect(reason).toBe("This file is in descriptor format 5.0, which this page cannot read; it reads format 6.1.");
+    expect(refusal(edit("descent", (d) => (d.format_version.major = 7)))).toMatch(/format 7\.1\b.*format 6\.1\b/);
   });
 
   it("refuses a file with no format_version", () => {
@@ -79,8 +79,12 @@ describe("the header check", () => {
   });
 
   it("loads a newer minor version with a note", () => {
-    const r = loaded(edit("descent", (d) => (d.format_version.minor = 1)));
-    expect(r.note).toBe("format 6.1, newer than this page's 6.0; unknown fields ignored");
+    const r = loaded(edit("descent", (d) => (d.format_version.minor = 2)));
+    expect(r.note).toBe("format 6.2, newer than this page's 6.1; unknown fields ignored");
+  });
+
+  it("loads an older minor version with no note", () => {
+    expect(loaded(edit("descent", (d) => (d.format_version.minor = 0))).note).toBeUndefined();
   });
 
   // the core's exact-arithmetic report, section 2.8: JSON.parse reads an integer into a float
@@ -104,7 +108,7 @@ describe("the header check", () => {
   });
 
   it("joins the newer minor version's note and the rounded integer's", () => {
-    expect(loaded(period("2305843009213693951", 1)).note).toBe(`format 6.1, newer than this page's 6.0; unknown fields ignored · ${ROUNDED}`);
+    expect(loaded(period("2305843009213693951", 2)).note).toBe(`format 6.2, newer than this page's 6.1; unknown fields ignored · ${ROUNDED}`);
   });
 
   it("refuses text that is not JSON", () => {

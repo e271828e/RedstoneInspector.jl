@@ -1,7 +1,7 @@
 {
   "format_version": {
     "major": 6,
-    "minor": 0
+    "minor": 1
   },
   "redstone_version": "0.1.0",
   "kind": "deployment",

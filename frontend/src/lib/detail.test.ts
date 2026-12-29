@@ -233,8 +233,9 @@ describe("flight_modes's elements", () => {
     expect(pinFacts(kinds, "", "⟨out⟩i")!.pinned).toBeUndefined();
     expect(portFacts(kinds, "", "i|out|y")!.pinned).toBe(true);
     const lib = fixtureModel("library");
+    // a derivative passes through `source`, whose output is not pinned
     const pinned = ["constant", "step", "source", "relay", "freeze"].map((p) => portFacts(lib, "", `${p}|out|y`)!.pinned);
-    expect(pinned).toEqual([true, true, true, true, true]);
+    expect(pinned).toEqual([true, true, false, true, true]);
   });
 
   it("a primitive's input port names its producer", () => {

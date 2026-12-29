@@ -755,16 +755,16 @@ test("flight_modes: a location's file name stays on one line with its line numbe
   }
 });
 
-test("library: integrator's docstring rendered, the signature a code block, fourteen @ref links opening the core's docs in a new tab", async ({ page }) => {
+test("library: integrator's docstring rendered, the signature a code block, eleven @ref links opening the core's docs in a new tab", async ({ page }) => {
   await drop(page, "library");
   await page.locator('g.block[data-id="integrator"]').click();
   const docstring = section(page, "docstring");
   await docstring.locator("summary").click();
   await expect(docstring).toHaveAttribute("open");
   const body = docstring.locator("div.docstring");
-  await expect(body.locator('a[target="_blank"][rel="noopener"]')).toHaveCount(14);
-  await expect(body.locator("a")).toHaveCount(14);
-  await expect(body.locator(`a[href^="${DOCS_URL}glossary/#g-"]`)).toHaveCount(11);
+  await expect(body.locator('a[target="_blank"][rel="noopener"]')).toHaveCount(11);
+  await expect(body.locator("a")).toHaveCount(11);
+  await expect(body.locator(`a[href^="${DOCS_URL}glossary/#g-"]`)).toHaveCount(8);
   await expect(body.locator('a[href$="api/#Redstone.Library.LimitedIntegrator"]')).toHaveCount(1);
   await expect(body.locator("pre code").first()).toHaveText("Integrator(; x0 = 0.0, reset::Bool = false) -> Integrator");
   await expect(body).not.toContainText("@ref");

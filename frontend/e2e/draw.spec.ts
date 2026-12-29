@@ -31,7 +31,7 @@ const RATES: Record<string, Pins> = {
   "fast/outer": row(3, 2, 1, 1, 0, 0, 0),
   slow: row(3, 2, 1, 1, 0, 0, 0),
 };
-const LIBRARY: Record<string, Pins> = { "": row(43, 48, 2, 0, 0, 27, 9) };
+const LIBRARY: Record<string, Pins> = { "": row(43, 48, 2, 0, 0, 27, 8) };
 const TIMING: Record<string, Pins> = {
   "": row(11, 9, 2, 6, 1, 0, 3),
   fast: row(7, 6, 1, 4, 1, 0, 0),

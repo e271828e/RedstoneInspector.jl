@@ -1,7 +1,7 @@
 {
   "format_version": {
     "major": 6,
-    "minor": 0
+    "minor": 1
   },
   "redstone_version": "0.1.0",
   "kind": "build",
@@ -961,15 +961,15 @@
           ],
           "parameters": [
             {
+              "name": "t_step",
+              "value": "1.0"
+            },
+            {
               "name": "before",
               "value": "0.0"
             },
             {
               "name": "after",
-              "value": "1.0"
-            },
-            {
-              "name": "t_step",
               "value": "1.0"
             }
           ]
@@ -996,7 +996,7 @@
               "kind": {
                 "kind": "float"
               },
-              "pinned": true
+              "pinned": false
             }
           ],
           "parameters": [
@@ -1150,16 +1150,16 @@
           ],
           "parameters": [
             {
-              "name": "x0",
-              "value": "0.0"
-            },
-            {
               "name": "lower",
               "value": "-1.0"
             },
             {
               "name": "upper",
               "value": "1.0"
+            },
+            {
+              "name": "x0",
+              "value": "0.0"
             }
           ]
         },
@@ -1200,12 +1200,12 @@
           ],
           "parameters": [
             {
-              "name": "x0",
-              "value": "0.0"
-            },
-            {
               "name": "τ",
               "value": "0.5"
+            },
+            {
+              "name": "x0",
+              "value": "0.0"
             }
           ]
         },
@@ -1834,16 +1834,16 @@
           ],
           "parameters": [
             {
-              "name": "s0",
-              "value": "0.0"
-            },
-            {
               "name": "lower",
               "value": "-1.0"
             },
             {
               "name": "upper",
               "value": "1.0"
+            },
+            {
+              "name": "s0",
+              "value": "0.0"
             }
           ]
         },
@@ -2848,20 +2848,20 @@
           ],
           "parameters": [
             {
-              "name": "q0",
-              "value": "0.0"
-            },
-            {
-              "name": "v0",
-              "value": "0.0"
-            },
-            {
               "name": "lower",
               "value": "-1.0"
             },
             {
               "name": "upper",
               "value": "1.0"
+            },
+            {
+              "name": "q0",
+              "value": "0.0"
+            },
+            {
+              "name": "v0",
+              "value": "0.0"
             }
           ]
         },
@@ -2997,52 +2997,52 @@
       "types": [
         {
           "name": "Redstone.Group",
-          "docstring": "    Group\n\nAn [assembly](@ref g-assembly) written as a value, the form an assembly takes\nunless domain code needs its type.\n\nA `Group` is an assembly that holds its children and its declarations as field\nvalues. The elements of its `children` field, a `NamedTuple` of\n[components](@ref g-component), are its children. Its [`local_wires`](@ref),\n[`input_wires`](@ref), [`output_wires`](@ref) and [`sample_times`](@ref) are\nordinary functions of the instance, which read its fields. A wire field holds\nthe [entries](@ref g-entry) or a function that computes them, as the\nconstructor states.\n\nThe one declaration it adds is [`transparent_container`](@ref). `children` is\n[name-transparent](@ref g-container-children), so its elements go by bare key\neverywhere a child name appears. That is `\"ctl/out\" => \"plant/u\"` for a wire,\n`(ctl = Relative(2),)` for a rate, `at(\"ctl\", …)` for a\n[condition](@ref g-condition) prefix and `\"plant\"` for a read path, as in\n`signal(sim, \"plant\", :y)`. A `Group`'s declarations are then textually identical\nto a named assembly's. The rate declaration's field-name sugar, keying on the\nfield rather than on a path segment, keeps working as\n`(children = Relative(2),)` for the uniform case.\n",
+          "docstring": "    Group\n\nAn [assembly](@ref g-assembly) written as a value, the form an assembly takes\nunless domain code needs its type.\n\nIts constructor takes the children and the wires between them. To dispatch on an\nassembly, write a struct instead, with [`local_wires`](@ref) and the other\ndeclarations as its methods.\n\nA child goes by its key in `children` everywhere a child is named.\n\n- In a wire, as in `\"ctl/u\" => \"plant/u\"`.\n- In a rate, as in `sample_times = (ctl = Relative(2),)`.\n- In a [condition](@ref g-condition), as in `at(\"ctl\", …)`.\n- In a read, as in `signal(sim, \"plant\", :y)`.\n\nA struct of your own gets such bare names from [`transparent_container`](@ref).\n\n`sample_times = (children = Relative(2),)` gives every child one rate. The build\nrefuses it as `RatesViolation` where a child is a continuous\n[primitive](@ref g-primitive).\n",
           "locations": [
             {
               "function": "sample_times",
-              "file": "<depot>/packages/Redstone/VpQLt/src/assembly.jl",
+              "file": "<depot>/packages/Redstone/8cZx0/src/assembly.jl",
               "line": 840
             },
             {
               "function": "local_wires",
-              "file": "<depot>/packages/Redstone/VpQLt/src/assembly.jl",
+              "file": "<depot>/packages/Redstone/8cZx0/src/assembly.jl",
               "line": 837
             },
             {
               "function": "input_wires",
-              "file": "<depot>/packages/Redstone/VpQLt/src/assembly.jl",
+              "file": "<depot>/packages/Redstone/8cZx0/src/assembly.jl",
               "line": 838
             },
             {
               "function": "output_wires",
-              "file": "<depot>/packages/Redstone/VpQLt/src/assembly.jl",
+              "file": "<depot>/packages/Redstone/8cZx0/src/assembly.jl",
               "line": 839
             },
             {
               "function": "transparent_container",
-              "file": "<depot>/packages/Redstone/VpQLt/src/assembly.jl",
+              "file": "<depot>/packages/Redstone/8cZx0/src/assembly.jl",
               "line": 841
             }
           ]
         },
         {
           "name": "Redstone.Library.Junction",
-          "docstring": "    Junction{In, Out, P}(f) -> Junction{In, Out, P}\n\nA continuous [primitive](@ref g-primitive) that publishes a fold of its inputs\nas its one output.\n\nThe inputs are typed `In`, and the parameter `P` names them. A count `N` gives\n`in1` to `inN`, and a tuple of names, such as `(:aero, :thrust)`, gives those\nnames. The one output, `y`, is typed `Out`, and a wire names it as in\n`\"sum/y\"`. It publishes the fold `f` of the inputs, taken in the order `P`\ngives them.\n\nA count below one, an empty tuple, a repeated name and a parameter that is\nneither, such as a bare `:name`, are each refused as an `ArgumentError`.\n\nThe [library component](@ref g-library-component) is stateless. A user writes a\ncustom fold, such as a weighted blend or a mass-properties composition, at the\nsite.\n\nThe fold holds no state and declares no [events](@ref g-state-event). A\ndiscontinuity written into it therefore lands wherever it falls inside a step. A\nclamp is fine, since its kink is second-order downstream. So is a branch on a\n`Bool` that flips at a [boundary](@ref g-boundary), as a saturation code does. A\nbranch on a continuous quantity makes a mode silently. The components with\nmodes, such as [`Relay`](@ref), declare one.\n\nSee also [`SumJunction`](@ref), [`Or`](@ref), [`And`](@ref), [`Pack`](@ref).\n",
+          "docstring": "    Junction{In, Out, P}(f) -> Junction{In, Out, P}\n\nA continuous [primitive](@ref g-primitive) that publishes a fold of its inputs\nas its one output.\n\nThe parameter `P` names the inputs. A count `N` gives `in1` to `inN`, and a tuple\nof names, such as `(:aero, :thrust)`, gives those names. Each input is typed `In`,\nand the one output, `y`, is typed `Out`.\n\n`f` takes the inputs as separate arguments, in the order `P` gives them. A weighted\nblend is `Junction{Float64, Float64, 2}((a, b) -> 0.7a + 0.3b)`. `f` returns an\n`Out`. Nothing converts, so a value of another type is refused as\n`ConformanceFailure`.\n\nA count below one, an empty tuple, a repeated name and a parameter that is\nneither, such as a bare `:name`, are each refused as an `ArgumentError`.\n\nAn `f` that jumps where a continuous input passes a value does so inside a\n[step](@ref g-step), which can cost accuracy with no warning. A clamp is fine. So is\na branch on an input that changes only at a [boundary](@ref g-boundary), such as a\nsaturation code or a discrete [component](@ref g-component)'s output. For a jump on\na continuous quantity, use a component that declares an\n[event](@ref g-state-event), such as [`Comparator`](@ref) or [`Relay`](@ref).\n\nSee also [`SumJunction`](@ref), [`Or`](@ref), [`And`](@ref) and [`Pack`](@ref), which\nhold the common folds.\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/junctions.jl",
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/junctions.jl",
               "line": 148
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/junctions.jl",
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/junctions.jl",
               "line": 152
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/junctions.jl",
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/junctions.jl",
               "line": 147
             }
           ]
@@ -3053,253 +3053,253 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/junctions.jl",
-              "line": 243
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/junctions.jl",
+              "line": 239
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/junctions.jl",
-              "line": 244
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/junctions.jl",
+              "line": 240
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/junctions.jl",
-              "line": 242
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/junctions.jl",
+              "line": 238
             }
           ]
         },
         {
           "name": "Redstone.Library.Switch",
-          "docstring": "    Switch{V}() -> Switch{V}\n\nA continuous [primitive](@ref g-primitive) that publishes one of its two inputs,\npicked by a `Bool` input.\n\nThe inputs `in1` and `in2` are typed `V` and `select` is a `Bool`. The one\noutput, `y`, is typed `V`. It is `in1` while `select` holds and `in2` otherwise.\nThe [library component](@ref g-library-component) is stateless.\n\nThe output reads all three inputs. A `select` wired from a memoryless function\nof the output therefore closes an [algebraic loop](@ref g-algebraic-loop), which\nthe build refuses as `AlgebraicCycle`.\n\nThe component declares no [event](@ref g-state-event), so the jump in the output\nlands where `select` flips. A `select` published from a mode, or held between\n[ticks](@ref g-tick), flips on a [boundary](@ref g-boundary) and the jump is\nclean. One computed from a continuous quantity inside a\n[stage body](@ref g-stage-function) flips inside a step and smears that step.\nThat is a mode made silently. A [`Comparator`](@ref) on the quantity is the\ndeclared way to produce `select`. A [`Relay`](@ref) publishes a value rather\nthan a `Bool`, so it reaches `select` through a [`Junction`](@ref).\n",
+          "docstring": "    Switch{V}() -> Switch{V}\n\nA continuous [primitive](@ref g-primitive) that publishes one of its two inputs,\npicked by a `Bool` input.\n\nThe inputs `in1` and `in2` are typed `V` and `select` is a `Bool`. The one\noutput, `y`, is typed `V`. It is `in1` while `select` holds and `in2` otherwise.\nThe [library component](@ref g-library-component) is stateless.\n\nTake `select` from an output that changes only at a [boundary](@ref g-boundary), such\nas a [`Comparator`](@ref)'s or a discrete [component](@ref g-component)'s. One\ncomputed from a continuous quantity in a [stage](@ref g-stage-function) flips inside\na [step](@ref g-step), which can cost accuracy with no warning.\n\nThe output reads all three inputs. A `select` wired from a memoryless function\nof the output therefore closes an [algebraic loop](@ref g-algebraic-loop), which\nthe build refuses as `AlgebraicCycle`.\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/junctions.jl",
-              "line": 313
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/junctions.jl",
+              "line": 305
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/junctions.jl",
-              "line": 314
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/junctions.jl",
+              "line": 306
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/junctions.jl",
-              "line": 312
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/junctions.jl",
+              "line": 304
             }
           ]
         },
         {
           "name": "Redstone.Library.StopRequest",
-          "docstring": "    StopRequest(; reason = \"\") -> StopRequest\n\nA continuous [primitive](@ref g-primitive) that publishes a\n[stop request](@ref g-stop-request) while its `Bool` input holds.\n\nIts one output, `y`, is a [`StopFlag`](@ref). It publishes `STOP_REQUESTED`\nwhile its one input, the `Bool` `u`, holds and `NO_STOP` otherwise. The\n[library component](@ref g-library-component) is stateless, so it refreshes at\nevery [boundary](@ref g-boundary) and sits anywhere in the tree.\n\nAny [component](@ref g-component) may publish a request, since the request is\nthe [port](@ref g-port)'s type.\n\n# Keywords\n\n- `reason`: the reason the component's requests report, read by\n  [`stop_reason`](@ref).\n",
+          "docstring": "    StopRequest(; reason = \"\") -> StopRequest\n\nA continuous [primitive](@ref g-primitive) that publishes a\n[stop request](@ref g-stop-request) while its `Bool` input holds.\n\nA request ends the run at the [boundary](@ref g-boundary) that publishes it, unless\n[`run!`](@ref Redstone.run!) is told to ignore it. The [component](@ref g-component)\nworks anywhere in the tree, and its output needs no wire.\n\nIts one input, `u`, is a `Bool`. Its one output, `y`, is a [`StopFlag`](@ref),\n`STOP_REQUESTED` while `u` holds and `NO_STOP` otherwise. Any component of your own\nmay publish a request too, on an output [port](@ref g-port) of that type.\n\n# Keywords\n\n- `reason`: the reason the component's requests report, read by\n  [`stop_reason`](@ref).\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/junctions.jl",
-              "line": 428
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/junctions.jl",
+              "line": 420
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/junctions.jl",
-              "line": 429
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/junctions.jl",
+              "line": 421
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/junctions.jl",
-              "line": 427
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/junctions.jl",
+              "line": 419
             },
             {
               "function": "stop_reason",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/junctions.jl",
-              "line": 431
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/junctions.jl",
+              "line": 423
             }
           ]
         },
         {
           "name": "Redstone.Library.Constant",
-          "docstring": "    Constant(value) -> Constant\n\nA continuous [primitive](@ref g-primitive) that publishes a fixed value, with no\ninputs and no state.\n\nIts one output, `y`, publishes `value` from [stage 1](@ref g-stage-function).\nThe [library component](@ref g-library-component) is stateless, so discrete\nconsumers read it as well.\n\nThe output is [pinned](@ref g-walked) at the parameter `V`, the type of `value`.\nIt carries zero partials under every `Dual` [activation](@ref g-activation). A\nconsumer input declared plain `Float64`, which admits a value with or without\npartials, accepts it as a value that never carries partials.\n\nThe value is a field, not an overridable default. A source set from outside is a\n[root input](@ref g-root-input).\n\nThe value is isbits and admitted where a port value is. The build refuses any\nother, such as an array, a `Symbol` or a `Char`, as `IllegalPortType`.\n\nSee also [`Source`](@ref), [`Step`](@ref).\n",
+          "docstring": "    Constant(value) -> Constant\n\nA continuous [primitive](@ref g-primitive) that publishes a fixed value, with no\ninputs and no state.\n\nIts one output, `y`, publishes `value`, for continuous and discrete consumers alike.\nIt is [pinned](@ref g-walked) at the type of `value` and carries no partials, so it\nalso feeds a [`Pinned`](@ref) input.\n\nThe value is fixed at construction. A source set from outside is a\n[root input](@ref g-root-input).\n\n`value` is isbits and admitted where a port value is, so an array is an `SArray`. The\nbuild refuses any other, such as a `Vector`, a `Symbol` or a `Char`, as\n`IllegalPortType`.\n\nSee also [`Source`](@ref), [`Step`](@ref).\n",
           "locations": [
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/sources.jl",
-              "line": 34
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/sources.jl",
+              "line": 30
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/sources.jl",
-              "line": 33
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/sources.jl",
+              "line": 29
             }
           ]
         },
         {
           "name": "Redstone.Library.Step",
-          "docstring": "    Step(; t_step, before = 0.0, after = 1.0, localized::Bool = true) -> Step\n\nA continuous [primitive](@ref g-primitive) that publishes one value before a\ngiven time and another from then on.\n\nIts one output, `y`, publishes `before` until `t_step` and `after` from then on.\nThe [library component](@ref g-library-component) has no inputs and no\ncontinuous state. Its one mode, the field `m`, picks the value. One\n[state event](@ref g-state-event), `fire`, sets it once `t` reaches `t_step`.\n\n`before` and `after` broadcast to one shape and type, the parameter `V`,\n`Float64` or an `SArray` of `Float64`, so a scalar pairs with a vector and\ninteger values qualify. The output is [pinned](@ref g-walked) at `V`. It carries\nzero partials under every [activation](@ref g-activation), as a\n[`Constant`](@ref)'s does.\n\n`localized` picks the detection policy.\n[Localized](@ref g-localized), the step ends at the crossing and the jump lands\nthere. [Non-localized](@ref g-non-localized), the event fires at the end of the\nstep in which it was first observed. The jump then lands on the first\n[boundary](@ref g-boundary) at or after `t_step`, never inside a step.\n\nA `t_step` at or before `t₀` fires at [boundary zero](@ref g-boundary-zero), and\nthe output publishes `after` from the start. A `NaN` one is refused as an\n`ArgumentError`.\n\n# Keywords\n\n- `t_step`: the time of the step, any time.\n- `before`: the value before `t_step`.\n- `after`: the value from `t_step` on.\n- `localized`: `true` for a localized step, `false` for a non-localized one.\n",
+          "docstring": "    Step(; t_step, before = 0.0, after = 1.0, localized::Bool = true) -> Step\n\nA continuous [primitive](@ref g-primitive) that publishes one value before a\ngiven time and another from then on.\n\nIts one output, `y`, publishes `before` until `t_step` and `after` from then on. A\n`t_step` at or before `t₀` gives `after` from [boundary zero](@ref g-boundary-zero)\non. A `NaN` one is refused as an `ArgumentError`.\n\nBy default the jump is [localized](@ref g-localized). It lands at `t_step` and\ndivides the [step](@ref g-step) there. With `localized = false` it is\n[non-localized](@ref g-non-localized) and lands on the first\n[boundary](@ref g-boundary) at or after `t_step`.\n\n`before` and `after` broadcast to one shape and type, `Float64` or an `SArray` of\n`Float64`, so a scalar pairs with a vector and integer values qualify. The output is\n[pinned](@ref g-walked) at that type and carries no partials.\n\nThe [state event](@ref g-state-event) `fire` makes the jump, and sets the mode, the\nfield `m`, to `true`.\n\n# Keywords\n\n- `t_step`: the time of the step, any time.\n- `before`: the value before `t_step`.\n- `after`: the value from `t_step` on.\n- `localized`: `true` for a localized step, `false` for a non-localized one.\n",
           "locations": [
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/sources.jl",
-              "line": 121
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/sources.jl",
+              "line": 115
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/sources.jl",
-              "line": 119
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/sources.jl",
+              "line": 113
             },
             {
               "function": "m_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/sources.jl",
-              "line": 120
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/sources.jl",
+              "line": 114
             },
             {
               "function": "state_events",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/sources.jl",
-              "line": 126
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/sources.jl",
+              "line": 120
             }
           ]
         },
         {
           "name": "Redstone.Library.Source",
-          "docstring": "    Source{V}(f) -> Source{V}\n    Source(f) -> Source{Float64}\n\nA continuous [primitive](@ref g-primitive) that publishes a function of time,\nwith no inputs and no state.\n\nIts one output, `y`, publishes `f(t)` from [stage 1](@ref g-stage-function).\n`Source(f)` is `Source{Float64}(f)`. `f` receives the plain `Float64` time under\n`Float64` and a one-layer `Dual` [activation](@ref g-activation), so it need not\nbe generic there. It returns a `V`. Nothing converts, so a value of another type\nis refused as `ConformanceFailure`, at build for the value the build reads and\nas a `StepError` carrying it on a later step.\n\nThe output is [pinned](@ref g-walked) at `V` and carries zero partials under\nevery activation. The time loses one `Dual` layer before `f` sees it. At a\nnested `Dual`, an `f` that returns the inner `Dual` is refused at build as\n`ConformanceFailure`.\n\nA source set from outside is a [root input](@ref g-root-input).\n\nSee also [`Constant`](@ref), [`Step`](@ref).\n",
+          "docstring": "    Source{V}(f) -> Source{V}\n    Source(f) -> Source{Float64}\n\nA continuous [primitive](@ref g-primitive) that publishes a function of time,\nwith no inputs and no state.\n\nIts one output, `y`, publishes `f(t)`, as in `Source(t -> 2 * sin(t))`. `f` returns a\n`V` for a `Float64` time. Nothing converts, so a value of another type is refused as\n`ConformanceFailure`, at build for the value the build reads and as a `StepError`\ncarrying it for a later one.\n\nAn `f` that jumps does so inside a [step](@ref g-step), which can cost accuracy with\nno warning. Use [`Step`](@ref) or [`Sequence`](@ref) for a jump.\n\n[`linearize`](@ref Redstone.linearize), [`trim!`](@ref Redstone.trim!) and the method\n[`Rodas5P`](@ref Redstone.Rodas5P) call `f` with a `Dual` time. An `f` that accepts a\n`Float64` alone, such as a table of another package, drops the partials first, as\n`t -> table(drop_partials(t))` with [`drop_partials`](@ref). The output\n[walks](@ref g-walked), so it feeds a [`Pinned`](@ref) input only through a\n[`Freeze`](@ref).\n\nA source set from outside is a [root input](@ref g-root-input).\n\nSee also [`Constant`](@ref), [`Step`](@ref).\n",
           "locations": [
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/sources.jl",
-              "line": 69
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/sources.jl",
+              "line": 68
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/sources.jl",
-              "line": 68
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/sources.jl",
+              "line": 67
             }
           ]
         },
         {
           "name": "Redstone.Library.GaussianWhiteNoise",
-          "docstring": "    GaussianWhiteNoise(; seed, μ = nothing, σ = nothing, psd = nothing) -> GaussianWhiteNoise\n\nA discrete [primitive](@ref g-primitive) that publishes a seeded Gaussian white\nnoise sample at each [tick](@ref g-tick).\n\nThe [library component](@ref g-library-component) is a discrete Gaussian white\nnoise process. At each tick, its one output, `y`, publishes an independent\nsample of mean `μ` and standard deviation `σ`. It publishes from\n[stage 1](@ref g-stage-function).\n\nThe sample is a pure function of `seed` and the tick count. The tick count is\nthe one [store](@ref g-store) value, the field `s`, written `k` below.\n[Replay](@ref g-replay) therefore reproduces the stream. After a tick the store\nholds the next sample's index, so `k` reads `N + 1` once the component has\nticked `N` times past `t₀`.\n\nTwo components with one seed publish one stream, so independent sources take\ndistinct seeds.\n\n`μ` and the scale are broadcast to one type, the parameter `V` and the\noutput's, `Float64` or an `SArray` of `Float64`, so a scalar pairs with an\narray. Over an `SArray` the components are independent.\n\nExactly one of `σ` and `psd` is given. Neither or both is refused as an\n`ArgumentError`, as is a scale that is negative or `NaN` in any component. Halve\na one-sided density before passing it as `psd`.\n\n# Keywords\n\n- `seed`: the non-negative integer the stream is drawn from.\n- `μ`: the mean, zero in the scale's shape when left at `nothing`.\n- `σ`: the standard deviation per sample, at any period.\n- `psd`: the two-sided intensity `Q` of the white noise the samples stand for,\n  with `σ² = Q/Δt` at the [component](@ref g-component)'s own period `Δt`.\n",
+          "docstring": "    GaussianWhiteNoise(; seed, μ = nothing, σ = nothing, psd = nothing) -> GaussianWhiteNoise\n\nA discrete [primitive](@ref g-primitive) that publishes a seeded Gaussian white\nnoise sample at each [tick](@ref g-tick).\n\nIts one output, `y`, takes an independent sample of mean `μ` and standard deviation\n`σ` at each tick, and holds it until the next.\n\nThe sample depends on `seed` and the tick count alone, so every run from `t₀`, a\n[replay](@ref g-replay) included, repeats the stream. Two components with one seed\npublish one stream, so independent sources take distinct seeds.\n\nGive exactly one of `σ` and `psd`. `σ` is the same at any period, and `psd` scales the\nsamples to the period of the [component](@ref g-component). Halve a one-sided density\nbefore passing it as `psd`. Neither or both is refused as an `ArgumentError`, as is a\nscale that is negative or `NaN` in any component.\n\n`μ` and the scale broadcast to one shape and type, `Float64` or an `SArray` of\n`Float64`, so a scalar pairs with an array. Over an `SArray` the output's components\nare independent.\n\nThe one [store](@ref g-store) value, the field `s`, is the index of the next sample.\n\n# Keywords\n\n- `seed`: the non-negative integer the stream is drawn from.\n- `μ`: the mean, zero in the scale's shape when left at `nothing`.\n- `σ`: the standard deviation per sample, at any period.\n- `psd`: the two-sided intensity `Q` of the white noise the samples stand for,\n  with `σ² = Q/Δt` at the component's own period `Δt`.\n",
           "locations": [
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/sources.jl",
-              "line": 271
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/sources.jl",
+              "line": 255
             },
             {
               "function": "s_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/sources.jl",
-              "line": 270
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/sources.jl",
+              "line": 254
             }
           ]
         },
         {
           "name": "Redstone.Library.Integrator",
-          "docstring": "    Integrator(; x0 = 0.0, reset::Bool = false) -> Integrator\n\nA continuous [primitive](@ref g-primitive) that publishes the time integral of\nits input.\n\nThe [library component](@ref g-library-component) holds one continuous state\n`x`, starting at `x0`, with `ẋ = u` and `y = x`, published from\n[stage 1](@ref g-stage-function). The component therefore has no\n[feedthrough](@ref g-feedthrough). A `Float64` state follows the scalar of a\n`Dual` [activation](@ref g-activation), so the component linearizes as it\nintegrates.\n\nA wire names its input `u` and its output `y` by [face](@ref g-face), as in\n`\"integrator/u\"`.\n\nWith `reset`, the component gains a second input, the `Bool` `reset`, and its\ndata input keeps the face `u`, as in `\"integrator/u\"` and `\"integrator/reset\"`.\nA rising edge of `reset` writes `x0` into `x`, through one\n[state event](@ref g-state-event), `reset`. The event is\n[non-localized](@ref g-non-localized), so the reset lands on the\n[boundary](@ref g-boundary) where `reset` rises. Under\n[edge semantics](@ref g-edge-semantics), holding `reset` resets once, and a\nsecond rising edge resets again.\n\nA `reset` published from a mode rises only on a boundary, so no reset is late. A\nreset driven by a continuous quantity takes it through a [`Comparator`](@ref),\nwhich localizes the crossing. A `reset` already holding at `t₀` fires at\n[boundary zero](@ref g-boundary-zero).\n\nThe state, the input `u` and the output `y` share one type, the parameter `V`,\n`Float64` or an `SArray` of `Float64`, taken from `Float64.(x0)`, an array\nconverted to an `SArray`, so an integer, a `Float32` or a plain array `x0`\nqualifies.\n\n# Keywords\n\n- `x0`: the initial value of `x`, and the value a reset writes.\n- `reset`: `true` for the form with the `reset` input.\n\nSee also [`LimitedIntegrator`](@ref), [`DiscreteIntegrator`](@ref).\n",
+          "docstring": "    Integrator(; x0 = 0.0, reset::Bool = false) -> Integrator\n\nA continuous [primitive](@ref g-primitive) that publishes the time integral of\nits input.\n\nThe integral is the continuous state `x`, which starts at `x0`, with `ẋ = u` and\n`y = x`. The component has no [feedthrough](@ref g-feedthrough), so it breaks an\n[algebraic loop](@ref g-algebraic-loop). A wire names the input `u` and the\noutput `y` by [face](@ref g-face), as in `\"integrator/u\"`.\n\nWith `reset = true`, the component gains a second input, the `Bool` `reset`,\nwired as `\"integrator/reset\"`. When `reset` turns true, `x` goes back to `x0`.\nHolding it true resets once. A `reset` already true at\n[boundary zero](@ref g-boundary-zero) resets there.\n\nThe component reads `reset` only at a [boundary](@ref g-boundary). A flag that a\nstage computes from a continuous quantity can turn true inside a\n[step](@ref g-step), and the reset then comes late, at the next boundary. Take\nsuch a flag from a [`Comparator`](@ref), which\n[localizes](@ref g-localized) the crossing by default.\n\n`u` and `y` are a `Float64`, or an `SArray` of `Float64` in the shape of an array\n`x0`. Any other real or array `x0` is converted.\n\n# Keywords\n\n- `x0`: the initial value of `x`, and the value a reset writes.\n- `reset`: `true` for the form with the `reset` input.\n\nSee also [`LimitedIntegrator`](@ref), [`DiscreteIntegrator`](@ref).\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/continuous.jl",
-              "line": 57
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/continuous.jl",
+              "line": 47
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/continuous.jl",
-              "line": 58
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/continuous.jl",
+              "line": 48
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/continuous.jl",
-              "line": 56
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/continuous.jl",
+              "line": 46
             }
           ]
         },
         {
           "name": "Redstone.Library.LimitedIntegrator",
-          "docstring": "    LimitedIntegrator(; lower, upper, x0 = zero(lower), localized::Bool = true, reset::Bool = false) -> LimitedIntegrator\n\nA continuous [primitive](@ref g-primitive) that publishes the time integral of\nits input, held between two limits.\n\nThe [library component](@ref g-library-component) integrates its input `u` into\none continuous state `x`, with `ẋ = u` while free and `ẋ = 0` while saturated.\nIt stops integrating at a limit rather than clamping its output. The output\n`out` publishes `x` from [stage 1](@ref g-stage-function).\n\nFour [state events](@ref g-state-event) move the mode, the field `m`, a signed\n`Int8` code with the sign of the limit in force. The code is `-1` at `lower`,\n`0` free and `+1` at `upper`.\n\n- `hit_upper` and `hit_lower` fire when `x` reaches a limit. They are\n  [localized](@ref g-localized). They write `x` to the limit exactly and\n  saturate.\n- `leave_upper` and `leave_lower` fire when `u` turns strictly back into the\n  range, and they free the component. An input of exactly zero at a limit keeps\n  it saturated.\n\nAn input that turns outward again after a leave, even within the same step,\nstops the component on the limit.\n\nThe output `saturation` publishes the code from stage 1, so it has no\n[feedthrough](@ref g-feedthrough). It serves an anti-windup consumer, such as a\ncontroller that gates its integrator on the code. The code changes only when an\nevent fires, and so only on a declared [boundary](@ref g-boundary).\n\n`localized` picks how the leave events fire. With `true`, a departure ends the\nstep at the input's zero crossing, at the cost of root-finding and a split step.\nWith `false`, the leave events are\n[non-localized](@ref g-non-localized), and a departure costs neither. It fires\nat the first boundary after `u` points back into the range, at the latest the\nend of that step. `x` stays on the limit until then. It then carries an\noffset of about `a h² / 2` at most, to leading order in `h`, with `a` the\ninput's slope at its zero crossing and `h` the step.\n\nOver an `SArray`, the limits and the codes are componentwise, and `saturation`\npublishes an `SArray` of `Int8` of the same shape. The integrator declares one\ncopy of each event per component, named `hit_upper_1` to `hit_upper_N`, then\n`hit_lower_i`, `leave_upper_i` and `leave_lower_i`. Each copy acts on its own\ncomponent.\n\nAn `x0` outside the limits is clamped at [boundary zero](@ref g-boundary-zero),\nand the initial mode agrees with the initial input.\n\n`reset = true` adds the `Bool` input `reset`, so the inputs `u` and `reset` are\nnamed. It also adds one `reset` event, however wide the component is. As on the\n[`Integrator`](@ref), the event is non-localized on the flag, so it fires\nonce per rising edge. Its handler writes `x0`, clamped to the limits, and the\ncode that value earns. A reset onto a limit therefore lands saturated, and frees\nat that boundary if `u` points back into the range. A reset inside lands free,\nwhatever the mode was.\n\n`x0`, `lower` and `upper` broadcast to one shape and type, the parameter `V`,\n`Float64` or an `SArray` of `Float64`, so a scalar limit pairs with a vector and\ninteger values qualify. A `lower` not below `upper`, componentwise over an\n`SArray`, is refused as an `ArgumentError`.\n\n# Keywords\n\n- `lower`: the lower limit, below `upper`.\n- `upper`: the upper limit.\n- `x0`: the initial value of `x`, and the value a reset writes.\n- `localized`: `true` for localized leave events, `false` for non-localized\n  ones.\n- `reset`: `true` to add the input `reset` and its event.\n\nSee also [`LimitedDoubleIntegrator`](@ref), [`DiscreteLimitedIntegrator`](@ref),\n[`Integrator`](@ref).\n",
+          "docstring": "    LimitedIntegrator(; lower, upper, x0 = zero(lower), localized::Bool = true,\n                      reset::Bool = false) -> LimitedIntegrator\n\nA continuous [primitive](@ref g-primitive) that publishes the time integral of\nits input, held between two limits.\n\nThe input is `u`. The integral is the continuous state `x`, which starts at `x0`,\nwith `ẋ = u` while free and `ẋ = 0` while held at a limit. The component stops\nintegrating there rather than clamping its output, so `x` moves again as soon as\n`u` turns back. It has two outputs, neither with\n[feedthrough](@ref g-feedthrough).\n\n- `out`: the integral `x`.\n- `saturation`: an `Int8` code, `1` while held at `upper`, `-1` while held at\n  `lower` and `0` while free.\n\nA controller can gate its own integrator on the code against windup. The mode `m`\nholds the same code.\n\nThe component meets and leaves a limit by [state events](@ref g-state-event).\n\n- When `x` reaches a limit, it is set to the limit exactly and held. The event is\n  [localized](@ref g-localized), so it takes effect at the crossing.\n- When `u` turns strictly back into the range, the component is free. A `u` of\n  exactly zero keeps it held.\n\n`localized` sets how it leaves. By default the [step](@ref g-step) is divided at\nthe instant `u` crosses zero, which takes root-finding. With `false` that cost\ngoes, and the component leaves at the next [boundary](@ref g-boundary), up to one\nstep late. With a smooth `u`, each such departure can leave an error in `x` of\nsecond order in the step's length, which stays until the next limit or reset.\n\nAn `x0` outside the limits is clamped at [boundary zero](@ref g-boundary-zero). A\ncomponent that starts on a limit is held or free as the initial `u` points.\n\nWith `reset = true`, the component gains a second input, the `Bool` `reset`. When\nit turns true, `x` goes back to `x0`, clamped to the limits, and the component is\nheld or free to match. Holding it true resets once. [`Integrator`](@ref) says how\nto feed it.\n\n`u` and `out` are a `Float64`, or an `SArray` of `Float64` where `x0` or a limit\nis an array, and `saturation` is then an `SArray` of `Int8`. The three keywords\nbroadcast to one shape, so a scalar limit serves a whole vector. Each element\nmeets its limits by itself. Any other real or array is converted. A `lower` not\nbelow `upper` in every element is refused as an `ArgumentError`.\n\n# Keywords\n\n- `lower`: the lower limit, below `upper`.\n- `upper`: the upper limit.\n- `x0`: the initial value of `x`, and the value a reset writes.\n- `localized`: `true` to leave a limit at the instant `u` turns back, `false` to\n  leave at the next boundary.\n- `reset`: `true` to add the input `reset`.\n\nSee also [`LimitedDoubleIntegrator`](@ref), [`DiscreteLimitedIntegrator`](@ref).\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/continuous.jl",
-              "line": 217
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/continuous.jl",
+              "line": 190
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/continuous.jl",
-              "line": 218
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/continuous.jl",
+              "line": 191
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/continuous.jl",
-              "line": 215
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/continuous.jl",
+              "line": 188
             },
             {
               "function": "m_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/continuous.jl",
-              "line": 216
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/continuous.jl",
+              "line": 189
             },
             {
               "function": "state_events",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/continuous.jl",
-              "line": 233
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/continuous.jl",
+              "line": 206
             }
           ]
         },
         {
           "name": "Redstone.Library.FirstOrderLag",
-          "docstring": "    FirstOrderLag(; τ, x0 = 0.0) -> FirstOrderLag\n\nA continuous [primitive](@ref g-primitive) that publishes its input through a\nfirst-order lag of time constant `τ`.\n\nThe [library component](@ref g-library-component) holds one continuous state `x`\nfrom `x0`. Its input is `u` and its output `y`, with `ẋ = (u - x) / τ` and\n`y = x`, published from [stage 1](@ref g-stage-function). The state follows the\nscalar of a `Dual` [activation](@ref g-activation), so the lag linearizes to\n`A = -1/τ` and `B = 1/τ`.\n\nFor a scalar signal the component is\n[`TransferFunction`](@ref)`(num = (1,), den = (τ, 1), u0 = x0)`. The component\nstays for `SArray` signals, for `x0` in the signal's own coordinates and for\nthe spelling.\n\nThe state, the input `u`, the output `y` and `τ` share one type, the parameter\n`V`, `Float64` or an `SArray` of `Float64`, the broadcast of `τ` and `x0` to one\nshape, so a scalar `τ` pairs with a vector `x0` and integer values qualify. Over\nan `SArray` the lag is componentwise, each component at its own `τ`. A `τ` that\nis not positive in every component is refused as an `ArgumentError`. `τ` stays\nat `Float64` whatever scalar the model runs at.\n\n# Keywords\n\n- `τ`: the time constant, positive.\n- `x0`: the initial value of `x`.\n",
+          "docstring": "    FirstOrderLag(; τ, x0 = 0.0) -> FirstOrderLag\n\nA continuous [primitive](@ref g-primitive) that publishes its input through a\nfirst-order lag of time constant `τ`.\n\nThe input is `u` and the output `y`. The one continuous state `x` starts at\n`x0`:\n\n    ẋ = (u - x) / τ\n    y = x\n\nThe component has no [feedthrough](@ref g-feedthrough), so it breaks an\n[algebraic loop](@ref g-algebraic-loop).\n\n`u` and `y` are a `Float64`, or an `SArray` of `Float64` where `τ` or `x0` is an\narray. The two broadcast to one shape, so a scalar `τ` serves a whole vector and\na vector `τ` gives each element its own. Any other real or array is converted. A\n`τ` that is not positive in every element is refused as an `ArgumentError`.\n\n# Keywords\n\n- `τ`: the time constant in seconds, positive.\n- `x0`: the initial value of `x`.\n\nSee also [`TransferFunction`](@ref).\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/continuous.jl",
-              "line": 104
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/continuous.jl",
+              "line": 92
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/continuous.jl",
-              "line": 105
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/continuous.jl",
+              "line": 93
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/continuous.jl",
-              "line": 103
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/continuous.jl",
+              "line": 91
             }
           ]
         },
         {
           "name": "Redstone.Library.StateSpace",
-          "docstring": "    StateSpace(; A::AbstractMatrix, B::AbstractMatrix, C::AbstractMatrix,\n               D::AbstractMatrix = zeros(size(C, 1), size(B, 2)),\n               x0 = zeros(size(A, 1))) -> StateSpace\n\nA continuous [primitive](@ref g-primitive) that runs a linear system given in\nstate-space form.\n\nThe [library component](@ref g-library-component) holds one continuous state `x`\nfrom `x0`, and its input is `u` and its output `y`:\n\n    ẋ = A x + B u\n    y = C x + D u\n\nThe state is an `SVector` at every size. `u` is a `Float64` when `n_u` is one\nand an `SVector{n_u, Float64}` otherwise, and `y` likewise by `n_y`.\n\n`D` picks the component's [feedthrough](@ref g-feedthrough) class, which\n[`AbstractLinearSystem`](@ref) explains. A zero `D` publishes `y` from\n[stage 1](@ref g-stage-function). The component then breaks an\n[algebraic loop](@ref g-algebraic-loop) as [`FirstOrderLag`](@ref) does. A\nnonzero `D` publishes it from stage 2, so a loop closed on the component through\na memoryless path is refused as `AlgebraicCycle`.\n\nThe matrices are kept at `Float64`. The state and the [ports](@ref g-port)\nfollow the scalar of a `Dual` [activation](@ref g-activation), so the component\nlinearizes to its own matrices.\n\nEach matrix is any `AbstractMatrix` of reals, stored at full shape as an\n`SMatrix` of `Float64`, so integer entries qualify. A matrix that does not fit\nthe others is refused as an `ArgumentError`, and so is an `x0` of the wrong\nlength. An `A` of size zero is refused likewise, since a component with no state\nis a gain.\n\n# Keywords\n\n- `A`: the `n_x × n_x` state matrix.\n- `B`: the `n_x × n_u` input matrix.\n- `C`: the `n_y × n_x` output matrix.\n- `D`: the `n_y × n_u` direct matrix, zero by default.\n- `x0`: the initial state, in the coordinates of `A`, a vector of length `n_x`,\n  or a real when `n_x` is one.\n\nSee also [`TransferFunction`](@ref), [`Discretized`](@ref).\n",
+          "docstring": "    StateSpace(; A::AbstractMatrix, B::AbstractMatrix, C::AbstractMatrix,\n               D::AbstractMatrix = zeros(size(C, 1), size(B, 2)),\n               x0 = zeros(size(A, 1))) -> StateSpace\n\nA continuous [primitive](@ref g-primitive) that runs a linear system given in\nstate-space form.\n\nThe input is `u` and the output `y`. The one continuous state `x` starts at `x0`:\n\n    ẋ = A x + B u\n    y = C x + D u\n\n`u` is a `Float64` when `n_u` is one and an `SVector{n_u, Float64}` otherwise, and\n`y` likewise by `n_y`. The state is an `SVector` at every size.\n\nWith `D` zero, the default, the component has no\n[feedthrough](@ref g-feedthrough), so it breaks an\n[algebraic loop](@ref g-algebraic-loop). With a nonzero `D` it has feedthrough,\nand a loop closed on it through a memoryless path is refused as `AlgebraicCycle`.\n\nA matrix can be any `AbstractMatrix` of reals, and is converted to a static one of\n`Float64`. A matrix that does not fit the others is refused as an `ArgumentError`.\nSo are an `x0` of the wrong length and an `A` of size zero, which makes a gain.\n\n# Keywords\n\n- `A`: the `n_x × n_x` state matrix.\n- `B`: the `n_x × n_u` input matrix.\n- `C`: the `n_y × n_x` output matrix.\n- `D`: the `n_y × n_u` direct matrix, zero by default.\n- `x0`: the initial state, in the coordinates of `A`, a vector of length `n_x`,\n  or a real when `n_x` is one.\n\nSee also [`TransferFunction`](@ref), [`Discretized`](@ref).\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/linear.jl",
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/linear.jl",
               "line": 33
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/linear.jl",
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/linear.jl",
               "line": 34
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/linear.jl",
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/linear.jl",
               "line": 32
             }
           ]
         },
         {
           "name": "Redstone.Library.TransferFunction",
-          "docstring": "    TransferFunction(; num, den, u0 = 0.0) -> TransferFunction\n    TransferFunction(; zeros = (), poles, gain = 1.0, u0 = 0.0) -> TransferFunction\n\nA continuous [primitive](@ref g-primitive) that runs a single-input,\nsingle-output linear system given by its transfer function in `s`.\n\nThe transfer function is\n\n    G(s) = (num[1] sᵐ + … + num[end]) / (den[1] sⁿ + … + den[end])\n\nfrom the input `u` to the output `y`, both `Float64`. The\n[library component](@ref g-library-component) keeps the coefficients and holds\ntheir realization in controllable canonical form, a [`StateSpace`](@ref).\n\nThe second spelling gives the roots in place of the coefficients,\n\n    G(s) = gain (s - zeros[1]) … (s - zeros[end]) / ((s - poles[1]) … (s - poles[end]))\n\nwith `zeros` empty by default. A root is real or complex, and the complex ones\ncome in conjugate pairs, so that the coefficients are real. The component keeps\nthe coefficients the roots expand to. Mixing the two spellings is refused as an\n`ArgumentError`, as is a set of roots that is not closed under conjugation, and\nmore zeros than poles.\n\nThere is no `x0`. The component starts at rest, or, with `u0` given, at the\nsteady state for the constant input `u0`, where `y` is `G(0) u0`.\n\nThe degrees pick the component's [feedthrough](@ref g-feedthrough) class, which\n[`AbstractLinearSystem`](@ref) explains. A numerator of lower degree than\nthe denominator publishes `y` from [stage 1](@ref g-stage-function). The\ncomponent then breaks an [algebraic loop](@ref g-algebraic-loop). One of equal\ndegree publishes it from stage 2.\n\nFour spellings are refused as an `ArgumentError`. A denominator of fewer than\ntwo coefficients has order zero, which makes a gain. A numerator longer than the\ndenominator is improper. The third is a leading denominator coefficient of zero.\nThe fourth is a nonzero `u0` over a denominator whose constant coefficient is\nzero, a pole at the origin, which has no steady state.\n\n# Keywords\n\n- `num`: the numerator's coefficients, highest power first, as a tuple or a\n  vector of reals.\n- `den`: the denominator's coefficients, highest power first, likewise.\n- `zeros`: the zeros, real or complex, as a tuple or a vector; none by default.\n- `poles`: the poles, likewise.\n- `gain`: the factor on the numerator, `1.0` by default.\n- `u0`: the constant input whose steady state the component starts at, `0.0` for\n  rest.\n\nSee also [`DiscreteTransferFunction`](@ref), [`Discretized`](@ref).\n",
+          "docstring": "    TransferFunction(; num, den, u0 = 0.0) -> TransferFunction\n    TransferFunction(; zeros = (), poles, gain = 1.0, u0 = 0.0) -> TransferFunction\n\nA continuous [primitive](@ref g-primitive) that runs a single-input,\nsingle-output linear system given by its transfer function in `s`.\n\nThe input `u` and the output `y` are both `Float64`. The first form takes the\ncoefficients, highest power first:\n\n    G(s) = (num[1] sᵐ + … + num[end]) / (den[1] sⁿ + … + den[end])\n\nThe second takes the roots, real or complex:\n\n    G(s) = gain (s - zeros[1]) … (s - zeros[end]) / ((s - poles[1]) … (s - poles[end]))\n\nThe component starts at rest, or, with `u0` given, at the steady state for the\nconstant input `u0`, where `y` is `G(0) u0`. There is no `x0`. The state `x` is\nthat of the controllable canonical form, not the output and its derivatives.\n\nWith a numerator of lower degree than the denominator, the component has no\n[feedthrough](@ref g-feedthrough), so it breaks an\n[algebraic loop](@ref g-algebraic-loop). With one of equal degree it has\nfeedthrough, and a loop closed on it through a memoryless path is refused as\n`AlgebraicCycle`.\n\nThese are refused as an `ArgumentError`.\n\n- The two forms mixed.\n- A complex root without its conjugate, since the coefficients are real.\n- A `num` longer than `den`, or more zeros than poles, which is improper.\n- A `den` of fewer than two coefficients, or no pole, which makes a gain.\n- A `den` whose leading coefficient is zero.\n- A nonzero `u0` with a pole at the origin, which has no steady state.\n\n# Keywords\n\n- `num`: the numerator's coefficients, highest power first, as a tuple or a\n  vector of reals.\n- `den`: the denominator's coefficients, highest power first, likewise.\n- `zeros`: the zeros, real or complex, as a tuple or a vector; none by default.\n- `poles`: the poles, likewise.\n- `gain`: the factor on the numerator, `1.0` by default.\n- `u0`: the constant input whose steady state the component starts at, `0.0` for\n  rest.\n\nSee also [`StateSpace`](@ref), [`DiscreteTransferFunction`](@ref),\n[`Discretized`](@ref).\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/linear.jl",
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/linear.jl",
               "line": 33
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/linear.jl",
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/linear.jl",
               "line": 34
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/linear.jl",
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/linear.jl",
               "line": 32
             }
           ]
@@ -3310,27 +3310,27 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/discontinuities.jl",
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/discontinuities.jl",
               "line": 8
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/discontinuities.jl",
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/discontinuities.jl",
               "line": 78
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/discontinuities.jl",
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/discontinuities.jl",
               "line": 6
             },
             {
               "function": "m_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/discontinuities.jl",
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/discontinuities.jl",
               "line": 7
             },
             {
               "function": "state_events",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/discontinuities.jl",
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/discontinuities.jl",
               "line": 80
             }
           ]
@@ -3341,291 +3341,291 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/discrete.jl",
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/discrete.jl",
               "line": 35
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/discrete.jl",
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/discrete.jl",
               "line": 36
             },
             {
               "function": "s_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/discrete.jl",
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/discrete.jl",
               "line": 34
             }
           ]
         },
         {
           "name": "Redstone.Library.DiscreteIntegrator",
-          "docstring": "    DiscreteIntegrator(; s0 = 0.0, reset::Bool = false) -> DiscreteIntegrator\n\nA discrete [primitive](@ref g-primitive) that publishes the forward-Euler\nintegral of its input.\n\nThe [library component](@ref g-library-component) holds one\n[store](@ref g-store) value from `s0`, the field `s`. Its input is `u` and its\noutput `y`.\n\nEach [tick](@ref g-tick) advances the store by forward Euler,\n`s⁺ = s + Δt u`, and the output publishes `y = s` from\n[stage 1](@ref g-stage-function). The component therefore breaks an\n[algebraic loop](@ref g-algebraic-loop) as [`UnitDelay`](@ref) does. `Δt` is the\n[component](@ref g-component)'s own period, so the integral is per second at any\nrate.\n\n`reset = true` adds the `Bool` input `reset`, so the inputs `u` and `reset` are\nnamed. The reset is a level. At every tick where `reset` reads true, the update\nwrites `s0` in place of the sum. The output at the reset tick still publishes\nthe integral before it, and the next tick's output publishes `s0`. The\ncontinuous [`Integrator`](@ref) resets on the flag's rising edge instead, as an\n[event](@ref g-state-event).\n\nThe discrete [tier](@ref g-tier) never follows the scalar of an\n[activation](@ref g-activation), so under a `Dual` activation the component\nholds its last value.\n\nThe state, the input `u` and the output `y` share one type, the parameter `V`,\n`Float64` or an `SArray` of `Float64`, taken from `Float64.(s0)`, an array\nconverted to an `SArray`, so an integer, a `Float32` or a plain array `s0`\nqualifies.\n\n# Keywords\n\n- `s0`: the initial value of `s`, and the value a reset writes.\n- `reset`: `true` to add the input `reset`.\n\nSee also [`DiscreteLimitedIntegrator`](@ref), [`Integrator`](@ref).\n",
+          "docstring": "    DiscreteIntegrator(; s0 = 0.0, reset::Bool = false) -> DiscreteIntegrator\n\nA discrete [primitive](@ref g-primitive) that publishes the forward-Euler\nintegral of its input.\n\nThe integral is the one [store](@ref g-store) value, `s`, which starts at `s0`.\nEach [tick](@ref g-tick) publishes it as the output `y`, then adds the input `u`:\n\n    y  = s\n    s⁺ = s + Δt u\n\n`Δt` is the [component](@ref g-component)'s own period, so the integral is over\nseconds at any rate. The component has no [feedthrough](@ref g-feedthrough), so it\nbreaks an [algebraic loop](@ref g-algebraic-loop) as [`UnitDelay`](@ref) does.\n\nWith `reset = true`, the component gains a second input, the `Bool` `reset`. Every\ntick that reads it true writes `s0` in place of the sum, so holding it true holds\nthe integral at `s0`. The output follows one tick later, and at the tick of the\nreset it still publishes the old integral. The continuous [`Integrator`](@ref)\nresets once, as its flag turns true.\n\n`u` and `y` are a `Float64`, or an `SArray` of `Float64` in the shape of an array\n`s0`. Any other real or array `s0` is converted.\n\n# Keywords\n\n- `s0`: the initial value of `s`, and the value a reset writes.\n- `reset`: `true` to add the input `reset`.\n\nSee also [`DiscreteLimitedIntegrator`](@ref).\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/discrete.jl",
-              "line": 150
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/discrete.jl",
+              "line": 131
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/discrete.jl",
-              "line": 151
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/discrete.jl",
+              "line": 132
             },
             {
               "function": "s_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/discrete.jl",
-              "line": 149
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/discrete.jl",
+              "line": 130
             }
           ]
         },
         {
           "name": "Redstone.Library.RateLimiter",
-          "docstring": "    RateLimiter(; rising, falling = rising, s0 = 0.0) -> RateLimiter\n\nA discrete [primitive](@ref g-primitive) that publishes its input with its rate\nof change bounded per [tick](@ref g-tick).\n\nThe output `y` follows the input `u`, moving at most `rising Δt` up and\n`falling Δt` down per tick. `Δt` is the [component](@ref g-component)'s own\nperiod. One [store](@ref g-store) value, the field `s`, holds the previous\noutput, and each tick stores `y`:\n\n    y = s + clamp(u - s, -falling Δt, rising Δt)\n\nOver an `SArray` the slew is componentwise.\n\n`y` reads `u`, so the [library component](@ref g-library-component) has\n[feedthrough](@ref g-feedthrough). A loop closed on it through a memoryless path\nis refused as `AlgebraicCycle`. A [`UnitDelay`](@ref) after the component breaks\nthat loop, and lags the input by one tick at every rate.\n\nThe rates, the state and both [ports](@ref g-port) share one type, the parameter\n`V`, `Float64` or an `SArray` of `Float64`, the broadcast of `rising`, `falling`\nand `s0` to one shape, so a scalar rate pairs with a vector `s0` and integer\nvalues qualify. Over an `SArray` each component slews at its own rates. A\n`rising` or a `falling` that is not positive in every component is refused as an\n`ArgumentError`. The rates stay at `Float64` whatever scalar the model runs at.\n\n# Keywords\n\n- `rising`: the largest rise per second, positive.\n- `falling`: the largest fall per second, positive.\n- `s0`: the previous output at the first tick, so the output at `t₀` is already\n  one slew step from it.\n",
+          "docstring": "    RateLimiter(; rising, falling = rising, s0 = 0.0) -> RateLimiter\n\nA discrete [primitive](@ref g-primitive) that publishes its input with its rate\nof change bounded per [tick](@ref g-tick).\n\nAt each tick the output `y` moves from its previous value `s` towards the input\n`u`, by at most `rising Δt` up and `falling Δt` down:\n\n    y = s + clamp(u - s, -falling Δt, rising Δt)\n\n`Δt` is the [component](@ref g-component)'s own period.\n\nThe component has [feedthrough](@ref g-feedthrough). A loop closed on it through a\nmemoryless path is refused as `AlgebraicCycle`. A [`UnitDelay`](@ref) in the loop\nbreaks it, at one tick of lag.\n\n`u` and `y` are a `Float64`, or an `SArray` of `Float64` where a keyword is an\narray. The keywords broadcast to one shape, so a scalar rate serves a whole vector\nand a vector rate gives each element its own. Any other real or array is converted.\nA `rising` or a `falling` that is not positive in every element is refused as an\n`ArgumentError`.\n\n# Keywords\n\n- `rising`: the largest rise per second, positive.\n- `falling`: the largest fall per second, positive.\n- `s0`: the previous output at the first tick, which already moves `y` towards\n  `u`.\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/discrete.jl",
-              "line": 262
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/discrete.jl",
+              "line": 238
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/discrete.jl",
-              "line": 263
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/discrete.jl",
+              "line": 239
             },
             {
               "function": "s_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/discrete.jl",
-              "line": 261
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/discrete.jl",
+              "line": 237
             }
           ]
         },
         {
           "name": "Redstone.Library.DiscreteStateSpace",
-          "docstring": "    DiscreteStateSpace(; A::AbstractMatrix, B::AbstractMatrix, C::AbstractMatrix,\n                       D::AbstractMatrix = zeros(size(C, 1), size(B, 2)),\n                       s0 = zeros(size(A, 1))) -> DiscreteStateSpace\n\nA discrete [primitive](@ref g-primitive) that runs a linear system given in\ndiscrete state-space form.\n\nThe [library component](@ref g-library-component) holds one\n[store](@ref g-store) value from `s0`, the field `s`, advanced once per\n[tick](@ref g-tick), and its input is `u` and its output `y`:\n\n    s⁺ = A s + B u\n    y  = C s + D u\n\nThe keywords, the shapes, the storage, the [ports](@ref g-port) and the refusals\nare those of [`StateSpace`](@ref), with `s0` in place of its `x0`.\n\nThe [feedthrough](@ref g-feedthrough) class of\n[`AbstractDiscreteLinearSystem`](@ref) is also that of `StateSpace`. A zero `D`\npublishes `y` from [stage 1](@ref g-stage-function). The component then breaks\nan [algebraic loop](@ref g-algebraic-loop). A nonzero `D` publishes it from\nstage 2.\n\nThe discrete [tier](@ref g-tier) never follows the scalar of an\n[activation](@ref g-activation), so under a `Dual` activation the component\nholds its last value.\n\nThe matrices presuppose the period they were designed at. That period is the\none the component's [rate scope](@ref g-rate-scope) gives it, bound at\ndeployment after the component is built, so the component cannot check it. A\nsystem that should follow its period is a [`Discretized`](@ref) one.\n\n# Keywords\n\n- `A`: the `n_x × n_x` state matrix.\n- `B`: the `n_x × n_u` input matrix.\n- `C`: the `n_y × n_x` output matrix.\n- `D`: the `n_y × n_u` direct matrix, zero by default.\n- `s0`: the initial state, in the coordinates of `A`, a vector of length `n_x`,\n  or a real when `n_x` is one.\n",
+          "docstring": "    DiscreteStateSpace(; A::AbstractMatrix, B::AbstractMatrix, C::AbstractMatrix,\n                       D::AbstractMatrix = zeros(size(C, 1), size(B, 2)),\n                       s0 = zeros(size(A, 1))) -> DiscreteStateSpace\n\nA discrete [primitive](@ref g-primitive) that runs a linear system given in\ndiscrete state-space form.\n\nThe input is `u` and the output `y`. The one [store](@ref g-store) value, `s`,\nstarts at `s0` and advances once per [tick](@ref g-tick):\n\n    s⁺ = A s + B u\n    y  = C s + D u\n\nThe matrices hold for the period they were designed at. The component runs at the\nperiod its [rate scope](@ref g-rate-scope) gives it, and cannot check that the two\nagree. For a system that follows its period, use [`Discretized`](@ref).\n\n`u` is a `Float64` when `n_u` is one and an `SVector{n_u, Float64}` otherwise, and\n`y` likewise by `n_y`.\n\nWith `D` zero, the default, the component has no\n[feedthrough](@ref g-feedthrough), so it breaks an\n[algebraic loop](@ref g-algebraic-loop). With a nonzero `D` it has feedthrough.\nThe conversions and the refusals are those of [`StateSpace`](@ref).\n\n# Keywords\n\n- `A`: the `n_x × n_x` state matrix.\n- `B`: the `n_x × n_u` input matrix.\n- `C`: the `n_y × n_x` output matrix.\n- `D`: the `n_y × n_u` direct matrix, zero by default.\n- `s0`: the initial state, in the coordinates of `A`, a vector of length `n_x`,\n  or a real when `n_x` is one.\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/linear.jl",
-              "line": 304
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/linear.jl",
+              "line": 291
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/linear.jl",
-              "line": 305
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/linear.jl",
+              "line": 292
             },
             {
               "function": "s_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/linear.jl",
-              "line": 303
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/linear.jl",
+              "line": 290
             }
           ]
         },
         {
           "name": "Redstone.Library.DiscreteTransferFunction",
-          "docstring": "    DiscreteTransferFunction(; num, den, u0 = 0.0) -> DiscreteTransferFunction\n    DiscreteTransferFunction(; zeros = (), poles, gain = 1.0, u0 = 0.0) -> DiscreteTransferFunction\n\nA discrete [primitive](@ref g-primitive) that runs a single-input, single-output\nlinear system given by its transfer function in `z`.\n\nThe transfer function is\n\n    G(z) = (num[1] zᵐ + … + num[end]) / (den[1] zⁿ + … + den[end])\n\nwith the coefficients highest power of `z` first, as [`TransferFunction`](@ref)\ntakes them in `s`. This is not the `z⁻¹` convention of `filter(b, a)`, which\nagrees with it only when the degrees are equal.\n\nThe [library component](@ref g-library-component) keeps the coefficients and\nholds their realization in controllable canonical form, a\n[`DiscreteStateSpace`](@ref). The degrees pick the\n[feedthrough](@ref g-feedthrough) class of\n[`AbstractDiscreteLinearSystem`](@ref) as for `TransferFunction`.\n\nThe component starts at rest, or, with `u0` given, at the steady state for the\nconstant input `u0`, where `y` is `G(1) u0`.\n\nThe keywords, the two spellings and the refusals are those of\n`TransferFunction`, the roots in `z`, save that the pole with no steady state is\nat `z = 1`. A nonzero `u0` is refused as an\n`ArgumentError` over a denominator whose coefficients sum to zero within `1e-12`\nof the sum of their magnitudes. A designed denominator such as `(1, -0.7, -0.3)`\nmisses an exact zero by rounding.\n\nThe coefficients presuppose the period they were designed at, which the\ncomponent cannot check, as for `DiscreteStateSpace`.\n\n# Keywords\n\n- `num`: the numerator's coefficients, highest power of `z` first, as a tuple or\n  a vector of reals.\n- `den`: the denominator's coefficients, highest power of `z` first, likewise.\n- `zeros`: the zeros in `z`, real or complex, as a tuple or a vector; none by\n  default.\n- `poles`: the poles in `z`, likewise.\n- `gain`: the factor on the numerator, `1.0` by default.\n- `u0`: the constant input whose steady state the component starts at, `0.0` for\n  rest.\n\nSee also [`Discretized`](@ref).\n",
+          "docstring": "    DiscreteTransferFunction(; num, den, u0 = 0.0) -> DiscreteTransferFunction\n    DiscreteTransferFunction(; zeros = (), poles, gain = 1.0, u0 = 0.0) -> DiscreteTransferFunction\n\nA discrete [primitive](@ref g-primitive) that runs a single-input, single-output\nlinear system given by its transfer function in `z`.\n\nThe input `u` and the output `y` are both `Float64`. The first form takes the\ncoefficients, highest power of `z` first:\n\n    G(z) = (num[1] zᵐ + … + num[end]) / (den[1] zⁿ + … + den[end])\n\nThe second takes the roots in `z`, real or complex, as [`TransferFunction`](@ref)\ndoes in `s`.\n\n`filter(b, a)` takes coefficients in powers of `z⁻¹` instead. The two conventions\nagree only when `num` and `den` have the same length, so pad the shorter of `b`\nand `a` with zeros at its end.\n\nThe coefficients hold for the period they were designed at. The component runs at\nthe period its [rate scope](@ref g-rate-scope) gives it, and cannot check that the\ntwo agree. For a system that follows its period, use [`Discretized`](@ref).\n\nThe component starts at rest, or, with `u0` given, at the steady state for the\nconstant input `u0`, where `y` is `G(1) u0`.\n\nWith a numerator of lower degree than the denominator, the component has no\n[feedthrough](@ref g-feedthrough), so it breaks an\n[algebraic loop](@ref g-algebraic-loop). With one of equal degree it has\nfeedthrough.\n\nThe refusals are those of `TransferFunction`, except that a nonzero `u0` is\nrefused with a pole at `z = 1`, to within rounding, and not at the origin.\n\n# Keywords\n\n- `num`: the numerator's coefficients, highest power of `z` first, as a tuple or\n  a vector of reals.\n- `den`: the denominator's coefficients, highest power of `z` first, likewise.\n- `zeros`: the zeros in `z`, real or complex, as a tuple or a vector; none by\n  default.\n- `poles`: the poles in `z`, likewise.\n- `gain`: the factor on the numerator, `1.0` by default.\n- `u0`: the constant input whose steady state the component starts at, `0.0` for\n  rest.\n\nSee also [`DiscreteStateSpace`](@ref).\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/linear.jl",
-              "line": 304
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/linear.jl",
+              "line": 291
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/linear.jl",
-              "line": 305
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/linear.jl",
+              "line": 292
             },
             {
               "function": "s_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/linear.jl",
-              "line": 303
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/linear.jl",
+              "line": 290
             }
           ]
         },
         {
           "name": "Redstone.Library.Discretized",
-          "docstring": "    Discretized(continuous::AbstractLinearSystem) -> Discretized\n\nA discrete [primitive](@ref g-primitive) that runs a continuous linear system\nthrough a zero-order hold at each [tick](@ref g-tick).\n\nThe [library component](@ref g-library-component) runs `continuous`, a\n[`StateSpace`](@ref) or a [`TransferFunction`](@ref), on the discrete\n[tier](@ref g-tier), as in\n`Discretized(TransferFunction(num = (1,), den = (0.5, 1)))`. At each tick it\ntakes the zero-order hold\n\n    A_d = e^{A Δt}        B_d = (∫₀^Δt e^{Aτ} dτ) B\n\nwith `C` and `D` unchanged. The hold is exact for an input held constant over\neach period, so the samples are the continuous system's own. A design that wants\nTustin's frequency response discretizes externally and uses\n[`DiscreteTransferFunction`](@ref) or [`DiscreteStateSpace`](@ref).\n\n`Δt` is the [component](@ref g-component)'s own period, so the component follows\nthe rate its [rate scope](@ref g-rate-scope) gives it. It carries no period of\nits own, where a `DiscreteStateSpace` presupposes one.\n\nThe [feedthrough](@ref g-feedthrough) class, the [ports](@ref g-port) and the\ninitial state are the continuous system's, the state in its coordinates.\n\nThe discrete tier never follows the scalar of an\n[activation](@ref g-activation), so under a `Dual` activation the component\nholds its last value.\n\nSee also [`AbstractDiscreteLinearSystem`](@ref).\n",
+          "docstring": "    Discretized(continuous::AbstractLinearSystem) -> Discretized\n\nA discrete [primitive](@ref g-primitive) that runs a continuous linear system\nthrough a zero-order hold at each [tick](@ref g-tick).\n\nThe [library component](@ref g-library-component) runs `continuous`, a\n[`StateSpace`](@ref) or a [`TransferFunction`](@ref), on the discrete\n[tier](@ref g-tier), as in\n`Discretized(TransferFunction(num = (1,), den = (0.5, 1)))`. At each tick it\ntakes the zero-order hold\n\n    A_d = e^{A Δt}        B_d = (∫₀^Δt e^{Aτ} dτ) B\n\nwith `C` and `D` unchanged. The hold is exact for an input held constant over\neach period, so the samples are the continuous system's own. A design that wants\nTustin's frequency response discretizes externally and uses\n[`DiscreteTransferFunction`](@ref) or [`DiscreteStateSpace`](@ref).\n\n`Δt` is the [component](@ref g-component)'s own period, so the component follows\nthe rate its [rate scope](@ref g-rate-scope) gives it. It carries no period of\nits own, where a `DiscreteStateSpace` presupposes one.\n\nThe [feedthrough](@ref g-feedthrough) class, the [ports](@ref g-port) and the\ninitial state are the continuous system's, the state in its coordinates.\n\nSee also [`AbstractDiscreteLinearSystem`](@ref).\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/linear.jl",
-              "line": 304
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/linear.jl",
+              "line": 291
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/linear.jl",
-              "line": 305
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/linear.jl",
+              "line": 292
             },
             {
               "function": "s_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/linear.jl",
-              "line": 303
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/linear.jl",
+              "line": 290
             }
           ]
         },
         {
           "name": "Redstone.Library.DiscreteLimitedIntegrator",
-          "docstring": "    DiscreteLimitedIntegrator(; lower, upper, s0 = zero(lower), reset::Bool = false) -> DiscreteLimitedIntegrator\n\nA discrete [primitive](@ref g-primitive) that publishes the forward-Euler\nintegral of its input, held between two limits.\n\nIts input is `u`. Each [tick](@ref g-tick) advances the one\n[store](@ref g-store) value, the field `s`, from `s0` as\n`s⁺ = clamp(s + Δt u, lower, upper)`. The output `out` publishes `s` from\n[stage 1](@ref g-stage-function).\n\nA second output, `saturation`, publishes the `Int8` code of\n`LimitedIntegrator`, read off the state, also from stage 1. The code is `1` at\n`upper`, `-1` at `lower` and `0` between. At a limit with the input already\npointing inward, the code reads saturated until the next tick moves the state\noff.\n\nOver an `SArray`, the limits and the codes are componentwise, and `saturation`\npublishes an `SArray` of `Int8` of the same shape.\n\n`reset = true` adds the `Bool` input `reset`, so the inputs\n`u` and `reset` are named. It is the level reset of\n[`DiscreteIntegrator`](@ref). The update writes `s0`, clamped, at every tick\nwhere the flag reads true.\n\n`s0`, `lower` and `upper` broadcast to one shape and type, the parameter `V`,\n`Float64` or an `SArray` of `Float64`, so a scalar limit pairs with a vector and\ninteger values qualify. A `lower` not below `upper`, componentwise over an\n`SArray`, is refused as an `ArgumentError`.\n\n# Keywords\n\n- `lower`: the lower limit, below `upper`.\n- `upper`: the upper limit.\n- `s0`: the initial value of `s`, and the value a reset writes, clamped.\n- `reset`: `true` to add the input `reset`.\n\nSee also [`DiscreteIntegrator`](@ref).\n",
+          "docstring": "    DiscreteLimitedIntegrator(; lower, upper, s0 = zero(lower),\n                              reset::Bool = false) -> DiscreteLimitedIntegrator\n\nA discrete [primitive](@ref g-primitive) that publishes the forward-Euler\nintegral of its input, held between two limits.\n\nThe integral is the one [store](@ref g-store) value, `s`, which starts at `s0`.\nEach [tick](@ref g-tick) publishes it, then adds the input `u` over the\n[component](@ref g-component)'s own period `Δt`:\n\n    s⁺ = clamp(s + Δt u, lower, upper)\n\nIt has two outputs, neither with [feedthrough](@ref g-feedthrough).\n\n- `out`: the integral `s`.\n- `saturation`: an `Int8` code, `1` at `upper`, `-1` at `lower` and `0` between.\n  An input that turns back into the range clears it one tick later.\n\nWith `reset = true`, the component gains a second input, the `Bool` `reset`. Every\ntick that reads it true writes `s0`, clamped, in place of the sum, as in\n[`DiscreteIntegrator`](@ref).\n\n`u` and `out` are a `Float64`, or an `SArray` of `Float64` where `s0` or a limit\nis an array, and `saturation` is then an `SArray` of `Int8`. The three keywords\nbroadcast to one shape, so a scalar limit serves a whole vector. Any other real or\narray is converted. A `lower` not below `upper` in every element is refused as an\n`ArgumentError`.\n\n# Keywords\n\n- `lower`: the lower limit, below `upper`.\n- `upper`: the upper limit.\n- `s0`: the initial value of `s`, and the value a reset writes, clamped.\n- `reset`: `true` to add the input `reset`.\n\nSee also [`LimitedIntegrator`](@ref).\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/discrete.jl",
-              "line": 207
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/discrete.jl",
+              "line": 187
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/discrete.jl",
-              "line": 208
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/discrete.jl",
+              "line": 188
             },
             {
               "function": "s_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/discrete.jl",
-              "line": 206
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/discrete.jl",
+              "line": 186
             }
           ]
         },
         {
           "name": "Redstone.Library.Delay",
-          "docstring": "    Delay(; K::Int, v0 = 0.0, taps::Bool = false) -> Delay\n\nA discrete [primitive](@ref g-primitive) that publishes its input from `K`\n[ticks](@ref g-tick) before.\n\nThe [library component](@ref g-library-component) is the delay line, the `z⁻ᴷ`\nof the discrete [tier](@ref g-tier). The output `y` publishes the input `u` from\n`K` ticks ago, and `v0` at the first `K` publications.\nIt publishes from [stage 1](@ref g-stage-function). The [store](@ref g-store) is\na ring of `K` values and a cursor.\n\nIt breaks an [algebraic loop](@ref g-algebraic-loop) as [`UnitDelay`](@ref)\ndoes in either form, and that is a modelling decision. Placed in a continuous\nloop, it moves the signal onto the discrete tier and inserts a zero-order hold\nover the [component](@ref g-component)'s own period, a multiple of\n[`Δt_base`](@ref g-dt_base).\n\n`K` counts ticks of the component's own period, so the user picks it from the\nrate the component declares. `K = 1` is `UnitDelay` in keyword spelling. A\nsmaller `K` is refused as an `ArgumentError`.\n\n`v0` is a value of the signal, copied into every slot of the ring. It is not the\ninitial store, so it is not `UnitDelay`'s `s0`. The ring's values, the input\n`u` and the output `y` share one type, the parameter `V`, `Float64` or an\n`SArray` of `Float64`, taken from `Float64.(v0)`, an array converted to an\n`SArray`, so an integer, a `Float32` or a plain array `v0` qualifies.\n\n`taps = true` adds a second output, `taps`, so the outputs `y` and `taps` are\nnamed. It publishes the last `K` inputs as an `SVector{K, V}`, newest first,\nwith `v0` in the slots no tick has filled yet. `taps[1]` is the input from one\ntick ago and `taps[K]` the one from `K` ticks ago, which is `y`. It serves a\nlaw over the window written in a stage body, a moving median or a minimum over\nthe last `K` samples. A FIR filter is a [`DiscreteTransferFunction`](@ref)\ninstead. The taps publish from stage 1 as `y` does.\n\n# Keywords\n\n- `K`: the delay in ticks, at least 1.\n- `v0`: the value published before `K` ticks have passed.\n- `taps`: `true` to add the output `taps`.\n",
+          "docstring": "    Delay(; K::Int, v0 = 0.0, taps::Bool = false) -> Delay\n\nA discrete [primitive](@ref g-primitive) that publishes its input from `K`\n[ticks](@ref g-tick) before.\n\nThe output `y` publishes the input `u` from `K` ticks ago, and `v0` at the first\n`K` ticks. `K` counts ticks of the [component](@ref g-component)'s own period, so\nthe delay in seconds follows the rate the component is given.\n\nIt breaks an [algebraic loop](@ref g-algebraic-loop) as [`UnitDelay`](@ref) does,\nand that is a modelling decision. Placed in a continuous loop, it moves the signal\nonto the discrete [tier](@ref g-tier) and inserts a zero-order hold over the\ncomponent's own period.\n\nWith `taps = true`, the component gains a second output, `taps`, the last `K`\ninputs as an `SVector`, newest first. `taps[1]` is the input from one tick ago and\n`taps[K]` is `y`. A slot no tick has filled yet holds `v0`. Use it for a law over\nthe window, such as a moving median or a minimum. For a FIR filter, use a\n[`DiscreteTransferFunction`](@ref).\n\n`u` and `y` are a `Float64`, or an `SArray` of `Float64` in the shape of an array\n`v0`. Any other real or array `v0` is converted. `UnitDelay` takes a signal of\nanother type, at one tick. A `K` below 1 is refused as an `ArgumentError`.\n\n# Keywords\n\n- `K`: the delay in ticks, at least 1.\n- `v0`: the value published before `K` ticks have passed.\n- `taps`: `true` to add the output `taps`.\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/discrete.jl",
-              "line": 92
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/discrete.jl",
+              "line": 81
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/discrete.jl",
-              "line": 93
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/discrete.jl",
+              "line": 82
             },
             {
               "function": "s_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/discrete.jl",
-              "line": 91
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/discrete.jl",
+              "line": 80
             }
           ]
         },
         {
           "name": "Redstone.Library.Freeze",
-          "docstring": "    Freeze{V}() -> Freeze{V}\n\nA continuous [primitive](@ref g-primitive) that publishes its input with its\npartials dropped, so no derivative passes through it.\n\nThe [library component](@ref g-library-component) is the declared stop-gradient.\nIts output `y` is its input `u` with its partials dropped,\n[pinned](@ref g-walked) at the parameter `V`, a `Float64` or an `SArray` of\n`Float64`. A producer that walks may therefore feed a [`Pinned`](@ref) input\n[entry](@ref g-entry) through it. At [nominal](@ref g-nominal) it is the\nidentity. Every Jacobian along the path then reads a zero coupling, which is the\nmodelling decision the component states.\n\nAny other `V` is refused as a `TypeError` where `Freeze{V}` is written. The\ncomponent drops one `Dual` layer, so at a nested `Dual` an input that carries\npartials is refused at build as `ConformanceFailure`.\n",
+          "docstring": "    Freeze{V}() -> Freeze{V}\n\nA continuous [primitive](@ref g-primitive) that publishes its input with its\npartials dropped, so no derivative passes through it.\n\nThe input `u` and the output `y` are typed `V`, a `Float64` or an `SArray` of\n`Float64`. In a simulation `y` equals `u`. Use the component to feed a\n[`Pinned`](@ref) input from an output that carries partials, which the build refuses\nto wire directly.\n\n[`linearize`](@ref Redstone.linearize) then reads no coupling along that path.\n[`trim!`](@ref Redstone.trim!) still balances the true equations, but its search does not\nsee how a decision acts through the component, so it can stall. The method\n[`Rodas5P`](@ref Redstone.Rodas5P) can shorten its steps or lose accuracy, and the\ndeployment warns `FrozenOutput`. Freeze a value only where that coupling may be ignored.\n\nAny other `V` is refused as a `TypeError` where `Freeze{V}` is written.\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/junctions.jl",
-              "line": 397
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/junctions.jl",
+              "line": 389
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/junctions.jl",
-              "line": 398
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/junctions.jl",
+              "line": 390
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/junctions.jl",
-              "line": 396
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/junctions.jl",
+              "line": 388
             }
           ]
         },
         {
           "name": "Redstone.Library.PID",
-          "docstring": "    PID(; Kp, Ki = 0.0, Kd = 0.0, τd = 0.1, Tt = Inf, u_min = -Inf, u_max = Inf,\n          b = 1.0, c = 0.0, saturation = 0, engaged = true, v = nothing) -> PID\n\nA continuous [primitive](@ref g-primitive) that runs a PID controller with\nanti-windup.\n\nThe inputs are `r` and `y`, with the error `e = r - y`. Two outputs come from\n[stage 2](@ref g-stage-function), `u_raw` and `u`, its clamp to\n`[u_min, u_max]`:\n\n    u_raw = Kp (b r - y) + u_int - Kd (w - yf) / τd\n\nThe [library component](@ref g-library-component) holds two continuous states.\n`u_int` is the integral term. `yf` is the weighted measurement `w = y - c r`\nthrough a lag, `ẏf = (w - yf) / τd`. One law moves the integral term:\n\n    u̇_int = Ki ε + (ref - u_raw) / Tt\n\nThree keywords, `saturation`, `engaged` and `v`, fill the slots `ε` and `ref`\nover the error `e` by the table of [`AbstractAntiWindupController`](@ref). Each\nis a value or, given as [`AsPort()`](@ref Redstone.Library.AsPort), an input.\n\n`saturation` is an `Int8` code such as a [`LimitedIntegrator`](@ref) publishes\nfor the path downstream. It gates the error by sign. `engaged` is a `Bool` that\nreads true while the component is in command. Not engaged, the error is gated to\nzero whatever the code. Without `v`, a component not engaged freezes. `u_int`\nthen holds while the own clamp is free and back-calculates against it otherwise.\n\n`v` is a value the path delivered or the selected command. It takes the place of\nthe own `u` as the correction's reference. If `saturation` or `engaged` is an\ninput, `v` is the reference only while the component is limited or not engaged,\nand `u` while it is free. If neither is, `v` is the reference always. A component\nnot in command therefore follows the selected command at rate `1/Tt` and engages\nwithout a bump. It chases a moving `v` with lag `Tt`, so a component out of\ncommand wants a short `Tt`.\n\nThe default `Tt = Inf` follows nothing. A `v` with a `Tt` given as a value and\ninfinite in any channel is therefore refused as an `ArgumentError`. Following `v`\nneeds `Tt` spelled, or given as `AsPort()`, which leaves it to the component tree\nto keep finite.\n\nA `u_min` above `u_max`, both given as values, is refused as an `ArgumentError`.\nSo is a `τd` or a `Tt` given as a value and not positive in every channel. The\ndefault `Tt = Inf` passes.\n\n`u_int` holds the integral term in output units, with `Ki` inside the integral,\nso a change in `Ki` alters only future accumulation.\n\nThe setpoint weights `b` and `c` multiply `r` alone, and the integral's error\nstays `e`. `b` acts in the proportional term and `c` in the derivative's\nweighted measurement. Their defaults, `b = 1` and `c = 0`, put the derivative on\nthe measurement, so a step in `r` makes no kick. `c = 1` puts it on the error.\n\nThe defaults make the plain spelling a P controller, with `Ki = Kd = 0` and\ninfinite limits. They also set `Tt = Inf`, which switches the correction off.\n\nThe parameters, the inputs `r`, `y` and `v`, the outputs `u` and `u_raw` and\nthe states share one type, the parameter `V`, `Float64` or an `SArray` of\n`Float64`, the broadcast of the keywords given as values. Over an `SArray`\nthe law is componentwise, and `saturation` is an `SArray` of `Int8` of `V`'s\nshape and `engaged` one of `Bool`.\n\nThe keywords given as values broadcast to one `V`, so a scalar pairs with a\nvector and integer values qualify. A vector PID with uniform gains spells at\nleast one keyword as a vector, `Kp = @SVector fill(2.0, 3)`.\n\nAny parameter may be an input [port](@ref g-port) in place of a field, spelled\n`Kp = AsPort()`. The port is named for the parameter and typed as the field would\nbe. It takes no part in the shape, so with no vector among the values, `V` is\n`Float64`. Under a `Dual`\n[activation](@ref g-activation), a parameter given as a port carries partials,\nso a linearization sees the coupling through the port. A component tree that\nwants it frozen at its plain `Float64` value routes the port through\n[`Freeze`](@ref).\n\nThe ports only the integral term reads, `saturation`, `engaged`, `v`, `Ki` and\n`Tt`, are declared [`NoFeedthrough`](@ref). They make no\n[feedthrough](@ref g-feedthrough) edge, so `v` may be wired from a memoryless\nfunction of the component's own `u`, such as a switch that selects it. Every\nother input makes one. A port among `Kp`, `Kd`, `τd`, `u_min`,\n`u_max`, `b` and `c` computed memorylessly from `u` is refused as an\n`AlgebraicCycle`. One read from a state is fine.\n\n# Keywords\n\n- `Kp`: the proportional gain.\n- `Ki`: the integral gain, inside the integral.\n- `Kd`: the derivative gain.\n- `τd`: the time constant of the derivative's lag, positive.\n- `Tt`: the time constant of the correction, `Inf` to switch it off.\n- `u_min`: the lower limit of `u`.\n- `u_max`: the upper limit of `u`.\n- `b`: the setpoint weight in the proportional term.\n- `c`: the setpoint weight in the derivative's weighted measurement.\n- `saturation`: the code of the path downstream, `1` at its upper limit, `-1` at\n  its lower one and `0` free.\n- `engaged`: `true` while the component is in command.\n- `v`: the reference to follow, `nothing` for none.\n\nSee also [`DiscretePID`](@ref), [`AbstractPID`](@ref), [`LQRTracker`](@ref).\n",
+          "docstring": "    PID(; Kp, Ki = 0.0, Kd = 0.0, τd = 0.1, Tt = Inf, u_min = -Inf, u_max = Inf,\n          b = 1.0, c = 0.0, saturation = 0, engaged = true, v = nothing) -> PID\n\nA continuous [primitive](@ref g-primitive) that runs a PID controller with\nanti-windup.\n\nThe inputs are the reference `r` and the measurement `y`, with the error\n`e = r - y`. The outputs are `u_raw` and `u`, its clamp to `[u_min, u_max]`:\n\n    u_raw = Kp (b r - y) + u_int - Kd (w - yf) / τd\n\nThe [library component](@ref g-library-component) holds two continuous states.\n`u_int` is the integral term, in the units of `u`, so a change of `Ki` makes no\njump in the command. `yf` is the weighted measurement `w = y - c r` through a\nlag, `ẏf = (w - yf) / τd`. Both start at zero, so with a `Kd` a run that starts at a\nnonzero `w` opens with a kick. To start at a trim, set `yf` to `w` in the\n[condition](@ref g-condition), and `u_int` so that `u` is the trim's command.\n\nThe defaults give a P controller without limits. The setpoint weights `b` and `c`\nmultiply `r` alone. With the default `c = 0` a step in `r` makes no kick in the\nderivative, and `c = 1` puts the derivative on the error.\n\nGive a finite `Tt` with the limits. While `u` is clamped, the integral term is then\npulled back with that time constant. The default `Tt = Inf` switches the correction\noff, and the integral term winds up. One law moves it:\n\n    u̇_int = Ki e + (u - u_raw) / Tt\n\nThree keywords change this law. [`AbstractAntiWindupController`](@ref) has the table\nof the cases, with `ε` in the place of `Ki e` and `ref` in that of `u`.\n\n- `saturation` is the code of the path downstream, `1` where a larger `u` has no more\n  effect, `-1` where a smaller one has none and `0` otherwise. A\n  [`LimitedIntegrator`](@ref) and the discrete controllers publish such a code. While\n  the code has the sign of `Ki e`, that term is zero.\n- `engaged` is `true` while the controller is in command. While it is `false`, the term\n  `Ki e` is zero. Without `v`, only the correction then moves the integral term.\n- `v` is a value to follow, which takes the place of `u` in the law. If `saturation` or\n  `engaged` is an input, it does so only while the code is nonzero or `engaged` is\n  `false`. If neither is, it does so always.\n\nTo engage the controller without a bump, give `engaged` and `v` as\n[`AsPort()`](@ref Redstone.Library.AsPort) and a short `Tt`. Wire to `v` the\ncommand in force, such as the output of a [`Switch`](@ref) between this controller\nand another. While not engaged, `u_raw` follows `v` with lag `Tt`, so it is already\nthere when the controller takes over.\n\nAny parameter may be an input [port](@ref g-port) in place of a value. A gain\nschedule wires the port `Kp` that `Kp = AsPort()` adds.\n[`linearize`](@ref Redstone.linearize) sees the coupling through such a port, unless\na [`Freeze`](@ref) on the wire drops it. No port's value is checked, so keep a wired\n`Tt` positive, and finite beside a `v`.\n\nThe ports `saturation`, `engaged`, `v`, `Ki` and `Tt` act on the integral term\nalone, so each may be computed from the controller's own `u`. Any other input\ncomputed from `u` with no state between closes an\n[algebraic loop](@ref g-algebraic-loop) and is refused as an `AlgebraicCycle`.\n\nThe signals and the parameters are a `Float64`, or an `SArray` of `Float64` where a\nkeyword is an array. The keywords given as values broadcast to one shape, so one array,\nas in `Kp = fill(2.0, 3)`, makes a vector controller. It works element by element, with\none `Int8` code and one `Bool` flag each.\n\nA `u_min` above `u_max`, a `τd` or a `Tt` that is not positive, and a `v` with an\ninfinite `Tt`, the default included, are each refused as an `ArgumentError`, in any\nchannel.\n\n# Keywords\n\n- `Kp`: the proportional gain, negative with `Ki` and `Kd` where a larger `u` lowers\n  `y`.\n- `Ki`: the integral gain, in the units of `Kp` per second.\n- `Kd`: the derivative gain, in the units of `Kp` times seconds.\n- `τd`: the time constant of the derivative's lag, in seconds, positive.\n- `Tt`: the time constant of the correction, in seconds, positive, `Inf` to switch\n  it off.\n- `u_min`: the lower limit of `u`.\n- `u_max`: the upper limit of `u`.\n- `b`: the setpoint weight in the proportional term.\n- `c`: the setpoint weight in the derivative's weighted measurement.\n- `saturation`: the code of the path downstream, `0` where it is free.\n- `engaged`: `true` while the controller is in command.\n- `v`: the value to follow, `nothing` for none.\n\nSee also [`DiscretePID`](@ref), [`AbstractPID`](@ref), [`LQRTracker`](@ref).\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/controllers.jl",
-              "line": 64
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/controllers.jl",
+              "line": 65
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/controllers.jl",
-              "line": 131
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/controllers.jl",
+              "line": 132
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/controllers.jl",
-              "line": 250
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/controllers.jl",
+              "line": 236
             }
           ]
         },
         {
           "name": "Redstone.Library.DiscretePID",
-          "docstring": "    DiscretePID(; Kp, Ki = 0.0, Kd = 0.0, τd = 0.1, Tt = Inf, u_min = -Inf, u_max = Inf,\n                  b = 1.0, c = 0.0, saturation = 0, engaged = true, v = nothing) -> DiscretePID\n\nA discrete [primitive](@ref g-primitive) that runs a PID controller with\nanti-windup.\n\nThe [library component](@ref g-library-component) takes the parameters,\ndefaults, [ports](@ref g-port) and law of [`PID`](@ref) to the discrete\n[tier](@ref g-tier). Two [store](@ref g-store) fields stand in for its\ncontinuous states. `u_int` is the integral term, and `yf` is the weighted\nmeasurement `w = y - c r` through a lag. `Δt` is the\n[component](@ref g-component)'s own period.\n\nThe inputs are `r` and `y`, with the error `e = r - y`. Two outputs come from\n[stage 2](@ref g-stage-function), `u_raw` and `u`, its clamp to\n`[u_min, u_max]`:\n\n    u_raw = Kp (b r - y) + u_int - Kd (w - yf) / (τd + Δt)\n\nEach [tick](@ref g-tick) moves the lag by backward Euler,\n`yf⁺ = yf + Δt (w - yf) / (τd + Δt)`. It moves the integral term by forward\nEuler and the correction's exact step:\n\n    u_int⁺ = u_int + Δt Ki ε + β (ref - u_raw),    β = 1 - exp(-Δt / Tt)\n\n`saturation`, `engaged` and `v`, each a value or an input, fill the slots `ε` and\n`ref` by the table of [`AbstractAntiWindupController`](@ref).\n\nA component not engaged freezes without `v` and follows it otherwise. If\n`saturation` or `engaged` is an input, the reference falls back to `u` while the\ncomponent is free. If neither is, `v` is the reference always. All of this is as\nin `PID`. The setpoint weights `b` and `c` multiply `r` alone, as in `PID`, and the\nintegral's error stays `e`.\n\nA `v` with a `Tt` given infinite in any channel is refused as an\n`ArgumentError`, as in `PID`. So is a `u_min` above `u_max`, both given as\nvalues, and so is a `τd` or a `Tt` given as a value and negative in any channel.\nEither may be zero.\n\nThe parameters, the inputs `r`, `y` and `v`, the outputs `u` and `u_raw` and the\nstore fields `u_int` and `yf` share one type, the parameter `V`, `Float64` or an\n`SArray` of `Float64`. Over an `SArray` the law is componentwise, as in `PID`.\nThe keywords given as values broadcast to one `V` by the rule of `PID`. A\nscalar therefore pairs with a vector, and a uniform vector gain spells one\nkeyword as a vector, `Kp = @SVector fill(2.0, 3)`.\n\nAny parameter may be an input port, spelled `Kp = AsPort()` with\n[`AsPort`](@ref), typed as the field would be and outside the shape. Under a `Dual`\n[activation](@ref g-activation) the discrete tier does not run and holds its\n`Float64` values, so a linearization sees no coupling through the port and a\n[`Freeze`](@ref) on it changes nothing.\n\nThe backward Euler lag is stable at every period, and `τd = 0` is legal. `yf` is\nthen the previous weighted measurement, and the D term the backward difference\n`(w - yf) / Δt`.\n\n`β` is the exact step of the correction's relaxation over one period, so every\n`Tt` is stable. `Tt = Inf` switches the correction off. `Tt = 0` is legal and\nbrings `u_raw` to the reference plus the tick's integral step `Δt Ki ε` by the\nnext tick, the clamping scheme as the limit of tracking. Not engaged with a `v`,\n`Tt = 0` lands `u_raw` on the tick's `v` one tick later, exact for a\nconstant `v` while `r` and `y` hold.\n\nA third output, `saturated`, publishes the `Int8` code of the component's own\nclamp, an `SArray` of `Int8` of `V`'s shape over an array. The code is `1` with\n`u_raw` at or above `u_max`, `-1` at or below `u_min` and `0` between. It comes\nfrom stage 2 with `u_raw`, so it is the code of the tick's own command, and it\nflips only on a tick [boundary](@ref g-boundary).\n\nThe code serves an outer controller in a cascade, wired to its input\n`saturation`. At a tick the two share, the outer controller's update reads the\ncode of that tick's command. That input is `NoFeedthrough`, so the wire closes\nno cycle through the outer controller's `u`.\n\nThe ports only the integral term reads are declared\n[`NoFeedthrough`](@ref), as in `PID`, so `v` may be wired\nfrom a memoryless function of the component's own `u`. A port the direct law\nreads, computed memorylessly from `u`, `u_raw` or `saturated`, is refused as an\n`AlgebraicCycle`. A [`UnitDelay`](@ref) on the code's wire breaks such a loop,\nat one tick of delay.\n\n# Keywords\n\n- `Kp`: the proportional gain.\n- `Ki`: the integral gain, inside the integral.\n- `Kd`: the derivative gain.\n- `τd`: the time constant of the derivative's lag, `0` for the backward\n  difference.\n- `Tt`: the time constant of the correction, `Inf` to switch it off and `0` to\n  correct within one tick.\n- `u_min`: the lower limit of `u`.\n- `u_max`: the upper limit of `u`.\n- `b`: the setpoint weight in the proportional term.\n- `c`: the setpoint weight in the derivative's weighted measurement.\n- `saturation`: the code of the path downstream, `1` at its upper limit, `-1` at\n  its lower one and `0` free.\n- `engaged`: `true` while the component is in command.\n- `v`: the reference to follow, `nothing` for none.\n\nSee also [`AbstractPID`](@ref), [`DiscreteLQRTracker`](@ref).\n",
+          "docstring": "    DiscretePID(; Kp, Ki = 0.0, Kd = 0.0, τd = 0.1, Tt = Inf, u_min = -Inf, u_max = Inf,\n                  b = 1.0, c = 0.0, saturation = 0, engaged = true, v = nothing) -> DiscretePID\n\nA discrete [primitive](@ref g-primitive) that runs a PID controller with\nanti-windup.\n\nThis is [`PID`](@ref) on the discrete [tier](@ref g-tier), with the same inputs,\nparameters and defaults. See `PID` for the anti-windup keywords, for how to engage\nwithout a bump, and for parameters given as [ports](@ref g-port) by\n[`AsPort`](@ref).\n\nThe inputs are the reference `r` and the measurement `y`, with the error\n`e = r - y`. The outputs are `u_raw`, `u`, its clamp to `[u_min, u_max]`, and\n`saturated`, the code of that clamp:\n\n    u_raw = Kp (b r - y) + u_int - Kd (w - yf) / (τd + Δt)\n\n`Δt` is the [component](@ref g-component)'s own period. The discrete state has two\nfields, the integral term `u_int` and `yf`, the weighted measurement `w = y - c r`\nthrough a lag. Both start at zero, so a [condition](@ref g-condition) sets them at a\nstart away from zero, as in `PID`.\nEach [tick](@ref g-tick) moves them:\n\n    u_int⁺ = u_int + Δt ε + β (ref - u_raw),    β = 1 - exp(-Δt / Tt)\n    yf⁺    = yf + Δt (w - yf) / (τd + Δt)\n\n`ε` is `Ki e` and `ref` is `u`, unless `saturation`, `engaged` or `v` changes them by the\ntable of [`AbstractAntiWindupController`](@ref). Give a finite `Tt` with the limits,\nsince the default `Tt = Inf` switches the correction off and the integral term winds up.\n\nThe lag and the correction are stable at every period. Unlike in `PID`, `τd` and `Tt`\nmay be zero. `τd = 0` makes the derivative the backward difference, and `Tt = 0`\nmakes the whole correction in one tick.\n\n`saturated` is an `Int8`, `1` with `u_raw` at or above `u_max`, `-1` at or below\n`u_min` and `0` between. In a cascade, wire it to the input `saturation` of the\nouter controller, whose integral term then stops pushing this one further into its\nlimit. At a tick the two share, the outer controller takes the code of that same\ntick. Negate the code where this controller's gains are negative, since a larger `r`\nthen lowers `u`.\n\nAn input computed from `u`, `u_raw` or `saturated` with no state between closes an\n[algebraic loop](@ref g-algebraic-loop) and is refused as an `AlgebraicCycle`. The\nports `saturation`, `engaged`, `v`, `Ki` and `Tt` are exempt, as in `PID`. A\n[`UnitDelay`](@ref) on the wire breaks such a loop, at one tick of delay.\n\nThe keywords given as values broadcast to one type as in `PID`, `Float64` or an\n`SArray` of `Float64`. Over an `SArray` the law is componentwise, and `saturated`\nholds one code per channel.\n\nA `u_min` above `u_max`, a negative `τd` or `Tt`, and a `v` with an infinite `Tt`,\nthe default included, are each refused as an `ArgumentError`, in any channel.\n\n# Keywords\n\n- `Kp`: the proportional gain, negative with `Ki` and `Kd` where a larger `u` lowers\n  `y`.\n- `Ki`: the integral gain, in the units of `Kp` per second.\n- `Kd`: the derivative gain, in the units of `Kp` times seconds.\n- `τd`: the time constant of the derivative's lag, in seconds, `0` for the backward\n  difference.\n- `Tt`: the time constant of the correction, in seconds, `Inf` to switch it off and\n  `0` to correct within one tick.\n- `u_min`: the lower limit of `u`.\n- `u_max`: the upper limit of `u`.\n- `b`: the setpoint weight in the proportional term.\n- `c`: the setpoint weight in the derivative's weighted measurement.\n- `saturation`: the code of the path downstream, `1` at its upper limit, `-1` at\n  its lower one and `0` free.\n- `engaged`: `true` while the component is in command.\n- `v`: the reference to follow, `nothing` for none.\n\nSee also [`AbstractPID`](@ref), [`DiscreteLQRTracker`](@ref).\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/controllers.jl",
-              "line": 64
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/controllers.jl",
+              "line": 65
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/controllers.jl",
-              "line": 380
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/controllers.jl",
+              "line": 339
             },
             {
               "function": "s_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/controllers.jl",
-              "line": 379
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/controllers.jl",
+              "line": 338
             }
           ]
         },
         {
           "name": "Redstone.Library.LQRTracker",
-          "docstring": "    LQRTracker(; K_fbk, K_fwd, K_int = zero(SMatrix{NU, NZ, Float64}),\n               x_trim = zero(SVector{NX, Float64}), u_trim = zero(SVector{NU, Float64}),\n               z_trim = zero(SVector{NZ, Float64}), Tt = Inf, u_min = -Inf, u_max = Inf,\n               saturation = 0, engaged = true, v = nothing) -> LQRTracker\n    LQRTracker{NX, NU, NZ}(; K_fbk, K_fwd, K_int = zero(SMatrix{NU, NZ, Float64}),\n                           x_trim = zero(SVector{NX, Float64}), u_trim = zero(SVector{NU, Float64}),\n                           z_trim = zero(SVector{NZ, Float64}), Tt = Inf, u_min = -Inf, u_max = Inf,\n                           saturation = 0, engaged = true, v = nothing) -> LQRTracker{NX, NU, NZ}\n\nA continuous [primitive](@ref g-primitive) that runs an LQR tracker about a trim\npoint, with anti-windup.\n\nThe inputs are `x`, the plant state, `z`, the command variables, and `z_ref`,\ntheir reference. Two outputs come from [stage 2](@ref g-stage-function), `u_raw`\nand `u`, its clamp to `[u_min, u_max]` per channel:\n\n    u_raw = u_trim + K_fwd (z_ref - z_trim) - K_fbk (x - x_trim) + u_int\n\nThe [library component](@ref g-library-component) holds one continuous state,\nthe field `x`, written `u_int` below. It is the integral term in output units,\none channel per control input. One law moves it:\n\n    u̇_int = ε + (ref - u_raw) / Tt\n\nThree keywords, `saturation`, `engaged` and `v`, fill the slots `ε` and `ref`\nover the integrator input `e = K_int (z_ref - z)`. They fill them channel by\nchannel, by the table of [`AbstractAntiWindupController`](@ref). Each is a value\nor, given as [`AsPort()`](@ref Redstone.Library.AsPort), an input, as in [`PID`](@ref).\n\n`saturation`, a code per channel from the path downstream, gates each channel\nwhose code agrees with the sign of its integrator input. `engaged`, a flag per\nchannel that reads true in command, zeroes the integrator input of a channel not\nengaged whatever its code. Without `v`, a channel not engaged freezes, its own\nclamp's correction alone moving it.\n\n`v` is the correction's reference in place of the own `u`. If `saturation` or\n`engaged` is an input, `v` is the reference in a channel only while it is limited\nor not engaged. If neither is, `v` is the reference always. A channel not engaged\ntherefore converges to `v` at rate `1/Tt` and engagement is bumpless. The own\nclamp is the correction's, and `Tt = Inf` switches it off.\n\nA `v` with a `Tt` given as a value and infinite in any channel is refused as\nan `ArgumentError`, as for `PID`. A `u_min` above `u_max`, both given as values,\nis refused as an `ArgumentError`, and so is a `Tt` given as a value and not\npositive in every channel. The default `Tt = Inf` passes.\n\nThe [ports](@ref g-port) are each an `SVector` at every size. `x` is an\n`SVector{NX, Float64}`, `z` and `z_ref` are `SVector{NZ, Float64}`, and `u`,\n`u_raw` and `v` are `SVector{NU, Float64}`. `saturation` is an\n`SVector{NU, Int8}` and `engaged` an `SVector{NU, Bool}`.\n\nAny parameter may be an input port in place of a field, spelled\n`K_fbk = AsPort()` and typed as the field would be, an\n`SMatrix{NU, NX, Float64, NU * NX}` for `K_fbk`. That is how a gain schedule\nreaches the component. Under a `Dual` [activation](@ref g-activation), the port\ncarries partials. A component tree that wants it frozen at its plain `Float64`\nvalue routes it through [`Freeze`](@ref).\n\nThe first form reads `NX`, `NU` and `NZ` off the values given, `K_fbk` first,\nthen `K_fwd`, `K_int` and the trims. The second, the explicit spelling, takes\nthe sizes and the same keywords. A matrix or a vector that does not fit the\nsizes read is refused as an `ArgumentError`. A size no value carries, every\ncarrier a port or left at its default, is refused likewise, naming the explicit\nspelling.\n\nThe inputs only the integral term reads, `z` and the ports `saturation`,\n`engaged`, `v`, `K_int` and `Tt`, are declared\n[`NoFeedthrough`](@ref). They make no\n[feedthrough](@ref g-feedthrough) edge, so `v` may be wired from a memoryless\nfunction of the component's own `u`. Every other input makes one. An `x`\nassembled from what the plant publishes from state closes no loop. A `z_ref`,\nor a port the direct law reads, computed memorylessly from `u` is refused as an\n`AlgebraicCycle`.\n\nThe component publishes no saturation code. The gains are designed outside, from\n[`trim!`](@ref Redstone.trim!) and [`linearize`](@ref Redstone.linearize).\n\n`K_int` and the trims default to zero. `saturation`, `engaged`, `v`, `Tt`,\n`u_min` and `u_max` are each a real broadcast to the `NU` channels, or a vector\nof length `NU`. Integer entries qualify.\n\n# Keywords\n\n- `K_fbk`: the `NU × NX` feedback gain, any `AbstractMatrix` of reals stored as\n  an `SMatrix{NU, NX, Float64}`.\n- `K_fwd`: the `NU × NZ` feedforward gain, stored likewise.\n- `K_int`: the `NU × NZ` integral gain, stored likewise, zero for the tracker\n  without integral action.\n- `x_trim`: the plant state at trim, a vector of length `NX`.\n- `u_trim`: the control input at trim, a vector of length `NU`.\n- `z_trim`: the command variables at trim, a vector of length `NZ`.\n- `Tt`: the time constant of the correction per channel, `Inf` to switch it off.\n- `u_min`: the lower limit of `u` per channel.\n- `u_max`: the upper limit of `u` per channel.\n- `saturation`: the code of the path downstream per channel, `1` at its\n  upper limit, `-1` at its lower one and `0` free.\n- `engaged`: `true` while the component is in command, per channel.\n- `v`: the reference to follow per channel, `nothing` for none.\n\nSee also [`DiscreteLQRTracker`](@ref), [`AbstractLQRTracker`](@ref).\n",
+          "docstring": "    LQRTracker(; K_fbk, K_fwd, K_int = zero(SMatrix{NU, NZ, Float64}),\n               x_trim = zero(SVector{NX, Float64}), u_trim = zero(SVector{NU, Float64}),\n               z_trim = zero(SVector{NZ, Float64}), Tt = Inf, u_min = -Inf, u_max = Inf,\n               saturation = 0, engaged = true, v = nothing) -> LQRTracker\n    LQRTracker{NX, NU, NZ}(; K_fbk, K_fwd, K_int = zero(SMatrix{NU, NZ, Float64}),\n                           x_trim = zero(SVector{NX, Float64}), u_trim = zero(SVector{NU, Float64}),\n                           z_trim = zero(SVector{NZ, Float64}), Tt = Inf, u_min = -Inf, u_max = Inf,\n                           saturation = 0, engaged = true, v = nothing) -> LQRTracker{NX, NU, NZ}\n\nA continuous [primitive](@ref g-primitive) that runs an LQR tracker about a trim\npoint, with anti-windup.\n\nThe inputs are `x`, the plant state, `z`, the command variables, and `z_ref`,\ntheir reference. The outputs are `u_raw` and `u`, its clamp to `[u_min, u_max]`\nper channel:\n\n    u_raw = u_trim + K_fwd (z_ref - z_trim) - K_fbk (x - x_trim) + u_int\n\nDesign the gains outside, from [`trim!`](@ref Redstone.trim!) and\n[`linearize`](@ref Redstone.linearize).\n\nThe [library component](@ref g-library-component) holds one continuous state, the\nintegral term `u_int`, stored as the field `x`. It is in the units of `u`, with\none channel per control input, and starts at zero. One law moves it:\n\n    u̇_int = ε + (ref - u_raw) / Tt\n\nBy default `ε` is `e = K_int (z_ref - z)` and `ref` is `u`. Give a finite `Tt` with\nthe limits, so that the correction pulls the integral term back while `u` is clamped.\nThe default `Tt = Inf` switches it off, and the integral term winds up.\n\nThree keywords change `ε` and `ref` in each channel, as in [`PID`](@ref). A channel\nwhose `saturation` code has the sign of its `e` takes a zero `ε`, and so does one not\n`engaged`. `v` is a value for `ref` to take in place of `u`. If `saturation` or\n`engaged` is an input, `ref` is `v` only in a channel limited or not engaged. If\nneither is, `ref` is `v` always.\n\nTo engage the tracker without a bump, give `engaged` and `v` as\n[`AsPort()`](@ref Redstone.Library.AsPort) and a short `Tt`, and wire to `v` the\ncommand in force. While not engaged, `u_raw` follows `v` with lag `Tt`.\n\nAny parameter may be an input [port](@ref g-port) in place of a value, as a gain\nschedule needs. `K_fbk = AsPort()` adds the input `K_fbk`, an\n`SMatrix{NU, NX, Float64, NU * NX}`. `linearize` sees the coupling through such a\nport, unless a [`Freeze`](@ref) on the wire drops it. No port's value is checked, so\nkeep a wired `Tt` positive, and finite beside a `v`.\n\nEvery signal is an `SVector`, one of length 1 included. `x` has length `NX`, `z` and\n`z_ref` have `NZ`, and `u`, `u_raw`, `v`, `saturation` and `engaged` have `NU`. The\ncodes are `Int8`, the flags `Bool` and the rest `Float64`.\n\nThe first form reads the three sizes off the matrices and the trims given as values.\nWhere none carries a size, as when the gains are ports, use the second form. The\nfirst is refused there as an `ArgumentError`.\n\nThe input `z` and the ports `saturation`, `engaged`, `v`, `K_int` and `Tt` act on the\nintegral term alone, so each may be computed from the tracker's own `u`. Any other\ninput computed from `u` with no state between closes an\n[algebraic loop](@ref g-algebraic-loop) and is refused as an `AlgebraicCycle`.\n\nA matrix or a vector of the wrong size, a `u_min` above `u_max`, a `Tt` that is not\npositive, and a `v` with an infinite `Tt`, the default included, are each refused as\nan `ArgumentError`, in any channel.\n\nThis tracker publishes no code of its own clamp, and [`DiscreteLQRTracker`](@ref)\ndoes.\n\n# Keywords\n\n- `K_fbk`: the `NU × NX` feedback gain, any `AbstractMatrix` of reals.\n- `K_fwd`: the `NU × NZ` feedforward gain, likewise.\n- `K_int`: the `NU × NZ` integral gain, likewise, zero for no integral action.\n- `x_trim`: the plant state at trim, a vector of length `NX`.\n- `u_trim`: the control input at trim, a vector of length `NU`.\n- `z_trim`: the command variables at trim, a vector of length `NZ`.\n- `Tt`: the time constant of the correction, in seconds, positive, `Inf` to switch it\n  off, a real or one per channel.\n- `u_min`: the lower limit of `u`, a real or one per channel.\n- `u_max`: the upper limit of `u`, a real or one per channel.\n- `saturation`: the code of the path downstream, `1` at its upper limit, `-1` at its\n  lower one and `0` free, a real or one per channel.\n- `engaged`: `true` while the component is in command, one `Bool` or one per channel.\n- `v`: the reference to follow, a real or one per channel, `nothing` for none.\n\nSee also [`DiscreteLQRTracker`](@ref), [`AbstractLQRTracker`](@ref).\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/controllers.jl",
-              "line": 64
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/controllers.jl",
+              "line": 65
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/controllers.jl",
-              "line": 423
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/controllers.jl",
+              "line": 382
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/controllers.jl",
-              "line": 577
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/controllers.jl",
+              "line": 521
             }
           ]
         },
         {
           "name": "Redstone.Library.DiscreteLQRTracker",
-          "docstring": "    DiscreteLQRTracker(; K_fbk, K_fwd, K_int = zero(SMatrix{NU, NZ, Float64}),\n                       x_trim = zero(SVector{NX, Float64}), u_trim = zero(SVector{NU, Float64}),\n                       z_trim = zero(SVector{NZ, Float64}), Tt = Inf, u_min = -Inf, u_max = Inf,\n                       saturation = 0, engaged = true, v = nothing) -> DiscreteLQRTracker\n    DiscreteLQRTracker{NX, NU, NZ}(; K_fbk, K_fwd, K_int = zero(SMatrix{NU, NZ, Float64}),\n                                   x_trim = zero(SVector{NX, Float64}), u_trim = zero(SVector{NU, Float64}),\n                                   z_trim = zero(SVector{NZ, Float64}), Tt = Inf, u_min = -Inf, u_max = Inf,\n                                   saturation = 0, engaged = true, v = nothing) -> DiscreteLQRTracker{NX, NU, NZ}\n\nA discrete [primitive](@ref g-primitive) that runs an LQR tracker about a trim\npoint, with anti-windup.\n\nThe [library component](@ref g-library-component) takes the parameters,\ndefaults, [ports](@ref g-port), outputs and law of [`LQRTracker`](@ref) to the\ndiscrete [tier](@ref g-tier). One [store](@ref g-store) value, the field `s`,\nstands in for its continuous state and is written `u_int` below. `Δt` is the\n[component](@ref g-component)'s own period.\n\nThe inputs are `x`, `z` and `z_ref`. Two outputs come from\n[stage 2](@ref g-stage-function), `u_raw` and `u`, its clamp to\n`[u_min, u_max]` per channel:\n\n    u_raw = u_trim + K_fwd (z_ref - z_trim) - K_fbk (x - x_trim) + u_int\n\nEach [tick](@ref g-tick) moves the integral term by forward Euler and the\ncorrection's exact step:\n\n    u_int⁺ = u_int + Δt ε + β (ref - u_raw),    β = 1 - exp(-Δt / Tt)\n\n`saturation`, `engaged` and `v`, each a value or an input, fill the slots `ε`\nand `ref` over the integrator input `e = K_int (z_ref - z)`. They fill them\nchannel by channel, by the table of [`AbstractAntiWindupController`](@ref).\n\nA channel not engaged freezes without `v` and follows it otherwise. If\n`saturation` or `engaged` is an input, the reference falls back to `u` in each\nchannel that is free. If neither is, `v` is the reference always. All of this is\nas in `LQRTracker`.\n\nA `v` with a `Tt` given infinite in any channel is refused as an\n`ArgumentError`, as in `LQRTracker`. So is a `u_min` above `u_max`, both given\nas values, and so is a `Tt` given as a value and negative in any channel.\n\nEvery `Tt` is stable. `Tt = Inf` switches the correction off. `Tt = 0` is legal\nand brings `u_raw` to the reference plus the tick's integral step `Δt ε` by the\nnext tick. A channel not engaged with a `v` lands `u_raw` on the tick's `v`\none tick later, exact for a constant `v` while the direct terms hold.\n\nThe ports, the parameters and their types, the [`AsPort`](@ref) spelling,\nthe size inference and the explicit spelling, the second form, are those of\n`LQRTracker`, and so are the refusals.\n\nA third output, `saturated`, publishes the `Int8` code of the component's own\nclamp per channel at `SVector{NU, Int8}`. The code is `1` with `u_raw` at or\nabove `u_max`, `-1` at or below `u_min` and `0` between. It comes from stage 2\nwith `u_raw`, so it is the code of the tick's own command, and it flips only on\na tick [boundary](@ref g-boundary).\n\nThe code serves an outer controller in a cascade, wired to its input\n`saturation`, each channel reaching a scalar consumer through\n[`Unpack`](@ref)`{Int8, NU}`. At a tick the two share, the outer controller's\nupdate reads the code of that tick's command. That input is `NoFeedthrough`, so\nthe wire closes no cycle through the outer component's `u`.\n\nThe inputs only the integral term reads are declared\n[`NoFeedthrough`](@ref), as in `LQRTracker`. A `z_ref`,\nor a port the direct law reads, computed memorylessly from the component's own\n`u`, `u_raw` or `saturated` is refused as an `AlgebraicCycle`, and `v` so wired\nis not. A [`UnitDelay`](@ref) on the code's wire breaks such a loop, at one tick\nof delay.\n\n# Keywords\n\n- `K_fbk`: the `NU × NX` feedback gain.\n- `K_fwd`: the `NU × NZ` feedforward gain.\n- `K_int`: the `NU × NZ` integral gain.\n- `x_trim`: the plant state at trim.\n- `u_trim`: the control input at trim.\n- `z_trim`: the command variables at trim.\n- `Tt`: the time constant of the correction per channel, `Inf` to switch it off\n  and `0` to correct within one tick.\n- `u_min`: the lower limit of `u` per channel.\n- `u_max`: the upper limit of `u` per channel.\n- `saturation`: the code of the path downstream per channel, `1` at its\n  upper limit, `-1` at its lower one and `0` free.\n- `engaged`: `true` while the component is in command, per channel.\n- `v`: the reference to follow per channel, `nothing` for none.\n\nSee also [`AbstractLQRTracker`](@ref), [`DiscretePID`](@ref).\n",
+          "docstring": "    DiscreteLQRTracker(; K_fbk, K_fwd, K_int = zero(SMatrix{NU, NZ, Float64}),\n                       x_trim = zero(SVector{NX, Float64}), u_trim = zero(SVector{NU, Float64}),\n                       z_trim = zero(SVector{NZ, Float64}), Tt = Inf, u_min = -Inf, u_max = Inf,\n                       saturation = 0, engaged = true, v = nothing) -> DiscreteLQRTracker\n    DiscreteLQRTracker{NX, NU, NZ}(; K_fbk, K_fwd, K_int = zero(SMatrix{NU, NZ, Float64}),\n                                   x_trim = zero(SVector{NX, Float64}), u_trim = zero(SVector{NU, Float64}),\n                                   z_trim = zero(SVector{NZ, Float64}), Tt = Inf, u_min = -Inf, u_max = Inf,\n                                   saturation = 0, engaged = true, v = nothing) -> DiscreteLQRTracker{NX, NU, NZ}\n\nA discrete [primitive](@ref g-primitive) that runs an LQR tracker about a trim\npoint, with anti-windup.\n\nThis is [`LQRTracker`](@ref) on the discrete [tier](@ref g-tier), with the same\ninputs, parameters, defaults and two forms. See `LQRTracker` for the types and the\nsizes, for how to engage without a bump, and for parameters given as\n[ports](@ref g-port) by [`AsPort`](@ref).\n\nThe inputs are `x`, the plant state, `z`, the command variables, and `z_ref`,\ntheir reference. The outputs are `u_raw`, `u`, its clamp to `[u_min, u_max]` per\nchannel, and `saturated`, the code of that clamp:\n\n    u_raw = u_trim + K_fwd (z_ref - z_trim) - K_fbk (x - x_trim) + u_int\n\nThe discrete state is the integral term `u_int`, stored as the field `s`. It has\none channel per control input and starts at zero. Each [tick](@ref g-tick) moves it,\nwith `Δt` the [component](@ref g-component)'s own period:\n\n    u_int⁺ = u_int + Δt ε + β (ref - u_raw),    β = 1 - exp(-Δt / Tt)\n\n`ε` is `e = K_int (z_ref - z)` and `ref` is `u`, unless `saturation`, `engaged` or\n`v` changes them in a channel, as in `LQRTracker`. Give a finite `Tt` with the\nlimits, since the default `Tt = Inf` switches the correction off and the integral\nterm winds up. The correction is stable at every period. Unlike in `LQRTracker`, `Tt`\nmay be zero, which makes the whole correction in one tick.\n\n`saturated` is an `SVector{NU, Int8}`. Its code is `1` with `u_raw` at or above\n`u_max`, `-1` at or below `u_min` and `0` between. In a cascade, wire it to the input\n`saturation` of the outer controller, whose integral term then stops pushing this one\nfurther into its limit. A scalar controller takes its channel through\n[`Unpack`](@ref)`{Int8, NU}`. At a tick the two share, the outer controller takes the\ncode of that same tick. Negate the code of a channel whose `u` falls as the outer\ncontroller's command rises.\n\nAn input computed from `u`, `u_raw` or `saturated` with no state between closes an\n[algebraic loop](@ref g-algebraic-loop) and is refused as an `AlgebraicCycle`. The\ninput `z` and the ports `saturation`, `engaged`, `v`, `K_int` and `Tt` are exempt, as\nin `LQRTracker`. A [`UnitDelay`](@ref) on the wire breaks such a loop, at one tick of\ndelay.\n\nThe refusals are those of `LQRTracker`, save that `Tt` is refused only when negative.\n\n# Keywords\n\n- `K_fbk`: the `NU × NX` feedback gain.\n- `K_fwd`: the `NU × NZ` feedforward gain.\n- `K_int`: the `NU × NZ` integral gain, zero for no integral action.\n- `x_trim`: the plant state at trim.\n- `u_trim`: the control input at trim.\n- `z_trim`: the command variables at trim.\n- `Tt`: the time constant of the correction per channel, in seconds, `Inf` to switch\n  it off and `0` to correct within one tick.\n- `u_min`: the lower limit of `u` per channel.\n- `u_max`: the upper limit of `u` per channel.\n- `saturation`: the code of the path downstream per channel, `1` at its\n  upper limit, `-1` at its lower one and `0` free.\n- `engaged`: `true` while the component is in command, per channel.\n- `v`: the reference to follow per channel, `nothing` for none.\n\nSee also [`AbstractLQRTracker`](@ref), [`DiscretePID`](@ref).\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/controllers.jl",
-              "line": 64
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/controllers.jl",
+              "line": 65
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/controllers.jl",
-              "line": 698
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/controllers.jl",
+              "line": 623
             },
             {
               "function": "s_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/controllers.jl",
-              "line": 697
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/controllers.jl",
+              "line": 622
             }
           ]
         },
         {
           "name": "Redstone.Library.Fn",
-          "docstring": "    Fn{U, Y}(f) -> Fn{U, Y}\n    Fn{U}(f) -> Fn{U, U}\n\nA continuous [primitive](@ref g-primitive) that publishes a function of its one\ninput as its one output.\n\nThe one input, `u`, is typed `U`, and the one output, `y`, is typed `Y`, the\ntwo parameters as written. It publishes `y = f(u)`, and a wire names its\n[ports](@ref g-port) as in `\"fn/u\"` and `\"fn/y\"`. `Fn{U}(f)` is `Fn{U, U}(f)`.\nThe port types are never read off `f`, so `f` returns a `Y`. Nothing converts\nat nominal, so a value of another type is refused as `ConformanceFailure`, at\nbuild for the value the build reads and as a `StepError` carrying it on a later\nstep.\n\nThe [library component](@ref g-library-component) is the one-input\n[`Junction`](@ref) with its input bare. It spells a step between two children\nthat wires cannot, such as a unit conversion or a sign flip. It is not a gain.\nEach instance is a separate [component](@ref g-component) and costs a build\nentry, a cell, a gather and a scatter, so a one-line expression is cheaper\ninside the consumer's own stage.\n\n`f` runs under every [activation](@ref g-activation) of the build, a `Dual` one\nincluded. A `Y` wrapped in [`Pinned`](@ref) declares an output that carries no\npartials. `f` must then drop them itself, as [`Freeze`](@ref) does for a\n`Float64` or an `SArray`. An `f` that passes them on is refused as\n`ConformanceFailure` by the first build, linearization or trim that runs it\nunder a `Dual` activation.\n\nThe function holds no state and declares no [events](@ref g-state-event), so a\ndiscontinuity written into it lands wherever it falls inside a step, as in a\n`Junction`.\n\n# Examples\n\n```jldoctest\njulia> import Redstone: Simulation, init!, set, signal\n\njulia> import Redstone.Library: Fn\n\njulia> sim = Simulation(Fn{Float64, Bool}(>(0.0)); h_max = 1//10);\n\njulia> init!(sim, set(u = 1.5));\n\njulia> signal(sim, \"\")\ntrue\n```\n",
+          "docstring": "    Fn{U, Y}(f) -> Fn{U, Y}\n    Fn{U}(f) -> Fn{U, U}\n\nA continuous [primitive](@ref g-primitive) that publishes a function of its one\ninput as its one output.\n\nThe one input, `u`, is typed `U`, and the one output, `y`, is typed `Y`. Use it to\nconvert a value between two children, as `Fn{Float64}(deg2rad)` does for a unit or\n`Fn{Float64}(-)` for a sign. Where you write the consumer, put the expression in its\nown [stage](@ref g-stage-function) instead, which costs less than a separate\n[component](@ref g-component).\n\n`f` returns a `Y`. Nothing converts, so a value of another type is refused as\n`ConformanceFailure`, at build for the value the build reads and as a `StepError`\ncarrying it for a later one.\n\n[`linearize`](@ref Redstone.linearize), [`trim!`](@ref Redstone.trim!) and the method\n[`Rodas5P`](@ref Redstone.Rodas5P) call `f` with a `Dual`. An `f` that accepts a\n`Float64` alone, such as a table of another package, drops the partials and pins the\noutput, as in `Fn{Float64, Pinned{Float64}}(u -> table(drop_partials(u)))` with\n[`Pinned`](@ref) and [`drop_partials`](@ref). No derivative then passes through it. An\n`f` that keeps its partials under a `Pinned` output is refused as\n`ConformanceFailure` once the model runs at a `Dual`.\n\nAn `f` that jumps where a continuous input passes a value does so inside a\n[step](@ref g-step), which can cost accuracy with no warning, as\n[`Junction`](@ref) explains.\n\n# Examples\n\n```jldoctest\njulia> import Redstone: Simulation, init!, set, signal\n\njulia> import Redstone.Library: Fn\n\njulia> sim = Simulation(Fn{Float64, Bool}(>(0.0)); h_max = 1//10);\n\njulia> init!(sim, set(u = 1.5));\n\njulia> signal(sim, \"\")\ntrue\n```\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/junctions.jl",
-              "line": 213
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/junctions.jl",
+              "line": 209
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/junctions.jl",
-              "line": 214
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/junctions.jl",
+              "line": 210
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/junctions.jl",
-              "line": 212
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/junctions.jl",
+              "line": 208
             }
           ]
         },
@@ -3635,148 +3635,148 @@
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/junctions.jl",
-              "line": 282
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/junctions.jl",
+              "line": 278
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/junctions.jl",
-              "line": 283
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/junctions.jl",
+              "line": 279
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/junctions.jl",
-              "line": 281
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/junctions.jl",
+              "line": 277
             }
           ]
         },
         {
           "name": "Redstone.Library.Select",
-          "docstring": "    Select{V, K}() -> Select{V, K}\n\nA continuous [primitive](@ref g-primitive) that publishes one of its inputs,\npicked by an enum input.\n\n`K` is an enum type. The component has one input per instance of `K`, named\nafter the instance and typed `V`, and the input `select`, a `K`. The one output,\n`y`, is typed `V`. It is the input that `select` names, so over\n`@enum Leg CLIMB CRUISE` a wire reads `\"sel/CRUISE\"`. The\n[library component](@ref g-library-component) is stateless.\n\nThe output reads every input. A `select` wired from a memoryless function of the\noutput therefore closes an [algebraic loop](@ref g-algebraic-loop), which the\nbuild refuses as `AlgebraicCycle`. A linearization takes no partials through\n`select`, and the picked input's partials pass through.\n\nThe component declares no [event](@ref g-state-event), so the jump in the output\nlands where `select` changes. A `select` published from a mode, or held between\n[ticks](@ref g-tick), changes on a [boundary](@ref g-boundary) and the jump is\nclean. One computed from a continuous quantity inside a\n[stage body](@ref g-stage-function) changes inside a step and smears that step.\n\nAn abstract `K`, or an enum with an instance named `select`, is refused as an\n`ArgumentError`.\n\nSee also [`Switch`](@ref).\n",
+          "docstring": "    Select{V, K}() -> Select{V, K}\n\nA continuous [primitive](@ref g-primitive) that publishes one of its inputs,\npicked by an enum input.\n\n`K` is an enum type. The [component](@ref g-component) has one input per instance\nof `K`, named after the instance and typed `V`, and the input `select`, a `K`. The\none output, `y`, is typed `V`. It is the input that `select` names, so over\n`@enum Leg CLIMB CRUISE` a wire reads `\"sel/CRUISE\"`. The\n[library component](@ref g-library-component) is stateless.\n\nTake `select` from an output that changes only at a [boundary](@ref g-boundary), such\nas one that publishes a mode or a discrete component's. One computed from a\ncontinuous quantity in a [stage](@ref g-stage-function) changes inside a\n[step](@ref g-step), which can cost accuracy with no warning.\n\nThe output reads every input. A `select` wired from a memoryless function of the\noutput therefore closes an [algebraic loop](@ref g-algebraic-loop), which the\nbuild refuses as `AlgebraicCycle`. A linearization takes no partials through\n`select`, and the picked input's partials pass through.\n\nAn abstract `K`, or an enum with an instance named `select`, is refused as an\n`ArgumentError`.\n\nSee also [`Switch`](@ref).\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/junctions.jl",
-              "line": 367
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/junctions.jl",
+              "line": 358
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/junctions.jl",
-              "line": 371
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/junctions.jl",
+              "line": 362
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/junctions.jl",
-              "line": 366
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/junctions.jl",
+              "line": 357
             }
           ]
         },
         {
           "name": "Redstone.Library.Sequence",
-          "docstring": "    Sequence(; times, values, localized::Bool = true) -> Sequence\n\nA continuous [primitive](@ref g-primitive) that publishes a schedule of values,\nswitching at each of its breakpoints.\n\nIts one output, `y`, publishes `values[1]` before `times[1]`, `values[k + 1]`\nfrom `times[k]` until `times[k + 1]`, and the last value from the last\nbreakpoint on. The [library component](@ref g-library-component) has no inputs\nand no continuous state, and is a [`Step`](@ref) at one breakpoint.\n\nIts one mode, the field `m`, counts the breakpoints passed. One\n[state event](@ref g-state-event), `advance`, fires when `t` reaches the next\nbreakpoint and sets the count to every breakpoint at or before `t`.\n\n`values` broadcast to one shape and type, the parameter `V`, `Float64` or an\n`SArray` of `Float64`, so a scalar pairs with a vector and integer values\nqualify. The output is [pinned](@ref g-walked) at `V`, so it carries zero\npartials under every [activation](@ref g-activation).\n\n`localized` picks the detection policy.\n[Localized](@ref g-localized), each breakpoint divides the step at its crossing, so\ntwo breakpoints inside one step each land at their own time.\n[Non-localized](@ref g-non-localized), each jump lands on the first\n[boundary](@ref g-boundary) at or after its breakpoint, and breakpoints passed\ninside one step advance together there.\n\nThe breakpoints at or before `t₀` are passed at\n[boundary zero](@ref g-boundary-zero), and the output starts at the value that\nfollows them.\n\n`times` that do not ascend strictly or hold a `NaN`, or a count of `values`\nother than `N + 1`, are refused as an `ArgumentError`.\n\n# Keywords\n\n- `times`: the `N` breakpoints, strictly ascending, any times.\n- `values`: the `N + 1` values.\n- `localized`: `true` for localized breakpoints, `false` for non-localized\n  ones.\n",
+          "docstring": "    Sequence(; times, values, localized::Bool = true) -> Sequence\n\nA continuous [primitive](@ref g-primitive) that publishes a schedule of values,\nswitching at each of its breakpoints.\n\nIts one output, `y`, publishes `values[1]` before `times[1]`, `values[k + 1]`\nfrom `times[k]` until `times[k + 1]`, and the last value from the last\nbreakpoint on. The breakpoints at or before `t₀` are passed at\n[boundary zero](@ref g-boundary-zero), and the output starts at the value that\nfollows them.\n\nBy default the jumps are [localized](@ref g-localized). Each lands at its breakpoint\nand divides the [step](@ref g-step) there, two inside one step included. With\n`localized = false` they are [non-localized](@ref g-non-localized). Each lands on the\nfirst [boundary](@ref g-boundary) at or after its breakpoint, and breakpoints passed\ninside one step advance together there.\n\n`values` broadcast to one shape and type, `Float64` or an `SArray` of `Float64`, so a\nscalar pairs with a vector and integer values qualify. The output is\n[pinned](@ref g-walked) at that type and carries no partials.\n\n`times` that do not ascend strictly or hold a `NaN`, or a count of `values`\nother than `N + 1`, are refused as an `ArgumentError`.\n\nThe [state event](@ref g-state-event) `advance` makes each jump, and the mode, the\nfield `m`, counts the breakpoints passed.\n\n# Keywords\n\n- `times`: the `N` breakpoints, strictly ascending, any times.\n- `values`: the `N + 1` values.\n- `localized`: `true` for localized breakpoints, `false` for non-localized\n  ones.\n",
           "locations": [
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/sources.jl",
-              "line": 187
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/sources.jl",
+              "line": 175
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/sources.jl",
-              "line": 185
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/sources.jl",
+              "line": 173
             },
             {
               "function": "m_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/sources.jl",
-              "line": 186
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/sources.jl",
+              "line": 174
             },
             {
               "function": "state_events",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/sources.jl",
-              "line": 195
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/sources.jl",
+              "line": 183
             }
           ]
         },
         {
           "name": "Redstone.Library.Backlash",
-          "docstring": "    Backlash(; width, s0 = 0.0) -> Backlash\n\nA discrete [primitive](@ref g-primitive) that holds its output inside a deadband\nabout it and moves it with the input outside.\n\nThe output `y` holds while the input `u` stays within half of `width` of it,\nand follows `u` at that offset once `u` moves further. One [store](@ref g-store)\nvalue, the field `s`, holds the previous output, and each [tick](@ref g-tick)\nstores `y`:\n\n    y = clamp(s, u - width / 2, u + width / 2)\n\nOver an `SArray` the deadband is componentwise.\n\n`y` reads `u`, so the [library component](@ref g-library-component) has\n[feedthrough](@ref g-feedthrough). A loop closed on it through a memoryless path\nis refused as `AlgebraicCycle`. A [`UnitDelay`](@ref) after the component breaks\nthat loop, and lags the output by one tick at every rate.\n\nThe width, the state and both [ports](@ref g-port) share one type, the parameter\n`V`, `Float64` or an `SArray` of `Float64`, the broadcast of `width` and `s0` to\none shape, so a scalar width pairs with a vector `s0` and integer values\nqualify. A `width` that is not positive in every component is refused as an\n`ArgumentError`. The width stays at `Float64` whatever scalar the model runs at.\n\n# Keywords\n\n- `width`: the full width of the deadband, positive.\n- `s0`: the previous output at the first tick, so the output at `t₀` already\n  sits within half a width of the input.\n\nSee also [`RateLimiter`](@ref).\n",
+          "docstring": "    Backlash(; width, s0 = 0.0) -> Backlash\n\nA discrete [primitive](@ref g-primitive) that moves its output only when its\ninput leaves a deadband about that output.\n\nThe output `y` holds while the input `u` stays within half of `width` of it, and\nfollows `u` at that distance once `u` moves further. At each\n[tick](@ref g-tick), from the previous output `s`:\n\n    y = clamp(s, u - width / 2, u + width / 2)\n\nThe component has [feedthrough](@ref g-feedthrough). A loop closed on it through a\nmemoryless path is refused as `AlgebraicCycle`. A [`UnitDelay`](@ref) in the loop\nbreaks it, at one tick of lag.\n\n`u` and `y` are a `Float64`, or an `SArray` of `Float64` where a keyword is an\narray. The keywords broadcast to one shape, so a scalar width serves a whole\nvector and a vector width gives each element its own. Any other real or array is\nconverted. A `width` that is not positive in every element is refused as an\n`ArgumentError`.\n\n# Keywords\n\n- `width`: the full width of the deadband, positive.\n- `s0`: the previous output at the first tick, so that tick's output already sits\n  within half a width of the input.\n\nSee also [`RateLimiter`](@ref).\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/discrete.jl",
-              "line": 312
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/discrete.jl",
+              "line": 284
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/discrete.jl",
-              "line": 313
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/discrete.jl",
+              "line": 285
             },
             {
               "function": "s_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/discrete.jl",
-              "line": 311
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/discrete.jl",
+              "line": 283
             }
           ]
         },
         {
           "name": "Redstone.Library.LimitedDoubleIntegrator",
-          "docstring": "    LimitedDoubleIntegrator(; lower, upper, q0 = zero(lower), v0 = zero(lower), localized::Bool = true) -> LimitedDoubleIntegrator\n\nA continuous [primitive](@ref g-primitive) that publishes the double time\nintegral of its input, its position held between two limits.\n\nThe [library component](@ref g-library-component) is a mechanical stop. It holds\na named continuous state of two leaves, the position `q` and the velocity `v`.\nIts one input `u` is the acceleration, with `q̇ = v` and `v̇ = u` while free and\nboth zero while saturated. The outputs `out` and `velocity` publish `q` and `v`\nfrom [stage 1](@ref g-stage-function).\n\nFour [state events](@ref g-state-event) move the mode, the field `m`, a signed\n`Int8` code with the sign of the limit in force. The code is `-1` at `lower`,\n`0` free and `+1` at `upper`.\n\n- `hit_upper` and `hit_lower` fire when `q` reaches a limit. They are\n  [localized](@ref g-localized). They write `q` to the limit exactly, zero `v`\n  and saturate, so the stop absorbs the impact.\n- `leave_upper` and `leave_lower` fire when `u` turns strictly back into the\n  range, and they free the component from rest. An input of exactly zero at a\n  limit keeps it saturated.\n\nA component that reaches a limit while `u` already points back into the range\nsaturates and frees at the same [boundary](@ref g-boundary), so it leaves the\nlimit from rest. An input that turns outward again after a leave, even within\nthe same step, stops the component on the limit.\n\nThe output `saturation` publishes the code from stage 1, so it has no\n[feedthrough](@ref g-feedthrough). It serves an anti-windup consumer. The code\nchanges only when an event fires, and so only on a declared boundary.\n\n`localized` picks how the leave events fire. With `true`, a departure ends the\nstep at the input's zero crossing, at the cost of root-finding and a split step.\nWith `false`, the leave events are\n[non-localized](@ref g-non-localized), and a departure costs neither. It fires\nat the first boundary after `u` points back into the range, at the latest the\nend of that step. `q` and `v` stay on the limit until then. From then on `v`\ncarries an offset of about `a h² / 2` at most, to leading order in `h`, with `a`\nthe input's slope at its zero crossing and `h` the step. `q` carries an offset\nthat grows by as much per unit time. The next limit removes both.\n\nOver an `SArray`, the limits, the leaves and the codes are componentwise,\n`velocity` publishes an `SArray` of the same shape and `saturation` one of\n`Int8`. The integrator declares one copy of each event per component, named\n`hit_upper_1` to `hit_upper_N`, then `hit_lower_i`, `leave_upper_i` and\n`leave_lower_i`. Each copy acts on its own component.\n\nA `q0` outside the limits is clamped at [boundary zero](@ref g-boundary-zero)\nwith `v` zeroed. A `q0` on a limit with `v0` pointing back into the range starts\nfree and keeps `v0`. At rest there, the initial mode agrees with the initial\ninput.\n\n`q0`, `v0`, `lower` and `upper` broadcast to one shape and type, the parameter\n`V`, `Float64` or an `SArray` of `Float64`, so a scalar limit pairs with a\nvector and integer values qualify. A `lower` not below `upper`, componentwise\nover an `SArray`, is refused as an `ArgumentError`.\n\n# Keywords\n\n- `lower`: the lower limit on `q`, below `upper`.\n- `upper`: the upper limit on `q`.\n- `q0`: the initial value of `q`.\n- `v0`: the initial value of `v`.\n- `localized`: `true` for localized leave events, `false` for non-localized\n  ones.\n\nSee also [`LimitedIntegrator`](@ref), [`Integrator`](@ref).\n",
+          "docstring": "    LimitedDoubleIntegrator(; lower, upper, q0 = zero(lower), v0 = zero(lower),\n                            localized::Bool = true) -> LimitedDoubleIntegrator\n\nA continuous [primitive](@ref g-primitive) that publishes the double time\nintegral of its input, its position held between two limits.\n\nThe component is a mechanical stop. Its input `u` is an acceleration. Its\ncontinuous state holds the position `q`, which starts at `q0`, and the velocity\n`v`, which starts at `v0`, with `q̇ = v` and `v̇ = u` while free and both zero\nwhile held at a limit. It has three outputs, none with\n[feedthrough](@ref g-feedthrough).\n\n- `out`: the position `q`.\n- `velocity`: the velocity `v`.\n- `saturation`: an `Int8` code, `1` while held at `upper`, `-1` while held at\n  `lower` and `0` while free.\n\nA controller can gate its own integrator on the code against windup. The mode `m`\nholds the same code.\n\nThe component meets and leaves a limit by [state events](@ref g-state-event).\n\n- When `q` reaches a limit, it is set to the limit exactly, `v` is set to zero and\n  both are held. The stop absorbs the impact, with no rebound. The event is\n  [localized](@ref g-localized), so it takes effect at the crossing.\n- When `u` turns strictly back into the range, the component leaves from rest. It\n  leaves at once where `u` already points back on arrival. A `u` of exactly zero\n  keeps it held.\n\n`localized` sets how it leaves. By default the [step](@ref g-step) is divided at\nthe instant `u` crosses zero, which takes root-finding. With `false` that cost\ngoes, and the component leaves at the next [boundary](@ref g-boundary), up to one\nstep late. With a smooth `u`, each such departure can leave an error in `v` of\nsecond order in the step's length, and one in `q` that grows with time. Both stay\nuntil the next limit.\n\nA `q0` outside the limits is clamped at [boundary zero](@ref g-boundary-zero),\nand `v` is set to zero. A `q0` on a limit with `v0` pointing back into the range\nstarts free and keeps `v0`.\n\n`u`, `out` and `velocity` are a `Float64`, or an `SArray` of `Float64` where `q0`,\n`v0` or a limit is an array, and `saturation` is then an `SArray` of `Int8`. The\nfour keywords broadcast to one shape, so a scalar limit serves a whole vector.\nEach element meets its limits by itself. Any other real or array is converted. A\n`lower` not below `upper` in every element is refused as an `ArgumentError`.\n\n# Keywords\n\n- `lower`: the lower limit on `q`, below `upper`.\n- `upper`: the upper limit on `q`.\n- `q0`: the initial value of `q`.\n- `v0`: the initial value of `v`.\n- `localized`: `true` to leave a limit at the instant `u` turns back, `false` to\n  leave at the next boundary.\n\nSee also [`LimitedIntegrator`](@ref), [`Integrator`](@ref).\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/continuous.jl",
-              "line": 322
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/continuous.jl",
+              "line": 284
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/continuous.jl",
-              "line": 323
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/continuous.jl",
+              "line": 285
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/continuous.jl",
-              "line": 320
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/continuous.jl",
+              "line": 282
             },
             {
               "function": "m_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/continuous.jl",
-              "line": 321
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/continuous.jl",
+              "line": 283
             },
             {
               "function": "state_events",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/continuous.jl",
-              "line": 339
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/continuous.jl",
+              "line": 301
             }
           ]
         },
         {
           "name": "Redstone.Library.Comparator",
-          "docstring": "    Comparator(; threshold = nothing, lower = nothing, upper = nothing,\n               localized::Bool = true) -> Comparator\n\nA continuous [primitive](@ref g-primitive) that publishes whether its input has\nrisen past a threshold, with optional hysteresis.\n\nIts input is `u`, and its one output, `y`, is a `Bool` published from\n[stage 1](@ref g-stage-function) by the mode, the field `m`. The mode is an\n`Int8` code, `0` below and `1` above. Two [state events](@ref g-state-event)\nmove it. `switch_on` fires when `u` rises to `upper` while below, and\n`switch_off` when `u` falls strictly below `lower` while above. At\n`lower == upper` the [library component](@ref g-library-component) is a plain\nthreshold and publishes `u ≥ threshold`. Between them it holds its last value,\nwhich is the hysteresis.\n\nThe output is [pinned](@ref g-walked) at `Bool`, and it changes only when an\nevent fires, so only on a [boundary](@ref g-boundary). It is the declared way to\nfeed a [`Switch`](@ref)'s `select` from a continuous quantity, and the switch's\njump then lands where the comparator's event lands. `y` reads no input, so the\ncomponent has no [feedthrough](@ref g-feedthrough).\n\n`localized` picks the detection policy.\n[Localized](@ref g-localized), each switch divides the step at the crossing.\n[Non-localized](@ref g-non-localized), each switch lands on the first\nboundary that observes it.\n\nOver an `SArray`, the thresholds and the codes are componentwise, and `y` is an\n`SArray` of `Bool` of the same shape. The comparator declares `N` copies of the\ntwo events, one per component, named `switch_on_1` to `switch_on_N`, then\n`switch_off_i`. Each copy acts on its own component.\n\nThe component starts below. An input already at or above `upper` at `t₀`\nswitches the component on at [boundary zero](@ref g-boundary-zero).\n\nA plain comparator takes `threshold` alone. Hysteresis takes `lower` and `upper`\ntogether and without `threshold`. Any other combination of the three keywords,\nor a `lower` above `upper`, is refused as an `ArgumentError`.\n\n`lower` and `upper` broadcast to one shape and type, the parameter `V`, which\nthe input `u` shares, `Float64` or an `SArray` of `Float64`, so a scalar pairs\nwith a vector and integer values qualify.\n\n# Keywords\n\n- `threshold`: the threshold of a plain comparator, which sets both `lower` and\n  `upper`.\n- `lower`: the threshold `u` falls below for the output to turn `false`, at most\n  `upper`, componentwise over an `SArray`.\n- `upper`: the threshold `u` rises to for the output to turn `true`.\n- `localized`: `true` for localized switches, `false` for non-localized\n  ones.\n\nSee also [`Relay`](@ref), [`Switch`](@ref).\n",
+          "docstring": "    Comparator(; threshold = nothing, lower = nothing, upper = nothing,\n               localized::Bool = true) -> Comparator\n\nA continuous [primitive](@ref g-primitive) that publishes whether its input has\nrisen past a threshold, with optional hysteresis.\n\nIts input is `u`, and its one output, `y`, is a `Bool`. A plain comparator takes\n`threshold` alone and publishes `u ≥ threshold`. Hysteresis takes `lower` and\n`upper` together instead. `y` then turns `true` when `u` rises to `upper` and\n`false` when `u` falls strictly below `lower`. Between the two it holds its last\nvalue.\n\n`y` changes only on a [boundary](@ref g-boundary). Use it to feed a\n[`Switch`](@ref)'s `select` from a continuous quantity. The switch's jump then lands\nwhere `y` changes. `localized` picks the boundary.\n[Localized](@ref g-localized), each change divides the [step](@ref g-step) at the\ncrossing. [Non-localized](@ref g-non-localized), it lands on the first boundary that\nobserves the crossing.\n\n`y` is published from the mode, the field `m`, an `Int8` code that is `0` below and\n`1` above. It reads no input, so the [library component](@ref g-library-component)\nhas no [feedthrough](@ref g-feedthrough). The mode starts below. An input already at\nor above `upper` at `t₀` turns `y` to `true` at\n[boundary zero](@ref g-boundary-zero).\n\nTwo [state events](@ref g-state-event) move the mode, `switch_on` and `switch_off`.\nOver an `SArray` the thresholds and the codes are componentwise, and `y` is an\n`SArray` of `Bool` of the same shape. Each component then has its own two events,\nnamed `switch_on_1` to `switch_on_N`, then `switch_off_i`.\n\n`lower` and `upper` broadcast to one shape and type, the parameter `V`, which\nthe input `u` shares, `Float64` or an `SArray` of `Float64`, so a scalar pairs\nwith a vector and integer values qualify.\n\nAny other combination of `threshold`, `lower` and `upper`, or a `lower` above\n`upper`, is refused as an `ArgumentError`.\n\n# Keywords\n\n- `threshold`: the threshold of a plain comparator, which sets both `lower` and\n  `upper`.\n- `lower`: the threshold `u` falls below for the output to turn `false`, at most\n  `upper`, componentwise over an `SArray`.\n- `upper`: the threshold `u` rises to for the output to turn `true`.\n- `localized`: `true` for localized switches, `false` for non-localized\n  ones.\n\nSee also [`Relay`](@ref), [`Switch`](@ref).\n",
           "locations": [
             {
               "function": "u_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/discontinuities.jl",
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/discontinuities.jl",
               "line": 8
             },
             {
               "function": "y_types",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/discontinuities.jl",
-              "line": 152
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/discontinuities.jl",
+              "line": 147
             },
             {
               "function": "x_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/discontinuities.jl",
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/discontinuities.jl",
               "line": 6
             },
             {
               "function": "m_init",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/discontinuities.jl",
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/discontinuities.jl",
               "line": 7
             },
             {
               "function": "state_events",
-              "file": "<depot>/packages/Redstone/VpQLt/src/library/discontinuities.jl",
-              "line": 154
+              "file": "<depot>/packages/Redstone/8cZx0/src/library/discontinuities.jl",
+              "line": 149
             }
           ]
         }
