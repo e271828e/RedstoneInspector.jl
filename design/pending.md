@@ -128,8 +128,6 @@ documentation's restructuring into one spec, one log and `rules/`.
   too.
   - An output of a closed assembly has a filled square even where a stage 1
     output feeds it (§3.3), and a filled square elsewhere means stage 2.
-  - With `face:` alone in the search field the tree goes blank, with neither
-    the outline nor a result (`Search.svelte`, `listing`).
   - The note of a lost level (§5.14) stays when a selection shows another
     level. It is false where the path still exists and became a primitive.
   - A push of a failure without a structure, such as a wiring mistake, drops the

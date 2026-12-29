@@ -1922,6 +1922,7 @@ match any of the three. A prefix narrows a term to one:
 ### The results
 
 **The results take the outline's place while the field has the focus** (I-054).
+A query without a term, such as `face:` alone, leaves the outline there.
 When the focus leaves, the outline returns with its marks and the query stands.
 For the query `h`, the example gives:
 

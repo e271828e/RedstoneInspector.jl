@@ -1,7 +1,7 @@
 <script lang="ts">
   // The search field at the top of the tree pane and its results (§5.7):
   // the list stands in the outline's place while the field has focus
-  // and a query stands; arrows move, Enter selects as a tree click does, Escape
+  // and the query has a term; arrows move, Enter selects as a tree click does, Escape
   // clears.
   import { tick } from "svelte";
   import type { Selection } from "../lib/detail";
@@ -13,7 +13,7 @@
     model: Model;
     level: string;
     query: string;
-    /** The hits of the standing query, undefined without one. */
+    /** The hits of the standing query, undefined while it has no term. */
     found: Found | undefined;
     /** The results list is showing, in the outline's place. */
     listing?: boolean;
@@ -27,7 +27,7 @@
   let active = $state(0);
   let list = $state<HTMLElement>();
   $effect(() => {
-    listing = focused && query.trim() !== "";
+    listing = focused && found !== undefined;
   });
 
   const isFace = (h: NodeHit | FaceHit): h is FaceHit => "side" in h;

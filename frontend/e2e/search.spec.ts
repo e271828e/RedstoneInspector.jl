@@ -171,11 +171,12 @@ test("rates: hold marks fast and slow with one beneath each, and fast/outer once
   await expect(page.locator('g.block.search-under[data-id="fast/outer"]')).toHaveCount(1);
 });
 
-test("flight_modes: a prefix with no text after it is no term, so the query lists, dims and marks nothing", async ({ page }) => {
+test("flight_modes: a prefix with no text after it is no term, so the query lists, dims and marks nothing and the outline stays", async ({ page }) => {
   await drop(page, "flight_modes");
   for (const q of ["face:", "path:", "type:", "face: type:"]) {
     await search(page, q);
     await expect(page.locator(".results")).toHaveCount(0);
+    await expect(rows(page)).toHaveCount(7);
     await expect(canvas(page)).not.toHaveClass(/searching/);
     await expect(page.locator("nav.tree .row.hit")).toHaveCount(0);
   }
