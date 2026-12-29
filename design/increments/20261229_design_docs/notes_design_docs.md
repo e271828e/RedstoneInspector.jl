@@ -26,7 +26,7 @@ the core's structure: one spec, one log, `pending.md` and `design/rules/`.
 5. The work runs through subagents, by the stages below. Nothing merges
    before the user's clearance.
 
-## Proposed, for the user to confirm with the outline
+## Confirmed by the user on 2026-12-29, with the outline
 
 - **P1.** The spec is normative for the page and the package. The core's spec
   wins on the format. Without this, code has nothing to deviate from.
@@ -47,8 +47,8 @@ the core's structure: one spec, one log, `pending.md` and `design/rules/`.
 
 | Stage | Who | State |
 |---|---|---|
-| 1. The outline, the table, the brief | coordinator | written, for the user's review |
-| 2. The pilot, chapter 4 | one high-tier agent | |
+| 1. The outline, the table, the brief | coordinator | done, approved by the user on 2026-12-29 |
+| 2. The pilot, chapter 4 | one high-tier agent | launched on 2026-12-29 |
 | 3. The other chapters | three high-tier agents, in parallel | |
 | 4. Assembly and rulings | coordinator, user | |
 | 5. The rules files and the facts that go to the source | one high-tier agent | |
@@ -63,7 +63,7 @@ only the session that launched it, so the break falls between stages.
 
 - **Citations.** About 200 lines outside `design/` name a record, in 103
   files of the source and tests. Another 73 lines cite "answer N" without
-  naming one, so the record comes from the lines around it. Some 25 cite an
+  naming one, so the record comes from the lines around it. Some 30 cite an
   increment's ruling by number, and those stay when they name the increment.
 - **Roadmap entries with no other record.** The pin to `ecf2bb7`, the pin to
   `ecc8e52`, whose folder holds probes alone, the library's icons and perhaps
