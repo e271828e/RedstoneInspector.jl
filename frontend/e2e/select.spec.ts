@@ -1,7 +1,7 @@
 // Single selection and hover (§5.4, §3.14)
 // on flight_modes's root.
 import { test } from "@playwright/test";
-import { clickWire, drop, expect, selected, shot, wirePoint } from "./fixtures";
+import { clickWire, drop, expect, openPath, selected, shot, wirePoint } from "./fixtures";
 
 test.beforeEach(async ({ page }) => {
   await drop(page, "flight_modes");
@@ -73,4 +73,14 @@ test("hovering a wire marks it and its two port squares at half strength", async
 test("a child block's hover title is its path and qualified name on two lines", async ({ page }) => {
   // the qualified name is plant's `type`, as its `types` row names it
   expect(await page.locator('g.block[data-id="plant"] > title').textContent()).toBe("plant\nRedstoneExamples.Longitudinal");
+});
+
+test("the hover titles: a port's its path, at the root and below, a pin's its name, a wire's its two ends", async ({ page }) => {
+  const title = (sel: string) => page.locator(`${sel} > title`).textContent();
+  expect(await title('rect.port[data-port="plant|out|h"]')).toBe("plant/h");
+  expect(await title('path.wire-hit[data-hit="sensing|in|h"]')).toBe("plant/h → sensing/h");
+  await openPath(page, "sensing");
+  expect(await title('rect.port[data-port="sensing/imu|in|q"]')).toBe("sensing/imu/q");
+  expect(await title('g.block.pin[data-id="⟨in⟩q"]')).toBe("q");
+  expect(await title('path.wire-hit[data-hit="sensing/imu|in|q"]')).toBe("q (level input) → sensing/imu/q");
 });

@@ -86,7 +86,7 @@ export function routeDrawing(model: Model, r: Traced, level: string): RouteDrawi
 }
 
 /** A face as the status line spells it: a root face by its name, another as `path/port`. */
-export const faceText = (f: Face) => (f.path === "" ? f.port : `${f.path}/${f.port}`);
+export const faceText = (f: Pick<Face, "path" | "port">) => (f.path === "" ? f.port : `${f.path}/${f.port}`);
 
 /** The status line: "tracing `<face>`: N consumers across K levels". */
 export const routeStatus = (origin: Face, r: Route): string =>

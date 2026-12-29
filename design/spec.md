@@ -782,9 +782,10 @@ A hover title gives the whole text of what lies under the pointer.
 | under the pointer | title |
 |---|---|
 | a block | its path, then its alias or type with the module, on two lines |
-| a face or a pin | its name |
-| a pinned mark | the face's name and "pinned" |
-| a wire | its two ends, as `motor speed → filter u` or `load (level input) → motor load` |
+| a port | its path, as `motor/speed` |
+| a pin | its name |
+| a pinned mark | the title of its port or pin, and "pinned" |
+| a wire | its two ends, as `motor/speed → filter/u` or `load (level input) → motor/load` |
 | an icon | the display name that it replaces, and a `Constant`'s whole value |
 | a region | the container's path and "(folder)" |
 

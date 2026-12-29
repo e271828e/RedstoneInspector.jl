@@ -126,8 +126,6 @@ documentation's restructuring into one spec, one log and `rules/`.
   that they are a task of their own. An item that cites
   a section is stated there as the page behaves, so its fix changes the spec
   too.
-  - A port's hover title gives `u` and not its path, and a wire's writes
-    `motor speed` for `motor/speed` (§3.9).
   - A double-click on an ancestor's tree row selects the child on the path for
     the root alone (§5.3).
   - An output of a closed assembly has a filled square even where a stage 1

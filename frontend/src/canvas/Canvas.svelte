@@ -32,7 +32,7 @@
   import type { Lit } from "../lib/focus";
   import type { Overlay, Severity } from "../lib/diagnostics";
   import type { Face } from "../lib/resolve";
-  import { originOf, type RouteDrawing } from "../lib/routes";
+  import { faceText, originOf, type RouteDrawing } from "../lib/routes";
   import { follow as followView, type Box } from "../lib/navigate";
   import { legendText } from "../lib/timing";
   import { centreOn, fitBeside, pan, viewRect, zoomAt, type Point, type Rect, type View } from "../lib/view";
@@ -409,12 +409,12 @@
     const n = tree.byPath.get(p)!;
     return n.alias ?? n.type;
   };
-  /** A wire endpoint as text: a pin by its face name, a block by its path and port. */
+  /** A wire endpoint as text: a pin by its face name, a block's port by its path. */
   function endText(e: LevelEnd): string {
     const b = shown?.level.blocks.find((x) => x.id === e.block);
     if (b?.role === "in") return `${e.port} (level input)`;
     if (b?.role === "out") return `${e.port} (level output)`;
-    return `${e.block || "/"} ${e.port}`;
+    return faceText({ path: e.block, port: e.port });
   }
   /** The route's origin on this level: a pin's block id, or a child's port id. */
   const originBlock = $derived(routeDrawn?.origin === undefined ? undefined : parsePortId(routeDrawn.origin).block);
@@ -748,12 +748,13 @@
                 {@const id = portId(b.id, p.side, p.name)}
                 {@const west = p.side === "in"}
                 {@const nameX = west ? PAD : box.width - PAD}
-                {@render port(b.id, id, p.x, p.y, p.name, !west && isStage1(b, p.name))}
+                {@const title = faceText({ path: b.path, port: p.name })}
+                {@render port(b.id, id, p.x, p.y, title, !west && isStage1(b, p.name))}
                 <text class="face" x={nameX} y={p.y + 4} text-anchor={west ? "start" : "end"} style="font:{FACE_FONT}">{p.name}</text>
                 {#if isPinned(tree, b, p.side, p.name)}
                   {@const w = textWidth(p.name, FACE_FONT)}
                   <path class="pinned" data-port={id} d={markD(west ? nameX + w + MARK / 2 : nameX - w - MARK / 2, p.y)}>
-                    <title>{p.name} pinned</title>
+                    <title>{title} pinned</title>
                   </path>
                 {/if}
               {/each}
@@ -887,7 +888,7 @@
   </g>
 {/snippet}
 
-{#snippet port(block: string, id: string, x: number, y: number, name: string, open: boolean)}
+{#snippet port(block: string, id: string, x: number, y: number, title: string, open: boolean)}
   {@const c = portClass(id)}
   <rect class="port-halo" class:on={c.selected || c.marked || c["route-origin"]} class:half={c.hover || c["marked-hover"]}
         class:dashed={c["search-hit"] && !c.selected && !c.marked}
@@ -899,7 +900,7 @@
     oncontextmenu={(e) => contextmenu(e, { kind: "port", id })}
     onpointerenter={() => (hovered = { kind: "port", id })}
     onpointerleave={() => (hovered = { kind: "block", id: block })}
-  ><title>{name}</title></rect>
+  ><title>{title}</title></rect>
 {/snippet}
 
 <style>
