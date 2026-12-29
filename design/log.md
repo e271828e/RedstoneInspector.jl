@@ -47,7 +47,7 @@ spec, from the design records that the spec replaced.
 | [I-034](#i-034--name-every-timing-quantity-by-its-symbol) | Name every timing quantity by its symbol | ratified |
 | [I-035](#i-035--derive-the-seconds-and-the-hyperperiod-in-the-page-as-exact-fractions) | Derive the seconds and the hyperperiod in the page, as exact fractions | ratified |
 | [I-036](#i-036--let-a-deployment-add-columns-to-a-builds-tables) | Let a deployment add columns to a build's tables | ratified |
-| [I-037](#i-037--show-the-steps-floor-and-the-attempt-budget-only-where-the-method-uses-them) | Show the step's floor and the attempt budget only where the method uses them | ratified |
+| [I-037](#i-037--show-an-adaptive-methods-parameters-only-where-the-method-uses-them) | Show an adaptive method's parameters only where the method uses them | ratified |
 | [I-038](#i-038--give-the-grid-report-a-section-of-its-own-in-sentences) | Give the grid report a section of its own, in sentences | ratified |
 | [I-039](#i-039--give-the-chart-a-row-for-each-distinct-pair-in-base-ticks) | Give the chart a row for each distinct pair in base ticks | ratified |
 | [I-040](#i-040--draw-the-timeline-whole-or-omit-it-past-500-base-ticks) | Draw the timeline whole, or omit it past 500 base ticks | ratified |
@@ -918,23 +918,23 @@ show.
   reader, over the same components.
 - *A section in the root's pane:* the pane changes with the open level.
 
-### I-037 — Show the step's floor and the attempt budget only where the method uses them
+### I-037 — Show an adaptive method's parameters only where the method uses them
 
 **Status.** ratified
 
 **Position.** The timing tab's head list holds the algorithm with `h_max` on one
-line and `Δt_base` on the next. `h_min` and `attempt_budget` join the first line
-under an algorithm that proposes its steps, and no other.
+line and `Δt_base` on the next. `h_min`, `h_max_start` and `attempt_budget` join
+the first line under an algorithm that proposes its steps, and no other.
 
 **Spec.** §4.3
 
-**Rationale.** A fixed-step method uses neither quantity. The core's rule that
+**Rationale.** A fixed-step method uses none of the three. The core's rule that
 the descriptor carries what `show` prints (D-467) binds the file, which still
-holds both. The base tick keeps a line of its own, so that a deployment that
+holds them. The base tick keeps a line of its own, so that a deployment that
 binds none loses the line and nothing else.
 
 **Rejected.**
-- *Superseded position — both under every algorithm, as `show` prints them:* the
+- *Superseded position — all of them under every algorithm, as `show` prints them:* the
   reader takes a parameter that plays no part for one that does.
 - *`Δt_base` in the chart's section:* a model with nothing discrete has no such
   section, and its deployment can still hold a base tick.

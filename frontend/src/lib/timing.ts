@@ -66,6 +66,8 @@ export interface Bound {
   base?: Q;
   hMax: Q;
   hMin?: Q;
+  /** The longest first step of a run under a method that proposes its steps. */
+  hMaxStart?: Q;
   anchors: { D: number; phi: number }[];
 }
 
@@ -75,6 +77,7 @@ export function boundOf(model: Model): Bound | undefined {
   const b = d.deployment;
   return {
     base: b.dt_base && fromRational(b.dt_base), hMax: fromRational(b.h_max), hMin: b.h_min && fromRational(b.h_min),
+    hMaxStart: b.h_max_start && fromRational(b.h_max_start),
     anchors: [{ D: 1, phi: 0 }, ...b.schedule.anchors],
   };
 }
@@ -256,8 +259,8 @@ export interface HeadItem {
 
 /**
  * The head list of a deployment's tab: the method's line, the algorithm with its step bounds and budget, then the base
- * tick's, absent where the file holds none. `h_min` and `attempt_budget` show for a proposing algorithm alone; the event
- * parameters head the events tab (`events.ts`). Undefined for a build.
+ * tick's, absent where the file holds none. `h_min`, `h_max_start` and `attempt_budget` show for a proposing algorithm
+ * alone; the event parameters head the events tab (`events.ts`). Undefined for a build.
  */
 export function headList(model: Model): HeadItem[][] | undefined {
   const bound = boundOf(model), d = model.descriptor;
@@ -268,6 +271,7 @@ export function headList(model: Model): HeadItem[][] | undefined {
       { label: "algorithm", value: algorithm.text },
       { label: "h_max", value: seconds(bound.hMax) },
       ...(algorithm.proposes && bound.hMin ? [{ label: "h_min", value: seconds(bound.hMin) }] : []),
+      ...(algorithm.proposes && bound.hMaxStart ? [{ label: "h_max_start", value: seconds(bound.hMaxStart) }] : []),
       ...(algorithm.proposes ? [{ label: "attempt_budget", value: `${attempt_budget}` }] : []),
     ],
     ...(bound.base ? [[{ label: "Δt_base", value: seconds(bound.base) }]] : []),

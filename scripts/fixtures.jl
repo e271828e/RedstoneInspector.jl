@@ -110,6 +110,9 @@ write_fixture("discrete_root_deployment", Deployment(build(Synthetic.ZOH()); h_m
 write_fixture("event_root", Synthetic.Bouncer(0.8))
 # The pin to 8f25b20's rulings 7 and 12: a Δt_base finer than the coarsest admissible, every factor 1.
 write_fixture("fine_base_deployment", Deployment(build(Synthetic.fine_base()); h_max = 1//100, Δt_base = 1//100))
+# The same model under a method that proposes its steps, with a floor and a bound on the first step.
+write_fixture("adaptive_deployment", Deployment(build(Synthetic.fine_base()); h_max = 1//100, h_min = 1//400,
+                                                h_max_start = 1//200, algorithm = Redstone.BS3()))
 for base_name in ("failure_cycle", "failure_structure", "failure_nested", "failure_probe", "failure_user_types", "failure_refused")
     write_failure_fixture(base_name, getfield(Synthetic, Symbol(base_name))())
 end

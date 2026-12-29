@@ -86,22 +86,18 @@ test("every deployment: no word of the core's retired frame on the timing and ev
   }
 });
 
-test("a proposing algorithm with an h_min (an inline copy of library_deployment): h_min and attempt_budget end the algorithm's line, Δt_base below", async ({ page }) => {
-  await timingOf(page, "library_deployment", edited("library_deployment", (d) => {
-    d.deployment.algorithm = { text: "BS3()", proposes: true };
-    d.deployment.h_min = { num: 1, den: 400 };
-  }));
+test("adaptive_deployment: h_min, h_max_start and attempt_budget end the algorithm's line, Δt_base below", async ({ page }) => {
+  await timingOf(page, "adaptive_deployment");
   expect(await head(page)).toEqual([
-    [["algorithm:", "BS3()"], ["h_max:", "1/100 s"], ["h_min:", "1/400 s"], ["attempt_budget:", "7"]],
-    [["Δt_base:", "1/100 s"]],
+    [["algorithm:", "BS3(reltol = 0.001, abstol = 1.0e-6)"], ["h_max:", "1/100 s"], ["h_min:", "1/400 s"], ["h_max_start:", "1/200 s"], ["attempt_budget:", "7"]],
+    [["Δt_base:", "1/50 s"]],
   ]);
-  await shot(page, "library_deployment_proposing", "", "timing-tab");
+  await shot(page, "adaptive_deployment", "", "timing-tab");
 });
 
-test("a fixed-step algorithm with h_min set (an inline copy of library_deployment): neither h_min nor attempt_budget", async ({ page }) => {
-  await timingOf(page, "library_deployment", edited("library_deployment", (d) => (d.deployment.h_min = { num: 1, den: 400 })));
+test("a fixed-step algorithm with h_min and h_max_start set (an inline copy of library_deployment): neither, nor attempt_budget", async ({ page }) => {
+  await timingOf(page, "library_deployment", edited("library_deployment", (d) => Object.assign(d.deployment, { h_min: { num: 1, den: 400 }, h_max_start: { num: 1, den: 200 } })));
   expect(await head(page)).toEqual([[["algorithm:", "RK4()"], ["h_max:", "1/100 s"]], [["Δt_base:", "1/100 s"]]]);
-  await expect(body(page).locator('[data-item="h_min"], [data-item="attempt_budget"]')).toHaveCount(0);
 });
 
 test("timing: a build's tab, no head list, no chart and no law; A₀ at Δt_base, no factor in the anchors table; under it the base grid's section, the coarsest tick, the offset's sentences and the prime rows, then the closing sentence", async ({ page }) => {

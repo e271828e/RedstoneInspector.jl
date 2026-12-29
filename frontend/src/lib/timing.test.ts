@@ -224,21 +224,17 @@ describe("the head list (§4.3)", () => {
   it("a build has no head list", () => {
     expect(headList(fixtureModel("timing"))).toBeUndefined();
   });
-  it("a proposing method's line ends in h_min and attempt_budget (an inline copy)", () => {
-    const proposing = edited("library_deployment", (d) => {
-      d.deployment.algorithm = { text: "BS3(reltol = 1.0e-6, abstol = 1.0e-9)", proposes: true };
-      d.deployment.h_min = { num: 1, den: 400 };
-    });
-    expect(headList(proposing)).toEqual([
+  it("adaptive_deployment: a proposing method's line ends in h_min, h_max_start and attempt_budget", () => {
+    expect(headList(fixtureModel("adaptive_deployment"))).toEqual([
       [
-        { label: "algorithm", value: "BS3(reltol = 1.0e-6, abstol = 1.0e-9)" }, { label: "h_max", value: "1/100 s" },
-        { label: "h_min", value: "1/400 s" }, { label: "attempt_budget", value: "7" },
+        { label: "algorithm", value: "BS3(reltol = 0.001, abstol = 1.0e-6)" }, { label: "h_max", value: "1/100 s" }, { label: "h_min", value: "1/400 s" },
+        { label: "h_max_start", value: "1/200 s" }, { label: "attempt_budget", value: "7" },
       ],
-      [{ label: "Δt_base", value: "1/100 s" }],
+      [{ label: "Δt_base", value: "1/50 s" }],
     ]);
   });
-  it("a fixed-step method with h_min set shows neither h_min nor attempt_budget (an inline copy)", () => {
-    const m = edited("library_deployment", (d) => (d.deployment.h_min = { num: 1, den: 400 }));
+  it("a fixed-step method with h_min and h_max_start set shows neither, nor attempt_budget (an inline copy)", () => {
+    const m = edited("library_deployment", (d) => Object.assign(d.deployment, { h_min: { num: 1, den: 400 }, h_max_start: { num: 1, den: 200 } }));
     expect(headList(m)!.flat().map((x) => x.label)).toEqual(["algorithm", "h_max", "Δt_base"]);
   });
 });

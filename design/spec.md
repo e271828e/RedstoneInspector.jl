@@ -147,8 +147,8 @@ carries every such fact, or the facts from which a reader derives it exactly
 (the core's D-467). It leaves out the build's list of activations, so the page
 has none. The page drops more in two places:
 
-- a deployment's `h_min` and `attempt_budget`, under an algorithm that does not
-  propose its steps (§4.3);
+- a deployment's `h_min`, `h_max_start` and `attempt_budget`, under an algorithm
+  that does not propose its steps (§4.3);
 - the clocks of a model in which nothing is discrete (§4.6).
 
 The core's spec rules the format, and it wins wherever this spec disagrees with
@@ -1282,13 +1282,14 @@ method's quantities stand together on the first, and the base tick stands on the
 second:
 
 ```
-algorithm: BS3(reltol = 1.0e-6, abstol = 1.0e-9)   h_max: 1/100 s   h_min: 1/400 s   attempt_budget: 7
+algorithm: BS3(reltol = 1.0e-6, abstol = 1.0e-9)   h_max: 1/100 s   h_min: 1/400 s   h_max_start: 1/200 s   attempt_budget: 7
 Δt_base: 1/100 s
 ```
 
-**`h_min` and `attempt_budget` show only under an algorithm that proposes its
-steps** (I-037). A fixed-step method uses neither, although `show` prints both
-where the deployment holds them. The second line is absent where the deployment
+**`h_min`, `h_max_start` and `attempt_budget` show only under an algorithm that
+proposes its steps** (I-037). `h_max_start` bounds a run's first step (the core's
+§9.2). A fixed-step method uses none of the three, although `show` prints each
+that the deployment holds. The second line is absent where the deployment
 binds no base tick. The event parameters head the events tab (§5.12).
 
 ### The anchors

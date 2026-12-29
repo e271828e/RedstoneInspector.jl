@@ -1,0 +1,302 @@
+{
+  "format_version": {
+    "major": 6,
+    "minor": 1
+  },
+  "redstone_version": "0.1.0",
+  "kind": "deployment",
+  "name": "adaptive_deployment",
+  "deployment": {
+    "build": {
+      "structure": {
+        "nodes": [
+          {
+            "path": "",
+            "class": "assembly",
+            "type": "Redstone.Group",
+            "signature": "Redstone.Group",
+            "inputs": [
+              {
+                "name": "in"
+              }
+            ],
+            "outputs": [
+              {
+                "name": "out"
+              }
+            ],
+            "wires": [
+              {
+                "from": {
+                  "path": "",
+                  "port": "in"
+                },
+                "to": {
+                  "path": "hold",
+                  "port": "in"
+                }
+              },
+              {
+                "from": {
+                  "path": "hold",
+                  "port": "out"
+                },
+                "to": {
+                  "path": "",
+                  "port": "out"
+                }
+              }
+            ],
+            "parameters": [
+              {
+                "name": "local_wires",
+                "value": "()"
+              },
+              {
+                "name": "input_wires",
+                "value": "(\"in\"=>\"hold/in\",)"
+              },
+              {
+                "name": "output_wires",
+                "value": "(\"hold/out\"=>\"out\",)"
+              },
+              {
+                "name": "sample_times.hold",
+                "value": "Absolute(1//50, 0//1)"
+              }
+            ]
+          },
+          {
+            "path": "hold",
+            "field": "children",
+            "key": "hold",
+            "class": "primitive",
+            "tier": "discrete",
+            "timing": {
+              "anchor": 1,
+              "D": 1,
+              "phi": 0
+            },
+            "rates": [
+              {
+                "scope": "",
+                "key": "hold",
+                "dt": {
+                  "num": 1,
+                  "den": 50
+                },
+                "tau": {
+                  "num": 0,
+                  "den": 1
+                }
+              }
+            ],
+            "type": "Main.Synthetic.ZOH",
+            "signature": "Main.Synthetic.ZOH",
+            "inputs": [
+              {
+                "name": "in",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false,
+                "no_feedthrough": false
+              }
+            ],
+            "outputs": [
+              {
+                "name": "out",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              }
+            ],
+            "parameters": []
+          }
+        ],
+        "root_inputs": [
+          {
+            "name": "in",
+            "type": "Float64",
+            "kind": {
+              "kind": "float"
+            },
+            "pinned": true,
+            "pinned_by": [
+              {
+                "path": "hold",
+                "port": "in"
+              }
+            ]
+          }
+        ],
+        "anchors": [
+          {
+            "dt": {
+              "num": 1,
+              "den": 50
+            },
+            "tau": {
+              "num": 0,
+              "den": 1
+            },
+            "scope": "",
+            "key": "hold"
+          }
+        ],
+        "scopes": [],
+        "grid": {
+          "admissible": {
+            "num": 1,
+            "den": 50
+          },
+          "pool": [
+            {
+              "anchor": 1,
+              "kind": "period",
+              "factor": 1
+            }
+          ],
+          "primes": [
+            {
+              "prime": 2,
+              "power": 1,
+              "suppliers": [
+                1
+              ]
+            },
+            {
+              "prime": 5,
+              "power": 2,
+              "suppliers": [
+                1
+              ]
+            }
+          ]
+        },
+        "types": [
+          {
+            "name": "Redstone.Group",
+            "docstring": "    Group\n\nAn [assembly](@ref g-assembly) written as a value, the form an assembly takes\nunless domain code needs its type.\n\nIts constructor takes the children and the wires between them. To dispatch on an\nassembly, write a struct instead, with [`local_wires`](@ref) and the other\ndeclarations as its methods.\n\nA child goes by its key in `children` everywhere a child is named.\n\n- In a wire, as in `\"ctl/u\" => \"plant/u\"`.\n- In a rate, as in `sample_times = (ctl = Relative(2),)`.\n- In a [condition](@ref g-condition), as in `at(\"ctl\", …)`.\n- In a read, as in `signal(sim, \"plant\", :y)`.\n\nA struct of your own gets such bare names from [`transparent_container`](@ref).\n\n`sample_times = (children = Relative(2),)` gives every child one rate. The build\nrefuses it as `RatesViolation` where a child is a continuous\n[primitive](@ref g-primitive).\n",
+            "locations": [
+              {
+                "function": "sample_times",
+                "file": "<depot>/packages/Redstone/8cZx0/src/assembly.jl",
+                "line": 840
+              },
+              {
+                "function": "local_wires",
+                "file": "<depot>/packages/Redstone/8cZx0/src/assembly.jl",
+                "line": 837
+              },
+              {
+                "function": "input_wires",
+                "file": "<depot>/packages/Redstone/8cZx0/src/assembly.jl",
+                "line": 838
+              },
+              {
+                "function": "output_wires",
+                "file": "<depot>/packages/Redstone/8cZx0/src/assembly.jl",
+                "line": 839
+              },
+              {
+                "function": "transparent_container",
+                "file": "<depot>/packages/Redstone/8cZx0/src/assembly.jl",
+                "line": 841
+              }
+            ]
+          },
+          {
+            "name": "Main.Synthetic.ZOH",
+            "docstring": "A sample-and-hold, discrete and stateless.",
+            "locations": [
+              {
+                "function": "u_types",
+                "file": "<repo>/scripts/synthetic.jl",
+                "line": 188
+              },
+              {
+                "function": "y_types",
+                "file": "<repo>/scripts/synthetic.jl",
+                "line": 189
+              },
+              {
+                "function": "s_init",
+                "file": "<repo>/scripts/synthetic.jl",
+                "line": 187
+              }
+            ]
+          }
+        ]
+      },
+      "outputs": {
+        "order": [
+          "hold"
+        ],
+        "components": [
+          {
+            "path": "hold",
+            "stage1": [],
+            "stage2": [
+              "out"
+            ]
+          }
+        ]
+      },
+      "events": {
+        "components": [
+          {
+            "path": "hold",
+            "events": [],
+            "bundle": []
+          }
+        ]
+      },
+      "warnings": []
+    },
+    "h_max": {
+      "num": 1,
+      "den": 100
+    },
+    "dt_base": {
+      "num": 1,
+      "den": 50
+    },
+    "h_min": {
+      "num": 1,
+      "den": 400
+    },
+    "h_max_start": {
+      "num": 1,
+      "den": 200
+    },
+    "algorithm": {
+      "text": "BS3(reltol = 0.001, abstol = 1.0e-6)",
+      "proposes": true
+    },
+    "firing_budget": 4,
+    "localization_reltol": 1.0e-6,
+    "localization_budget": 8,
+    "attempt_budget": 7,
+    "schedule": {
+      "anchors": [
+        {
+          "D": 1,
+          "phi": 0
+        }
+      ],
+      "rows": [
+        {
+          "path": "hold",
+          "D": 1,
+          "phi": 0
+        }
+      ],
+      "scopes": []
+    },
+    "warnings": []
+  }
+}

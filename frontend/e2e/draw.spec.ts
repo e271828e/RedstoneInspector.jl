@@ -109,6 +109,7 @@ const TABLE: Record<string, Record<string, Pins>> = {
   discrete_root_deployment: { "": row(3, 2, 1, 1, 0, 0, 1) },
   event_root: { "": row(2, 1, 0, 1, 0, 1, 0) },
   fine_base_deployment: { "": row(3, 2, 1, 1, 0, 0, 1) },
+  adaptive_deployment: { "": row(3, 2, 1, 1, 0, 0, 1) },
   failure_refused: { "": row(5, 3, 0, 2, 0, 0, 1) },
   failure_user_types: { "": row(5, 5, 2, 1, 1, 0, 1), ctl: row(4, 3, 2, 1, 0, 0, 0) },
 };
