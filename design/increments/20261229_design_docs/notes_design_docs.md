@@ -32,11 +32,14 @@ reviewer of stage 6.
 **The user's approvals, 2026-12-29.** The outline, the six proposals, the
 `pending.md` bullet and the pilot: "Yes to all." The chapter's style, the nine
 log entries, the seven writers, the page's wording (C5) and this handover:
-"Yes to both." Nothing else is approved. The merge, any push and any commit in
+"Yes to both." The list of stage 4: the 13 faults go to `pending.md` as a
+task of their own, the four promises are dropped, and the coordinator drafts
+the text for the core's §13.9, which the user reviews before anything changes
+in the core's repo. Nothing else is approved. The merge, any push and any commit in
 the core's repo wait for a clearance of their own.
 
-**Open for the user.** The list "For the user, at stage 4" below. Nothing on
-it stops stage 3.
+**Open for the user.** The draft for the core's §13.9, items 18 to 24 of the
+list "For the user, at stage 4". The rest of the list is ruled.
 
 **Not checked.** No test ran in this work. The pilot cites tests as evidence
 because they exist and say so. The coordinator checked its worked example, its
