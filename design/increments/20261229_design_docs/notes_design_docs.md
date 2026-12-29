@@ -7,74 +7,32 @@ The eight design records, the glossary, the roadmap, `rules.md`,
 `frontend/MAP.md`, `frontend/PROTOCOL.md` and `CONTRIBUTING.md` give way to
 the core's structure: one spec, one log, `pending.md` and `design/rules/`.
 
-## Handover, 2026-12-29
+## State
 
-From the session `redstone-design-docs`, at about 400k tokens of context.
-This section is the successor's starting point. Rewrite it at the next
-handover.
+Closed on 2026-12-29. The user cleared the merge and the push of the inspector's
+master, the push of the core's `17eeb993`, which clarifies its §13.9, and a
+commit in the core for the pointers to the files that went. The gate passed on
+`16bac87`, with 131 Julia tests, 939 unit tests, 890 browser checks and 4
+skipped, 2 checks in `npm run live` and no drift of the fixtures. The commit
+after it touches this folder alone.
 
-**Read, in order:** this file, `outline.md`, `brief_writers.md`,
-`answers_map.md`, then `drafts/chapter_4.md` and `drafts/log_4.md`. The
-core's `Redstone.jl/design/rules/increment_rules.md` rules the pipeline and
-the context limits. Leave the old records to the writers, since they are 500 KB.
-
-**State.** Everything is committed. The branch `design-docs` is not pushed.
-Master is four commits ahead of `origin/master`, also not pushed. Two of them,
-`c33ac75` and `d2b401f`, are this work's bullet in `pending.md`, and the other
-two were there before. No agent runs, and no source or test has changed.
-
-**Next step.** The user's clearance of the report. Then delete `drafts/`,
-fast-forward master to the branch, push if the user says so, and clear the
-worktree and the branch. The gate passed on `cb432ff`, with 131 Julia tests, 939
-unit tests, 890 browser checks and 4 skipped, 2 checks in `npm run live` and no
-drift of the fixtures. It ran again on the branch's tip after master was merged
-in.
-
-About 30 comments in `frontend/` cite a ruling or a reading of an increment
-without naming it, as they did before this work. They stay.
-
-The two reviews are `review_findings.md` and `review_findings_2.md`.
-Every finding was applied but G13, whose two reasons have sources, at
-`live_session.md` line 131 and in the notes of `inspector_07_overlays`, reading
-1. F7 and G2 are also in `pending.md`, as faults of the page. The reviews did not
-read the bodies of about half the browser checks that the claims cite.
-
-**The user's approvals, 2026-12-29.** The outline, the six proposals, the
-`pending.md` bullet and the pilot: "Yes to all." The chapter's style, the nine
-log entries, the seven writers, the page's wording (C5) and this handover:
-"Yes to both." The list of stage 4: the 13 faults go to `pending.md` as a
-task of their own, the four promises are dropped, and the coordinator drafts
-the text for the core's §13.9, which the user reviews before anything changes
-in the core's repo. The text for
-the core's §13.9 and its commit, not pushed: "Yes". Nothing else is approved. The merge, any push and any commit in
-the core's repo wait for a clearance of their own.
-
-**Open for the user.** Nothing. The text for the core's §13.9 landed on the core's local
-master at `17eeb993`, its battery passed, not pushed. The 13 faults are a bullet
-of `pending.md`.
-
-**Not checked.** No test ran in this work. The pilot cites tests as evidence
-because they exist and say so. The coordinator checked its worked example, its
-constants, the head list and its citations of the core, and did not recheck
-its 79 claims one by one. That is the cold review's.
-
-**Other sessions.** `implicit-sandbox-opus-5` takes timings on this machine
-and was promised that no Julia process, docs battery or docs build starts
-while the word `quiet` stands in
-`/Users/miguel/.julia/dev/Redstone.jl-worktrees/machine.lock/holder`. At the
-handover it held the lock without that word. The writers do not disturb it.
-The gate of stage 7 does, so look at the lock first. Every worktree under
-`Redstone.jl-worktrees/` belongs to others.
-
-**To clear at the end.** `drafts/`, this branch and its worktree,
-`/Users/miguel/.julia/dev/RedstoneInspector.jl-worktrees/design_docs`.
+- The two reviews are `review_findings.md` and `review_findings_2.md`. Every
+  finding was applied but G13, whose two reasons have sources, at
+  `live_session.md` line 131 and in the notes of `inspector_07_overlays`,
+  reading 1. The reviews did not read the bodies of about half the browser
+  checks that the claims cite.
+- The writers' drafts, claims and terms are deleted. Their last text is at
+  `16bac87`, under `drafts/`.
+- About 30 comments in `frontend/` cite a ruling or a reading of an increment
+  without naming it, as they did before this work.
 
 ## Files in this folder
 
 - `outline.md`: the spec's sections and the other files.
 - `answers_map.md`: where each old answer and each old file goes.
 - `brief_writers.md`: the brief that every writer of the spec shares.
-- `drafts/`: the writers' output, deleted before the merge.
+- `review_findings.md`, `review_findings_2.md`: the cold review.
+- `draft_core_13_9.md`: the text that the core's §13.9 took.
 
 ## Agreed with the user on 2026-12-29
 
@@ -116,7 +74,7 @@ The gate of stage 7 does, so look at the lock first. Every worktree under
 | 5. The rules files and the facts that go to the source | one high-tier agent | done |
 | 6. The cold review, for rules lost or changed | one fresh high-tier agent | done in two parts, 24 findings, all settled |
 | 7. The citations, the check tool, then the gate | one mid-tier agent; the page's wording of C5 lands here | done |
-| 8. The closing | coordinator, user | **waiting for the user's clearance** |
+| 8. The closing | coordinator, user | done |
 
 The coordinator hands over to a fresh session after stage 2. An agent answers
 only the session that launched it, so the break falls between stages.
