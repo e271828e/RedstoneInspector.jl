@@ -19,9 +19,9 @@ core's `Redstone.jl/design/rules/increment_rules.md` rules the pipeline and
 the context limits. Leave the old records to the writers, since they are 500 KB.
 
 **State.** Everything is committed. The branch `design-docs` is not pushed.
-Master is three commits ahead of `origin/master`, also not pushed. One of
-them, `c33ac75`, is this work's bullet in `pending.md`, and the other two were
-there before. No agent runs, and no source or test has changed.
+Master is four commits ahead of `origin/master`, also not pushed. Two of them,
+`c33ac75` and `d2b401f`, are this work's bullet in `pending.md`, and the other
+two were there before. No agent runs, and no source or test has changed.
 
 **Next step.** Launch the writers of stage 3, three or four at a time, by the
 brief's table. The user has approved them. Neighbours share sources, so A, C,
