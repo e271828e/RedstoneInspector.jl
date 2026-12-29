@@ -10,8 +10,8 @@ the page, `scripts/` the fixture script.
 ## The two repos
 
 - `design/spec.md` is normative for the page and the package. The core's
-  `design/spec.md` rules the descriptor's format and wins on it; its §13.9
-  and its D-432 to D-434 are the place. A ruling that touches the format or
+  `design/spec.md` rules the descriptor's format and wins on it. The core's
+  §13.9 and D-432 to D-434 are the place. A ruling that touches the format or
   the framework lands there first, and the files here follow.
 - A bare `§N` is a section of this repo's spec and `I-nnn` an entry of its
   log. The core's are written "the core's §N" and `D-nnn`.
@@ -39,8 +39,8 @@ the page, `scripts/` the fixture script.
 | the committed fixtures and the schema copy, and the script that writes them | `frontend/fixtures/`, `frontend/schema/`; `scripts/` |
 | the user's documentation | `README.md`, and the help page inside the bundle |
 
-The older notes, briefs and log entries of either repo cite design records
-such as `workspace.md` answer 9. The spec replaced those records. Their last
+The older notes, briefs and log entries of either repo cite eight design
+records by a file name and an answer's number. The spec replaced those records. Their last
 text is at `2879bfd`, and
 `design/increments/20261229_design_docs/answers_map.md` leads from each
 answer to its new home. Before 2026-11-04 the records lived in the core repo

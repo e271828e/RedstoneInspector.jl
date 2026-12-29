@@ -396,9 +396,10 @@ can steer from the code.
 **The page computes every drawing and stores none** (I-009). It lays out one
 level at a time, with each child assembly as a closed block. The layout is made
 by ELK, a layout library. It places the blocks in columns from left to right and
-routes the wires at right angles. Input pins take the first column and output
-pins the last (§3.4). No block moves by hand. The same level always gives the
-same drawing, so a push that leaves a level alone leaves its drawing alone.
+routes the wires at right angles. **The page draws that result itself, with no
+diagram library** (I-093). Input pins take the first column and output pins the
+last (§3.4). No block moves by hand. The same level always gives the same
+drawing, so a push that leaves a level alone leaves its drawing alone.
 
 The code steers the layout through declaration order, which is the order of a
 struct's fields, of a `Group`'s children and of each list of wires. Where the
