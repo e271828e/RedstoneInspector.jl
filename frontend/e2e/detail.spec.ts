@@ -278,6 +278,14 @@ test.describe("flight_modes", () => {
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("plant");
   });
 
+  test("the copy button writes the root's path as the pane spells it", async ({ page, context, browserName }) => {
+    test.skip(browserName === "firefox", "clipboard permissions are Chromium's");
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await pane(page).locator("button.copy").click();
+    await expect(pane(page).locator("button.copy")).toHaveText("Copied");
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("/");
+  });
+
   test("a location click writes its file label to the clipboard", async ({ page, context, browserName }) => {
     test.skip(browserName === "firefox", "clipboard permissions are Chromium's");
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);

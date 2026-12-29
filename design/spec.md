@@ -1737,7 +1737,8 @@ member   keyed container filters, key h
 ### A node
 
 The header holds the segment and the display name, then the path with a button
-that copies it. The root's segment is the model's label, and its path reads `/`.
+that copies it. The root's segment is the model's label. Its path reads `/`, and
+the button copies that.
 
 The facts follow, each label with a hover title that says what it means:
 

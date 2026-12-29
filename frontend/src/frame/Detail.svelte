@@ -69,7 +69,7 @@
   <h2><span class="segment">{segment}</span> <span class="name">{name}</span></h2>
   <div class="path-line">
     <code class="path" title={path || "/"}>{@render slashed(path || "/")}</code>
-    <button class="copy" title="Copy the path" onclick={() => copy(path)}>{copied === path ? "Copied" : "Copy"}</button>
+    <button class="copy" title="Copy the path" onclick={() => copy(path || "/")}>{copied === (path || "/") ? "Copied" : "Copy"}</button>
     {#if opens}<button class="open-level" title={`Open ${segment} as the level`} onclick={() => onopen(path)}>Open</button>{/if}
     {#if mark}<span class="level-mark">open level</span>{/if}
     {#if traces}{@render traceButton()}{/if}
