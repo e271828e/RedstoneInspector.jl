@@ -9,3 +9,4 @@ frontend/playwright-report/
 .DS_Store
 node_modules/
 bundle.tar.gz
+design/*.pdf

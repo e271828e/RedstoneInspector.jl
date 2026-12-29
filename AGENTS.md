@@ -90,5 +90,8 @@ under `design/inspector/`.
   part of each frontend increment.
 - The gate is `design/rules/code_rules.md`'s "The checks". CI runs it in
   four jobs, then `release` and `pages` on master.
+- A local, unversioned post-commit hook rebuilds the PDFs
+  (`make -C design/tools/pdf`) when a commit touches the spec or the log.
+  Git ignores them.
 - `Manifest.toml`, `frontend/dist/`, `node_modules/` and the generated
   types are never committed.

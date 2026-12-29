@@ -1,0 +1,17 @@
+# Pandoc's defaults for the PDFs of the spec and the log. The page's geometry and
+# the font size live here, and the other styling in style.typ. Build through the
+# Makefile, which gives the theme's path.
+from: gfm
+pdf-engine: typst
+filters:
+  - citations.lua
+  - tablewidths.lua
+include-in-header:
+  - style.typ
+variables:
+  papersize: a4
+  margin:
+    x: 2cm
+    y: 2.2cm
+  fontsize: 12pt
+  linkcolor: '\#1F4E9E'
