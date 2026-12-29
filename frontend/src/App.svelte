@@ -104,15 +104,17 @@
     : focus === "diagnostic" ? litBy(model!, session.level, focusedDiagnostic!)
     : focus === "legend" ? legendLit(model!, session.level, legendFocus!) : undefined,
   );
-  // A focus or a search with nothing on the open level dims nothing there, and the status bar says why.
+  // A focus or a search with nothing on the open level dims nothing there, and the status bar says why. Under such a
+  // focus a search still dims, so the bar gives the focus's reason alone.
   const unlit = $derived(!!lit && !lit.blocks.size && !lit.wires.size && !lit.ports.size);
   const hitless = $derived(!!hits && !hits.blocks.size && !hits.under.size && !hits.ports.size);
-  const focusNote = $derived(
-    !unlit ? (hitless && !focus ? "the search has no hit on this level, so nothing dims" : undefined)
-    : focus === "route" ? "the route does not cross this level, so nothing dims"
-    : focus === "diagnostic" ? "the focused diagnostic has nothing on this level, so nothing dims"
-    : "the focused rate has nothing on this level, so nothing dims",
+  const missed = $derived(
+    !unlit ? (hitless && !focus ? "the search has no hit on this level" : undefined)
+    : focus === "route" ? "the route does not cross this level"
+    : focus === "diagnostic" ? "the focused diagnostic has nothing on this level"
+    : "the focused rate has nothing on this level",
   );
+  const focusNote = $derived(missed && (hits && !hitless ? missed : `${missed}, so nothing dims`));
   const focusKey = $derived(
     focus === "route" ? faceText(traced!.origin) : focus === "diagnostic" ? String(focusedDiagnostic!.index) : focus === "legend" ? legendFocus : undefined,
   );

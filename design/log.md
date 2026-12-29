@@ -800,13 +800,15 @@ the other a single element.
 
 **Position.** A route, a focused diagnostic, a legend line and a search dim the
 canvas one at a time, in that order of precedence. One that finds nothing on the
-open level dims nothing, and the status bar says so.
+open level dims nothing, and the status bar says so. A search with a hit there
+then dims the level, though a focus that finds nothing stands.
 
 **Spec.** §3.14
 
 **Rationale.** The route is the most deliberate of the four. The others still
 stand, so clearing one brings the next back. Dimming works by opacity alone,
-because a change of color would alter what the colors say.
+because a change of color would alter what the colors say. The hits of a search
+are useful on a level that the standing focus says nothing about.
 
 **Rejected.**
 - *The dims of two focuses together:* two opacities multiply to a third state
@@ -815,6 +817,8 @@ because a change of color would alter what the colors say.
   reader sees a faded drawing and no reason.
 - *Superseded position — a search alone still dims a level without a hit:* the
   same faded drawing, and the status bar silent on it.
+- *A search that waits until the focus is cleared, whatever the level:* the
+  reader would have to clear a route that the level does not show.
 
 ### I-033 — Keep the legend on the canvas and fit the drawing beside it
 

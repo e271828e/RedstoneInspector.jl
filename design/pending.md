@@ -130,6 +130,3 @@ documentation's restructuring into one spec, one log and `rules/`.
     output feeds it (§3.3), and a filled square elsewhere means stage 2.
   - The page never shows a failure's `policy`, so a reader cannot tell whether
     the list of diagnostics is complete.
-  - A search with hits on the open level still dims it under a route or a focus
-    that finds nothing there, while the status bar says that nothing dims
-    (§3.14).

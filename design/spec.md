@@ -1090,7 +1090,9 @@ cleared. The tree meanwhile keeps the marks of a search (§5.2).
 A focus or a search that finds nothing on the open level dims nothing there. The
 status bar then gives the reason, as "the focused rate has nothing on this
 level, so nothing dims" or "the search has no hit on this level, so nothing
-dims".
+dims". Under a focus that finds nothing there, a search with a hit on the level
+still dims it. The bar then says only "the route does not cross this level", or
+the like for the other two.
 
 ### What draws over what
 

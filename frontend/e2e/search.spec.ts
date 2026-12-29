@@ -265,3 +265,22 @@ test("flight_modes: a search dims nothing on a level without a hit, the status b
   await expect(canvas(page)).toHaveClass(/searching/);
   await expect(note).toHaveCount(0);
 });
+
+test("flight_modes: a search dims a level that the standing route does not cross, the status bar giving the route's reason alone", async ({ page }) => {
+  await drop(page, "flight_modes");
+  const note = status(page).locator("span.focus-note");
+  const shape = (id: string) => effectiveOpacity(page, `g.block[data-id="${id}"] > .shape`);
+  await page.locator('g.block[data-id="⟨in⟩h_ref"]').click();
+  await press(page, "t");
+  await openPath(page, "sensing");
+  await expect(note).toHaveText("the route does not cross this level, so nothing dims");
+  await search(page, "path:imu");
+  await expect(canvas(page)).toHaveClass(/searching/);
+  expect(await shape("sensing/imu")).toBe(1);
+  expect(await shape("sensing/ins")).toBeCloseTo(0.35, 5);
+  await expect(note).toHaveText("the route does not cross this level");
+  // no hit here either, so nothing dims
+  await search(page, "path:plant");
+  await expect(canvas(page)).not.toHaveClass(/searching/);
+  await expect(note).toHaveText("the route does not cross this level, so nothing dims");
+});
