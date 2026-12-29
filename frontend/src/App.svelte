@@ -672,7 +672,11 @@
             />
           {/key}
         {:else}
-          <pre class="outcome">{`${model.label}\nno structure to draw`}</pre>
+          <!-- the canvas's region still, so what hands it the focus finds it (§6.4) -->
+          <!-- svelte-ignore a11y_no_noninteractive_tabindex (a region root, one of Tab's four stops by §6.4) -->
+          <div class="viewport" class:focused={session.focus === "canvas"} tabindex="0" role="region" aria-label="the canvas">
+            <pre class="outcome">{`${model.label}\nno structure to draw`}</pre>
+          </div>
         {/if}
       {/snippet}
       {#snippet detail()}
@@ -713,6 +717,7 @@
   main { position: relative; font-family: system-ui, sans-serif; height: 100vh; box-sizing: border-box; color: var(--text); background: var(--bg); }
   .under { height: 100%; }
   main.dragging { outline: 2px dashed gray; outline-offset: -2px; }
+  .viewport { height: 100%; overflow: auto; }
   pre.outcome { white-space: pre-wrap; margin: 1rem; }
   .waiting { display: flex; flex-direction: column; height: 100%; }
   .landing-area { flex: 1; min-height: 0; overflow: auto; }

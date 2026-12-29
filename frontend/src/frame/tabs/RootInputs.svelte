@@ -44,7 +44,7 @@
     </tbody>
   </table>
 {:else}
-  <p class="empty">No root inputs.</p>
+  <p class="empty">{model.structure ? "No root inputs." : "No root inputs: the descriptor carries no structure."}</p>
 {/if}
 
 <style>

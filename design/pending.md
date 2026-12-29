@@ -132,9 +132,6 @@ documentation's restructuring into one spec, one log and `rules/`.
     open level, the views, the expansion, the selection and the route, and the
     push that corrects it opens at the root (§5.14). This works against what
     that section is for.
-  - On a failure without a structure the root inputs tab reads "No root
-    inputs.", which the page cannot know. `Q` and `E` lose the focus there, and
-    `/` then Escape leaves it in the search field.
   - The page never shows a failure's `policy`, so a reader cannot tell whether
     the list of diagnostics is complete.
   - `Copy` at the root copies an empty text, where the path reads `/`

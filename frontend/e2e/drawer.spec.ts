@@ -8,7 +8,7 @@
 // declarations and its members (the oracle `loop_row.py`), and a focused
 // diagnostic with nothing on the level dimming nothing.
 import { test, type Page } from "@playwright/test";
-import { drop, dropOver, expect, expectScrollKeys, fixtureText, press, readyLevel, shot, viewBox, widen } from "./fixtures";
+import { cursor, drop, dropOver, expect, expectScrollKeys, fixtureText, press, readyLevel, shot, viewBox, widen } from "./fixtures";
 
 const drawer = (page: Page) => page.locator("section.drawer");
 const rowsOf = (page: Page) => page.locator("section.drawer .tab-body ul.diagnostics > li.diagnostic");
@@ -291,4 +291,18 @@ test("a deployment's own warning at fast (an inline copy of timing_deployment; t
   await expect(page.locator('rect.mark-halo[data-id="fast"][data-severity="warning"]')).toHaveCount(1);
   await expect(treeRow(page, "fast").locator('span.mark[data-mark="warning"]')).toHaveAttribute("title", "1 warning");
   await expect(drawer(page)).toHaveAttribute("data-open", "false");
+});
+
+test("failure_structure: the canvas's region takes the focus that a collapsing pane, the closing drawer and the search give it", async ({ page }) => {
+  await drop(page, "failure_structure");
+  for (const [focus, collapse] of [["q", "Shift+Q"], ["e", "Shift+E"], ["s", "Shift+S"]]) {
+    await press(page, focus);
+    await press(page, collapse);
+    await expect(page.locator(".viewport.focused"), collapse).toHaveCount(1);
+    expect(await cursor(page), collapse).toBe("canvas");
+  }
+  await press(page, "/");
+  await page.locator("input.query").fill("g");
+  await press(page, "Escape");
+  expect(await cursor(page)).toBe("canvas");
 });

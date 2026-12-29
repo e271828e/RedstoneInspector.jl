@@ -447,9 +447,10 @@ there is no diagram. A failure outside the build, such as a `Deployment` that
 refuses its arguments, has none either.
 
 The page still opens the frame (§5.1). The canvas shows the label and "no
-structure to draw", the tree is empty, and the detail pane reads "failure
-descriptor, no structure". The drawer opens on the diagnostics, which are all
-the file has to say. A click on a row focuses it and selects nothing, since
+structure to draw", and takes the focus as any other does (§6.4). The tree is
+empty, and the detail pane reads "failure descriptor, no structure". The root
+inputs tab reads "No root inputs: the descriptor carries no structure." The
+drawer opens on the diagnostics, which are all the file has to say. A click on a row focuses it and selects nothing, since
 there is nothing to select.
 
 # 3. The drawing

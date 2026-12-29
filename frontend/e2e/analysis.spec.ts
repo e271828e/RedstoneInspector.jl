@@ -355,6 +355,8 @@ test("failure_structure: every tab shows its empty state", async ({ page }) => {
     await expect(body(page).locator("p.empty"), tab).toHaveCount(1);
     await expect(body(page).locator("table, ol"), tab).toHaveCount(0);
   }
+  await openTab(page, "root-inputs");
+  await expect(body(page).locator("p.empty")).toHaveText("No root inputs: the descriptor carries no structure.");
 });
 
 test("a push keeps the open tab and redraws it from the new model", async ({ page }) => {
