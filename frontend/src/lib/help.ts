@@ -22,7 +22,7 @@ export const TERMS: Term[] = [
   },
   {
     key: "face", term: "face", sample: "face",
-    line: "A component's input or output, a small square on its edge with its name inside, inputs west and outputs east; a stage 1 output is open, a stage 2 output filled.",
+    line: "A component's input or output, a small square on its edge with its name inside, inputs west and outputs east; a stage 1 output is open, a stage 2 output filled, and a closed assembly's output is as the one inside that feeds it.",
   },
   {
     key: "wire", term: "wire", sample: "wire",

@@ -12,7 +12,7 @@ const row = (blocks: number, wires: number, inPins: number, outPins: number, clo
 // From the per-level oracle over the committed fixtures; blocks count pins plus children, the pinned marks a pinned
 // root input's tag with a primitive's pinned faces (§3.3, §3.4).
 const FLIGHT_MODES: Record<string, Pins> = {
-  "": row(11, 35, 5, 0, 5, 6, 2),
+  "": row(11, 35, 5, 0, 5, 8, 2),
   sensing: row(13, 10, 5, 5, 3, 0, 0),
   "sensing/imu": row(4, 3, 1, 1, 0, 1, 0),
   "sensing/ins": row(8, 6, 2, 2, 0, 2, 0),
@@ -53,15 +53,15 @@ const TABLE: Record<string, Record<string, Pins>> = {
   kinds: { "": row(17, 10, 0, 9, 0, 8, 6) },
   rates: RATES,
   rates_deployment: RATES,
-  large: { "": row(156, 323, 4, 2, 10, 294, 4), ...Object.fromEntries(LARGE_INNER.map((p) => [p, row(4, 3, 1, 1, 0, 2, 0)])) },
+  large: { "": row(156, 323, 4, 2, 10, 304, 4), ...Object.fromEntries(LARGE_INNER.map((p) => [p, row(4, 3, 1, 1, 0, 2, 0)])) },
   failure_cycle: { "": row(5, 5, 2, 1, 0, 0, 1) },
   library: LIBRARY,
   library_deployment: LIBRARY,
   timing: TIMING,
   timing_deployment: TIMING,
   approach_deployment: {
-    "": row(8, 7, 5, 0, 1, 1, 2),
-    vehicle: row(11, 24, 5, 1, 4, 6, 0),
+    "": row(8, 7, 5, 0, 1, 2, 2),
+    vehicle: row(11, 24, 5, 1, 4, 9, 0),
     "vehicle/actuators": row(8, 6, 2, 2, 0, 2, 0),
     "vehicle/cascade": row(15, 20, 9, 2, 0, 0, 0),
     "vehicle/selection": row(11, 10, 5, 3, 0, 1, 0),
@@ -71,7 +71,7 @@ const TABLE: Record<string, Record<string, Pins>> = {
     "vehicle/sensing/air_data": row(8, 6, 2, 2, 0, 2, 0),
   },
   autopilot_deployment: {
-    "": row(6, 15, 2, 0, 3, 6, 2),
+    "": row(6, 15, 2, 0, 3, 8, 2),
     actuators: row(8, 6, 2, 2, 0, 2, 0),
     cascade: row(12, 12, 6, 2, 0, 0, 0),
     sensing: row(13, 10, 5, 5, 3, 0, 0),
@@ -83,7 +83,7 @@ const TABLE: Record<string, Record<string, Pins>> = {
   longitudinal_deployment: { "": row(9, 8, 2, 6, 0, 6, 0) },
   pitch_hold_deployment: { "": row(4, 4, 2, 0, 0, 6, 1) },
   piloted_deployment: {
-    "": row(11, 24, 5, 1, 4, 6, 2),
+    "": row(11, 24, 5, 1, 4, 9, 2),
     actuators: row(8, 6, 2, 2, 0, 2, 0),
     cascade: row(15, 20, 9, 2, 0, 0, 0),
     selection: row(11, 10, 5, 3, 0, 1, 0),
@@ -93,10 +93,10 @@ const TABLE: Record<string, Record<string, Pins>> = {
     "sensing/air_data": row(8, 6, 2, 2, 0, 2, 0),
   },
   events_deployment: {
-    "": row(11, 7, 1, 6, 3, 2, 0),
+    "": row(11, 7, 1, 6, 3, 4, 0),
     "pods/a": row(3, 2, 0, 1, 0, 1, 0),
     "pods/b": row(3, 2, 0, 1, 0, 1, 0),
-    nest: row(4, 2, 0, 2, 1, 1, 1),
+    nest: row(4, 2, 0, 2, 1, 2, 1),
     "nest/deep": row(2, 1, 0, 1, 0, 1, 0),
   },
   failure_nested: { "": row(5, 5, 2, 1, 1, 0, 1), ctl: row(4, 3, 2, 1, 0, 0, 0) },
@@ -144,6 +144,15 @@ for (const [fixture, levels] of Object.entries(TABLE)) {
     });
   }
 }
+
+test("approach_deployment's vehicle: a closed assembly's output is open where a stage 1 output inside feeds it, some of selection's alone", async ({ page }) => {
+  await drop(page, "approach_deployment");
+  await expect(page.locator('rect.port.stage1[data-port="vehicle|out|h"]')).toHaveCount(1);
+  await openPath(page, "vehicle");
+  const open = await page.locator('g.block.assembly rect.port.stage1').evaluateAll((ps) => ps.map((p) => p.getAttribute("data-port")).sort());
+  expect(open).toEqual(["vehicle/actuators|out|δe", "vehicle/actuators|out|δt", "vehicle/selection|out|engaged"]);
+  expect(await page.locator('rect.port:not(.stage1)[data-port^="vehicle/selection|out|"]').count()).toBeGreaterThan(0);
+});
 
 test("failure_structure draws nothing and says so", async ({ page }) => {
   await drop(page, "failure_structure");

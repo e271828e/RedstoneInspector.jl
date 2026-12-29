@@ -106,6 +106,7 @@ spec, from the design records that the spec replaced.
 | [I-093](#i-093--draw-the-canvas-as-svg-of-the-pages-own) | Draw the canvas as SVG of the page's own | ratified |
 | [I-094](#i-094--keep-the-readers-place-through-a-failure-without-a-structure) | Keep the reader's place through a failure without a structure | ratified |
 | [I-095](#i-095--say-when-a-list-of-errors-stopped-at-the-first-and-never-that-one-is-complete) | Say when a list of errors stopped at the first, and never that one is complete | ratified |
+| [I-096](#i-096--draw-an-assemblys-output-with-the-square-of-the-output-that-feeds-it) | Draw an assembly's output with the square of the output that feeds it | ratified |
 
 ### I-001 — Never write model structure from the page
 
@@ -2164,3 +2165,21 @@ such as `step!`, can raise such an error too.
 - *A line for `collected` that calls the list complete:* it would be false. The
   steps after the one that failed do not run, and some failures stop the other
   checks of their own step.
+
+### I-096 — Draw an assembly's output with the square of the output that feeds it
+
+**Status.** ratified
+
+**Position.** An output of a closed assembly has an open square where a stage 1
+output of a primitive inside feeds it, and a filled one elsewhere. A pin's
+square is always filled.
+
+**Spec.** §3.3
+
+**Rationale.** A filled square says that the output may depend on the inputs. An
+open one on a feedback loop shows why the loop is legal, and the loop is as
+legal when the output lies inside a closed assembly.
+
+**Rejected.**
+- *Superseded position — every output of an assembly is filled:* it said of a
+  stage 1 output that it may depend on the inputs.

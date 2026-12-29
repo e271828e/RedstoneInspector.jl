@@ -122,9 +122,3 @@ documentation's restructuring into one spec, one log and `rules/`.
   costs a second build, about 1.5 MB a file and a third public function.
   Sharing works in two steps today, `write_descriptor` and a drop on the
   hosted copy (§8.2), so this waits for a user who asks for a file to mail.
-- **Faults found while the spec was written**, on 2026-12-29. The user ruled
-  that they are a task of their own. An item that cites
-  a section is stated there as the page behaves, so its fix changes the spec
-  too.
-  - An output of a closed assembly has a filled square even where a stage 1
-    output feeds it (§3.3), and a filled square elsewhere means stage 2.

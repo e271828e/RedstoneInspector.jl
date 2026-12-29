@@ -580,10 +580,11 @@ An open square on a feedback loop explains why the loop is legal, since that
 output does not wait for its own input. The mark costs no space, so it is always
 drawn and has no toggle.
 
-Only an output of a primitive can be open. Every input is filled, and so are a
-pin's square and an output of a closed assembly, even where a stage 1 output
-feeds it. A failure's file holds no stages (§2.7), so all its squares are
-filled.
+**An output of a closed assembly has the square of the primitive's output that
+feeds it** (I-096), however many levels down that primitive lies. The core makes
+sure that there is one, since an assembly cannot wire its own input to its
+output. Every input is filled, and so is a pin's square. A failure's file holds
+no stages (§2.7), so all its squares are filled.
 
 A small diamond after a face's name is the pinned mark. It marks a face that its
 component declares `Pinned`, so that no derivative passes through it (the core's
@@ -3175,8 +3176,8 @@ level that it crosses (§3.13).
 **Open level.** The one level that the canvas draws, named by the page's address
 (§5.3).
 
-**Open square, filled square.** The port of a stage 1 output, and that of any
-other face (§3.3).
+**Open square, filled square.** The port of a stage 1 output, or of an
+assembly's output that one feeds, and that of any other face (§3.3).
 
 **Order badge.** The badge with a component's place in the execution order, on a
 block's bottom edge at the left (§3.12, §5.11).

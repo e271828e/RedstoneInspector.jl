@@ -31,7 +31,7 @@
   import type { LevelHits } from "../lib/search";
   import type { Lit } from "../lib/focus";
   import type { Overlay, Severity } from "../lib/diagnostics";
-  import type { Face } from "../lib/resolve";
+  import { terminalProducer, type Face } from "../lib/resolve";
   import { faceText, originOf, type RouteDrawing } from "../lib/routes";
   import { follow as followView, type Box } from "../lib/navigate";
   import { legendText } from "../lib/timing";
@@ -391,7 +391,11 @@
   }
 
   // Drawing.
-  const isStage1 = (b: ChildBlock, name: string) => b.role === "primitive" && !!stage1.get(b.path)?.has(name);
+  /** Whether a child's output is a stage 1 output, a closed assembly's by the primitive output inside that feeds it. */
+  function isStage1(b: ChildBlock, name: string): boolean {
+    const producer = terminalProducer(model.resolution!, { path: b.path, side: "out", port: name })?.face;
+    return !!producer && !!stage1.get(producer.path)?.has(producer.port);
+  }
   const tierColors = (b: ChildBlock) =>
     b.role === "assembly" ? palette.assembly : b.tier === "discrete" ? palette.discrete : palette.continuous;
   /** A child's colors in the mode, and in rate mode its step: a palette step's, a colored extra's, the shared neutral past them, the assembly gray for a mixed assembly, or the continuous pair with no triple. */
