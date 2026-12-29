@@ -104,10 +104,11 @@
     : focus === "diagnostic" ? litBy(model!, session.level, focusedDiagnostic!)
     : focus === "legend" ? legendLit(model!, session.level, legendFocus!) : undefined,
   );
-  // A focus with nothing on the open level dims nothing there, and the status bar says why.
+  // A focus or a search with nothing on the open level dims nothing there, and the status bar says why.
   const unlit = $derived(!!lit && !lit.blocks.size && !lit.wires.size && !lit.ports.size);
+  const hitless = $derived(!!hits && !hits.blocks.size && !hits.under.size && !hits.ports.size);
   const focusNote = $derived(
-    !unlit ? undefined
+    !unlit ? (hitless && !focus ? "the search has no hit on this level, so nothing dims" : undefined)
     : focus === "route" ? "the route does not cross this level, so nothing dims"
     : focus === "diagnostic" ? "the focused diagnostic has nothing on this level, so nothing dims"
     : "the focused rate has nothing on this level, so nothing dims",
@@ -656,7 +657,7 @@
         {#if model.tree}
           {#key model}
             <Canvas
-              bind:this={canvasView} {model} path={session.level} mode={prefs.mode} labels={prefs.labels} order={prefs.order} selected={drawn} hits={lit && !unlit ? undefined : hits} lit={unlit ? undefined : lit} focus={unlit ? undefined : focus}
+              bind:this={canvasView} {model} path={session.level} mode={prefs.mode} labels={prefs.labels} order={prefs.order} selected={drawn} hits={(lit && !unlit) || hitless ? undefined : hits} lit={unlit ? undefined : lit} focus={unlit ? undefined : focus}
               focusKey={unlit ? undefined : focusKey} {legendFocus} {overlay} {routeDrawn}
               view={session.views.get(session.level)} layout={session.layouts.get(session.level)}
               focused={session.focus === "canvas"} onopen={open}

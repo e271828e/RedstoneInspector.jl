@@ -798,9 +798,8 @@ the other a single element.
 **Status.** ratified
 
 **Position.** A route, a focused diagnostic, a legend line and a search dim the
-canvas one at a time, in that order of precedence. A route, a diagnostic or a
-legend line that finds nothing on the open level dims nothing, and the status
-bar says so.
+canvas one at a time, in that order of precedence. One that finds nothing on the
+open level dims nothing, and the status bar says so.
 
 **Spec.** §3.14
 
@@ -813,6 +812,8 @@ because a change of color would alter what the colors say.
   that means nothing.
 - *Superseded position — a focus with nothing on the level dims all of it:* the
   reader sees a faded drawing and no reason.
+- *Superseded position — a search alone still dims a level without a hit:* the
+  same faded drawing, and the status bar silent on it.
 
 ### I-033 — Keep the legend on the canvas and fit the drawing beside it
 

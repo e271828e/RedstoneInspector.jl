@@ -4,7 +4,7 @@
 // the dashed marker with counts up collapsed rows. The counts are the oracle's.
 // A face hit under a `type:` term shows its owner's type (the polish batch).
 import { test, type Page } from "@playwright/test";
-import { drop, expect, press, readyLevel, shot } from "./fixtures";
+import { drop, effectiveOpacity, expect, openPath, press, readyLevel, rows, shot, status } from "./fixtures";
 
 const field = (page: Page) => page.locator("input.query");
 const hitRows = (page: Page) => page.locator(".results .hit");
@@ -114,7 +114,8 @@ test("flight_modes: h listed, walked and picked; the markers; type:, path:, face
   await expect(portHits(page)).toHaveCount(1);
   await field(page).fill("zzz");
   await expect(hitRows(page)).toHaveCount(0);
-  await expect(canvas(page)).toHaveClass(/searching/);
+  await expect(page.locator(".results .none")).toHaveText("no hits");
+  await expect(canvas(page)).not.toHaveClass(/searching/);
 
   // Escape in the field
   await field(page).fill("h");
@@ -246,4 +247,20 @@ test("flight_modes: a face hit found by a type: term shows its owner's type with
   await field(page).fill("path:x_pack face:γ");
   await expect(hit).toHaveCount(1);
   await expect(hit.locator(".type")).toHaveCount(0);
+});
+
+test("flight_modes: a search dims nothing on a level without a hit, the status bar saying why, and dims the root, which has one", async ({ page }) => {
+  await drop(page, "flight_modes");
+  const note = status(page).locator("span.focus-note");
+  await search(page, "path:plant");
+  await expect(canvas(page)).toHaveClass(/searching/);
+  await expect(note).toHaveCount(0);
+  await openPath(page, "sensing");
+  await expect(canvas(page)).not.toHaveClass(/searching/);
+  expect(await effectiveOpacity(page, 'g.block[data-id="sensing/imu"] > .shape')).toBe(1);
+  await expect(note).toHaveText("the search has no hit on this level, so nothing dims");
+  await press(page, "Backspace");
+  await page.locator(readyLevel("")).waitFor();
+  await expect(canvas(page)).toHaveClass(/searching/);
+  await expect(note).toHaveCount(0);
 });

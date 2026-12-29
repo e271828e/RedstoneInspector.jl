@@ -1085,9 +1085,10 @@ diagnostic, a diagnostic before a legend line, and any of them before a search.
 The others still stand, and the next in that order takes over when the first is
 cleared. The tree meanwhile keeps the marks of a search (§5.2).
 
-A focus that finds nothing on the open level dims nothing there. The status bar
-then gives the reason, as "the focused rate has nothing on this level, so
-nothing dims". A search is no focus in this, and dims a level that has no hit.
+A focus or a search that finds nothing on the open level dims nothing there. The
+status bar then gives the reason, as "the focused rate has nothing on this
+level, so nothing dims" or "the search has no hit on this level, so nothing
+dims".
 
 ### What draws over what
 

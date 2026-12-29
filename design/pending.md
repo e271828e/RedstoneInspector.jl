@@ -128,9 +128,6 @@ documentation's restructuring into one spec, one log and `rules/`.
   too.
   - An output of a closed assembly has a filled square even where a stage 1
     output feeds it (§3.3), and a filled square elsewhere means stage 2.
-  - A search dims a level that has no hit, and the status bar gives no reason
-    (§3.14). The rule was that a level on which nothing lights does not dim, as
-    the three focuses follow.
   - On a connected tab that shows a dropped file, a click on a source location
     does nothing. The page asks the server, which refuses a file that nobody
     pushed (`App.svelte`, `editor`). Read in the code, not reproduced.
@@ -149,3 +146,6 @@ documentation's restructuring into one spec, one log and `rules/`.
     the list of diagnostics is complete.
   - `Copy` at the root copies an empty text, where the path reads `/`
     (`Detail.svelte`).
+  - A search with hits on the open level still dims it under a route or a focus
+    that finds nothing there, while the status bar says that nothing dims
+    (§3.14).
