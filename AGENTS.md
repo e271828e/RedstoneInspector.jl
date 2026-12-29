@@ -1,72 +1,80 @@
 # RedstoneInspector.jl for coding agents
 
-RedstoneInspector is the browser inspector for Redstone.jl models: a
-Julia package at the root that writes descriptors and runs the live
-session's server, and a Vite and Svelte page under `frontend/`. The core,
-`Redstone.jl`, is the peer repo. Its spec is normative; the records here
-are not. `design/` holds the inspector's design records and the record of
-the work, `src/` and `test/` the package, `frontend/` the page,
-`scripts/` the fixture script.
+RedstoneInspector is the browser inspector for Redstone.jl models: a Julia
+package at the root that writes descriptors and runs the live session's
+server, and a Vite and Svelte page under `frontend/`. The core,
+`Redstone.jl`, is the peer repo. `design/` holds the inspector's spec, its
+log and the record of the work, `src/` and `test/` the package, `frontend/`
+the page, `scripts/` the fixture script.
 
 ## The two repos
 
-- The core's `design/spec.md` is normative and its `design/log.md` holds
-  the decisions; §13.9 and D-432 to D-434 rule the descriptor. A ruling
-  that touches the format or the framework lands there first, and the
-  records here follow.
+- `design/spec.md` is normative for the page and the package. The core's
+  `design/spec.md` rules the descriptor's format and wins on it; its §13.9
+  and its D-432 to D-434 are the place. A ruling that touches the format or
+  the framework lands there first, and the files here follow.
+- A bare `§N` is a section of this repo's spec and `I-nnn` an entry of its
+  log. The core's are written "the core's §N" and `D-nnn`.
 - A bare path is this repo's. A path in the core carries the repo name as
   prefix, `Redstone.jl/design/spec.md`. The core cites this repo the same
-  way, `RedstoneInspector.jl/design/workspace.md`.
+  way, `RedstoneInspector.jl/design/spec.md`.
 - The package pins the core by revision in two `[sources]` entries;
-  `CONTRIBUTING.md`'s "The pin" section gives the bump procedure.
+  `design/rules/release_rules.md`'s "The pin" gives the bump procedure.
 
 ## Where things live
 
 | What | Where |
 |---|---|
-| the design records of stage 1, one per axis and one for increment 10, none normative | `design/initial_design.md`, `descriptor_design.md`, `visual_grammar.md`, `workspace.md`, `live_session.md`, `failure_descriptor.md`, `build_release.md`, `deployment_overlay.md`; a ruling is cited as "`workspace.md` answer 9" |
-| the terms the records coin, one entry each with the answer that rules it | `design/glossary.md`; the core's terms are in `Redstone.jl/design/spec.md`'s Appendix D |
-| the staging of stage 1 and each landed increment's facts | `design/roadmap.md` |
+| the normative design, its glossary in Appendix A | `design/spec.md`, read by section through its heading outline, never whole |
+| settled decisions and the alternatives they rejected | `design/log.md`; the spec wins over it |
 | the work order, the open items, what waits on the core | `design/pending.md`, first bullet next; the state of an open task lives on its bullet, nowhere else |
-| the inspector's rules beyond the core's | `design/rules.md` |
-| one folder per increment: its brief, notes and look checklist | `design/increments/` |
+| the rules each kind of work follows | `design/rules/`: `code_rules.md`, `increment_rules.md`, `release_rules.md` |
+| the later stages, the bridge, the live inspector and the cockpit | `design/increments/roadmap_later_stages.md` |
+| one folder per increment: its notes, and in the older ones a brief and look checklists | `design/increments/` |
+| the check of every `§N` and `I-nnn` | `design/tools/check_refs.jl` |
 | the rendering spike, retired | `design/prototypes/render_spike/` |
-| the frontend's map: the layout, the vocabulary, the stores, the DOM contract tables, the keyboard, the live tab | `frontend/MAP.md`, read whole before a frontend change |
-| the protocol between the server and the page | `frontend/PROTOCOL.md` |
-| the committed fixtures and the schema copy | `frontend/fixtures/`, `frontend/schema/` |
+| the package: `write_descriptor` and `inspect`, then the server | `src/RedstoneInspector.jl`, `src/server.jl`; the suite in `test/` |
+| the page: the shell, the pure modules, the canvas, the panes, the stores, the socket | `frontend/src/`: `App.svelte`, `lib/`, `canvas/`, `frame/`, `state/`, `live/`; each file's header says what it holds |
+| the browser checks, and those against the package's own server | `frontend/e2e/`, `frontend/live/` |
+| the committed fixtures and the schema copy, and the script that writes them | `frontend/fixtures/`, `frontend/schema/`; `scripts/` |
 | the user's documentation | `README.md`, and the help page inside the bundle |
-| the contributor's documentation: the checkout build, the checks, the pin, the release and its recoveries, the layout | `CONTRIBUTING.md` |
 
-The records lived in the core repo under `design/inspector/` until
-2026-11-04, which is how older briefs and log entries cite them; file
-names are unchanged, and `roadmap_inspector.md` became `roadmap.md`.
+The older notes, briefs and log entries of either repo cite design records
+such as `workspace.md` answer 9. The spec replaced those records. Their last
+text is at `2879bfd`, and
+`design/increments/20261229_design_docs/answers_map.md` leads from each
+answer to its new home. Before 2026-11-04 the records lived in the core repo
+under `design/inspector/`.
 
 ## Where a new fact goes
 
-- A design ruling: the record whose answer it amends, edited in place
-  with a dated note; a new axis gets a new record. A ruling on the format
-  or the framework goes to the core's spec and log first.
-- The state of work in progress: its `pending.md` bullet. A ruling made
-  while the user is away: a notes file in the increment's folder.
-- What an increment landed and the facts the next brief takes: the
-  roadmap's entry for it.
-- A trap: `design/rules.md`. A DOM contract, a store, a key:
-  `frontend/MAP.md`. What a check pins: the test's own name. A term
-  the records coin: `design/glossary.md`.
-- A lesson on briefing or running a frontend increment: `design/rules.md`.
+- A design rule: the spec, with a log entry when alternatives were rejected
+  that someone could propose again. A ruling on the format or the framework
+  goes to the core's spec and log first.
+- The state of work in progress: its `pending.md` bullet. A ruling that the
+  spec and the log do not carry: the notes file in the increment's folder.
+- What an increment landed: its notes file.
+- A trap: `design/rules/code_rules.md`, or `release_rules.md` for the pin
+  and the release. One that concerns a single file: that file.
+- A key: §6.2, which a check compares with the help page. A term that the
+  spec coins: its Appendix A. What a check pins: the test's own name.
+- A lesson on running a frontend increment:
+  `design/rules/increment_rules.md`.
 - Anything about the user's machine or tools: the user's own
   instructions, never this repo.
 
 ## Before editing
 
-- A brief or an increment: the core's `design/rules/increment_rules.md`
-  first, then `design/rules.md` here.
-- `src/` or `test/`: the core's `design/rules/code_rules.md` whole, then
-  `CONTRIBUTING.md`'s "Layout" section.
-- `frontend/`: `frontend/MAP.md` whole, and
-  `frontend/PROTOCOL.md` for anything on the socket.
-- A record: read it whole; the roadmap's "The rulings" section says what
-  each holds.
+- An increment: the core's `design/rules/increment_rules.md` first, then
+  `design/rules/increment_rules.md` here.
+- `src/`, `test/`, `scripts/` or `frontend/`: the core's
+  `design/rules/code_rules.md`, then `design/rules/code_rules.md` here, and
+  the sections of the spec that the change touches. §7.5 is the protocol on
+  the socket, and §6 the keyboard.
+- The pin, the workflow or a release: `design/rules/release_rules.md`.
+- The spec or the log: the core's `design/rules/spec_rules.md` and
+  `log_rules.md`, less what they say of links, the battery and Part I.
+  `design/tools/check_refs.jl` runs after every edit.
 
 ## Conventions
 
@@ -75,21 +83,12 @@ names are unchanged, and `roadmap_inspector.md` became `roadmap.md`.
   asks; check `git log origin/master..HEAD` before assuming. After a
   release, master on GitHub holds the workflow's commit of
   `Artifacts.toml`: fetch and fast-forward before the next commit.
-- A prototype runs in a worktree of this repo on its own branch, with
-  `npm ci` run there, and the user merges it.
+- An increment's prototype runs in a worktree of this repo on its own
+  branch, and nothing merges before the user's clearance.
 - The frontend's code is not read line by line: the checker, the tests on
-  the fixtures and looking in a browser stand in (`initial_design.md`
-  answer 11). A look-and-adjust pass with the user closes each frontend
-  increment.
-- The gate, from the repo root: instantiate once with
-  `julia --project=. -e 'using Pkg; Pkg.instantiate()'`, then
-  `julia --project=test test/runtests.jl`. The fixtures' drift check is
-  `julia --project=scripts scripts/fixtures.jl` followed by
-  `git status --porcelain -- frontend/fixtures frontend/schema`, which
-  must print nothing. The frontend's checks run from `frontend/`:
-  `npm ci`, `npm test`, `npm run check`, `npm run build`, then
-  `npm run e2e` and `npm run live`, the last needing the root
-  instantiated. CI runs the same checks in four jobs, then `release` and
-  `pages` on master; `CONTRIBUTING.md` gives the release.
+  the fixtures and looking in a browser stand in. A look with the user is
+  part of each frontend increment.
+- The gate is `design/rules/code_rules.md`'s "The checks". CI runs it in
+  four jobs, then `release` and `pages` on master.
 - `Manifest.toml`, `frontend/dist/`, `node_modules/` and the generated
   types are never committed.

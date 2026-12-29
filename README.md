@@ -108,11 +108,6 @@ itself, or from an origin `extra_origins` lists. There is no TLS and no login: a
 read your files anyway. The page reads a dropped file in the browser and
 uploads nothing.
 
-## Contributing
-
-Building the page from a checkout, the tests, the pin and the release
-procedure are in [CONTRIBUTING.md](CONTRIBUTING.md).
-
 ## License
 
 MIT, in `LICENSE`.

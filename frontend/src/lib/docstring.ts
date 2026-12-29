@@ -31,7 +31,10 @@ export function refLink(text: string, target: string | undefined, typeName: stri
   return target === undefined ? joinBare(text, typeName) : undefined;
 }
 
-/** Every `[text](@ref)` and `[text](@ref target)` replaced by `[text](url)`, or by `text` alone without a URL. */
+/**
+ * Every `[text](@ref)` and `[text](@ref target)` replaced by `[text](url)`, or by `text` alone without a URL. Run on the
+ * source before parsing, since the form with a target is no CommonMark link.
+ */
 export function rewriteRefs(source: string, typeName: string): string {
   return source.replace(/\[([^\]]+)\]\(@ref(?:\s+([^)\s]+))?\s*\)/g, (_, text: string, target: string | undefined) => {
     const url = refLink(text, target, typeName);
@@ -42,6 +45,7 @@ export function rewriteRefs(source: string, typeName: string): string {
 const escape = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
+// An instance of its own, so the package's global renderer stays as it is.
 const marked = new Marked({
   gfm: true,
   renderer: {

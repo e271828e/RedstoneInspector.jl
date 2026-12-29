@@ -237,6 +237,7 @@
   $effect(() => {
     const level = levelOf(tree, model.resolution!, path);
     const sizes = sizeLevel(level, model);
+    // Untracked, here and in the draw: the effect would otherwise fit the level again on every resize.
     const [saved, v] = untrack(() => [savedLayout, savedView] as const);
     run++;
     hovered = undefined;
@@ -768,6 +769,7 @@
           {/each}
         </g>
       {/if}
+      <!-- `shown` holds the old level while a new one is laid out, and the overlay is the new one's -->
       {#if (overlay || routeDrawn) && shown.level.path === path}
         <!-- last, so the error hue composes over every halo and casing (answer 9); never dimmed -->
         <g class="overlay">

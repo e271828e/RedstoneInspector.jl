@@ -11,7 +11,7 @@ import { faceKey, wireFaces, type Face } from "./resolve";
 import type { Tree } from "./tree";
 
 export type Severity = Diagnostic["severity"];
-/** A diagnostic or a warning with its place in the drawer's list, errors first. */
+/** A diagnostic or a warning with its place in the drawer's list, the diagnostics before the warnings. */
 export type Indexed = Diagnostic & { index: number };
 
 const bodyOf = (m: Model): BuildBody | FailureBody => {

@@ -110,7 +110,10 @@ export interface RouteWire {
   from: Face;
   to: Face;
 }
-/** A face route (workspace.md answer 8): a tree rooted at the terminal producer. */
+/**
+ * A face route (workspace.md answer 8): a tree rooted at the terminal producer. It holds no chain, which depends on
+ * the face a walk starts from and would differ between a wire and its producer's face.
+ */
 export interface Route {
   producer: Face;
   end: TerminalProducer["end"];

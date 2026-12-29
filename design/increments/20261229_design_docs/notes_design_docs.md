@@ -23,11 +23,10 @@ Master is four commits ahead of `origin/master`, also not pushed. Two of them,
 `c33ac75` and `d2b401f`, are this work's bullet in `pending.md`, and the other
 two were there before. No agent runs, and no source or test has changed.
 
-**Next step.** Stage 5. The seven writers are done, and `design/spec.md` and
-`design/log.md` are assembled from `drafts/`. `drafts/numbers.md` leads from a
-draft entry's name, which the claims use, to its number. From here on the spec
-and the log are edited in place, and the drafts stay as they are for the
-reviewer of stage 6.
+**Next step.** Stage 6, the cold review. Its findings go to
+`review_findings.md` in this folder. The coordinator then rules on each, and
+stage 7 follows. `drafts/numbers.md` leads from a draft entry's name, which the
+claims use, to its number.
 
 **The user's approvals, 2026-12-29.** The outline, the six proposals, the
 `pending.md` bullet and the pilot: "Yes to all." The chapter's style, the nine
@@ -35,11 +34,15 @@ log entries, the seven writers, the page's wording (C5) and this handover:
 "Yes to both." The list of stage 4: the 13 faults go to `pending.md` as a
 task of their own, the four promises are dropped, and the coordinator drafts
 the text for the core's §13.9, which the user reviews before anything changes
-in the core's repo. Nothing else is approved. The merge, any push and any commit in
+in the core's repo. The text for
+the core's §13.9 and its commit, not pushed: "Yes". Nothing else is approved. The merge, any push and any commit in
 the core's repo wait for a clearance of their own.
 
-**Open for the user.** The draft for the core's §13.9, items 18 to 24 of the
-list "For the user, at stage 4". The rest of the list is ruled.
+**Open for the user.** Nothing. The text for the core's §13.9 is approved, in
+`draft_core_13_9.md`, for one commit on the core's local master with the
+description in `src/descriptor.json`. It waits for the word `quiet` to leave the
+machine's lock, since the core's battery runs Julia. The 13 faults are a bullet
+of `pending.md`.
 
 **Not checked.** No test ran in this work. The pilot cites tests as evidence
 because they exist and say so. The coordinator checked its worked example, its
@@ -100,9 +103,9 @@ The gate of stage 7 does, so look at the lock first. Every worktree under
 | 1. The outline, the table, the brief | coordinator | done, approved by the user on 2026-12-29 |
 | 2. The pilot, chapter 4 | one high-tier agent | done, approved by the user on 2026-12-29 |
 | 3. The other chapters | seven high-tier agents, A to G in the brief, three or four at a time | done |
-| 4. Assembly and rulings | coordinator, user | assembled in `design/spec.md` and `design/log.md`; the user's list is open |
-| 5. The rules files and the facts that go to the source | one high-tier agent | **next** |
-| 6. The cold review, for rules lost or changed | one fresh high-tier agent | |
+| 4. Assembly and rulings | coordinator, user | done; the user ruled on the list |
+| 5. The rules files and the facts that go to the source | one high-tier agent | done |
+| 6. The cold review, for rules lost or changed | one fresh high-tier agent | **running** |
 | 7. The citations, the check tool, then the gate | one mid-tier agent; the page's wording of C5 lands here | |
 | 8. The closing | coordinator, user | |
 
@@ -199,6 +202,32 @@ No test ran. Rulings:
 - **C15.** The privacy statement is quoted in 5.1 alone.
 - **C16.** The spec and the log have no contents list and no index, which
   nothing would keep in step. The core generates its own.
+
+## Stage 5's results
+
+The rules files, `roadmap_later_stages.md`, `pending.md`, `AGENTS.md`, the
+README, three roadmap entries moved to their increments' folders, and comments
+in five source files. The agent reached 397k tokens. The coordinator read all
+of it but the claims, and corrected 8.1, which left out a run started by hand.
+Rulings:
+
+- **C17.** The user's look comes after the review's fixes and before the docs, a
+  third stop beside the core's two, since a look can change what the docs say.
+- **C18.** `answers_map.md` outlives the merge, since `AGENTS.md` sends the
+  readers of old citations to it. `drafts/` goes.
+- **C19.** The facts of the releases v0.1.9 and v0.1.10 go to the notes of their
+  increments before the roadmap is deleted.
+
+For stage 7, beside the citations and the deletions:
+
+- `design/tools/check_refs.jl` is to be written. `AGENTS.md` and
+  `increment_rules.md` name it already, without its command.
+- The head of `pending.md` cites `roadmap.md` twice, and master's first bullet
+  names old files. Both are settled at the merge.
+- The core's live pointers, in its `AGENTS.md` and its `pending.md`, take
+  `design/rules/release_rules.md`, "The pin", and
+  `design/increments/roadmap_later_stages.md`. Its spec's 13.9 names
+  `descriptor_design.md` as the design record. Each needs a clearance.
 
 ## For the user, at stage 4
 

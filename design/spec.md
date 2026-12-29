@@ -2850,11 +2850,12 @@ checks it. A user needs neither Node nor npm. The two ends of the protocol
 (§7.5) are therefore always of one release.
 
 `Project.toml` states the version, and nothing else does. **A release happens
-when a push to the main branch states a version that has no tag** (I-089). The
-checks run first, and a failed one stops the release. The page has the version
-built in. The about section of the help page shows it as "inspector", and beside
-it the major version of the format that the page reads, as "format". That number
-comes from the copy of the schema that the page was built with.
+when a push to the main branch states a version that has no tag** (I-089). A run
+started by hand on that branch follows the same rule. The checks run first, and
+a failed one stops the release. The page has the version built in. The about
+section of the help page shows it as "inspector", and beside it the major
+version of the format that the page reads, as "format". That number comes from
+the copy of the schema that the page was built with.
 
 **The install line names the branch `release`** (I-090), which always stands at
 the latest release:
