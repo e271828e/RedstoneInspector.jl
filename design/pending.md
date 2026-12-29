@@ -135,9 +135,6 @@ documentation's restructuring into one spec, one log and `rules/`.
   - A search dims a level that has no hit, and the status bar gives no reason
     (§3.14). The rule was that a level on which nothing lights does not dim, as
     the three focuses follow.
-  - `write_descriptor(path, root)` opens the file before it builds, so an
-    interrupted build leaves the old file empty
-    (`src/RedstoneInspector.jl`).
   - On a connected tab that shows a dropped file, a click on a source location
     does nothing. The page asks the server, which refuses a file that nobody
     pushed (`App.svelte`, `editor`). Read in the code, not reproduced.

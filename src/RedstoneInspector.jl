@@ -28,20 +28,23 @@ See also `Redstone.descriptor`.
 write_descriptor(io::IO, x::Union{Build, Deployment, DiagnosticError}; name = nothing) =
     _write_envelope(io, _envelope(x; name))
 
-function write_descriptor(io::IO, root::AbstractComponent; name = nothing)
+# The text is made before the file opens, so a call that is cut short leaves the old file whole.
+function write_descriptor(path::AbstractString, x::Union{Build, Deployment, DiagnosticError}; name = nothing)
+    text = sprint(_write_envelope, _envelope(x; name))
+    write(path, text)
+    return nothing
+end
+
+function write_descriptor(target::Union{IO, AbstractString}, root::AbstractComponent; name = nothing)
     root_build = try
         build(root)
     catch err
         err isa DiagnosticError || rethrow()
-        write_descriptor(io, err; name)
+        write_descriptor(target, err; name)
         rethrow()
     end
-    write_descriptor(io, root_build; name)
+    write_descriptor(target, root_build; name)
 end
-
-write_descriptor(path::AbstractString, x::Union{Build, Deployment, DiagnosticError, AbstractComponent};
-                 name = nothing) =
-    open(io -> write_descriptor(io, x; name), path, "w")
 
 # The descriptor's envelope, with `name` right after `kind` when given.
 function _envelope(x::Union{Build, Deployment, DiagnosticError}; name = nothing)

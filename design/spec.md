@@ -2657,7 +2657,9 @@ write_descriptor(io, build(model))                      # to an `IO`
 The first argument is a path or an `IO`. The second is a root component, a
 `Build`, a `Deployment` or a `DiagnosticError`. Unlike `inspect`, the function
 takes no exception stack. When the build of a root fails, it writes the failure
-and rethrows the `DiagnosticError`. It starts no server.
+and rethrows the `DiagnosticError`. It starts no server. A file is opened only
+once its whole text is ready, so an interrupted build leaves the old one as it
+was.
 
 **A file, a push and a download of the same artifact and name are the same
 bytes** (I-080). The text is what `descriptor` returns (the core's §13.9), as

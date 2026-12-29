@@ -33,6 +33,13 @@ y_types(::PI) = Float64
 y_feedthrough(c::PI, (; s, u)) = c.k_p * (u.ref - u.y) + s
 s_update(c::PI, (; s, u, Δt)) = s + c.k_i * Δt * (u.ref - u.y)
 
+# Its declaration is interrupted, as Ctrl-C interrupts a build.
+struct Interrupted <: AbstractComponent end
+
+u_types(::Interrupted) = throw(InterruptException())
+y_types(::Interrupted) = Float64
+y_state(::Interrupted, _) = 0.0
+
 # The loop closed through `feedback`: `y` through the state, `power` through
 # the feedthrough port, an algebraic cycle; `q` names no port, a structure failure.
 loop(feedback) = Group((plant = Plant(2.0, 0.3), ctl = PI(3.0, 2.0));
@@ -104,6 +111,12 @@ const SCHEMA = Schema(JSON.parsefile(joinpath(pkgdir(Redstone), "src", "descript
                 @test haskey(parsed["failure"], "structure") == has_structure
                 @test read(file, String) == text(err; name = "loop")
             end
+        end
+
+        @testset "an interrupted build leaves the old file whole (§7.2)" begin
+            write(file, "the old text")
+            @test_throws InterruptException write_descriptor(file, Interrupted())
+            @test read(file, String) == "the old text"
         end
     end
 
