@@ -90,7 +90,7 @@
   >{faceText(f)}</a>
 {/snippet}
 
-{#snippet faceRows(faces: FaceFacts[], side: "in" | "out", stage: boolean, links_: boolean)}
+{#snippet faceRows(faces: FaceFacts[], side: "in" | "out", links_: boolean)}
   {#each faces as f (f.name)}
     {@const sel = rowSelection(f.face)}
     <!-- svelte-ignore a11y_click_events_have_key_events (the face's name is a button, its click the row's) -->
@@ -100,10 +100,8 @@
       <td class="face-type">{f.type ?? "?"}</td>
       <td class="face-kind">{f.phrase ?? ""}</td>
       <td class="pinned" title={f.pinned ? "pinned" : undefined}>{f.pinned ? "◆" : ""}</td>
-      {#if stage}
-        {#if f.noFeedthrough}<td class="stage no-feedthrough" title={NO_FEEDTHROUGH_TITLE}>no feedthrough</td>
-        {:else}<td class="stage" title={f.stage ? `stage ${f.stage}` : undefined}>{f.stage ?? ""}</td>{/if}
-      {/if}
+      {#if f.noFeedthrough}<td class="stage no-feedthrough" title={NO_FEEDTHROUGH_TITLE}>no feedthrough</td>
+      {:else}<td class="stage" title={f.stage ? `stage ${f.stage}` : undefined}>{f.stage ?? ""}</td>{/if}
       {#if links_}
         <td class="links">{#if side === "in"}{#if f.producer}{@render faceLink("producer", f.producer)}{/if}{:else}{#each f.consumers ?? [] as c, i (i)}{#if i > 0}<br />{/if}{@render faceLink("consumer", c)}{/each}{/if}</td>
       {/if}
@@ -111,13 +109,13 @@
   {/each}
 {/snippet}
 
-{#snippet faces(inputs: FaceFacts[], outputs: FaceFacts[], stage: boolean, links_: boolean)}
+{#snippet faces(inputs: FaceFacts[], outputs: FaceFacts[], links_: boolean)}
   {#if inputs.length + outputs.length}
     <table class="faces">
-      <thead><tr><th></th><th>face</th><th>type</th><th>kind</th><th></th>{#if stage}<th title="an output's stage, or an input's NoFeedthrough mark">stage</th>{/if}{#if links_}<th>from / to</th>{/if}</tr></thead>
+      <thead><tr><th></th><th>face</th><th>type</th><th>kind</th><th></th><th title="an output's stage, or an input's NoFeedthrough mark">stage</th>{#if links_}<th>from / to</th>{/if}</tr></thead>
       <tbody>
-        {@render faceRows(inputs, "in", stage, links_)}
-        {@render faceRows(outputs, "out", stage, links_)}
+        {@render faceRows(inputs, "in", links_)}
+        {@render faceRows(outputs, "out", links_)}
       </tbody>
     </table>
   {/if}
@@ -213,7 +211,7 @@
   {#snippet parameters()}
     <table class="parameters"><tbody>{#each f.parameters as p (p.name)}<tr><td class="param-name"><code>{p.name}</code></td><td class="param-value"><code>{p.value}</code></td></tr>{/each}</tbody></table>
   {/snippet}
-  {#snippet faceTable()}{@render faces(f.inputs, f.outputs, f.kind === "primitive", true)}{/snippet}
+  {#snippet faceTable()}{@render faces(f.inputs, f.outputs, true)}{/snippet}
 
   {#if signatureAdds(f.type, f.signature)}{@render section("signature", signature)}{/if}
   {#if f.docstring}{@render section("docstring", docstring)}{/if}

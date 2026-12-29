@@ -206,10 +206,23 @@ test.describe("flight_modes", () => {
     await expect(pane(page).locator("span.level-mark")).toHaveCount(0);
     await expect(pane(page).locator("table.faces tr.in .face-name")).toHaveText(["q", "θ", "γ", "h", "V"]);
     await expect(pane(page).locator("table.faces tr.out .face-name")).toHaveText(["q_meas", "θ_meas", "γ_meas", "h_meas", "V_meas"]);
-    await expect(pane(page).locator("table.faces .stage")).toHaveCount(0);
+    await expect(pane(page).locator("table.faces tr.out td.stage")).toHaveText(Array(5).fill("2"));
+    await expect(pane(page).locator("table.faces tr.in td.stage")).toHaveText(Array(5).fill(""));
     await pane(page).locator("button.open-level").click();
     await page.locator(readyLevel("sensing")).waitFor();
     await expect(pane(page)).toHaveAttribute("data-kind", "level");
+    await expect(pane(page).locator("table.faces tr.out td.stage")).toHaveText(Array(5).fill("2"));
+  });
+
+  test("actuators, whose outputs stage 1 computes inside: stage 1 in its rows, on its port and on its level's pin, as its open squares say", async ({ page }) => {
+    await page.locator('g.block[data-id="actuators"]').click();
+    await expect(pane(page).locator("table.faces tr.out td.stage")).toHaveText(["1", "1"]);
+    await page.locator('rect.port.stage1[data-port="actuators|out|δe"]').click();
+    await expect(pane(page).locator("p.facts")).toHaveText("stage 1");
+    await openPath(page, "actuators");
+    await page.locator('g.block[data-id="⟨out⟩δe"]').click();
+    await expect(pane(page)).toHaveAttribute("data-kind", "pin");
+    await expect(pane(page).locator("p.facts")).toHaveText("stage 1");
   });
 
   test("the root wire into sensing|in|h: the wire layout", async ({ page }) => {
@@ -703,7 +716,7 @@ test("kinds: the root's output faces, fed by pinned primitives, carry no pinned 
   await expect(pane(page).locator("table.faces td.pinned")).toHaveText(Array(9).fill(""));
   await page.locator('g.block[data-id="⟨out⟩i"]').click();
   await expect(pane(page)).toHaveAttribute("data-kind", "pin");
-  await expect(pane(page).locator("p.facts")).toHaveCount(0);
+  await expect(pane(page).locator("p.facts")).toHaveText("stage 1");
   await expect(pane(page)).not.toContainText(/pinned/i);
   await page.locator('rect.port[data-port="i|out|y"]').click();
   await expect(pane(page)).toHaveAttribute("data-kind", "port");

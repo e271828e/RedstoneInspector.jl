@@ -2171,10 +2171,10 @@ such as `step!`, can raise such an error too.
 **Status.** ratified
 
 **Position.** An output of a closed assembly has an open square where a stage 1
-output of a primitive inside feeds it, and a filled one elsewhere. A pin's
-square is always filled.
+output of a primitive inside feeds it, and a filled one elsewhere. The detail
+pane gives it the same stage. A pin's square is always filled.
 
-**Spec.** §3.3
+**Spec.** §3.3, §5.5
 
 **Rationale.** A filled square says that the output may depend on the inputs. An
 open one on a feedback loop shows why the loop is legal, and the loop is as

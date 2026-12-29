@@ -1809,7 +1809,8 @@ stage, and the faces at the other end of its wires.
   root input has no producer to name.
 - A click elsewhere on the row selects the face itself. On the open level it
   selects the level's pin.
-- The stage column exists for a primitive alone. An output shows `1` or `2`. An
+- In the stage column an output shows `1` or `2`, and an assembly's output the
+  stage of the primitive's output that feeds it, as its square does (§3.3). An
   input with a `NoFeedthrough` mark shows `no feedthrough`, and any other input
   shows nothing, since its feedthrough edges are presumed (§2.5).
 - An assembly declares no type for its faces, so the type and the kind are those

@@ -84,7 +84,7 @@ export interface FaceFacts {
    * none on an assembly's face, which declares none.
    */
   pinned?: boolean;
-  /** A primitive output's stage, from `outputs.components`. */
+  /** An output's stage, an assembly's by the primitive output that feeds it; none on a failure. */
   stage?: 1 | 2;
   /** A primitive input a `NoFeedthrough` mark withholds from `y_feedthrough`; absent on every other face. */
   noFeedthrough?: true;
@@ -155,6 +155,13 @@ export type Facts = LevelFacts | NodeFacts | FolderFacts | WireFacts | FaceEleme
 const isPrimitive = (tree: Tree, path: string) => tree.byPath.get(path)?.class === "primitive";
 const same = (a: Face, b: Face) => faceKey(a) === faceKey(b);
 
+/** The stage that computes an output, an assembly's being that of the primitive output that feeds it; `undefined` on a failure. */
+export function stageOf(model: Model, output: Face): 1 | 2 | undefined {
+  const producer = terminalProducer(model.resolution!, output)?.face;
+  const c = model.outputs?.components.find((x) => x.path === producer?.path);
+  return producer && c && (c.stage1.includes(producer.port) ? 1 : c.stage2.includes(producer.port) ? 2 : undefined);
+}
+
 /** A face's facts through the resolution. */
 export function faceFacts(model: Model, face: Face): FaceFacts {
   const res = model.resolution!, tree = res.tree;
@@ -165,10 +172,7 @@ export function faceFacts(model: Model, face: Face): FaceFacts {
   const primitive = isPrimitive(tree, face.path);
   if (primitive || isRootInput(face)) out.pinned = info?.pinned ?? false;
   if (primitive && face.side === "in" && info && "no_feedthrough" in info && info.no_feedthrough) out.noFeedthrough = true;
-  if (primitive && face.side === "out") {
-    const c = model.outputs?.components.find((x) => x.path === face.path);
-    if (c) out.stage = c.stage1.includes(face.port) ? 1 : c.stage2.includes(face.port) ? 2 : undefined;
-  }
+  if (face.side === "out") out.stage = stageOf(model, face);
   const t = terminalProducer(res, face);
   if (t && !same(t.face, face)) out.producer = t.face;
   if (!(primitive && face.side === "in")) out.consumers = terminalConsumers(res, face);

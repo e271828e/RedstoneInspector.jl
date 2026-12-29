@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { KindMarker, PrimitiveFace, StructureSection } from "./descriptor";
 import {
   classPhrase, detailOf, faceSelection, folderFacts, kindPhrase, levelFacts, memberKind, memberTitle, nodeFacts, pinFacts, portFacts,
-  signatureAdds, wireFacts,
+  signatureAdds, stageOf, wireFacts,
   type FaceFacts, type LevelFacts, type NodeFacts,
 } from "./detail";
 import { fixtureModel } from "./fixtures";
@@ -178,8 +178,16 @@ describe("flight_modes's elements", () => {
     const s = nodeFacts(cl, "sensing");
     expect([s.kind, s.displayName, s.children, s.wires, s.tier, s.timing]).toEqual(["assembly", "Group", 3, 10, undefined, undefined]);
     expect(s.inputs.map((f) => [f.name, f.type, f.phrase])).toEqual(["q", "θ", "γ", "h", "V"].map((n) => [n, "Float64", "float"]));
-    expect(s.outputs.map((f) => [f.name, f.type, f.stage])).toEqual(["q_meas", "θ_meas", "γ_meas", "h_meas", "V_meas"].map((n) => [n, "Float64", undefined]));
+    expect(s.outputs.map((f) => [f.name, f.type, f.stage])).toEqual(["q_meas", "θ_meas", "γ_meas", "h_meas", "V_meas"].map((n) => [n, "Float64", 2]));
     expect(by(s.inputs, "h").producer).toEqual(face("plant", "out", "h"));
+  });
+
+  it("stageOf: an assembly's output takes the stage of the primitive output that feeds it, two levels down too; none on a failure", () => {
+    const of = (name: string, path: string, port: string) => stageOf(fixtureModel(name), face(path, "out", port));
+    expect([of("flight_modes", "plant", "V"), of("flight_modes", "actuators", "δe"), of("flight_modes", "sensing", "h_meas")]).toEqual([1, 1, 2]);
+    // nest/deep/ball's h, through deep and nest
+    expect(of("events_deployment", "nest", "h")).toBe(1);
+    expect(of("failure_nested", "ctl", "u")).toBeUndefined();
   });
 
   it("the root wire into sensing|in|h: declared endpoints, terminal producer and consumers, type, phrase and level", () => {

@@ -30,8 +30,9 @@
   import type { Mode } from "../state/prefs.svelte";
   import type { LevelHits } from "../lib/search";
   import type { Lit } from "../lib/focus";
+  import { stageOf } from "../lib/detail";
   import type { Overlay, Severity } from "../lib/diagnostics";
-  import { terminalProducer, type Face } from "../lib/resolve";
+  import type { Face } from "../lib/resolve";
   import { faceText, originOf, type RouteDrawing } from "../lib/routes";
   import { follow as followView, type Box } from "../lib/navigate";
   import { legendText } from "../lib/timing";
@@ -120,7 +121,6 @@
   let pending: string | undefined;
 
   const tree = $derived(model.tree!);
-  const stage1 = $derived(new Map((model.outputs?.components ?? []).map((c) => [c.path, new Set(c.stage1)])));
   /** Each rate triple's palette step, over the whole model. */
   const steps = $derived(stepsOf(model));
   /** Each child block's order badge text, while the badges are on; a block without a position has none. */
@@ -391,11 +391,6 @@
   }
 
   // Drawing.
-  /** Whether a child's output is a stage 1 output, a closed assembly's by the primitive output inside that feeds it. */
-  function isStage1(b: ChildBlock, name: string): boolean {
-    const producer = terminalProducer(model.resolution!, { path: b.path, side: "out", port: name })?.face;
-    return !!producer && !!stage1.get(producer.path)?.has(producer.port);
-  }
   const tierColors = (b: ChildBlock) =>
     b.role === "assembly" ? palette.assembly : b.tier === "discrete" ? palette.discrete : palette.continuous;
   /** A child's colors in the mode, and in rate mode its step: a palette step's, a colored extra's, the shared neutral past them, the assembly gray for a mixed assembly, or the continuous pair with no triple. */
@@ -753,7 +748,7 @@
                 {@const west = p.side === "in"}
                 {@const nameX = west ? PAD : box.width - PAD}
                 {@const title = faceText({ path: b.path, port: p.name })}
-                {@render port(b.id, id, p.x, p.y, title, !west && isStage1(b, p.name))}
+                {@render port(b.id, id, p.x, p.y, title, !west && stageOf(model, { path: b.path, side: "out", port: p.name }) === 1)}
                 <text class="face" x={nameX} y={p.y + 4} text-anchor={west ? "start" : "end"} style="font:{FACE_FONT}">{p.name}</text>
                 {#if isPinned(tree, b, p.side, p.name)}
                   {@const w = textWidth(p.name, FACE_FONT)}
