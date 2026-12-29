@@ -15,6 +15,14 @@ breaking by block pairs, the `NoFeedthrough` mark in the detail pane, the
 tutorial's models, hosted, with their images as the user approved them, and
 the inspector without the core's frame have landed (`roadmap.md`).
 
+- **The design documentation's restructuring**, on the branch
+  `design-docs`. One spec, one log and `design/rules/` replace the eight
+  records, the glossary, the roadmap, `rules.md`, `frontend/MAP.md`,
+  `frontend/PROTOCOL.md` and `CONTRIBUTING.md`. Stage reached: the outline
+  is approved and the pilot chapter, timing, is being written. The branch's
+  `design/increments/20261229_design_docs/notes_design_docs.md` holds the
+  rulings and the stages. Until it merges, the old files stand, and a change
+  to one of them on master is carried to the branch.
 - **After the core's first release.** The bundle's docs constant flips
   from `dev/` to `stable/` (`build_release.md` answer 7). The first pin
   bump to the registered core turns the root's `[sources]` revision into a
