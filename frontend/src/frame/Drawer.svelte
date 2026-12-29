@@ -59,6 +59,8 @@
     events: events ? events : undefined,
   });
 
+  /** Whether the first error stopped the checks, so that others may stand behind it. */
+  const stopped = $derived(model.descriptor.kind === "failure" && model.descriptor.failure.policy === "fail-fast");
   let filter = $state("");
   /** The timing tab's sort, held here so a tab switch keeps it. */
   let byPeriod = $state(false);
@@ -135,6 +137,7 @@
       {#if tab === "diagnostics"}
         <div class="diagnostics">
           {#if diagnostics.length}
+            {#if stopped}<p class="stopped">The first error stopped the checks, so there may be others.</p>{/if}
             <input class="filter" type="search" placeholder="Filter by kind, path or message" aria-label="filter the diagnostics" bind:value={filter} onkeydown={filterKey} />
             <ul class="diagnostics">
               {#each shown as d (d.index)}
@@ -206,6 +209,7 @@
 
   /* The diagnostics tab: one row per diagnostic, its severity's hue on the row's left edge and on the kind. */
   .diagnostics { color: var(--text); }
+  .stopped { margin: 0 0 6px; color: var(--text-light); }
   .filter { box-sizing: border-box; width: 100%; max-width: 360px; margin-bottom: 6px; font: 12px system-ui, sans-serif; }
   ul.diagnostics { list-style: none; margin: 0; padding: 0; }
   .diagnostic { padding-right: 8px; border-left: 3px solid var(--hue); }

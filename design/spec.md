@@ -2018,6 +2018,12 @@ A row holds the kind, the path and the message. The root's path reads `/`. The
 row's edge and its kind are red for an error and amber for a warning. **The
 message shows whole, with its line breaks** (I-057), and the tab scrolls.
 
+**A line above the rows says when more errors may stand behind the one shown**
+(I-095). The core throws some errors on their own, as soon as they arise (the
+core's §13.1), and the file's `policy` then reads `fail-fast`. The line reads
+"The first error stopped the checks, so there may be others." The other policy,
+`collected`, gets no line, since its list can be incomplete too.
+
 A click on a row focuses the diagnostic, which lights what it concerns and dims
 the rest (§3.14). It also selects the component at the diagnostic's path, or a
 loop's first member.

@@ -128,5 +128,3 @@ documentation's restructuring into one spec, one log and `rules/`.
   too.
   - An output of a closed assembly has a filled square even where a stage 1
     output feeds it (§3.3), and a filled square elsewhere means stage 2.
-  - The page never shows a failure's `policy`, so a reader cannot tell whether
-    the list of diagnostics is complete.

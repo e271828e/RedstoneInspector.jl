@@ -79,6 +79,25 @@ test("failure_probe: two rows, error first, the filter, a click focusing and sel
   await expect(page.locator("input.query")).toHaveValue("h");
 });
 
+test("failure_probe, fail-fast: a line above the rows says that the first error stopped the checks, whatever the filter; failure_cycle, collected, and a build have none", async ({ page }) => {
+  const line = drawer(page).locator("p.stopped");
+  await drop(page, "failure_probe");
+  await expect(line).toHaveText("The first error stopped the checks, so there may be others.");
+  await expect(rowsOf(page)).toHaveCount(2);
+  expect((await line.boundingBox())!.y).toBeLessThan((await row(page, 0).boundingBox())!.y);
+  await page.locator("section.drawer input.filter").fill("zzz");
+  await expect(rowsOf(page)).toHaveCount(0);
+  await expect(line).toBeVisible();
+  await dropOver(page, "failure_cycle");
+  await expect(rowsOf(page)).toHaveCount(0);
+  await page.locator("section.drawer input.filter").fill("");
+  await expect(rowsOf(page)).toHaveCount(1);
+  await expect(line).toHaveCount(0);
+  await dropOver(page, "warning");
+  await expect(rowsOf(page)).toHaveCount(1);
+  await expect(line).toHaveCount(0);
+});
+
 test("failure_nested: the loop's row carries no location and selects its first member, plant, on the root", async ({ page }) => {
   await drop(page, "failure_nested");
   await expect(row(page, 0).locator("a.location")).toHaveCount(0);

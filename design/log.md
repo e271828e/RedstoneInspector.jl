@@ -105,6 +105,7 @@ spec, from the design records that the spec replaced.
 | [I-092](#i-092--deploy-the-examples-and-the-images-with-the-page) | Deploy the examples and the images with the page | ratified |
 | [I-093](#i-093--draw-the-canvas-as-svg-of-the-pages-own) | Draw the canvas as SVG of the page's own | ratified |
 | [I-094](#i-094--keep-the-readers-place-through-a-failure-without-a-structure) | Keep the reader's place through a failure without a structure | ratified |
+| [I-095](#i-095--say-when-a-list-of-errors-stopped-at-the-first-and-never-that-one-is-complete) | Say when a list of errors stopped at the first, and never that one is complete | ratified |
 
 ### I-001 — Never write model structure from the page
 
@@ -2144,3 +2145,22 @@ gone.
   wiring threw the reader back to the root, which §5.14 exists to prevent.
 - *The last diagram left on the screen, grayed:* it shows a model that is no
   longer the reader's code.
+
+### I-095 — Say when a list of errors stopped at the first, and never that one is complete
+
+**Status.** ratified
+
+**Position.** Over a failure whose policy is `fail-fast`, the diagnostics tab
+says that the first error stopped the checks, so there may be others. Over a
+`collected` one it says nothing.
+
+**Spec.** §5.9
+
+**Rationale.** A reader who sees one error may take it for the only one. The
+sentence names the checks and not the build, because a call on a built model,
+such as `step!`, can raise such an error too.
+
+**Rejected.**
+- *A line for `collected` that calls the list complete:* it would be false. The
+  steps after the one that failed do not run, and some failures stop the other
+  checks of their own step.
