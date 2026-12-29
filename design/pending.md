@@ -19,7 +19,8 @@ the inspector without the core's frame have landed (`roadmap.md`).
   `design-docs`. One spec, one log and `design/rules/` replace the eight
   records, the glossary, the roadmap, `rules.md`, `frontend/MAP.md`,
   `frontend/PROTOCOL.md` and `CONTRIBUTING.md`. Stage reached: the outline
-  is approved and the pilot chapter, timing, is being written. The branch's
+  and the pilot chapter, timing, are approved, and the seven writers of the
+  other chapters are next. The branch's
   `design/increments/20261229_design_docs/notes_design_docs.md` holds the
   rulings and the stages. Until it merges, the old files stand, and a change
   to one of them on master is carried to the branch.
