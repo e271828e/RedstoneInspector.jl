@@ -39,7 +39,8 @@
     /** The levels the standing route crosses, true, and their ancestors, false. */
     routeMarks?: ReadonlyMap<string, boolean>;
     onselect: (s: Selection) => void;
-    onopen: (path: string) => void;
+    /** A double-click on an assembly's row, with the level open before its first click. */
+    onopen: (path: string, from: string) => void;
     ontoggle: (path: string) => void;
   } = $props();
 
@@ -62,7 +63,10 @@
     tick().then(() => nav?.querySelector(`.row[data-path="${CSS.escape(p)}"]`)?.scrollIntoView({ block: "nearest" }));
   });
 
-  function click(r: Row) {
+  /** The level open before the latest first click, which can show another. */
+  let before = "";
+  function click(e: MouseEvent, r: Row) {
+    if (e.detail === 1) before = level;
     ownPath = r.path;
     onselect(rowSelection(model.tree!, level, r));
   }
@@ -101,7 +105,7 @@
       }]}
       data-path={r.path} data-depth={r.depth} style:padding-left="{4 + 14 * r.depth}px"
       title={r.kind === "folder" ? `${r.path} (folder)` : r.path || "/"} role="treeitem" aria-selected={r.path === selectedRow}
-      onclick={() => click(r)} ondblclick={() => r.class === "assembly" && onopen(r.path)}
+      onclick={(e) => click(e, r)} ondblclick={() => r.class === "assembly" && onopen(r.path, before)}
     >
       {#if r.expandable}
         <button

@@ -270,6 +270,14 @@ describe("climbing", () => {
     expect(session.selection).toEqual({ level: "fast", target: { kind: "block", id: "fast/outer" } });
   });
 
+  it("an opening given the level left selects its child on the path, though a click has shown another level since", () => {
+    load(fixtureModel("flight_modes"));
+    open("sensing/imu");
+    select({ level: "", target: { kind: "block", id: "sensing" } });
+    open("sensing", "sensing/imu");
+    expect([session.level, session.selection]).toEqual(["sensing", { level: "sensing", target: { kind: "block", id: "sensing/imu" } }]);
+  });
+
   it("a move down or across selects nothing", () => {
     load(fixtureModel("rates"));
     open("fast");

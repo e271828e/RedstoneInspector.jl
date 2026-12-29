@@ -126,8 +126,6 @@ documentation's restructuring into one spec, one log and `rules/`.
   that they are a task of their own. An item that cites
   a section is stated there as the page behaves, so its fix changes the spec
   too.
-  - A double-click on an ancestor's tree row selects the child on the path for
-    the root alone (§5.3).
   - An output of a closed assembly has a filled square even where a stage 1
     output feeds it (§3.3), and a filled square elsewhere means stage 2.
   - A search dims a level that has no hit, and the status bar gives no reason

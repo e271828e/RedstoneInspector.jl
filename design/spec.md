@@ -1650,7 +1650,7 @@ block that was selected. The pane then shows the level itself (§5.5). A move up
 to an ancestor of the level left is the exception. It selects the ancestor's
 child on the path, so that the keyboard continues from there. A move from `ctl`
 to the root selects `ctl`. The rule holds for the parent keys, the breadcrumb, a
-pin's badge, back, forward and a double-click on the root's row.
+pin's badge, back, forward and a double-click on an ancestor's tree row.
 
 A level opened for the first time is fitted to the canvas, and a level visited
 before returns with its own zoom and pan (§3.15).
@@ -1667,7 +1667,8 @@ dropped.
 **Opening a level adds an entry to the browser's history, and a selection adds
 none** (I-046). Back and forward move between levels. A selection that shows
 another level, as a click on a tree row can, rewrites the hash of the current
-entry.
+entry. A double-click on a tree row is one opening, from the level that was open
+before its first click, and back returns there.
 
 A model opens at the root with nothing selected, unless the hash names another
 level. A failure that carries a structure opens the same way, with the drawer on

@@ -225,9 +225,19 @@ function show(path: string): boolean {
   return true;
 }
 
-/** Opens a level, a history entry pushed with its hash. */
-export function open(path: string) {
-  if (show(path)) pushHash();
+/**
+ * Opens a level, a history entry pushed with its hash. `from` is the level left: a double-click's first click may have
+ * shown another, so the level and its entry's hash are put back first.
+ */
+export function open(path: string, from = level) {
+  const tree = model?.tree;
+  if (!tree || !isLevel(tree, path)) return;
+  if (from !== level && isLevel(tree, from)) {
+    level = from;
+    replaceHash();
+  }
+  show(path);
+  pushHash();
 }
 
 /** Opens the open level's parent. */

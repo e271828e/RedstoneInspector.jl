@@ -316,3 +316,15 @@ test("flight_modes: after a row's click and j j no row draws a ring of its own, 
   expect(outlined).toBe(0);
   expect(await paneRing(page, "tree")).toBe(true);
 });
+
+test("flight_modes: a double-click on an ancestor's row selects its child on the path, and back returns to the level left", async ({ page }) => {
+  await drop(page, "flight_modes");
+  await openPath(page, "sensing/imu");
+  await row(page, "sensing").dblclick();
+  await page.locator(readyLevel("sensing")).waitFor();
+  await expect(page.locator('g.block.selected[data-id="sensing/imu"]')).toHaveCount(1);
+  await expect(row(page, "sensing/imu")).toHaveClass(/\bselected\b/);
+  await page.goBack();
+  await page.locator(readyLevel("sensing/imu")).waitFor();
+  await expect(levelPath(page)).toHaveAttribute("data-level-path", "sensing/imu");
+});
