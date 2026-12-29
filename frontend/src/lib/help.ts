@@ -26,7 +26,7 @@ export const TERMS: Term[] = [
   },
   {
     key: "wire", term: "wire", sample: "wire",
-    line: "A gray right-angle line with an arrowhead at its consumer, the value's kind as weight and pattern: thin for a number, dashed for a flag, thick for a vector, a double line for a struct, a NamedTuple or a tuple.",
+    line: "A right-angle line with an arrowhead at its consumer, gray in tier mode and in its producer's color in rate mode, the value's kind as weight and pattern: thin for a number, dashed for a flag, thick for a vector, a double line for a struct, a NamedTuple or a tuple.",
   },
   {
     key: "badge", term: "badge", sample: "badge",
@@ -35,7 +35,7 @@ export const TERMS: Term[] = [
   { key: "casing", term: "casing", sample: "casing", line: "The highlight of a line: a wider translucent band under a wire in the highlight hue." },
   {
     key: "dim", term: "dim", sample: "dim",
-    line: "The opacity state of everything uninvolved while a diagnostic, a route or a search is focused; never a color change.",
+    line: "The opacity state of everything uninvolved while a route, a diagnostic, a legend line or a search stands; never a color change.",
   },
   {
     key: "display-name", term: "display name", sample: "display-name",
@@ -65,7 +65,7 @@ export const TERMS: Term[] = [
   },
   {
     key: "tag", term: "tag", sample: "tag",
-    line: "A root input's pin: a capsule pointed into the model, filled with the external color, its outer end a slot for the claim badge.",
+    line: "A root input's pin: a capsule pointed into the model, filled with the external color, its outer end left blank.",
   },
 ];
 

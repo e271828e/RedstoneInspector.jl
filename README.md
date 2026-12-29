@@ -104,9 +104,10 @@ when the server starts:
 ### Security
 
 The server binds `127.0.0.1` and accepts a socket only from a page it served
-itself, or from an origin `extra_origins` lists. There is no TLS and no login: a local process can connect, as it could
-read your files anyway. The page reads a dropped file in the browser and
-uploads nothing.
+itself, or from an origin `extra_origins` lists. There is no TLS and no login.
+Any program on the machine, another user's included, can connect and read the
+models you pushed. The page reads a dropped file in the browser and uploads
+nothing.
 
 ## Design
 

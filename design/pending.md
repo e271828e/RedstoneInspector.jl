@@ -153,8 +153,3 @@ documentation's restructuring into one spec, one log and `rules/`.
     the list of diagnostics is complete.
   - `Copy` at the root copies an empty text, where the path reads `/`
     (`Detail.svelte`).
-  - The help page's line on the root input's tag names the "claim badge" of
-    stage 2. Its line on dimming leaves out the legend's line, and its line on
-    a wire says gray, which holds in tier mode alone (`lib/help.ts`).
-  - The README says that a local process "could read your files anyway", which
-    is false of another user of the machine. §7.8 does not say it.
