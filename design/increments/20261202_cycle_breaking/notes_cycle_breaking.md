@@ -296,3 +296,7 @@ The coordinator's adjudication, the user taking each recommendation:
   the branch `probe-cycle-breaking`; the review's, clean and detached,
   went the same way.
 
+## The landing
+
+Moved from the roadmap on 2026-12-29. The unit landed on 2026-12-02 at `c0bc829`
+and `e62c515`.

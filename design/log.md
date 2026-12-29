@@ -615,8 +615,8 @@ the mode, because a level's layout outlives a change of mode.
 **Status.** ratified
 
 **Position.** A badge that shows whenever its fact exists never covers another
-mark. One that the reader turns on takes a free place where one exists.
-Otherwise it may cover another, and it draws on top.
+mark. One that the reader turns on keeps its place too, and may cover another.
+It then draws on top.
 
 - A diagnostic's text is cut with an ellipsis to leave room for the loop's badge
   and the order badge.
@@ -894,8 +894,8 @@ scrolls the tab's body under the rows' labels.
 
 **Spec.** §4.4
 
-**Rationale.** One hyperperiod is the complete pattern. Rows at `D₀ = 7` and `D₀
-= 11` meet again only at tick 77, so a part of the timeline can hide the
+**Rationale.** One hyperperiod is the complete pattern. Rows at `D₀ = 7` and
+`D₀ = 11` meet again only at tick 77, so a part of the timeline can hide the
 coincidence that the chart is there to show. The core's `show` has the same rule
 with a limit of 100, which is what a terminal holds. The page scrolls, so its
 limit is higher. Ticks closer than 10 px do not read apart.
@@ -1194,9 +1194,9 @@ matched the component's path would list every face beneath `sensing`, while
 **Rejected.**
 - *A fuzzy matcher:* it ranks guesses where the reader typed a name they know.
 - *Searching the open level alone:* the component sought is usually elsewhere.
-- *Superseded position — a prefix followed by a space as no term:* in `face:
-  out` the word `out` stood as a bare term, and components whose path held it
-  were listed among the faces.
+- *Superseded position — a prefix followed by a space as no term:* in
+  `face: out` the word `out` stood as a bare term, and components whose path
+  held it were listed among the faces.
 - *A prefix that stands alone taking a prefixed word, as in `face: path:x`:* the
   nearer prefix is what the reader wrote against the word.
 
@@ -1298,9 +1298,9 @@ does not edit.
 
 **Status.** ratified
 
-**Position.** The root inputs tab marks a pinned input with ◆ and writes `pinned
-by tier` or `pinned by declaration` after each consumer that pins it. The page
-gives no verdict on whether an input can be seeded.
+**Position.** The root inputs tab marks a pinned input with ◆ and writes
+`pinned by tier` or `pinned by declaration` after each consumer that pins it.
+The page gives no verdict on whether an input can be seeded.
 
 **Spec.** §5.10, §5.15
 

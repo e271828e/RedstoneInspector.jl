@@ -2,8 +2,8 @@
 
 The core's `Redstone.jl/design/rules/increment_rules.md` rules an increment
 here, its light path included. This file holds only what differs, which is
-mostly the frontend's. The code's rules are `code_rules.md`, and those of the pin
-and the release are `release_rules.md`.
+mostly the frontend's. The code's rules are `code_rules.md`, and those of the
+pin and the release are `release_rules.md`.
 
 ## What differs in the pipeline
 
@@ -13,6 +13,8 @@ and the release are `release_rules.md`.
   `npm ci` in its `frontend/`, and instantiate its root where the work needs
   Julia. The fixtures are committed, so most frontend work does not.
 - **The gate** is all the checks of `code_rules.md`, in both browsers.
+- **Two frontend increments run at once only when their files are disjoint**,
+  each in its own worktree. The second is rebased on the first before it merges.
 - **The docs check** is `design/tools/check_refs.jl`, which finds every `§N` and
   `I-nnn` that does not resolve. The core's battery, its companions, its
   inventory and its performance figures have no counterpart here.
@@ -46,8 +48,8 @@ is what defines the work as done.
 
 - **Walk each check against the rule's own words before the build starts.** The
   prototyper follows the check where the two differ.
-- **State a rule on geometry as a rule**, such as the nearest block, and never as
-  a list of numbers.
+- **State a rule on geometry as a rule**, such as the nearest block, and never
+  as a list of numbers.
 
 ## Probes before the build
 
@@ -65,9 +67,9 @@ is what defines the work as done.
 ## The oracle and the review
 
 - **The derivations are pinned by an independent oracle.** It is a Python script
-  over the committed fixtures that computes each number again. Where the core has
-  a function for the same thing, the oracle is also compared with that, on the
-  same models, through the `scripts` project.
+  over the committed fixtures that computes each number again. Where the core
+  has a function for the same thing, the oracle is also compared with that, on
+  the same models, through the `scripts` project.
 - **An oracle uses the same definition as the module.** Both can share one
   mistake for that reason, so check a rule over nodes at the root before it
   enters either.

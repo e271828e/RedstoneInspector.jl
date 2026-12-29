@@ -44,8 +44,8 @@ Paths are under `frontend/src/`.
 `npm run types` turns `frontend/schema/descriptor.json` into
 `src/lib/descriptor.d.ts`. The hooks before `dev`, `build`, `check` and `test`
 run it, so the types never lag behind the schema copy, and Git ignores the file.
-A pin bump that renames a field turns each use of the old name red in `npm run
-check`.
+A pin bump that renames a field turns each use of the old name red in
+`npm run check`.
 
 `--additionalProperties false` is on the command line because one object of the
 schema, `NodeIdentity`, is open, and without the flag it would get an index
@@ -205,8 +205,8 @@ spring is a comment in that file, unless it can return elsewhere.
 - The generator turns a branch of the schema spelled `true` into `unknown`, so
   the core's schema spells them out. The three bodies of the envelope still get
   an optional `kind?:`. Narrowing works through the `kind` at the top.
-- `tsconfig.json` limits `types` to Vite's. A module that reads files needs `///
-  <reference types="node" />`.
+- `tsconfig.json` limits `types` to Vite's. A module that reads files needs
+  `/// <reference types="node" />`.
 - Vitest hides what a passing test prints, so a probe writes to a file.
 - Node warns when code touches its experimental `localStorage`, and it has no
   `history`. The stores check that `window` exists first.
@@ -292,9 +292,9 @@ spring is a comment in that file, unless it can return elsewhere.
   first load shows the stacked rows.
 - `text-transform: uppercase` draws `Δt` as `ΔT` and `τ` as `Τ`. A symbol beside
   a heading stands outside the `h3`.
-- The labels of the chart are one sticky element in a row of `width:
-  max-content`, so they stay while the tab scrolls sideways. Their gap is their
-  own padding, so that their background covers it.
+- The labels of the chart are one sticky element in a row of
+  `width: max-content`, so they stay while the tab scrolls sideways. Their gap
+  is their own padding, so that their background covers it.
 - The root element of a side pane fills the pane's body. In one that is shorter,
   a click below it focuses the document and the pane loses the keyboard.
 

@@ -122,8 +122,9 @@ the inspector without the core's frame have landed (`roadmap.md`).
   Sharing works in two steps today, `write_descriptor` and a drop on the
   hosted copy (§8.2), so this waits for a user who asks for a file to mail.
 - **Faults found while the spec was written**, on 2026-12-29. The user ruled
-  that they are a task of their own. The first four are stated in the spec as
-  the page behaves, so a fix changes the spec too.
+  that they are a task of their own. An item that cites
+  a section is stated there as the page behaves, so its fix changes the spec
+  too.
   - A port's hover title gives `u` and not its path, and a wire's writes
     `motor speed` for `motor/speed` (§3.9).
   - A double-click on an ancestor's tree row selects the child on the path for
@@ -143,6 +144,10 @@ the inspector without the core's frame have landed (`roadmap.md`).
     the outline nor a result (`Search.svelte`, `listing`).
   - The note of a lost level (§5.14) stays when a selection shows another
     level. It is false where the path still exists and became a primitive.
+  - A push of a failure without a structure, such as a wiring mistake, drops the
+    open level, the views, the expansion, the selection and the route, and the
+    push that corrects it opens at the root (§5.14). This works against what
+    that section is for.
   - On a failure without a structure the root inputs tab reads "No root
     inputs.", which the page cannot know. `Q` and `E` lose the focus there, and
     `/` then Escape leaves it in the search field.

@@ -68,8 +68,8 @@ gives a range and the scripts hold the exact version:
 
 - the root's `[sources]` entry becomes a `[compat]` range, such as `"0.2"`;
 - in `scripts/Project.toml`, the examples' revision becomes the release's tag,
-  `rev = "v0.2.0"`, and Redstone joins its `[deps]`, with `[compat] Redstone =
-  "=0.2.0"`.
+  `rev = "v0.2.0"`, and Redstone joins its `[deps]`, with
+  `[compat] Redstone = "=0.2.0"`.
 
 The tests and the fixtures then still run on one Redstone, and only a commit
 moves it. The branch that prepares for a core release names the core by revision
@@ -133,9 +133,9 @@ in an order that matters:
    tag in one atomic push. A failure before this point leaves nothing behind
    that a second run of the job does not clear.
 4. It publishes the draft.
-5. It installs the release in an empty environment and compares the page that it
-   serves with `dist/`. The release is public by then, so this step stops
-   nothing.
+5. It installs the release in an empty environment and compares the `index.html`
+   that it serves with that of `dist/`. The release is public by then, so this
+   step stops nothing.
 
 `pages` deploys `dist/`, with the images in `img/` and the examples in
 `examples/`. It runs even when step 5 failed. The examples are listed by name in

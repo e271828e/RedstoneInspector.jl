@@ -23,12 +23,13 @@ Master is four commits ahead of `origin/master`, also not pushed. Two of them,
 `c33ac75` and `d2b401f`, are this work's bullet in `pending.md`, and the other
 two were there before. No agent runs, and no source or test has changed.
 
-**Next step.** The second part of stage 6. The first reviewer stopped at its
-context limit, and the "Coverage" of `review_findings.md` lists what it left.
-Its eleven findings were all accepted and applied, F7 as a fault of the page in
-`pending.md` and F11 as I-093. The second reviewer writes
-`review_findings_2.md`. The coordinator then rules on each, and stage 7 follows. `drafts/numbers.md` leads from a draft entry's name, which the
-claims use, to its number.
+**Next step.** Stage 7: the citations in the source, C5, P5, the deletion of the
+old files and the gate. Then stage 8, which merges nothing before the user's
+clearance. The two reviews are `review_findings.md` and `review_findings_2.md`.
+Every finding was applied but G13, whose two reasons have sources, at
+`live_session.md` line 131 and in the notes of `inspector_07_overlays`, reading
+1. F7 and G2 are also in `pending.md`, as faults of the page. The reviews did not
+read the bodies of about half the browser checks that the claims cite.
 
 **The user's approvals, 2026-12-29.** The outline, the six proposals, the
 `pending.md` bullet and the pilot: "Yes to all." The chapter's style, the nine
@@ -105,8 +106,8 @@ The gate of stage 7 does, so look at the lock first. Every worktree under
 | 3. The other chapters | seven high-tier agents, A to G in the brief, three or four at a time | done |
 | 4. Assembly and rulings | coordinator, user | done; the user ruled on the list |
 | 5. The rules files and the facts that go to the source | one high-tier agent | done |
-| 6. The cold review, for rules lost or changed | one fresh high-tier agent | first part done, 11 findings, all settled; the second part is running |
-| 7. The citations, the check tool, then the gate | one mid-tier agent; the page's wording of C5 lands here | |
+| 6. The cold review, for rules lost or changed | one fresh high-tier agent | done in two parts, 24 findings, all settled |
+| 7. The citations, the check tool, then the gate | one mid-tier agent; the page's wording of C5 lands here | **running**; the tool is written |
 | 8. The closing | coordinator, user | |
 
 The coordinator hands over to a fresh session after stage 2. An agent answers

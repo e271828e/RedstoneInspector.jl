@@ -154,8 +154,8 @@ beside the page (§8.3). The page reads it as a file of that name.
 **The link names an example and never holds an address** (I-005). A name is made
 of ASCII letters, digits, `_` and `-`, so none can reach another folder or
 another site. The page refuses any other name without asking for it. A name with
-no file gives the same refusal, such as `This page serves no example named
-"nothing".`
+no file gives the same refusal, such as
+`This page serves no example named "nothing".`
 
 **The page asks for the example at once and waits for nothing else** (I-006). It
 does not yet know whether it is live, and a browser can take a minute to say so.
@@ -586,8 +586,9 @@ the type, for the reader who asks for them with the breadcrumb row's toggle
 
 Each port that feeds a wire on the level has one label, just below the start of
 its first wire. A port that feeds four wires still has one. The label reads the
-port's type with the module names dropped, so `StaticArraysCore.SVector{5,
-Float64}` reads `SVector{5, Float64}`. It is never cut.
+port's type with the module names dropped, so
+`StaticArraysCore.SVector{5, Float64}` reads `SVector{5, Float64}`. It is never
+cut.
 
 **The layout reserves each label's room, shown or not** (I-015). The toggle then
 moves no block, and no label covers a block or another label. The price is a
@@ -665,8 +666,8 @@ aliases of `Junction` therefore draw apart, though they are one type.
 | `PID`, `DiscretePID` | PID |
 | `LQRTracker`, `DiscreteLQRTracker` | LQR |
 
-- A `Constant` whose value is a `NamedTuple` shows its entries, as `a=1.0,
-  b=2.0`. A value wider than 60 px is cut (§3.9).
+- A `Constant` whose value is a `NamedTuple` shows its entries, as
+  `a=1.0, b=2.0`. A value wider than 60 px is cut (§3.9).
 - `Discretized` over a system that is not the library's `StateSpace` or
   `TransferFunction` has no icon.
 - A `Junction` over a function of the user has no alias and no icon.
@@ -854,8 +855,8 @@ the order come with a build and a loop with a failure (§2.7).
 | events pill | a block | `1 event`, `4 events` | top edge, right | in both color modes |
 | order badge | a block | a position, or an assembly's ranges, as `3–5, 8` | bottom edge, left | with the toggle `order` (§5.1) |
 | diagnostic's | a block | the function at fault, or else the diagnostic's kind | bottom edge, from the right corner | whenever the block has one |
-| loop's | a block, a pin | `loop` | after the diagnostic's | whenever a loop crosses there |
-| route's | a block, a pin | `route` | after the loop's | while a route stands |
+| loop's | a block, a pin | `loop` | bottom edge, left of the diagnostic's | whenever a loop crosses there |
+| route's | a block, a pin | `route` | bottom edge, left of the loop's | while a route stands |
 
 - The rate pill counts the distinct triples of the discrete primitives inside a
   closed assembly. It shows on a colored assembly too, as `1 clock`, and on none
@@ -890,9 +891,9 @@ both modes (§3.2). On the bottom edge the diagnostic's text gives way. It is cu
 with an ellipsis, so that it and the loop's badge fit on the block and stop
 short of the order badge while that one shows.
 
-A badge that the reader turns on takes a free place where there is one. Only
-where none is left does it cover another, and it then draws on top. The route's
-badge can therefore run over the order badge or past the block's corner.
+The two badges that the reader turns on keep their places too, and they may
+cover. The route's, the last of its row, can run over the order badge or past
+the block's corner, and it draws on top.
 
 ### Titles and clicks
 
@@ -1098,8 +1099,8 @@ hence:           Δt(i) = D₀(i) · Δt_base    τ(i)  = Φ₀(i) · Δt_base
 An anchor reads `A₁ (key)`, by its number and the `sample_times` key that
 declares it. The base grid reads `A₀ (base)`. The number is the identity, since
 two assemblies can declare the same key. The hover title gives the key and the
-declaring assembly, as `hold at pods/a` or `fast at the root`, and `the base
-grid` for `A₀`.
+declaring assembly, as `hold at pods/a` or `fast at the root`, and
+`the base grid` for `A₀`.
 
 The notation holds on the timing tab, in the detail pane, in the legend and in
 their hover titles. The words "phase", "offset" and "multiple" do not stand
@@ -1120,8 +1121,8 @@ a component `hold`:
 ```
 
 Here `staggered` is on `A₁` at `(Dₐ, Φₐ) = (1, 0)`, and `hold` is on `A₂` at
-`(6, 3)`. A deployment at `Δt_base = 1/300 s` puts `hold` at `(D₀, Φ₀) = (36,
-18)`, which is `(3/25 s, 3/50 s)`.
+`(6, 3)`. A deployment at `Δt_base = 1/300 s` puts `hold` at
+`(D₀, Φ₀) = (36, 18)`, which is `(3/25 s, 3/50 s)`.
 
 ## 4.2 Derived quantities
 
@@ -1154,9 +1155,9 @@ An assembly that no entry keys ticks as its parent does, so the page looks past
 it, and `s` can lie several levels up. Where no keyed assembly encloses `i`, the
 scope is the root, at `(1, 0)` on `A₀`, and its ticks are base ticks. Where the
 anchors of `i` and `s` differ, `i` has an `Absolute` entry of its own and no
-pair in scope ticks. The result is the component's own `Relative` entry, or `(1,
-0)` where it has none. In the example of §4.1, `outer` is at `(2, 1)` on `A₂`,
-so `hold` at `(6, 3)` gives `(3, 1)`, as declared.
+pair in scope ticks. The result is the component's own `Relative` entry, or
+`(1, 0)` where it has none. In the example of §4.1, `outer` is at `(2, 1)` on
+`A₂`, so `hold` at `(6, 3)` gives `(3, 1)`, as declared.
 
 The hyperperiod is the span after which the pattern of ticks repeats. It is the
 least common multiple of the `D₀` of the discrete primitives, exact at any size.
@@ -1171,9 +1172,9 @@ the same clocks, and the tab must show what the deployment adds.
 
 **A deployment adds columns to the tables of a build, and no table of its own**
 (I-036). A cell that reads `2·Δt_base` on a build reads `1/50 s` on a
-deployment, in the same row. Take a model whose root keys `noise =
-Absolute(1//10)`, `dss = Absolute(1//50)`, `zoh = Relative(2)` and `d_pid =
-Relative(2, 1)`, deployed at `Δt_base = 1/100 s`:
+deployment, in the same row. Take a model whose root keys
+`noise = Absolute(1//10)`, `dss = Absolute(1//50)`, `zoh = Relative(2)` and
+`d_pid = Relative(2, 1)`, deployed at `Δt_base = 1/100 s`:
 
 ```
 build                                       deployment
@@ -1285,11 +1286,11 @@ D₀ 10 · Φ₀ 0   ■     1 primitive    ●·········
 ```
 
 **The chart has one row for each distinct `(D₀, Φ₀)`** (I-039). A row is
-everything that ticks together. It shows its pair, a swatch for each triple `(a,
-Dₐ, Φₐ)` that lands on it, and its count of primitives. In the example, `dss` on
-`A₂` and `zoh` on `A₀` have different colors and share the first row. The rows
-run fastest first, by `D₀` and then by `Φ₀`, and the swatches in the palette's
-order.
+everything that ticks together. It shows its pair, a swatch for each triple
+`(a, Dₐ, Φₐ)` that lands on it, and its count of primitives. In the example,
+`dss` on `A₂` and `zoh` on `A₀` have different colors and share the first row.
+The rows run fastest first, by `D₀` and then by `Φ₀`, and the swatches in the
+palette's order.
 
 A swatch is a button that focuses its rate, as a line of the legend does
 (§3.11). Its hover title gives the anchor, `Dₐ`, `Φₐ` and `Δt`. The focus exists
@@ -1414,7 +1415,7 @@ breadcrumb (§5.3). At its right end stand three controls on the drawing, and no
 others:
 
 - the switch `tier` or `rate`, which sets the color mode (§3.10);
-- the toggle `types`, which shows a type label on every wire (§3.6);
+- the toggle `types`, which shows the type labels (§3.6);
 - the toggle `order`, which shows the execution-order badges (§5.11).
 
 A browser new to the page starts in tier mode with both toggles off. The fit
@@ -1540,9 +1541,10 @@ subtree hides nothing:
 | number in a dashed pill | a collapsed row, for the nodes so marked beneath it | `3 marked beneath` |
 
 The nodes that a diagnostic names are those of §3.13, a loop's members and the
-levels its chain crosses among them. The legend's focus also lights some
-assemblies on the canvas that have no ring here, the gray ones and those with
-nothing discrete (§3.11). A folder's row carries the number alone.
+levels its chain crosses among them. The root is no such level, and its mark for
+a loop says `beneath`. The legend's focus also lights some assemblies on the
+canvas that have no ring here, the gray ones and those with nothing discrete
+(§3.11). A folder's row carries the number alone.
 
 The tree never hides a row that a search does not match, since the outline says
 where a hit sits. While the search field lists its results, they stand in the
@@ -1763,8 +1765,8 @@ These elements have fewer facts, and none of them collapses.
 - The line of facts gives the stage of an output, the `no feedthrough` of a
   marked input, and `pinned` or `not pinned`, as in `stage 1 · not pinned`.
   Where the rules above give none of these there is no line.
-- A root input has a row with its name and type, and is fed by `the model's
-  input`. A primitive's output is fed by `itself`.
+- A root input has a row with its name and type, and is fed by
+  `the model's input`. A primitive's output is fed by `itself`.
 - A wire, a pin and a port carry the button `Trace` (§5.13).
 
 ### A narrow pane
@@ -1859,9 +1861,9 @@ FACES 2
 - The matched text is emphasised. A node's row shows its display name, or the
   qualified alias or type when only that holds the match. A face's row shows its
   component's type only under a `type:` term.
-- The list holds 100 rows at most. Past that a note reads `170 hits; showing
-  100, refine the query`. The groups' counts are of all the hits. Without a hit
-  the list reads `no hits`.
+- The list holds 100 rows at most. Past that a note reads
+  `170 hits; showing 100, refine the query`. The groups' counts are of all the
+  hits. Without a hit the list reads `no hits`.
 
 The arrows move along the list. Enter or a click picks a row, which selects the
 component as a click on its tree row does (§5.2), or the face on the level that
@@ -2006,8 +2008,8 @@ A pinned root input cannot be seeded when the model is linearized (the core's
 consumer's author can remove a declared pin, and nobody can remove one by tier.
 **The tab marks the pinned input and names each consumer that pins it** (I-059).
 The column `pinned` holds ◆, whose hover title gives the causes. After each
-pinning consumer stands `pinned by tier`, when it is discrete, or `pinned by
-declaration`. The file says which consumers pin (the core's D-468).
+pinning consumer stands `pinned by tier`, when it is discrete, or
+`pinned by declaration`. The file says which consumers pin (the core's D-468).
 
 The tab does not say whether an input can be seeded, which depends on its type
 too. The help page states that rule (§5.15). A model without root inputs reads
@@ -2049,8 +2051,8 @@ that it feeds.
 The order badges on the canvas (§3.12) carry the second group's numbers, which
 run over the whole model. A primitive shows its position, and one with no stage
 2 output has no badge. A closed assembly shows the positions of the primitives
-beneath it, as ranges. Here `bank` shows `1–2`, and an assembly can read `3–5,
-8`.
+beneath it, as ranges. Here `bank` shows `1–2`, and an assembly can read
+`3–5, 8`.
 
 A failure has no execution order (§2.7).
 
@@ -2184,6 +2186,9 @@ new model by its name (§2.6), and drops what the model lacks (I-008).
   falls to is fitted.
 - **A level keeps its zoom and pan only while its blocks and pins are the same**
   (I-066). A change of wires, parameters or types keeps the view.
+- A failure without a structure has no levels and no elements (§2.7). A push of
+  one keeps the search's text, the filter, the sort and the sections, and the
+  next model opens at the root.
 - A route whose origin is gone clears, and the status bar says "the route from
   `plant/h` no longer resolves in this model; cleared".
 - The rate of the legend's focus is known by its anchor's key and scope, with
@@ -2254,12 +2259,13 @@ sections scroll and leave the address alone.
 
 # 6. The keyboard
 
-A reader can move through the whole model without the mouse. Only a wire, a port
-square on the canvas and a line of the legend have no key that reaches them. The
-keys follow Vim and the browser extension Vimium, whose users keep their hands
-on the letters in the middle of the keyboard. This chapter says what the keys
-act on, lists them, and rules how the focus moves. Its examples use the model of
-§5.2.
+A reader can move through the whole model without the mouse. Four things have no
+key of their own. They are a wire, a port square on the canvas, a line of the
+legend and the button `Download` (§7.5). A port can still be selected from its
+row in the detail pane or by a search. The keys follow Vim and the browser
+extension Vimium, whose users keep their hands on the letters in the middle of
+the keyboard. This chapter says what the keys act on, lists them, and rules how
+the focus moves. Its examples use the model of §5.2.
 
 ## 6.1 Panes, cursors and stops
 
@@ -2292,8 +2298,8 @@ rest on. Moving to one changes nothing else on the page, and Enter presses it.
 
 A row that does nothing is no stop, such as a parameter's, an event's in the
 detail pane or a row of the timing table. In the drawer the tabs and the
-diagnostics' filter are none. A component of the events tab is one stop with all
-its rows.
+diagnostics' filter are no stops. A component of the events tab is one stop with
+all its rows.
 
 ### The outline of the detail pane
 
@@ -2462,7 +2468,8 @@ by mouse or by key.
   stop of that pane.
 - A pane collapsed by its key, or a drawer closed by it, hands the focus it held
   to the canvas.
-- Tab moves between the four panes and rests on no control inside one.
+- Tab moves between the four panes, passes over a collapsed one, and rests on no
+  control inside a pane.
 - The right-click menu takes the focus for its entry. Escape gives it back.
 - The help page takes the focus, and gives it back to the same element when it
   closes.
@@ -2632,11 +2639,11 @@ The page then opens at `http://localhost:8601/` on the user's own machine. The
 two ports must be equal, since the server checks the address that a page came
 from (§7.8).
 
-The server answers two kinds of request. A handshake for a socket goes to the
-rules of §7.5, and any other request gets a file of the page or a 404. It sends
-the files with `Cache-Control: no-cache`, so a reload after an update shows the
-new page. The server shares the process with the user's own work, and a long
-computation at the REPL can delay its answers.
+The server answers two kinds of request. A handshake, the request that opens a
+WebSocket, goes to the rules of §7.5, and any other request gets a file of the
+page or a 404. It sends the files with `Cache-Control: no-cache`, so a reload
+after an update shows the new page. The server shares the process with the
+user's own work, and a long computation at the REPL can delay its answers.
 
 ## 7.4 Channels
 
@@ -2957,6 +2964,8 @@ text says "component" (§2.6).
 **Breadcrumb.** The open level's path above the canvas, the root first under the
 model's label, each part but the last a link (§5.3).
 
+**Canvas.** The pane in the middle, which draws the open level (§3.1, §5.1).
+
 **Capsule.** The rounded outline of a pin that is no root input (§3.4).
 
 **Casing.** The highlight of a wire, a wider translucent band beneath it
@@ -2973,7 +2982,7 @@ listen on it. The name `""` is the default channel (§7.4).
 distinct `(D₀, Φ₀)` and a mark at each base tick where the row is due (§4.4).
 
 **Clock.** The period and phase that a discrete component runs on. Two
-components share a clock when their triples are equal (§4.1).
+components share a clock when their triples are equal (§4.1, §3.10).
 
 **Control message.** A message of the protocol that is not a descriptor. It has
 a `type`, which is `hello` or `open_location` (§7.5).
@@ -3097,7 +3106,9 @@ prefixes of another kind, such as `type:` (§5.7).
 **Presumed.** Said of a feedthrough edge, since the build takes a stage 2 output
 to depend on every input that its stage receives (§2.5, §5.11).
 
-**Push.** One descriptor sent by `inspect` to every tab of a channel (§7.1).
+**Push.** One descriptor sent by `inspect` to every tab of a channel (§7.1). In
+chapters 5 and 6 it is any model that replaces a loaded one, a file included
+(§5.14).
 
 **Query.** The text of the search field, which stands until it is cleared
 (§5.7).
@@ -3130,6 +3141,9 @@ explains (§5.4).
 **Server.** The part of the package that serves the page and holds its sockets,
 one for each Julia process (§7.3).
 
+**Status bar.** The line under the drawer that says what is loaded and what
+stands (§5.1).
+
 **Stop.** A control that the cursor of the detail pane or the drawer can rest on
 (§6.1).
 
@@ -3142,9 +3156,6 @@ and the chart. In the chart it is a button (§4.4).
 producer is a primitive output or a root input, and a consumer is a primitive
 input or a root output (§2.4). The core's §13.7 uses "terminal" so without a
 glossary entry.
-
-**Text level.** One of the three parts of a block's text that drop in turn as
-the view zooms out (§3.9).
 
 **Timing table.** The detail pane's statement of one clock, with a row for each
 of its four pairs (§4.5).

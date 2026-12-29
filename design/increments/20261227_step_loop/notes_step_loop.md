@@ -80,3 +80,14 @@ Since then the fixtures changed in the core's package folder alone, `VpQLt` for 
 After the changes of the user's look, the same day: 939 unit tests, the checker and the browser checks
 pass, 890 with the same 4 skipped. The whole gate passed again on the release's commit, `ee16d0c`, the
 131 Julia tests, the fixtures' drift check and the 2 checks of `npm run live` included.
+
+## The release
+
+Moved from the roadmap on 2026-12-29. v0.1.10 released it the same day, at
+`ee16d0c` with the bot's `8496d56`, every job of run 52164872393 green. On the
+hosted page, in Chromium and Firefox, the eight example links each loaded and
+reloaded three times with no page error, the eight images answered 200 as PNGs,
+the about section read 0.1.10 and major 6, and a dropped `library_deployment`
+and `events_deployment` showed the timing tab's head and the two forms of the
+tolerance; the check is `increments/20261227_step_loop/probes/hosted.spec.ts`.
+The hosted page and the installed bundle read 6.0 from then.

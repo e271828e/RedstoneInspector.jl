@@ -243,3 +243,8 @@ each checked at its source and fixed in one commit:
    which now finds nothing, and its count was already off at the parent.
    It cites `face:z`, the browser check's query: 1 under, `tracker`, and
    none in the table.
+
+## The mark's landing
+
+Moved from the roadmap on 2026-12-29. The `NoFeedthrough` mark in the detail
+pane landed on 2026-12-04 at `8ffb060`, and v0.1.5 released it.
