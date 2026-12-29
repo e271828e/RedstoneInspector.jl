@@ -54,7 +54,7 @@ describe("rekey", () => {
     expect(rekey(atSensing(gone), deployment).selection).toBeUndefined();
   });
 
-  it("falls back to the longest prefix still an assembly", () => {
+  it("falls back to the longest prefix still an assembly, the note telling a level that became a primitive from one that is gone", () => {
     const f = (name: string): PrimitiveFace => ({ name, type: "Float64", kind: { kind: "float" }, pinned: false });
     const id = { type: "T", signature: "T", parameters: [] };
     const structure: StructureSection = {
@@ -72,7 +72,9 @@ describe("rekey", () => {
       expanded: new Set(["", "a", "a/b"]), views: new Map([["a/b", view]]), query: "",
     }, model);
     expect(r.level).toBe("a");
-    expect(r.note).toBe("`a/b` is not in this model; showing `a`");
+    expect(r.note).toBe("`a/b` is a primitive in this model; showing `a`");
+    expect(rekey({ level: "a/c", selection: undefined, expanded: new Set(), views: new Map(), query: "" }, model).note)
+      .toBe("`a/c` is not in this model; showing `a`");
     expect(r.selection).toBeUndefined();
     expect([...r.expanded]).toEqual(["", "a", "a/b"]);
     expect(r.views.size).toBe(0);

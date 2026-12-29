@@ -301,6 +301,7 @@ export function select(s: Selection | undefined) {
   if ((kind === "block" && tree.byPath.has(id)) || (kind === "folder" && folderOf(tree, id))) expand(ancestors(tree, id));
   if (s.level !== level) {
     level = s.level;
+    note = undefined;
     replaceHash();
   }
 }

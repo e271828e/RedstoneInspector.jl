@@ -76,7 +76,7 @@ export function sameBlocks(a: Model, b: Model, path: string): boolean {
 export function rekey(previous: PerTab, model: Model, from?: Model): Rekeyed {
   const tree = model.tree;
   const fell = (to: string) =>
-    `\`${previous.level}\` is not in this model; showing ${to === "" ? "the root" : `\`${to}\``}`;
+    `\`${previous.level}\` is ${tree?.byPath.has(previous.level) ? "a primitive" : "not"} in this model; showing ${to === "" ? "the root" : `\`${to}\``}`;
   if (!tree) {
     return {
       level: "", selection: undefined, expanded: new Set(), views: new Map(), query: previous.query,

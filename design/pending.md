@@ -128,8 +128,6 @@ documentation's restructuring into one spec, one log and `rules/`.
   too.
   - An output of a closed assembly has a filled square even where a stage 1
     output feeds it (§3.3), and a filled square elsewhere means stage 2.
-  - The note of a lost level (§5.14) stays when a selection shows another
-    level. It is false where the path still exists and became a primitive.
   - A push of a failure without a structure, such as a wiring mistake, drops the
     open level, the views, the expansion, the selection and the route, and the
     push that corrects it opens at the root (§5.14). This works against what

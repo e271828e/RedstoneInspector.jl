@@ -2260,8 +2260,9 @@ new model by its name (§2.6), and drops what the model lacks (I-008).
 
 - A level that is gone falls to the nearest one above it. The status bar then
   says so, as in "`ctl/inner` is not in this model; showing `ctl`", or "showing
-  the root", until another level opens or another push arrives. The level it
-  falls to is fitted.
+  the root". Where the component is there and became a primitive, it says
+  "`ctl/inner` is a primitive in this model". The note stands until the page
+  shows another level or another push arrives. The level it falls to is fitted.
 - **A level keeps its zoom and pan only while its blocks and pins are the same**
   (I-066). A change of wires, parameters or types keeps the view.
 - A failure without a structure has no levels and no elements (§2.7). A push of

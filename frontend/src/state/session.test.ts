@@ -56,6 +56,17 @@ describe("load: a replacement rekeys, a refusal unloads", () => {
     expect(session.level).toBe("");
   });
 
+  it("the note of a fallen level holds through a selection on the level shown and goes with one on another", () => {
+    load(undefined);
+    load(fixtureModel("flight_modes"));
+    open("sensing");
+    load(fixtureModel("rates"));
+    select({ level: "", target: { kind: "block", id: "fast" } });
+    expect(session.note).toBeDefined();
+    select({ level: "fast", target: { kind: "block", id: "fast/outer" } });
+    expect(session.note).toBeUndefined();
+  });
+
   it("the detail pane's sections: events, parameters and faces open at first, each state kept across selections, levels, a push and a refusal (§5.14)", () => {
     expect([...session.sections]).toEqual(["events", "parameters", "faces"]);
     load(fixtureModel("flight_modes"));
