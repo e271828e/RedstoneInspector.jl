@@ -1086,14 +1086,14 @@ casings and the outlines of regions never dim.
 **One focus dims the canvas at a time** (I-032). A route comes before a focused
 diagnostic, a diagnostic before a legend line, and any of them before a search.
 The others still stand, and the next in that order takes over when the first is
-cleared. The tree meanwhile keeps the marks of a search (§5.2).
+cleared, or on a level where the first finds nothing. The tree meanwhile keeps
+the marks of a search (§5.2).
 
-A focus or a search that finds nothing on the open level dims nothing there. The
-status bar then gives the reason, as "the focused rate has nothing on this
+A level where none of them finds anything does not dim. The status bar gives the
+reason of the first in the order, as "the focused rate has nothing on this
 level, so nothing dims" or "the search has no hit on this level, so nothing
-dims". Under a focus that finds nothing there, a search with a hit on the level
-still dims it. The bar then says only "the route does not cross this level", or
-the like for the other two.
+dims". Where the first finds nothing and another dims the level, the bar gives
+the first one's reason alone, as "the route does not cross this level".
 
 ### What draws over what
 

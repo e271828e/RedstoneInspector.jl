@@ -28,7 +28,7 @@
   import { outlineRows, rowSelection, treeStep } from "./lib/outline";
   import { endsHold, keyName, pressPrefix, releasePrefix, type Prefix } from "./lib/prefix";
   import { beneath, levelHits, marked, parseQuery, searchModel, stepHit } from "./lib/search";
-  import { legendLit, legendMarks } from "./lib/focus";
+  import { legendLit, legendMarks, type Lit } from "./lib/focus";
   import { diagnosticsOf, diagnosticTarget, litBy, overlayOf, treeMarks } from "./lib/diagnostics";
   import type { Face } from "./lib/resolve";
   import { faceText, originOf, routeDrawing, routeLevels, routeLit, routeOf, routeStatus, sameFace } from "./lib/routes";
@@ -95,29 +95,26 @@
   const routeMarks = $derived(traced && routeLevels(model!.tree!, traced));
   /** The selection's face: the pane's trace button. */
   const selectionOrigin = $derived(model?.tree ? originOf(model, session.selection) : undefined);
-  // One dimming focus at a time: the route, else the focused diagnostic, else the legend line; the legend's button stays pressed.
-  const focus = $derived(
-    !model?.tree ? undefined : traced ? "route" as const : focusedDiagnostic ? "diagnostic" as const : legendFocus !== undefined ? "legend" as const : undefined,
-  );
-  const lit = $derived(
-    focus === "route" ? routeLit(model!, traced!, session.level)
-    : focus === "diagnostic" ? litBy(model!, session.level, focusedDiagnostic!)
-    : focus === "legend" ? legendLit(model!, session.level, legendFocus!) : undefined,
-  );
-  // A focus or a search with nothing on the open level dims nothing there, and the status bar says why. Under such a
-  // focus a search still dims, so the bar gives the focus's reason alone.
-  const unlit = $derived(!!lit && !lit.blocks.size && !lit.wires.size && !lit.ports.size);
+  // The standing focuses in their order (§3.14), each with what it lights on the open level and the reason to give when
+  // that is nothing. The first that lights something dims the rest, else a search with a hit does; the legend's button
+  // stays pressed.
+  const focuses = $derived.by(() => {
+    const standing: { focus: "route" | "diagnostic" | "legend"; key: string; lit: Lit; missed: string }[] = [];
+    if (!model?.tree) return standing;
+    const at = session.level;
+    if (traced) standing.push({ focus: "route", key: faceText(traced.origin), lit: routeLit(model, traced, at), missed: "the route does not cross this level" });
+    if (focusedDiagnostic) standing.push({
+      focus: "diagnostic", key: String(focusedDiagnostic.index), lit: litBy(model, at, focusedDiagnostic), missed: "the focused diagnostic has nothing on this level",
+    });
+    if (legendFocus !== undefined) standing.push({ focus: "legend", key: legendFocus, lit: legendLit(model, at, legendFocus), missed: "the focused rate has nothing on this level" });
+    return standing;
+  });
+  const dimming = $derived(focuses.find(({ lit }) => lit.blocks.size || lit.wires.size || lit.ports.size));
   const hitless = $derived(!!hits && !hits.blocks.size && !hits.under.size && !hits.ports.size);
-  const missed = $derived(
-    !unlit ? (hitless && !focus ? "the search has no hit on this level" : undefined)
-    : focus === "route" ? "the route does not cross this level"
-    : focus === "diagnostic" ? "the focused diagnostic has nothing on this level"
-    : "the focused rate has nothing on this level",
-  );
-  const focusNote = $derived(missed && (hits && !hitless ? missed : `${missed}, so nothing dims`));
-  const focusKey = $derived(
-    focus === "route" ? faceText(traced!.origin) : focus === "diagnostic" ? String(focusedDiagnostic!.index) : focus === "legend" ? legendFocus : undefined,
-  );
+  const searching = $derived(dimming || hitless ? undefined : hits);
+  // Why the first in the order dims nothing here.
+  const missed = $derived(focuses.length ? (focuses[0] === dimming ? undefined : focuses[0].missed) : hitless ? "the search has no hit on this level" : undefined);
+  const focusNote = $derived(missed && (dimming || searching ? missed : `${missed}, so nothing dims`));
   const marks = $derived(found ? marked(found) : model?.tree && legendFocus !== undefined ? legendMarks(model, legendFocus) : undefined);
   const counts = $derived(model?.tree && marks ? beneath(model.tree, marks) : undefined);
 
@@ -661,8 +658,8 @@
         {#if model.tree}
           {#key model}
             <Canvas
-              bind:this={canvasView} {model} path={session.level} mode={prefs.mode} labels={prefs.labels} order={prefs.order} selected={drawn} hits={(lit && !unlit) || hitless ? undefined : hits} lit={unlit ? undefined : lit} focus={unlit ? undefined : focus}
-              focusKey={unlit ? undefined : focusKey} {legendFocus} {overlay} {routeDrawn}
+              bind:this={canvasView} {model} path={session.level} mode={prefs.mode} labels={prefs.labels} order={prefs.order} selected={drawn} hits={searching} lit={dimming?.lit} focus={dimming?.focus}
+              focusKey={dimming?.key} {legendFocus} {overlay} {routeDrawn}
               view={session.views.get(session.level)} layout={session.layouts.get(session.level)}
               focused={session.focus === "canvas"} onopen={open}
               onselect={(t) => select(t && { level: session.level, target: t })}

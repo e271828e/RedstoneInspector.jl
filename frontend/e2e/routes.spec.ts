@@ -218,6 +218,35 @@ test("flight_modes: on a level the route does not cross nothing dims, the status
   expect(await effectiveOpacity(page, 'g.block[data-id="sensing"] > .shape')).toBeCloseTo(0.35, 5);
 });
 
+test("a route that misses the level leaves it to the next focus, a diagnostic or a legend line, the status bar giving the route's reason alone", async ({ page }) => {
+  const note = page.locator("footer.status span.focus-note");
+  // failure_nested: plant/y never enters ctl, whose pi is a member of the loop
+  await drop(page, "failure_nested");
+  await page.locator('rect.port[data-port="plant|out|y"]').click();
+  await press(page, "t");
+  await page.locator('li.diagnostic[data-index="0"] .kind').click();
+  // the route is on the root and comes first
+  await expect(svg(page)).toHaveClass(/\broute-focus\b/);
+  await expect(note).toHaveCount(0);
+  await openPath(page, "ctl");
+  await expect(svg(page)).toHaveClass(/\bdiagnostic-focus\b/);
+  await expect(tag(page, "ctl/pi")).toHaveClass(/\blit\b/);
+  await expect(note).toHaveText("the route does not cross this level");
+
+  // flight_modes: h_ref misses sensing, which holds a component at D 4
+  await dropOver(page, "flight_modes");
+  await page.locator(readyLevel("")).waitFor();
+  await tag(page, "⟨in⟩h_ref").click();
+  await press(page, "t");
+  await press(page, "c");
+  await openPath(page, "sensing");
+  await expect(note).toHaveText("the route does not cross this level, so nothing dims");
+  await page.locator('.viewport .legend li[data-step="1"] button.line').click();
+  await expect(svg(page)).toHaveClass(/\blegend-focus\b/);
+  await expect(svg(page)).toHaveAttribute("data-focus", "0,4,0");
+  await expect(note).toHaveText("the route does not cross this level");
+});
+
 test("rates: src/out traced from the menu, fast and slow badged, fast opened by its badge with fast/outer badged and inner's input terminal", async ({ page }) => {
   await drop(page, "rates");
   await page.locator('rect.port[data-port="src|out|out"]').click({ button: "right" });
