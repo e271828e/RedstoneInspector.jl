@@ -31,7 +31,7 @@ function primitiveTriples(model: Model, path: string): Triple[] {
 /**
  * A block's triple in rate mode (§3.10): a discrete primitive's own timing; a
  * closed assembly's the one triple its discrete primitives share, since an assembly ticks on nothing itself and its
- * `scopes` row, a frame for its `Relative` children, plays no part; `undefined` for a continuous primitive and an
+ * `scopes` row, a reference for its `Relative` children, plays no part; `undefined` for a continuous primitive and an
  * assembly with no discrete primitive, which take the continuous color, and for a mixed assembly, which takes the
  * assembly gray (`mixed`).
  */

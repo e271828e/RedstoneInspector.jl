@@ -5,7 +5,7 @@ import { inPinId, levelOf, outPinId, portId } from "./level";
 import { eventsBeneath, eventsOf, type EventGroup } from "./events";
 import type { Model } from "./model";
 import { folderOf } from "./outline";
-import { chainLine, framesTable, scopeFramesTable, type FramesTable } from "./timing";
+import { chainLine, timingTable, scopeTimingTable, type TimingTable } from "./timing";
 import { faceInfo, faceKey, isRootInput, terminalConsumers, terminalProducer, type Face, type Side } from "./resolve";
 import { displayName, type Membership, type Tree } from "./tree";
 
@@ -70,7 +70,7 @@ export const signatureAdds = (type: string, signature: string): boolean =>
 /** A marked input's stage cell title (the pin bump to `956242b`, ruling 6). */
 export const NO_FEEDTHROUGH_TITLE = "Marked NoFeedthrough: y_feedthrough does not read this input, so it adds no feedthrough edge.";
 /** The TIMING heading's hover title, a primitive's and a rate scope's. */
-export const TIMING_TITLE = "When the discrete primitive or the rate scope ticks, in each of its frames down to seconds.";
+export const TIMING_TITLE = "When the discrete primitive or the rate scope ticks, against each of its references and in seconds.";
 
 /** One face's facts: its type and kind phrase, what feeds it and what it feeds, an output's stage, an input's mark. */
 export interface FaceFacts {
@@ -105,8 +105,8 @@ export interface NodeFacts {
   segment: string;
   displayName: string;
   tier?: "continuous" | "discrete";
-  /** A discrete primitive's or a rate scope's frames table; a primitive's chain line, none on an empty chain (§4.5). */
-  timing?: { table: FramesTable; chain?: string };
+  /** A discrete primitive's or a rate scope's timing table; a primitive's chain line, none on an empty chain (§4.5). */
+  timing?: { table: TimingTable; chain?: string };
   membership?: { how: Membership | undefined; field: string; key: string };
   alias?: string;
   type: string;
@@ -191,11 +191,11 @@ export function nodeFacts(model: Model, path: string): NodeFacts {
   if (n.key !== undefined) facts.membership = { how: tree.membership.get(path), field: n.field!, key: n.key };
   if (n.class === "primitive") {
     facts.tier = n.tier;
-    if (n.tier === "discrete") facts.timing = { table: framesTable(model, path)!, chain: chainLine(model, path) };
+    if (n.tier === "discrete") facts.timing = { table: timingTable(model, path)!, chain: chainLine(model, path) };
     const events = eventsOf(model, path);
     if (events) facts.eventTable = events;
   } else {
-    const table = scopeFramesTable(model, path);
+    const table = scopeTimingTable(model, path);
     if (table) facts.timing = { table };
     facts.children = tree.children.get(path)!.length;
     facts.wires = n.wires.length;

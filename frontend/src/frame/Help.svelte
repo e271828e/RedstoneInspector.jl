@@ -189,8 +189,8 @@
       <p>{@render text(LAW_LEAD)}</p>
       <table class="law">
         <tbody>
-          {#each EQUATIONS as e (e.frame)}
-            <tr><th scope="row">{e.frame}</th><td><code>{e.period}</code></td><td><code>{e.phase}</code></td></tr>
+          {#each EQUATIONS as e (e.label)}
+            <tr><th scope="row">{e.label}</th><td><code>{e.period}</code></td><td><code>{e.phase}</code></td></tr>
           {/each}
         </tbody>
       </table>

@@ -7,7 +7,7 @@ import { fixtureJson, fixtureModel } from "./fixtures";
 import { loadModel, type Model } from "./model";
 import {
   anchorTable, anchorTitle, baseMultiple, boundOf, CHART_PAD, CHART_PITCH, CHART_THRESHOLD, chainLine, chartFit, chartRows, coarsestLine, componentTable, dueTicks,
-  framesTable, gridReport, hasDiscrete, headList, hyperperiod, hyperperiodLine, julia, legendText, q, sampleTimesKeyed, scopeFramesTable, scopeTable,
+  timingTable, gridReport, hasDiscrete, headList, hyperperiod, hyperperiodLine, julia, legendText, q, sampleTimesKeyed, scopeTimingTable, scopeTable,
   seconds, tickX, type DrawnFit,
 } from "./timing";
 
@@ -314,8 +314,8 @@ describe("the chart's fit and geometry (§4.4)", () => {
   });
 });
 
-describe("the pane's frames table and the chain line (§4.5)", () => {
-  const rows = (m: Model, p: string) => framesTable(m, p)!.rows.map((r) => [r.frame, r.name, r.period, r.phase, r.unit]);
+describe("the pane's timing table and the chain line (§4.5)", () => {
+  const rows = (m: Model, p: string) => timingTable(m, p)!.rows.map((r) => [r.pair, r.name, r.period, r.phase, r.unit]);
   it("timing_deployment's fast/outer/hold is §4.5's example, its chain the core's", () => {
     expect(rows(timingDep, "fast/outer/hold")).toEqual([
       ["scope", "fast/outer", "Dₛ = 3", "Φₛ = 1", "ticks of fast/outer"],
@@ -339,16 +339,16 @@ describe("the pane's frames table and the chain line (§4.5)", () => {
       ["base grid", "", "D₀ = 30", "Φ₀ = 1", "base ticks"],
       ["seconds", "", "Δt = 1/10 s", "τ = 1/300 s", ""],
     ]);
-    expect(framesTable(timingDep, "staggered")!.rows[0].nameTitle).toBe("staggered at the root");
-    expect(framesTable(fixtureModel("library"), "d_pid")!.rows.map((r) => r.nameTitle)).toEqual([undefined, "the base grid", undefined]);
+    expect(timingTable(timingDep, "staggered")!.rows[0].nameTitle).toBe("staggered at the root");
+    expect(timingTable(fixtureModel("library"), "d_pid")!.rows.map((r) => r.nameTitle)).toEqual([undefined, "the base grid", undefined]);
     expect(chainLine(timingDep, "staggered")).toBe("staggered = Absolute(1//10, 1//300)");
   });
   it("the nested scope deep divides by Dₐ(s) = 2 and subtracts Φₐ(s) = 1; the primitive under it is its (1, 0)", () => {
-    expect(scopeFramesTable(timingDep, "fast/outer/deep")!.rows[0]).toMatchObject({ name: "fast/outer", period: "Dₛ = 2", phase: "Φₛ = 1" });
+    expect(scopeTimingTable(timingDep, "fast/outer/deep")!.rows[0]).toMatchObject({ name: "fast/outer", period: "Dₛ = 2", phase: "Φₛ = 1" });
     expect(rows(timingDep, "fast/outer/deep/hold")[0]).toEqual(["scope", "fast/outer/deep", "Dₛ = 1", "Φₛ = 0", "ticks of fast/outer/deep"]);
   });
   it("a scope with its own Absolute entry has no scope row either: fast", () => {
-    expect(scopeFramesTable(timingDep, "fast")!.rows.map((r) => [r.frame, r.name, r.nameTitle])).toEqual([
+    expect(scopeTimingTable(timingDep, "fast")!.rows.map((r) => [r.pair, r.name, r.nameTitle])).toEqual([
       ["anchor", "A₂ (fast)", "fast at the root"], ["base grid", "", undefined], ["seconds", "", undefined],
     ]);
   });
@@ -367,15 +367,15 @@ describe("the pane's frames table and the chain line (§4.5)", () => {
     expect(rows(discreteRoot, "")[0]).toEqual(["scope", "the root", "Dₛ = 1", "Φₛ = 0", "base ticks"]);
   });
   it("gives no table for a continuous primitive or an assembly, nor a scope's for a node that is none", () => {
-    expect(framesTable(timingDep, "frozen")).toBeUndefined();
-    expect(framesTable(timingDep, "fast")).toBeUndefined();
-    expect(scopeFramesTable(timingDep, "")).toBeUndefined();
-    expect(scopeFramesTable(timingDep, "staggered")).toBeUndefined();
+    expect(timingTable(timingDep, "frozen")).toBeUndefined();
+    expect(timingTable(timingDep, "fast")).toBeUndefined();
+    expect(scopeTimingTable(timingDep, "")).toBeUndefined();
+    expect(scopeTimingTable(timingDep, "staggered")).toBeUndefined();
   });
   it("gives a rate scope no table in a model with no discrete primitive: continuous_deployment's and anchored_continuous_deployment's craft", () => {
     for (const m of [cont, anchoredCont]) {
       expect(m.structure!.scopes.map((x) => x.path)).toEqual(["craft"]);
-      expect(scopeFramesTable(m, "craft")).toBeUndefined();
+      expect(scopeTimingTable(m, "craft")).toBeUndefined();
     }
   });
 });

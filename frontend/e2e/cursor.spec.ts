@@ -93,7 +93,7 @@ test("a face's links are apart from the walk: l and h move along them and stop a
   expect(await walk(page, "k")).toEqual([`button.row ${rows[i - 1].name}`]);
 });
 
-test("a docstring's links are stops in reading order (ruling 10); a frames table's rows are none (ruling 26)", async ({ page }) => {
+test("a docstring's links are stops in reading order (ruling 10); a timing table's rows are none (ruling 26)", async ({ page }) => {
   await drop(page, "library_deployment");
   await pickBlock(page, "integrator");
   await section(page, "docstring").locator("summary").focus();

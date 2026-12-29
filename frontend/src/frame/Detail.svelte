@@ -14,7 +14,7 @@
   import type { Snippet } from "svelte";
   import { inPinId, outPinId, portId } from "../lib/level";
   import type { Face } from "../lib/resolve";
-  import { FRAME_TITLES, type FramesTable } from "../lib/timing";
+  import { PAIR_TITLES, type TimingTable } from "../lib/timing";
 
   let { model, level, selection, focused = false, editor = false, origin, tracing = false, sections, onselect, onopen, onlocation, ontrace, onsection }: {
     model: Model;
@@ -124,16 +124,16 @@
 {/snippet}
 
 {#snippet slashed(s: string)}{#each s.split("/") as part, i (i)}{#if i}/<wbr />{/if}{part}{/each}{/snippet}
-<!-- A frames table's value, `Δt = 1/10 s`: it breaks after the equals sign alone. -->
+<!-- A timing table's value, `Δt = 1/10 s`: it breaks after the equals sign alone. -->
 {#snippet value(v: string)}{@const at = v.indexOf(" = ")}<span>{v.slice(0, at)} =</span> <span>{v.slice(at + 3)}</span>{/snippet}
 
-{#snippet frames(t: FramesTable)}
-  <table class="frames">
+{#snippet pairs(t: TimingTable)}
+  <table class="pairs">
     <thead><tr><th></th><th>period</th><th>phase</th><th></th></tr></thead>
     <tbody>
-      {#each t.rows as r (r.frame)}
-        <tr data-frame={r.frame}>
-          <th class="frame" scope="row" title={FRAME_TITLES[r.frame]}><span class="word">{r.frame}</span>{#if r.name}{" "}<span class="name" title={r.nameTitle}>{@render slashed(r.name)}</span>{/if}</th>
+      {#each t.rows as r (r.pair)}
+        <tr data-pair={r.pair}>
+          <th class="pair" scope="row" title={PAIR_TITLES[r.pair]}><span class="word">{r.pair}</span>{#if r.name}{" "}<span class="name" title={r.nameTitle}>{@render slashed(r.name)}</span>{/if}</th>
           <td class="period">{@render value(r.period)}</td><td class="phase">{@render value(r.phase)}</td><td class="unit">{@render slashed(r.unit)}</td>
         </tr>
       {/each}
@@ -195,7 +195,7 @@
     </ul>
   {/snippet}
   {#snippet timing()}
-    {@render frames(f.timing!.table)}
+    {@render pairs(f.timing!.table)}
     {#if f.timing!.chain}<p class="chain"><code>{f.timing!.chain}</code></p>{/if}
   {/snippet}
   <!-- The events in priority order, none a stop (§5.5, §6.1), and the bundle's fields as `show` prints them. -->
@@ -321,13 +321,13 @@
   td, th { padding: 2px 6px 2px 0; vertical-align: top; text-align: left; }
   th { font-weight: 400; color: var(--text-light); font-size: 11px; }
   .parameters td { overflow-wrap: anywhere; }
-  /* The frames table (§4.5): a row per frame, the frame's word light, the pair in two columns. */
-  .frames th.frame { color: var(--text); font-size: 13px; cursor: help; }
-  .frames .word { color: var(--text-light); font-size: 11px; }
-  .frames :is(th, td) { padding: 1px 4px 1px 0; }
-  .frames .period, .frames .phase, .frames :is(.period, .phase) > span { white-space: nowrap; }
-  .frames .period { padding-right: 8px; }
-  .frames .unit { color: var(--text-light); }
+  /* The timing table (§4.5): a row per pair, the reference's word light, the pair in two columns. */
+  .pairs th.pair { color: var(--text); font-size: 13px; cursor: help; }
+  .pairs .word { color: var(--text-light); font-size: 11px; }
+  .pairs :is(th, td) { padding: 1px 4px 1px 0; }
+  .pairs .period, .pairs .phase, .pairs :is(.period, .phase) > span { white-space: nowrap; }
+  .pairs .period { padding-right: 8px; }
+  .pairs .unit { color: var(--text-light); }
   .chain { margin: 4px 0 0; color: var(--text-light); }
   /* The events table: the priority number light, the bundle under it. */
   .events { width: auto; }
@@ -369,9 +369,9 @@
     .faces .stage[title]:not(.no-feedthrough)::before { content: "stage "; color: var(--text-light); }
     .faces .links { grid-area: links; }
   }
-  /* The narrowest panes: a frames table's value breaks after its equals sign, or the table would scroll sideways. */
+  /* The narrowest panes: a timing table's value breaks after its equals sign, or the table would scroll sideways. */
   @container (max-width: 300px) {
-    .frames .period, .frames .phase { white-space: normal; }
+    .pairs .period, .pairs .phase { white-space: normal; }
   }
   a { color: var(--highlight); text-decoration: none; }
   a:hover { text-decoration: underline; }

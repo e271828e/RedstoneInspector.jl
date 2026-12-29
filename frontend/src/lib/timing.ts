@@ -1,7 +1,7 @@
 // A deployment's timing as data (§3.11, §4.1 to
 // §4.6): exact fractions over BigInt and their printed form, the schedule's
 // rows joined to the nodes, the timing tab's tables, head list and grid report,
-// the hyperperiod, the chart's rows and fit, the pane's frames table with its
+// the hyperperiod, the chart's rows and fit, the pane's timing table with its
 // chain line, and the legend's line text.
 // The page reads no float from the file and multiplies none. Pure.
 import type { Node, RateLink, Rational, StructureSection, Timing } from "./descriptor";
@@ -379,11 +379,11 @@ export function dueTicks(row: ChartRow, { baseTicks }: Hyperperiod): bigint[] {
   return out;
 }
 
-// --- the pane's frames table (§4.5) ---------------------------------------------
+// --- the pane's timing table (§4.5) ---------------------------------------------
 
-/** One frame of §4.1: its head, its period and phase cells, its unit. */
-export interface FramesRow {
-  frame: "scope" | "anchor" | "base grid" | "seconds";
+/** One row of the table, a pair of §4.1: its head, its period and phase cells, its unit. */
+export interface PairRow {
+  pair: "scope" | "anchor" | "base grid" | "seconds";
   /** The scope's or the anchor's name: `fast/outer`, `the root`, `A₂ (fast)`; empty on the last two. */
   name: string;
   /** The anchor's declaring key and scope, its name's tooltip (`anchorTitle`). */
@@ -393,12 +393,12 @@ export interface FramesRow {
   /** `ticks of fast/outer`, `ticks of A₂`, `base ticks`; empty on seconds. */
   unit: string;
 }
-export interface FramesTable {
-  rows: FramesRow[];
+export interface TimingTable {
+  rows: PairRow[];
 }
 
-/** Each frame's tooltip: its pair and unit, §4.1's table. */
-export const FRAME_TITLES: Record<FramesRow["frame"], string> = {
+/** Each row's tooltip: its pair and unit, §4.1's table. */
+export const PAIR_TITLES: Record<PairRow["pair"], string> = {
   scope: "Its rate scope: Dₛ and Φₛ in ticks of the enclosing scope, as declared",
   anchor: "Its anchor: Dₐ and Φₐ in ticks of the anchor",
   "base grid": "The base grid: D₀ and Φ₀ in base ticks, the deployment's",
@@ -415,44 +415,44 @@ function enclosingScope(model: Model, path: string): { path: string; timing: Tim
   return { path: "", timing: { anchor: 0, D: 1, phi: 0 } };
 }
 
-function framesOf(model: Model, path: string, t: Timing, counts?: { D: number; phi: number }): FramesTable {
+function tableOf(model: Model, path: string, t: Timing, counts?: { D: number; phi: number }): TimingTable {
   const s = model.structure!, bound = boundOf(model);
   const enc = enclosingScope(model, path);
-  const rows: FramesRow[] = [];
+  const rows: PairRow[] = [];
   // an anchor other than the scope's is the component's own `Absolute` entry, which has no `(Dₛ, Φₛ)`
   if (t.anchor === enc.timing.anchor) {
     const D = t.D / enc.timing.D, phi = (t.phi - enc.timing.phi) / enc.timing.D;
-    rows.push({ frame: "scope", name: scopeName(enc.path), period: `Dₛ = ${D}`, phase: `Φₛ = ${phi}`, unit: enc.path === "" ? "base ticks" : `ticks of ${enc.path}` });
+    rows.push({ pair: "scope", name: scopeName(enc.path), period: `Dₛ = ${D}`, phase: `Φₛ = ${phi}`, unit: enc.path === "" ? "base ticks" : `ticks of ${enc.path}` });
   }
-  rows.push({ frame: "anchor", name: anchorLabel(s, t.anchor), nameTitle: anchorTitle(s, t.anchor), period: `Dₐ = ${t.D}`, phase: `Φₐ = ${t.phi}`, unit: t.anchor === 0 ? "base ticks" : `ticks of ${anchorName(t.anchor)}` });
-  if (bound && counts) rows.push({ frame: "base grid", name: "", period: `D₀ = ${counts.D}`, phase: `Φ₀ = ${counts.phi}`, unit: "base ticks" });
+  rows.push({ pair: "anchor", name: anchorLabel(s, t.anchor), nameTitle: anchorTitle(s, t.anchor), period: `Dₐ = ${t.D}`, phase: `Φₐ = ${t.phi}`, unit: t.anchor === 0 ? "base ticks" : `ticks of ${anchorName(t.anchor)}` });
+  if (bound && counts) rows.push({ pair: "base grid", name: "", period: `D₀ = ${counts.D}`, phase: `Φ₀ = ${counts.phi}`, unit: "base ticks" });
   const pair = secondsPair(s, t, bound, counts);
-  rows.push({ frame: "seconds", name: "", period: `Δt = ${pair.dt}`, phase: `τ = ${pair.tau}`, unit: "" });
+  rows.push({ pair: "seconds", name: "", period: `Δt = ${pair.dt}`, phase: `τ = ${pair.tau}`, unit: "" });
   return { rows };
 }
 
-/** A discrete primitive's frames table; undefined for any other node. */
-export function framesTable(model: Model, path: string): FramesTable | undefined {
+/** A discrete primitive's timing table; undefined for any other node. */
+export function timingTable(model: Model, path: string): TimingTable | undefined {
   const n = model.tree?.byPath.get(path);
   if (n?.class !== "primitive" || n.tier !== "discrete") return undefined;
-  return framesOf(model, path, n.timing, scheduleRows(model).get(path));
+  return tableOf(model, path, n.timing, scheduleRows(model).get(path));
 }
 
 /**
- * A rate scope's frames table, by the same derivation, from the assembly's one scope row; undefined for any other node
+ * A rate scope's timing table, by the same derivation, from the assembly's one scope row; undefined for any other node
  * and in a model with no discrete primitive.
  */
-export function scopeFramesTable(model: Model, path: string): FramesTable | undefined {
+export function scopeTimingTable(model: Model, path: string): TimingTable | undefined {
   if (!hasDiscrete(model)) return undefined;
   const x = model.structure?.scopes.find((y) => y.path === path);
-  return x && framesOf(model, path, x.timing, scopeRowOf(model, path, x.key));
+  return x && tableOf(model, path, x.timing, scopeRowOf(model, path, x.key));
 }
 
 /** A rate link as `show` spells it: `outer = Relative(2, 1)`, `fast = Absolute(1//50, 0//1)`. */
 export const linkText = (link: RateLink): string =>
   "D" in link ? `${link.key} = Relative(${link.D}, ${link.phi})` : `${link.key} = Absolute(${julia(fromRational(link.dt))}, ${julia(fromRational(link.tau))})`;
 
-/** The chain line under a primitive's frames table, outermost first (ruling 2): one call the drawing can drop. */
+/** The chain line under a primitive's timing table, outermost first (ruling 2): one call the drawing can drop. */
 export function chainLine(model: Model, path: string): string | undefined {
   const n = model.tree?.byPath.get(path);
   return n?.class === "primitive" && n.rates.length ? n.rates.map(linkText).join(" → ") : undefined;

@@ -7,7 +7,7 @@ import {
 } from "./detail";
 import { fixtureModel } from "./fixtures";
 import type { Model } from "./model";
-import type { FramesTable } from "./timing";
+import type { TimingTable } from "./timing";
 import { buildResolution, type Face } from "./resolve";
 import { buildTree } from "./tree";
 
@@ -44,8 +44,8 @@ describe("kindPhrase", () => {
   });
 });
 
-/** A frames table's rows as the pane prints them: the frame, then the name and the pair with its unit. */
-const cells = (t: FramesTable) => t.rows.map((r) => [r.frame, r.name, r.period, r.phase, r.unit]);
+/** A timing table's rows as the pane prints them: the reference, then the name and the pair with its unit. */
+const cells = (t: TimingTable) => t.rows.map((r) => [r.pair, r.name, r.period, r.phase, r.unit]);
 
 describe("signatureAdds", () => {
   it.each<[string, string, boolean]>([
@@ -63,7 +63,7 @@ describe("signatureAdds", () => {
 });
 
 describe("a primitive's timing (§4.5)", () => {
-  it("timing_deployment's fast/outer/hold: the four frames of §4.5's example, and the chain under them, outermost first", () => {
+  it("timing_deployment's fast/outer/hold: the four rows of §4.5's example, and the chain under them, outermost first", () => {
     const r = nodeFacts(fixtureModel("timing_deployment"), "fast/outer/hold").timing!;
     expect(cells(r.table)).toEqual([
       ["scope", "fast/outer", "Dₛ = 3", "Φₛ = 1", "ticks of fast/outer"],
@@ -269,11 +269,11 @@ describe("other fixtures", () => {
   it("rates' level fast is a rate scope, its timing with no chain", () => {
     const l = levelFacts(fixtureModel("rates"), "fast") as LevelFacts;
     expect([l.children, l.wires, l.inputs.map((f) => f.name), l.outputs.map((f) => f.name)]).toEqual([2, 4, ["in"], ["inner", "outer"]]);
-    expect(l.timing?.table.rows.at(-1)).toMatchObject({ frame: "seconds", period: "Δt = 1/50 s", phase: "τ = 0" });
+    expect(l.timing?.table.rows.at(-1)).toMatchObject({ pair: "seconds", period: "Δt = 1/50 s", phase: "τ = 0" });
     expect(l.timing?.chain).toBeUndefined();
   });
 
-  it("a keyed assembly's timing, open or closed, is its scope row's frames table and no chain: timing_deployment's fast/outer/deep against fast/outer, fast with no scope row; an unkeyed one has none", () => {
+  it("a keyed assembly's timing, open or closed, is its scope row's timing table and no chain: timing_deployment's fast/outer/deep against fast/outer, fast with no scope row; an unkeyed one has none", () => {
     const m = fixtureModel("timing_deployment");
     for (const facts of [levelFacts, nodeFacts]) {
       const deep = facts(m, "fast/outer/deep").timing!;

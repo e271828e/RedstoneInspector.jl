@@ -25,8 +25,8 @@ const faceRow = (page: Page, port: string) => pane(page).locator(`table.faces tr
 const link = (page: Page, cls: "producer" | "consumer", path: string, port: string) =>
   pane(page).locator(`a.${cls}[data-path="${path}"][data-port="${port}"]`);
 const fact = (page: Page, name: string) => pane(page).locator(`dl.facts dd[data-fact="${name}"]`);
-/** TIMING's frames table, a row per frame. */
-const framesRows = (page: Page) => section(page, "timing").locator("table.frames tbody tr");
+/** TIMING's table, a row per pair. */
+const pairRows = (page: Page) => section(page, "timing").locator("table.pairs tbody tr");
 /** The pane's section headings in order, and the ones open. */
 const sectionNames = (page: Page) => pane(page).locator("details.section").evaluateAll((ds) => ds.map((d) => (d as HTMLElement).dataset.section));
 const openNames = (page: Page) => pane(page).locator("details.section[open]").evaluateAll((ds) => ds.map((d) => (d as HTMLElement).dataset.section));
@@ -314,15 +314,15 @@ test.describe("flight_modes", () => {
 });
 
 // flight_modes declares no anchor but A₀; failure_nested's ctl/pi keys its own, Absolute(1//50), in ctl
-test("failure_nested's ctl/pi: a discrete primitive's TIMING is its frames table, with no scope row on its own anchor A₁, a build's two frames, and its chain line", async ({ page }) => {
+test("failure_nested's ctl/pi: a discrete primitive's TIMING is its timing table, with no scope row on its own anchor A₁, a build's two rows, and its chain line", async ({ page }) => {
   await drop(page, "failure_nested");
   await openPath(page, "ctl");
   await page.locator('g.block[data-id="ctl/pi"]').click();
   await expectLabels(page, ["type", "class", "member"]);
   await expect(fact(page, "class")).toHaveText("primitive, discrete");
   await openSection(page, "timing");
-  await expect(framesRows(page)).toHaveText([/^anchor\s*A₁ \(pi\)\s*Dₐ = 1\s*Φₐ = 0\s*ticks of A₁$/, /^seconds\s*Δt = 1\/50 s\s*τ = 0$/]);
-  await expect(section(page, "timing").locator('tr[data-frame="anchor"] .name')).toHaveAttribute("title", "pi at ctl");
+  await expect(pairRows(page)).toHaveText([/^anchor\s*A₁ \(pi\)\s*Dₐ = 1\s*Φₐ = 0\s*ticks of A₁$/, /^seconds\s*Δt = 1\/50 s\s*τ = 0$/]);
+  await expect(section(page, "timing").locator('tr[data-pair="anchor"] .name')).toHaveAttribute("title", "pi at ctl");
   await expect(section(page, "timing").locator("p.chain")).toHaveText("pi = Absolute(1//50, 0//1)");
 });
 
@@ -367,18 +367,18 @@ test("rates: level fast's TIMING after the locations and before the parameters, 
   await expect(pane(page)).toHaveAttribute("data-kind", "level");
   expect(await sectionNames(page)).toEqual(["docstring", "locations", "timing", "parameters", "faces"]);
   await openSection(page, "timing");
-  await expect(framesRows(page)).toHaveText([/^anchor\s*A₁ \(fast\)\s*Dₐ = 1\s*Φₐ = 0\s*ticks of A₁$/, /^seconds\s*Δt = 1\/50 s\s*τ = 0$/]);
+  await expect(pairRows(page)).toHaveText([/^anchor\s*A₁ \(fast\)\s*Dₐ = 1\s*Φₐ = 0\s*ticks of A₁$/, /^seconds\s*Δt = 1\/50 s\s*τ = 0$/]);
   await expect(section(page, "timing").locator("p.chain")).toHaveCount(0);
   await page.locator('g.block[data-id="fast/outer"]').dblclick();
   await page.locator(readyLevel("fast/outer")).waitFor();
   await page.locator('g.block[data-id="fast/outer/hold"]').click();
-  await expect(framesRows(page)).toHaveText([/^scope\s*fast\/outer\s*Dₛ = 1\s*Φₛ = 0\s*ticks of fast\/outer$/, /^anchor\s*A₁ \(fast\)\s*Dₐ = 2\s*Φₐ = 0\s*ticks of A₁$/, /^seconds\s*Δt = 1\/25 s\s*τ = 0$/]);
+  await expect(pairRows(page)).toHaveText([/^scope\s*fast\/outer\s*Dₛ = 1\s*Φₛ = 0\s*ticks of fast\/outer$/, /^anchor\s*A₁ \(fast\)\s*Dₐ = 2\s*Φₐ = 0\s*ticks of A₁$/, /^seconds\s*Δt = 1\/25 s\s*τ = 0$/]);
   await expect(section(page, "timing").locator("p.chain")).toHaveText("fast = Absolute(1//50, 0//1) → outer = Relative(2, 0)");
 });
 
 /** Each section's own content, seen only while the section is open. */
 const CONTENT: Record<string, string> = {
-  signature: "code.signature", docstring: "div.docstring", locations: "ul.locations", timing: "table.frames", parameters: "table.parameters", faces: "table.faces",
+  signature: "code.signature", docstring: "div.docstring", locations: "ul.locations", timing: "table.pairs", parameters: "table.parameters", faces: "table.faces",
 };
 /** The states as they load: the first four collapsed, the last two open. */
 const FIRST = ["parameters", "faces"];
@@ -454,7 +454,7 @@ test("flight_modes: a section's state is every node's, kept across selections, l
   await expectOpen(page, open);
   await dropOver(page, "flight_modes_deployment");
   await expect(pane(page)).toHaveAttribute("data-id", "sensing/imu/q_noise");
-  await expect(section(page, "timing").locator('tr[data-frame="base grid"]')).toHaveCount(1);
+  await expect(section(page, "timing").locator('tr[data-pair="base grid"]')).toHaveCount(1);
   await expectOpen(page, open);
 });
 
@@ -490,9 +490,9 @@ test("the keyboard on a section's heading: Space and Enter open and close it on 
   const focused = () => summary.evaluate((e) => e === document.activeElement);
   for (const key of [" ", "Enter"]) {
     await press(page, key);
-    await expect(section(page, "timing").locator("table.frames"), key).toBeVisible();
+    await expect(section(page, "timing").locator("table.pairs"), key).toBeVisible();
     await press(page, key);
-    await expect(section(page, "timing").locator("table.frames"), key).toBeHidden();
+    await expect(section(page, "timing").locator("table.pairs"), key).toBeHidden();
     expect(await focused()).toBe(true);
   }
   // the state stands on the next node, a closed assembly
@@ -500,13 +500,13 @@ test("the keyboard on a section's heading: Space and Enter open and close it on 
   await page.locator('g.block[data-id="fast/outer"]').click();
   await expect(pane(page)).toHaveAttribute("data-kind", "assembly");
   await summary.focus();
-  await expect(section(page, "timing").locator("table.frames")).toBeVisible();
+  await expect(section(page, "timing").locator("table.pairs")).toBeVisible();
   await press(page, " ");
-  await expect(section(page, "timing").locator("table.frames")).toBeHidden();
+  await expect(section(page, "timing").locator("table.pairs")).toBeHidden();
   await press(page, "Enter");
-  await expect(section(page, "timing").locator("table.frames")).toBeVisible();
+  await expect(section(page, "timing").locator("table.pairs")).toBeVisible();
   await press(page, "Enter");
-  await expect(section(page, "timing").locator("table.frames")).toBeHidden();
+  await expect(section(page, "timing").locator("table.pairs")).toBeHidden();
   await expect(page.locator("svg.canvas")).toHaveAttribute("data-level", "fast");
   // the shell's own keys: z j scrolls the pane's body by the step
   await openSection(page, "docstring");
@@ -521,7 +521,7 @@ test("the keyboard on a section's heading: Space and Enter open and close it on 
   await press(page, "Shift+J");
   await page.locator(readyLevel("fast/outer")).waitFor();
   await expect(pane(page)).toHaveAttribute("data-kind", "level");
-  await expect(section(page, "timing").locator("table.frames")).toBeHidden();
+  await expect(section(page, "timing").locator("table.pairs")).toBeHidden();
   await expect(page.locator("aside.detail.focused")).toHaveCount(1);
   // Escape clears a selection from a heading, and Tab moves to the drawer
   await page.locator('g.block[data-id="fast/outer/hold"]').click();

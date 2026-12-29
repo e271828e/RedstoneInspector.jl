@@ -69,7 +69,7 @@ export const TERMS: Term[] = [
   },
 ];
 
-/** The timing notation (§4.1, the core's D-478): each symbol once, `[symbols, meaning]`, in the frames' order. */
+/** The timing notation (§4.1, the core's D-478): each symbol once, `[symbols, meaning]`, in the order of §4.1. */
 export const NOTATION: [string, string][] = [
   ["`Δt_base`", "the base tick. Every period and phase of the discrete schedule is a whole number of base ticks. A deployment takes it from its keyword or from the anchors, and has none where neither gives one; a build writes it as a symbol."],
   ["`A₁ (key)`", "an anchor by its number, a clock an `Absolute` entry of `sample_times` declares under that key; its tooltip names the declaring scope. `A₀ (base)` is the base grid."],
@@ -80,14 +80,14 @@ export const NOTATION: [string, string][] = [
 ];
 
 /** The paragraphs of the timing and root inputs section. */
-export const NOTATION_LEAD = "A discrete component runs on a period and a phase, stated in four frames: its rate scope, its anchor, the base grid and seconds. The detail pane shows them as a table, a row per frame. The pane, the legend, the timing tab and their tooltips name each quantity by its symbol alone. A subscript names the ticks a count is in, and `0 ≤ Φ < D` holds under each. An argument names the node a symbol belongs to, a component, a scope or an anchor, as in `Δt(A₁)`. A table, a legend line and a chart label omit it.";
-export const LAW_LEAD = "One law composes the frames, in seconds and in base ticks, for a component or a scope `i` on an anchor `a`:";
-/** The law (§4.1): each line's frame and its two equations. */
-export const EQUATIONS: { frame: string; period: string; phase: string }[] = [
-  { frame: "in seconds", period: "Δt(i) = Dₐ(i) · Δt(a)", phase: "τ(i) = τ(a) + Φₐ(i) · Δt(a)" },
-  { frame: "in base ticks", period: "D₀(i) = Dₐ(i) · D₀(a)", phase: "Φ₀(i) = Φ₀(a) + Φₐ(i) · D₀(a)" },
-  { frame: "linked by", period: "Δt(a) = D₀(a) · Δt_base", phase: "τ(a) = Φ₀(a) · Δt_base" },
-  { frame: "hence", period: "Δt(i) = D₀(i) · Δt_base", phase: "τ(i) = Φ₀(i) · Δt_base" },
+export const NOTATION_LEAD = "A discrete component runs on a period and a phase, counted in the ticks of three references, its rate scope, its anchor and the base grid, and stated in seconds. The detail pane shows them in its timing table, a row for each. The pane, the legend, the timing tab and their tooltips name each quantity by its symbol alone. A subscript names the ticks a count is in, and `0 ≤ Φ < D` holds under each. An argument names the node a symbol belongs to, a component, a scope or an anchor, as in `Δt(A₁)`. A table, a legend line and a chart label omit it.";
+export const LAW_LEAD = "One law links the four pairs, in seconds and in base ticks, for a component or a scope `i` on an anchor `a`:";
+/** The law (§4.1): each line's label and its two equations. */
+export const EQUATIONS: { label: string; period: string; phase: string }[] = [
+  { label: "in seconds", period: "Δt(i) = Dₐ(i) · Δt(a)", phase: "τ(i) = τ(a) + Φₐ(i) · Δt(a)" },
+  { label: "in base ticks", period: "D₀(i) = Dₐ(i) · D₀(a)", phase: "Φ₀(i) = Φ₀(a) + Φₐ(i) · D₀(a)" },
+  { label: "linked by", period: "Δt(a) = D₀(a) · Δt_base", phase: "τ(a) = Φ₀(a) · Δt_base" },
+  { label: "hence", period: "Δt(i) = D₀(i) · Δt_base", phase: "τ(i) = Φ₀(i) · Δt_base" },
 ];
 export const TYPE_RULE = "A root input that some consumer pins carries ◆ on its tag, in the detail pane and in the root inputs tab, which names each pinning consumer with its cause: by tier for a discrete consumer, by declaration for a continuous one. A pinned input is frozen at every activation, so `linearize` cannot seed it. `linearize` seeds a root input only at a `Float64` reached by at most one index step: the input itself when it is a `Float64`, or one element of an array of `Float64`, never a field. The tab's type and kind columns show which.";
 
