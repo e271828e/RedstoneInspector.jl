@@ -18,8 +18,8 @@ exists to keep the writers from carrying the records over whole.
   edits one. The core never depends on the inspector. Nothing is uploaded
   and nothing loads from another site.
 - **1.3 The page and the core.** The page uses the core's terms and
-  notation. It shows the facts that `show` prints, and the one case where
-  it shows less (4.6). The core's spec rules the format and wins on it.
+  notation. It shows the facts that `show` prints, and the two cases where
+  it shows less (4.3, 4.6). The core's spec rules the format and wins on it.
 
 ## 2. Reading a descriptor (16k)
 
@@ -79,7 +79,7 @@ The pilot.
 - **4.1 The notation.** The four frames, the symbols, the law, how an
   anchor is named.
 - **4.2 Derived quantities.** Exact fractions, the seconds of a row, a
-  component's pair in its scope's ticks, the hyperperiod.
+  component's pair in its scope's ticks, the hyperperiod. 4.5 cites them.
 - **4.3 The timing tab.** The head list, the anchors, the base grid's
   section, the scopes, the components and their sort. A build against a
   deployment.
@@ -92,7 +92,7 @@ The pilot.
 
 ## 5. The workspace (42k)
 
-- **5.1 The frame.** Panes, splitters, the breadcrumb row's three controls,
+- **5.1 The page's layout.** Panes, splitters, the breadcrumb row's three controls,
   the status bar, the landing panel.
 - **5.2 The tree.** Rows, labels, marks and counts, expansion, a click and a
   double-click.
@@ -118,7 +118,7 @@ The pilot.
 - **5.13 Face routes.** What starts one, what it covers, the status line,
   what clears it.
 - **5.14 State.** The three lifetimes, the key of each piece, what a push
-  keeps, drops and falls back to.
+  keeps, drops and falls back to. The timing tab's sort is one piece.
 - **5.15 The help page.** Its sections and what each must state, how it
   opens and closes over the frame.
 
@@ -162,6 +162,9 @@ The pilot.
 ## Appendix A. Glossary (10k)
 
 The terms this spec coins. A term of the core's Appendix D gets no entry.
+"Frame" means a frame of timing alone (4.1). The grid of panes is the page's
+layout. "Hyperperiod" and "triple" get entries, since the core's Appendix D
+lacks them.
 A term used only in the rules files gets none either.
 
 ## The other files

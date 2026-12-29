@@ -48,8 +48,8 @@ the core's structure: one spec, one log, `pending.md` and `design/rules/`.
 | Stage | Who | State |
 |---|---|---|
 | 1. The outline, the table, the brief | coordinator | done, approved by the user on 2026-12-29 |
-| 2. The pilot, chapter 4 | one high-tier agent | launched on 2026-12-29 |
-| 3. The other chapters | three high-tier agents, in parallel | |
+| 2. The pilot, chapter 4 | one high-tier agent | drafted on 2026-12-29, for the user's review |
+| 3. The other chapters | seven high-tier agents, A to G in the brief, three or four at a time | |
 | 4. Assembly and rulings | coordinator, user | |
 | 5. The rules files and the facts that go to the source | one high-tier agent | |
 | 6. The cold review, for rules lost or changed | one fresh high-tier agent | |
@@ -58,6 +58,31 @@ the core's structure: one spec, one log, `pending.md` and `design/rules/`.
 
 The coordinator hands over to a fresh session after stage 2. An agent answers
 only the session that launched it, so the break falls between stages.
+
+## The pilot's results
+
+Chapter 4 came out at 15.1k characters, with 9 log entries and 79 claims. The
+agent reached 319k tokens of context. The first plan had three more writers,
+and at that rate two of them would pass the stopping point, so the brief now
+splits the rest into seven.
+
+The coordinator read the chapter whole and checked its worked example, its
+limits, and what it says of `show` at the pin. Rulings on the agent's report:
+
+- **C1.** Bold marks only a ruling with a log entry here.
+- **C2.** "Frame" means a frame of timing. The grid of panes becomes the
+  page's layout, 5.1.
+- **C3.** The page shows less than `show` in two cases, 4.3's head list and
+  4.6. `deployment_overlay.md` answer 1 counts one.
+- **C4.** An alternative with no recorded reason stays out of the log. The
+  chart's zoomable timeline left the draft so.
+
+For later stages:
+
+- `pending.md`: at the next pin bump, whether the head list shows
+  `h_max_start`, which the core's format 6.1 adds (its D-590).
+- `code_rules.md`: the traps on the chart's sticky labels and on the check of
+  each column head against the law.
 
 ## Facts for the later stages
 

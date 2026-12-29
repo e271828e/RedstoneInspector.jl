@@ -16,12 +16,21 @@ A rule that belongs to another chapter is cited, never restated.
 
 ## The chapters
 
-| Writer | Chapters | Records | Map and other files | Code |
+Chapter 4 is written, in `drafts/`. Read its `chapter_4.md`, `log_4.md` and
+the head of `claims_4.md` before you start, since they set the style.
+
+| Writer | Sections | Records | Map and other files | Code and its tests |
 |---|---|---|---|---|
-| pilot | 4 | `deployment_overlay.md` 3 to 6, 8 to 11; `workspace.md` 4, 6, 7 | the frame's bullets on timing | `lib/timing.ts`, `lib/detail.ts`, `frame/tabs/Timing.svelte`, `Chart.svelte`, `HeadList.svelte`, `frame/Detail.svelte` |
-| reading and package | 1, 2, 7, 8 | `initial_design.md` to stage 1's end; `descriptor_design.md`; `failure_descriptor.md`; `live_session.md`; `build_release.md` 1, 6 to 8; `workspace.md` 10; `deployment_overlay.md` 1, 2 | `PROTOCOL.md`; the map's "Built once on load" and "The live tab"; the core's §13.2 and §13.9 | `src/`; `lib/loader.ts`, `tree.ts`, `resolve.ts`, `feedthrough.ts`, `level.ts`, `model.ts`, `protocol.ts`; `live/socket.ts` |
-| drawing | 3 | `visual_grammar.md`; `initial_design.md` 12, 15; `deployment_overlay.md` 13, 14; `workspace.md` 3, 7, 8 | the map's "The canvas" | `src/canvas/`; `lib/rates.ts`, `wires.ts`, `icons.ts`, `regions.ts`, `view.ts`, `focus.ts`, `diagnostics.ts`, `routes.ts`, `events.ts`, `level.ts` |
-| workspace | 5, 6 | `workspace.md`; `deployment_overlay.md` 4, 7, 14, 15; `build_release.md` 7 | the map's "Stores", "The frame", "The keyboard" | `App.svelte`, `src/frame/`, `src/state/`; `lib/detail.ts`, `outline.ts`, `search.ts`, `navigate.ts`, `prefix.ts`, `rekey.ts`, `analysis.ts`, `docstring.ts`, `help.ts`, `events.ts` |
+| A | 1, 2 | `initial_design.md` to stage 1's end; `descriptor_design.md`; `failure_descriptor.md`; `workspace.md` 10; `deployment_overlay.md` 1, 2 | the map's "Built once on load"; the core's §13.2, §13.9 | `lib/loader.ts`, `tree.ts`, `resolve.ts`, `feedthrough.ts`, `level.ts`, `model.ts`; `open`, `example`, `leave` specs |
+| B | 7, 8 | `live_session.md`; `build_release.md` 1, 6 to 8; `initial_design.md` 8, 10, 14; `workspace.md` 10 | `PROTOCOL.md`; the map's "The live tab" | `src/`, `test/`; `lib/protocol.ts`, `live/socket.ts`; `live`, `network` specs |
+| C | 3.1 to 3.9 | `visual_grammar.md` 1 to 5, 7, 10; `initial_design.md` 12, 15; `deployment_overlay.md` 14 | the map's "The canvas" | `src/canvas/`; `lib/level.ts`, `wires.ts`, `icons.ts`, `regions.ts`; `draw`, `wires`, `icons`, `regions`, `zoom` specs |
+| D | 3.10 to 3.15 | `visual_grammar.md` 6, 8, 9, 11; `deployment_overlay.md` 13; `workspace.md` 3, 7, 8 | the map's "The canvas" | `canvas/Canvas.svelte`, `palette.ts`; `lib/rates.ts`, `focus.ts`, `diagnostics.ts`, `routes.ts`, `view.ts`, `events.ts`; `colors`, `legend`, `overlay`, `events`, `focus`, `view` specs |
+| E | 5.1 to 5.6 | `workspace.md` 1 to 4; `deployment_overlay.md` 14, 15; `build_release.md` 7; `visual_grammar.md` 11 | the map's "The frame" | `App.svelte`; `frame/Frame.svelte`, `Tree.svelte`, `Breadcrumb.svelte`, `Detail.svelte`, `StatusBar.svelte`, `Landing.svelte`; `lib/outline.ts`, `detail.ts`, `docstring.ts`; `frame`, `tree`, `header`, `select`, `detail`, `landing` specs |
+| F | 5.7 to 5.12 | `workspace.md` 5 to 7; `deployment_overlay.md` 4, 7, 14 | the map's "The frame" | `frame/Search.svelte`, `Drawer.svelte`, `frame/tabs/`; `lib/search.ts`, `analysis.ts`, `diagnostics.ts`, `events.ts`; `search`, `drawer`, `analysis`, `order`, `events` specs |
+| G | 5.13 to 5.15, 6 | `workspace.md` 8, 9, 11 | the map's "Stores", "The keyboard", "The frame" on focus | `App.svelte`, `src/state/`; `lib/navigate.ts`, `prefix.ts`, `rekey.ts`, `routes.ts`, `help.ts`; `keys`, `cursor`, `state`, `routes`, `help` specs |
+
+A spec is `frontend/e2e/<name>.spec.ts`, and a unit test sits beside its
+module.
 
 Code paths are under `frontend/src/` unless they start with `src/`.
 
@@ -30,14 +39,19 @@ Code paths are under `frontend/src/` unless they start with `src/`.
 - **What a user sees or relies on.** Name behaviour, not the code behind it.
   No file, function, store, CSS class or selector appears. The package's
   public API and the protocol's messages are the exceptions.
-- **A number only when someone chose it.** State a threshold or a limit that
-  a record rules or a check pins, such as the 500 base ticks of the chart.
-  Leave a padding or a font size to the code.
+- **A number only when someone chose it.** State a number that a record
+  rules, or that the user picked in a look, sizes included. The chart's 500
+  base ticks and its 10 px are such. Leave every other size to the code.
+- **The page's own words** are quoted where a test pins them or a reader would
+  search for them.
 - **The format belongs to the core.** Cite the core's §13.9 and state only
   what the page does with a field. If a record states a rule on the format
   that the core's spec lacks, report it. Do not write it.
 - **Later stages stay out.** A slot reserved for stage 2, 3 or 4 is not
   mentioned, unless it shapes something drawn today.
+- **The user's rulings are often outside the records.** Grep
+  `design/increments/*/notes_*.md` and `look*.md` for your topics. They hold
+  rulings and rejected options that no record repeats. Grep, never read whole.
 - **Amendment notes are history.** The answer's text states the rule as it
   stands. Read a note only to understand a rule or to find a log entry.
 
@@ -70,9 +84,15 @@ links, linkification, the battery and Part I do not apply.
   alternative goes to the log.
 - `§5.3` alone is a section of this spec. The core's is written "the core's
   §13.9", and its entries keep `D-nnn`.
-- Bold marks a ruling's headline clause, once. Its citation is a placeholder,
-  `(I-short-name)`, matching the title of your draft entry. The coordinator
-  numbers them.
+- Bold marks a ruling that has a log entry here, once, on its headline
+  clause. Its citation is a placeholder, `(I-short-name)`, matching the title
+  of your draft entry. The coordinator numbers them. A rule with no entry
+  stays plain. A ruling of the core's stays plain and cites the core's entry.
+- A `###` heading divides only a section whose parts a reader looks up apart,
+  as 4.3's tables.
+- Introduce an example model once in the chapter, in the core's `Group` terms,
+  and cite that section later. Never name a fixture.
+- Wrap at 80 columns, tables and code apart.
 
 ## The log
 
@@ -83,19 +103,23 @@ one that does not hold, saying which. Use the core's template in
 `### I-short-name — Title`.
 
 - A decision that was reversed becomes a Rejected item, with the evidence.
+- Leave out an alternative that has no recorded reason, unless the reason is
+  plain. Say in your report which reasons you supplied.
 - A process, a file layout or an order of work earns no entry. A choice in
   how the bundle is released does, when it rejected a real alternative.
 - An alternative that the core's log already rejects is cited, not repeated.
 
 ## What you deliver
 
-Write these files in `drafts/` of this folder, with `N` your chapter:
+Write these files in `drafts/` of this folder, with `N` your letter:
 
 - `chapter_N.md`: the sections, numbered as in the outline.
 - `log_N.md`: the draft entries.
 - `claims_N.md`: one line for each current rule in your sources, with its
   source, its section in your draft and its evidence in the code or a test.
   A rule you drop gets a line with the reason. The reviewer checks against it.
+  Use the table form of `claims_4.md`, and write "read" where no test pins the
+  rule.
 - `terms_N.md`: glossary entries for the terms your chapters coin.
 
 If a write is refused, return that text in your final message, at most 30k
@@ -117,5 +141,6 @@ Your final message stays under two pages:
 - Use `/bin/ls` or `fd`, never `ls`. Run no test suite and start no server.
 - Read with grep and line ranges. Read your records' answers whole, and the
   code only as far as a rule needs.
-- Your context ceiling is 500k tokens and the stopping point 450k. Write
+- Your context ceiling is 500k tokens and the stopping point 450k. The pilot
+  reached 319k on chapter 4 alone, so spend it with care. Write
   each section to its file as you finish it, so that nothing is lost.
