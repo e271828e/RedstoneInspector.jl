@@ -124,7 +124,7 @@ The pilot.
 
 ## 6. The keyboard (10k)
 
-- **6.1 Regions, cursors and stops.** The four regions, the two kinds of
+- **6.1 Panes, cursors and stops.** The four panes, the two kinds of
   cursor, the outline of a pane's stops.
 - **6.2 The keys.** One table, the only one in `design/`. `help.spec.ts`
   reads it in place of `MAP.md`'s and compares its row count with the help
@@ -143,8 +143,8 @@ The pilot.
   for the file, the push and the download.
 - **7.3 The server.** One per process, the port, the loopback, its life.
 - **7.4 Channels.** The name, the stored text, when a browser tab opens.
-- **7.5 The protocol.** The handshake, live against hosted, telling frames
-  apart, each message, a lost connection.
+- **7.5 The protocol.** The handshake, live against hosted, telling
+  messages apart, each message, a lost connection.
 - **7.6 Opening a source location.** The request, what the server checks.
 - **7.7 Preferences.** The four, with their defaults.
 - **7.8 What is not promised.** No TLS, no login, what `Origin` stops.

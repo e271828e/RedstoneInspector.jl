@@ -41,8 +41,7 @@ the reading to others. A feature here that needs a new fact asks for a change to
 the descriptor, which the core rules first.
 
 The page uploads nothing. The browser reads a file in place, and the page says
-so where it asks for one: "The file is read inside your browser and never
-uploaded. The page loads nothing from any other site."
+so where it asks for one (§5.1).
 
 **Everything the page loads comes from the address that serves it**
 (I-nothing-remote). Its code, its icon and the examples of §2.2 stand beside it,

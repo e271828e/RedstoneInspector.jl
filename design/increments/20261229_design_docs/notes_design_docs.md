@@ -23,20 +23,11 @@ Master is four commits ahead of `origin/master`, also not pushed. Two of them,
 `c33ac75` and `d2b401f`, are this work's bullet in `pending.md`, and the other
 two were there before. No agent runs, and no source or test has changed.
 
-**Next step.** Writers A, C and E are done, with their rulings under "The
-first wave's results". B, D, F and G follow, by the brief's table. The user
-has approved them. A prompt gives the writer's letter,
-the worktree's path, the brief's path, and what the brief does not hold:
-
-- The core is read only. It is ahead of the pin, `bd0dfa7` in `Project.toml`,
-  so the page's present behaviour is what the spec states.
-- No Julia, Node, browser or test run, no commit, no agents of its own, and
-  no edit outside `drafts/`.
-- The Write tool may refuse a `.md` file. The pilot wrote one so and three
-  through a shell heredoc.
-
-After each wave, read the drafts, rule on the reports in this file, correct
-the brief for the next wave, and commit.
+**Next step.** Stage 5. The seven writers are done, and `design/spec.md` and
+`design/log.md` are assembled from `drafts/`. `drafts/numbers.md` leads from a
+draft entry's name, which the claims use, to its number. From here on the spec
+and the log are edited in place, and the drafts stay as they are for the
+reviewer of stage 6.
 
 **The user's approvals, 2026-12-29.** The outline, the six proposals, the
 `pending.md` bullet and the pilot: "Yes to all." The chapter's style, the nine
@@ -105,9 +96,9 @@ The gate of stage 7 does, so look at the lock first. Every worktree under
 |---|---|---|
 | 1. The outline, the table, the brief | coordinator | done, approved by the user on 2026-12-29 |
 | 2. The pilot, chapter 4 | one high-tier agent | done, approved by the user on 2026-12-29 |
-| 3. The other chapters | seven high-tier agents, A to G in the brief, three or four at a time | A, C and E done; B, D, F and G **next** |
-| 4. Assembly and rulings | coordinator, user | |
-| 5. The rules files and the facts that go to the source | one high-tier agent | |
+| 3. The other chapters | seven high-tier agents, A to G in the brief, three or four at a time | done |
+| 4. Assembly and rulings | coordinator, user | assembled in `design/spec.md` and `design/log.md`; the user's list is open |
+| 5. The rules files and the facts that go to the source | one high-tier agent | **next** |
 | 6. The cold review, for rules lost or changed | one fresh high-tier agent | |
 | 7. The citations, the check tool, then the gate | one mid-tier agent; the page's wording of C5 lands here | |
 | 8. The closing | coordinator, user | |
@@ -179,10 +170,37 @@ Everything else rests on the writers. No test ran. Rulings:
   writers wrote it. What looks like a fault stays out of the spec and goes on
   the user's list.
 
+## The second wave's results
+
+| Writer | Chapter | Log entries | Claims | Context |
+|---|---|---|---|---|
+| B | 19.3k | 15 | 110 | 270k |
+| D | 17.0k | 13 | 112 | 325k |
+| F | 12.6k | 11 | 116 | 293k |
+| G | 21.1k | 14 | 133 | 348k |
+
+The coordinator read the four chapters and their logs whole, and none of the
+claims. It checked in the code the blank tree, the location click, the order of
+opening and building in `write_descriptor`, the note of a lost level and the
+help page's line on the tag. It compared chapter 7 with `PROTOCOL.md` whole.
+No test ran. Rulings:
+
+- **C12.** The keyboard acts on panes, as the help page says, and "region"
+  keeps one sense, the outline around a keyed container. `I-region-keys` became
+  `I-pane-keys`.
+- **C13.** The spec leaves out what no file of the core can show. A diagnostic
+  that marks a port or a wire comes only without a structure, so 5.9 lost its
+  bullet on it. The page keeps the code, and the core's format the field.
+- **C14.** An alternative is rejected in one entry. The feedthrough edges on
+  the canvas stay in the entry of 5.11, and left that of 3.13.
+- **C15.** The privacy statement is quoted in 5.1 alone.
+- **C16.** The spec and the log have no contents list and no index, which
+  nothing would keep in step. The core generates its own.
+
 ## For the user, at stage 4
 
 Faults that the page may have. The spec states none of them as a rule, except
-the first two, which it states as the page behaves:
+the first three, which it states as the page behaves:
 
 1. The hover title of a port gives `u`, where `visual_grammar.md` answer 2
    says `path/u`. A wire's title writes `motor speed` for `motor/speed`.
@@ -198,35 +216,87 @@ the first two, which it states as the page behaves:
 6. The page never shows a failure's `policy`, which `failure_descriptor.md`
    answer 1 has so that a reader knows whether the list is complete.
 
+7. With `face:` alone in the search field the tree goes blank, with neither the
+   outline nor a result. `Search.svelte:30`, `Tree.svelte:94`.
+8. On a connected tab that shows a dropped file, a click on a source location
+   does nothing. The page asks the server, which refuses a file that nobody
+   pushed. `App.svelte:678`. Read, not reproduced.
+9. `write_descriptor(path, root)` opens the file before it builds, so an
+   interrupted build leaves the old file empty. `src/RedstoneInspector.jl:42`.
+10. The note "`ctl/inner` is not in this model; showing `ctl`" stays when a
+    selection shows another level. It also shows when the path still exists
+    and became a primitive, where it is false.
+11. On a failure without a structure, `Q` and `E` lose the focus, and `/` then
+    Escape leaves it in the search field. A review found both and left them.
+12. The help page names the "claim badge" of a later stage in its line on the
+    root input's tag. Its line on dimming leaves out the legend's line, and its
+    line on a wire says gray, which holds in tier mode alone.
+13. The README excuses the open socket because a local process "could read the
+    files anyway". Another user of the same machine could not. 7.8 leaves the
+    excuse out.
+
 Records that promise what nothing does, and that the spec leaves out:
 
-7. `initial_design.md` answer 5 has the descriptor carry the requester roster
+14. `initial_design.md` answer 5 has the descriptor carry the requester roster
    of the core's D-316. Neither the core's §13.9 nor its writer has it.
-8. `initial_design.md` answer 6 groups the diagnostics of a failure without a
+15. `initial_design.md` answer 6 groups the diagnostics of a failure without a
    structure by path. The page keeps the file's order.
-9. `descriptor_design.md` answer 12 adds a schema file at each major. The core
+16. `descriptor_design.md` answer 12 adds a schema file at each major. The core
    keeps one.
+17. `live_session.md` answer 3 says that a session with several threads answers
+    the page during a build. That depends on the thread pools of HTTP.jl and
+    Julia, and no test pins it. 7.3 says that a long computation can delay the
+    answers.
 
 Rules on the format that the old records hold and the core's §13.9 lacks. They
 are lost when the records go, unless the core takes them. That is a change in
 the core's repo, with a clearance of its own:
 
-10. What walk order is, which §13.9 uses and does not define. The page relies
+18. What walk order is, which §13.9 uses and does not define. The page relies
     on it.
-11. The order of an assembly's wires, local, then input, then output.
-12. An empty collection that applies is an empty array, as a general rule.
-13. A primitive root lists its inputs in both places.
-14. `name` stands right after `kind`.
-15. `UnknownPort` marks its node alone.
-16. There is no descriptor method for a `Simulation`.
+19. The order of an assembly's wires, local, then input, then output.
+20. An empty collection that applies is an empty array, as a general rule.
+21. A primitive root lists its inputs in both places.
+22. `name` stands right after `kind`.
+23. `UnknownPort` marks its node alone.
+24. There is no descriptor method for a `Simulation`.
 
 ## Facts for the later stages
 
 - **`code_rules.md`** takes from the first wave ELK's traps, listed in the
   claims of C and in `rules.md`, the click band of a region's outline, and
   that the development server never asks before unloading.
+- **`code_rules.md`** takes from the second wave the notes under "Facts for
+  other files" that follow here.
+  - The palette's construction, measured in CIEDE2000, and the canvas's traps
+    in `rules.md`.
+  - Every control is a real button or link. WebKit gives no focus to a clicked
+    one, and its `focus()` clears a text selection. Firefox fires no `focusout`
+    when the focused element is removed. macOS may not report the release of `z`
+    under Cmd. Playwright's `press("N")` sends no Shift.
+  - The `bundle_dir` loop, and Vite's proxy with `extra_origins`. Revise reaches
+    the handlers through `invokelatest`, and a struct change needs `stop!`. The
+    suite uses port 0 and a stub bundle. The artifact is looked up at run time,
+    never through the macro. The page shows "connected" before the server reads
+    `hello`.
+  - The tests cover the marks of a port and a wire, and a deployment's own
+    warnings, with files edited by hand, since the core writes neither.
+- **`release_rules.md`** takes from `build_release.md` the release job's order,
+  the draft Release, the upload before the push, the atomic push, the resume
+  rule, the rule on master's tip, the refusal of a lowered version, the six CI
+  jobs, the install check, the `[skip ci]` case, the source setting of Pages,
+  the form of the pin and when it moves, and the checklist. From `rules.md` it
+  takes the four release traps and the images' settings.
 - **`pending.md`** takes, at the next pin bump, that a file of format 6.1 loads
-  with the note on a newer format until then.
+  with the note on a newer format until then. When the inspector registers,
+  8.1's install line and its entry change.
+- **Stale comments in the source.** The header of `RootInputs.svelte` says
+  "The mark is this tab's alone". `diagnostics.ts` says "errors first" of a
+  list that keeps the file's order.
+- **The keyboard table (P5).** In `help.spec.ts` the constant `MAP_KEYS` reads
+  `../../design/spec.md` and splits at `"\n## 6.2 The keys\n"`. The rest of the
+  expression stays, and the draft gives its 31 rows. 6.2 can hold no second
+  table.
 
 - **Citations.** About 200 lines outside `design/` name a record, in 103
   files of the source and tests. Another 73 lines cite "answer N" without
