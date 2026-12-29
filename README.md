@@ -108,6 +108,16 @@ itself, or from an origin `extra_origins` lists. There is no TLS and no login: a
 read your files anyway. The page reads a dropped file in the browser and
 uploads nothing.
 
+## Design
+
+[`design/spec.md`](https://github.com/e271828e/RedstoneInspector.jl/blob/master/design/spec.md)
+says what the inspector does, and
+[`design/log.md`](https://github.com/e271828e/RedstoneInspector.jl/blob/master/design/log.md)
+holds the decisions behind it with the alternatives they rejected. The two are
+also published together as one PDF,
+[spec-log.pdf](https://github.com/e271828e/RedstoneInspector.jl/releases/download/design-pdf/spec-log.pdf),
+rebuilt on every push that changes them.
+
 ## License
 
 MIT, in `LICENSE`.

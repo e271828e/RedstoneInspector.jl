@@ -92,6 +92,8 @@ under `design/inspector/`.
   four jobs, then `release` and `pages` on master.
 - A local, unversioned post-commit hook rebuilds the PDFs
   (`make -C design/tools/pdf`) when a commit touches the spec or the log.
-  Git ignores them.
+  Git ignores them. On every push that touches either, CI rebuilds
+  `spec-log.pdf` and publishes it to the `design-pdf` release
+  (`.github/workflows/DesignPDF.yml`).
 - `Manifest.toml`, `frontend/dist/`, `node_modules/` and the generated
   types are never committed.
