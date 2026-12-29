@@ -23,9 +23,9 @@ Master is four commits ahead of `origin/master`, also not pushed. Two of them,
 `c33ac75` and `d2b401f`, are this work's bullet in `pending.md`, and the other
 two were there before. No agent runs, and no source or test has changed.
 
-**Next step.** Launch the writers of stage 3, three or four at a time, by the
-brief's table. The user has approved them. Neighbours share sources, so A, C,
-E and then B, D, F, G is one good order. A prompt gives the writer's letter,
+**Next step.** Writers A, C and E are done, with their rulings under "The
+first wave's results". B, D, F and G follow, by the brief's table. The user
+has approved them. A prompt gives the writer's letter,
 the worktree's path, the brief's path, and what the brief does not hold:
 
 - The core is read only. It is ahead of the pin, `bd0dfa7` in `Project.toml`,
@@ -44,8 +44,8 @@ log entries, the seven writers, the page's wording (C5) and this handover:
 "Yes to both." Nothing else is approved. The merge, any push and any commit in
 the core's repo wait for a clearance of their own.
 
-**Open for the user.** Nothing today. The disagreements that the writers find
-go to the user in one list, at stage 4.
+**Open for the user.** The list "For the user, at stage 4" below. Nothing on
+it stops stage 3.
 
 **Not checked.** No test ran in this work. The pilot cites tests as evidence
 because they exist and say so. The coordinator checked its worked example, its
@@ -105,7 +105,7 @@ The gate of stage 7 does, so look at the lock first. Every worktree under
 |---|---|---|
 | 1. The outline, the table, the brief | coordinator | done, approved by the user on 2026-12-29 |
 | 2. The pilot, chapter 4 | one high-tier agent | done, approved by the user on 2026-12-29 |
-| 3. The other chapters | seven high-tier agents, A to G in the brief, three or four at a time | **next**, approved, none launched |
+| 3. The other chapters | seven high-tier agents, A to G in the brief, three or four at a time | A, C and E done; B, D, F and G **next** |
 | 4. Assembly and rulings | coordinator, user | |
 | 5. The rules files and the facts that go to the source | one high-tier agent | |
 | 6. The cold review, for rules lost or changed | one fresh high-tier agent | |
@@ -151,7 +151,82 @@ For later stages:
 - `code_rules.md`: the traps on the chart's sticky labels and on the check of
   each column head against the law.
 
+## The first wave's results
+
+| Writer | Chapter | Log entries | Claims | Context |
+|---|---|---|---|---|
+| A | 17.0k | 8 | 92 | 396k |
+| C | 17.3k | 12 | 92 | 316k |
+| E | 19.9k | 10 | 123 | 359k |
+
+The coordinator read the three chapters and their logs whole, and the claims
+of C in part. It checked in the code the empty copy at the root, the order of
+the diagnostics, the tree's click and the sentence of the root inputs tab.
+Everything else rests on the writers. No test ran. Rulings:
+
+- **C6.** "Frame" as a noun means the grid of panes, in the drawing too. A
+  block is a box, and a region has an outline. C's drafts are corrected.
+- **C7.** The spec says "name-transparent container", the core's term. The page
+  says "transparent container" to its users, and 5.5 quotes it so.
+- **C8.** Each chapter has its own example model. Chapter 2 has `model` with
+  `bank`, chapter 3 has `drive`, chapter 5 has `world`.
+- **C9.** "Chain" leaves 2.4 of the outline. The word keeps two senses, the
+  `sample_times` chain (4.5) and a loop's chain (3.13).
+- **C10.** Two chapters may draft one glossary term. At assembly the entry of
+  the section that rules the term stays: Folder from 2.3, Pin from 3.4, Block
+  and Level from 2.6.
+- **C11.** The spec states the unruled behaviour that a user sees, as the
+  writers wrote it. What looks like a fault stays out of the spec and goes on
+  the user's list.
+
+## For the user, at stage 4
+
+Faults that the page may have. The spec states none of them as a rule, except
+the first two, which it states as the page behaves:
+
+1. The hover title of a port gives `u`, where `visual_grammar.md` answer 2
+   says `path/u`. A wire's title writes `motor speed` for `motor/speed`.
+2. A double-click on an ancestor's tree row selects the child on the path only
+   for the root. `workspace.md` answer 3 says it of any ancestor.
+3. An output of a closed assembly has a filled square even where a stage 1
+   output feeds it, and the reader takes a filled square for stage 2.
+   Unruled, and stated in 3.3.
+4. `Copy` puts an empty text on the clipboard at the root, whose path reads
+   `/`. `Detail.svelte:72`, no test.
+5. On a failure without a structure the root inputs tab reads "No root
+   inputs.", which the page cannot know. `RootInputs.svelte:47`.
+6. The page never shows a failure's `policy`, which `failure_descriptor.md`
+   answer 1 has so that a reader knows whether the list is complete.
+
+Records that promise what nothing does, and that the spec leaves out:
+
+7. `initial_design.md` answer 5 has the descriptor carry the requester roster
+   of the core's D-316. Neither the core's §13.9 nor its writer has it.
+8. `initial_design.md` answer 6 groups the diagnostics of a failure without a
+   structure by path. The page keeps the file's order.
+9. `descriptor_design.md` answer 12 adds a schema file at each major. The core
+   keeps one.
+
+Rules on the format that the old records hold and the core's §13.9 lacks. They
+are lost when the records go, unless the core takes them. That is a change in
+the core's repo, with a clearance of its own:
+
+10. What walk order is, which §13.9 uses and does not define. The page relies
+    on it.
+11. The order of an assembly's wires, local, then input, then output.
+12. An empty collection that applies is an empty array, as a general rule.
+13. A primitive root lists its inputs in both places.
+14. `name` stands right after `kind`.
+15. `UnknownPort` marks its node alone.
+16. There is no descriptor method for a `Simulation`.
+
 ## Facts for the later stages
+
+- **`code_rules.md`** takes from the first wave ELK's traps, listed in the
+  claims of C and in `rules.md`, the click band of a region's outline, and
+  that the development server never asks before unloading.
+- **`pending.md`** takes, at the next pin bump, that a file of format 6.1 loads
+  with the note on a newer format until then.
 
 - **Citations.** About 200 lines outside `design/` name a record, in 103
   files of the source and tests. Another 73 lines cite "answer N" without

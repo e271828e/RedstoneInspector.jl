@@ -19,6 +19,10 @@ A rule that belongs to another chapter is cited, never restated.
 Chapter 4 is written, in `drafts/`. Read its `chapter_4.md`, `log_4.md` and
 the head of `claims_4.md` before you start, since they set the style.
 
+Writers A, C and E are done too. Read the chapter files that border yours, and
+cite what they rule instead of stating it again. Their rulings are C6 to C11 in
+`notes_design_docs.md`.
+
 | Writer | Sections | Records | Map and other files | Code and its tests |
 |---|---|---|---|---|
 | A | 1, 2 | `initial_design.md` to stage 1's end; `descriptor_design.md`; `failure_descriptor.md`; `workspace.md` 10; `deployment_overlay.md` 1, 2 | the map's "Built once on load"; the core's §13.2, §13.9 | `lib/loader.ts`, `tree.ts`, `resolve.ts`, `feedthrough.ts`, `level.ts`, `model.ts`; `open`, `example`, `leave` specs |
@@ -94,7 +98,13 @@ links, linkification, the battery and Part I do not apply.
   and cite that section later. Never name a fixture.
 - "Frame" means the grid of panes and nothing else. The old records and the
   code also use it for timing, where the spec says "reference" and "timing
-  table" as 4.1 and 4.5 do.
+  table" as 4.1 and 4.5 do. On the canvas a block is a box, and a region has an
+  outline. A message of the protocol is a message.
+- A chapter has one example model. Chapter 3's is `drive`, in 3.1. Chapter 5's
+  is `world`, in 5.2. Use it where it serves, and add a small one only where it
+  lacks what you explain.
+- "Name-transparent container" is the core's term. "Transparent container"
+  stands only in a quotation of the page.
 - Wrap at 80 columns, tables and code apart.
 
 ## The log
@@ -130,7 +140,10 @@ characters. Do not commit, and edit nothing outside `drafts/`.
 
 Your final message stays under two pages:
 
-1. The disagreements between records and code, the doubtful ones first.
+1. The disagreements between records and code, the doubtful ones first. Keep
+   apart what looks like a fault of the page, and leave it out of the chapter.
+   `notes_design_docs.md` lists the ones already found, under "For the user, at
+   stage 4". Do not repeat them.
 2. The unruled behaviour you wrote down.
 3. Rules on the format that the core's spec lacks.
 4. Facts that belong in another file, each with that file: a source comment,
@@ -144,6 +157,6 @@ Your final message stays under two pages:
 - Use `/bin/ls` or `fd`, never `ls`. Run no test suite and start no server.
 - Read with grep and line ranges. Read your records' answers whole, and the
   code only as far as a rule needs.
-- Your context ceiling is 500k tokens and the stopping point 450k. The pilot
-  reached 319k on chapter 4 alone, so spend it with care. Write
+- Your context ceiling is 500k tokens and the stopping point 450k. The
+  first four writers ended between 316k and 396k, so spend it with care. Write
   each section to its file as you finish it, so that nothing is lost.

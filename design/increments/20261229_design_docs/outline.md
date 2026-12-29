@@ -32,8 +32,8 @@ exists to keep the writers from carrying the records over whole.
   a second model keeps of the first (5.14).
 - **2.3 The tree.** The parent rule, segments, the three memberships, the
   folder of a keyed container.
-- **2.4 Resolving faces.** Terminal producer, terminal consumers, chain,
-  and a route as data. Not here: how a route starts (5.13) and draws (3.14).
+- **2.4 Resolving faces.** Terminal producer, terminal consumers and a
+  route as data. Not here: how a route starts (5.13) and draws (3.14).
 - **2.5 Feedthrough edges.** The derivation, and what a `NoFeedthrough`
   mark removes.
 - **2.6 Levels.** Blocks, pins and wires of one level, the identity of
@@ -46,7 +46,7 @@ exists to keep the writers from carrying the records over whole.
 - **3.1 Layout.** One level at a time, computed by ELK, steered by
   declaration order. How feedback loops are cut. No block moves by hand and
   no arrangement is saved.
-- **3.2 Blocks.** The frame, the two text lines, what a block fits.
+- **3.2 Blocks.** The box, the two text lines, what a block fits.
 - **3.3 Faces as ports.** Sides, order, the open and the filled square, the
   pinned mark.
 - **3.4 Boundary pins.** Capsules, and the tag of a root input.
