@@ -450,8 +450,9 @@ The page still opens the frame (§5.1). The canvas shows the label and "no
 structure to draw", and takes the focus as any other does (§6.4). The tree is
 empty, and the detail pane reads "failure descriptor, no structure". The root
 inputs tab reads "No root inputs: the descriptor carries no structure." The
-drawer opens on the diagnostics, which are all the file has to say. A click on a row focuses it and selects nothing, since
-there is nothing to select.
+drawer opens on the diagnostics, which are all the file has to say. A click on a
+row focuses it and selects nothing, since there is nothing to select. The
+reader's place in the model before it is kept for the next push (§5.14).
 
 # 3. The drawing
 
@@ -1664,7 +1665,8 @@ The open level is the hash of the page's address. The level `ctl` reads
 has no hash. A link can so name a level, and a reload reopens it once the model
 is loaded again. The file is never in the address, apart from the example of
 §2.2. A hash that names no level of the model opens the root, and the hash is
-dropped.
+dropped. A failure without a structure (§2.7) has no levels to check it against,
+so the address stays as it is.
 
 **Opening a level adds an entry to the browser's history, and a selection adds
 none** (I-046). Back and forward move between levels. A selection that shows
@@ -2267,9 +2269,12 @@ new model by its name (§2.6), and drops what the model lacks (I-008).
   shows another level or another push arrives. The level it falls to is fitted.
 - **A level keeps its zoom and pan only while its blocks and pins are the same**
   (I-066). A change of wires, parameters or types keeps the view.
-- A failure without a structure has no levels and no elements (§2.7). A push of
-  one keeps the search's text, the filter, the sort and the sections, and the
-  next model opens at the root.
+- **A failure without a structure keeps the reader's place for the next push**
+  (I-094). It has no levels and no elements (§2.7), so while it shows, the page
+  has no open level, no selection, no route and no legend's focus. Escape
+  clears none of them. The next model with a structure is compared with the last
+  one that had one, however many failures came between. The address keeps the
+  level meanwhile, and back and forward change which level that model opens.
 - A route whose origin is gone clears, and the status bar says "the route from
   `plant/h` no longer resolves in this model; cleared".
 - The rate of the legend's focus is known by its anchor's key and scope, with

@@ -63,15 +63,14 @@ export function legendMarks(model: Model, key: string): Set<string> {
  * model draws that triple; the continuous color kept while a block takes it. `undefined` when it is gone.
  */
 export function rekeyFocus(key: string, old: Model, next: Model): string | undefined {
-  if (!next.structure) return undefined;
   if (key === CONTINUOUS) {
-    return next.structure.nodes.some((n) => (n.path !== "" || n.class === "primitive") && !blockTriple(next, n.path) && !(n.class === "assembly" && mixed(next, n.path))) ? key : undefined;
+    return next.structure!.nodes.some((n) => (n.path !== "" || n.class === "primitive") && !blockTriple(next, n.path) && !(n.class === "assembly" && mixed(next, n.path))) ? key : undefined;
   }
   const [a, D, phi] = key.split(",").map(Number);
   let anchor = 0;
   if (a > 0) {
     const was = old.structure!.anchors[a - 1];
-    anchor = next.structure.anchors.findIndex((x) => x.key === was.key && x.scope === was.scope) + 1;
+    anchor = next.structure!.anchors.findIndex((x) => x.key === was.key && x.scope === was.scope) + 1;
     if (anchor === 0) return undefined;
   }
   const k = tripleKey([anchor, D, phi]);

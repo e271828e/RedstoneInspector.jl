@@ -128,10 +128,6 @@ documentation's restructuring into one spec, one log and `rules/`.
   too.
   - An output of a closed assembly has a filled square even where a stage 1
     output feeds it (§3.3), and a filled square elsewhere means stage 2.
-  - A push of a failure without a structure, such as a wiring mistake, drops the
-    open level, the views, the expansion, the selection and the route, and the
-    push that corrects it opens at the root (§5.14). This works against what
-    that section is for.
   - The page never shows a failure's `policy`, so a reader cannot tell whether
     the list of diagnostics is complete.
   - A search with hits on the open level still dims it under a route or a focus

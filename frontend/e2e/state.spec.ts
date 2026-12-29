@@ -4,7 +4,7 @@
 // hash winning on load, and a drop over a loaded model rekeying by path, the query
 // surviving it.
 import { test, type Page } from "@playwright/test";
-import { drop, dropOver, expect, fixtureText, hash, press, readyLevel, rows, shot, status, viewBox } from "./fixtures";
+import { drop, dropOver, expect, fixtureText, hash, openPath, press, readyLevel, rows, shot, status, viewBox } from "./fixtures";
 
 const levelPath = (page: Page) => page.locator("nav.breadcrumb[data-level-path]");
 const expectView = async (page: Page, want: { x: number; y: number; width: number; height: number }) => {
@@ -162,4 +162,41 @@ test("a push keeps a level's view only while its blocks are unchanged: descent o
   // descent's own fit: 0 changes nothing
   await press(page, "0");
   await expectView(page, shown);
+});
+
+test("a failure without a structure keeps the address, and the push after it returns to the level, its view and its selection", async ({ page }) => {
+  await drop(page, "flight_modes");
+  await openPath(page, "sensing/imu");
+  await page.locator('g.block[data-id="sensing/imu/q_noise"]').click();
+  const zoomed = await wheelZoom(page);
+  await dropOver(page, "failure_structure");
+  await expect(page.locator("pre.outcome")).toContainText("no structure to draw");
+  await expect(levelPath(page)).toHaveAttribute("data-level-path", "");
+  await expect(page.locator("footer.status .fallback")).toHaveCount(0);
+  expect(await hash(page)).toBe("#level=sensing/imu");
+  await dropOver(page, "flight_modes_deployment");
+  await page.locator(readyLevel("sensing/imu")).waitFor();
+  await expect(page.locator('g.block.selected[data-id="sensing/imu/q_noise"]')).toHaveCount(1);
+  // the drawer that the failure opened shortens the canvas, so the height is another
+  const shown = await viewBox(page);
+  for (const k of ["x", "y", "width"] as const) expect(Math.abs(shown[k] - zoomed[k]), k).toBeLessThan(0.01);
+  expect(await hash(page)).toBe("#level=sensing/imu");
+});
+
+test("a failure without a structure: back during it moves the level that the next push opens", async ({ page }) => {
+  await drop(page, "flight_modes");
+  await openPath(page, "sensing/imu");
+  await dropOver(page, "failure_structure");
+  await page.goBack();
+  await expect.poll(() => hash(page)).toBe("#level=sensing");
+  await dropOver(page, "flight_modes");
+  await page.locator(readyLevel("sensing")).waitFor();
+  await expect(page.locator('g.block.selected[data-id="sensing/imu"]')).toHaveCount(1);
+});
+
+test("a hash naming a level outlives a failure without a structure as the first model", async ({ page }) => {
+  await drop(page, "failure_structure", undefined, "/#level=sensing");
+  expect(await hash(page)).toBe("#level=sensing");
+  await dropOver(page, "flight_modes");
+  await page.locator(readyLevel("sensing")).waitFor();
 });

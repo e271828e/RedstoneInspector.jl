@@ -114,8 +114,8 @@ export function routeLit(model: Model, r: Traced, level: string): Lit {
   return { blocks, wires: d.wires, ports: d.terminals };
 }
 
-/** The origin across a push: kept while the new model's node at its path declares that face on that side. */
+/** The origin across a push of a model with a structure: kept while the new model's node at its path declares that face on that side. */
 export function rekeyRoute(origin: Face, next: Model): Face | undefined {
-  const n = next.tree?.byPath.get(origin.path);
+  const n = next.tree!.byPath.get(origin.path);
   return n && (origin.side === "in" ? n.inputs : n.outputs).some((f) => f.name === origin.port) ? origin : undefined;
 }

@@ -3,7 +3,8 @@
 // selection, the tree's expansion, the query, the legend's focus, the focused
 // diagnostic, the standing route, the drawer, the detail pane's open sections, the
 // keyboard's region and the help page. Keyed by path and name, never by index; a push rekeys it (`rekey`, the
-// route through `rekeyRoute`) and drops the focused diagnostic.
+// route through `rekeyRoute`) and drops the focused diagnostic. A failure without a structure
+// hides the state keyed by the model and leaves it for the next one.
 // Nothing here touches local storage; the open level is the URL's hash, the help
 // page `#help` pushed over it.
 import type { Geometry } from "../canvas/layout";
@@ -24,6 +25,8 @@ export const TABS: Tab[] = ["diagnostics", "root-inputs", "timing", "order", "ev
 export type Region = "tree" | "canvas" | "detail" | "drawer";
 
 let model = $state.raw<Model | undefined>();
+/** The last model with a structure, which `level`, `selection`, `expanded`, `views`, `legendFocus` and `route` are keyed by. */
+let placed: Model | undefined;
 let level = $state("");
 let selection = $state.raw<Selection | undefined>();
 let expanded = $state.raw<ReadonlySet<string>>(new Set());
@@ -43,9 +46,10 @@ let help = $state(false);
 
 export const session = {
   get model() { return model; },
+  // Under a failure without a structure these four read as at a root with nothing standing (§5.14).
   /** The open level's path. */
-  get level() { return level; },
-  get selection() { return selection; },
+  get level() { return model?.tree ? level : ""; },
+  get selection() { return model?.tree ? selection : undefined; },
   /** The expanded node and folder rows, by path. */
   get expanded() { return expanded; },
   get drawer() { return drawer; },
@@ -58,11 +62,11 @@ export const session = {
   /** The search text. */
   get query() { return query; },
   /** The legend line focused: a triple's key or `continuous`. */
-  get legendFocus() { return legendFocus; },
+  get legendFocus() { return model?.tree ? legendFocus : undefined; },
   /** The focused diagnostic's index in the drawer's list. */
   get diagnosticFocus() { return diagnosticFocus; },
   /** The standing route's origin, the face traced from. */
-  get route() { return route; },
+  get route() { return model?.tree ? route : undefined; },
   /** The region holding the keyboard's focus. */
   get focus() { return focus; },
   /** The fallback note, while it stands. */
@@ -144,51 +148,58 @@ function opensDrawer(m: Model): boolean {
  * A new model. The first, or one after a refusal, resets everything: the root open, its row expanded one level,
  * nothing selected, no route, the drawer open on diagnostics only when one exists. A replacement rekeys the
  * per-tab state, the route kept while the new model declares its origin face and it resolves, a route that no
- * longer resolves cleared with a notice, and notes a fallen level; the drawer
- * stays, opening on diagnostics when the new model carries one. In both, a hash naming a level of the new model
- * wins and the focused diagnostic is dropped.
+ * longer resolves cleared with a notice, and notes a fallen level; one without a structure leaves it all as it is,
+ * the hash too. The drawer stays, opening on diagnostics when the new model carries one. In both, a hash naming a
+ * level of the new model wins and the focused diagnostic is dropped.
  */
 export function load(m: Model | undefined) {
   const hashed = browser ? levelOfHash(location.hash) : undefined;
   const replacing = !!model && !!m;
   diagnosticFocus = undefined; // a diagnostic has no key to rekey by
   notice = undefined;
-  if (m && replacing) {
-    const r = rekey({ level, selection, expanded, views, query }, m, model);
-    level = r.level;
-    selection = r.selection;
-    expanded = r.expanded;
-    views = r.views;
-    layouts = new Map(); // every level is laid out again
-    query = r.query;
-    legendFocus = legendFocus === undefined ? undefined : rekeyFocus(legendFocus, model!, m);
-    // a route stands while its origin is declared; one dropped clears, said so
-    const was = route;
-    route = was && rekeyRoute(was, m);
-    if (was && !route) notice = `the route from \`${faceText(was)}\` no longer resolves in this model; cleared`;
-    note = r.note;
-    if (opensDrawer(m)) drawer = { open: true, tab: "diagnostics" };
-  } else {
+  note = undefined;
+  layouts = new Map(); // every level is laid out again
+  if (!replacing) {
+    placed = undefined;
     level = "";
     selection = undefined;
     expanded = m?.tree ? defaultExpansion(m.tree) : new Set();
     drawer = { open: !!m && opensDrawer(m), tab: "diagnostics" };
     views = new Map();
-    layouts = new Map();
     query = "";
     legendFocus = undefined;
     route = undefined;
-    note = undefined;
+  } else {
+    if (opensDrawer(m)) drawer = { open: true, tab: "diagnostics" };
+    if (m.tree) {
+      const r = rekey({ level, selection, expanded, views, query }, m, placed);
+      level = r.level;
+      selection = r.selection;
+      expanded = r.expanded;
+      views = r.views;
+      query = r.query;
+      legendFocus = legendFocus === undefined ? undefined : rekeyFocus(legendFocus, placed!, m);
+      // a route stands while its origin is declared; one dropped clears, said so
+      const was = route;
+      route = was && rekeyRoute(was, m);
+      if (was && !route) notice = `the route from \`${faceText(was)}\` no longer resolves in this model; cleared`;
+      note = r.note;
+    }
   }
   model = m;
-  if (m?.tree && hashed !== undefined && hashed !== level && isLevel(m.tree, hashed)) {
-    level = hashed;
-    note = undefined;
-    const v = new Map(views);
-    v.delete(hashed);
-    views = v;
+  // a failure without a structure has no levels to check the hash against, so the address stands too
+  if (m && !m.tree) return;
+  placed = m;
+  if (m?.tree) {
+    if (hashed !== undefined && hashed !== level && isLevel(m.tree, hashed)) {
+      level = hashed;
+      note = undefined;
+      const v = new Map(views);
+      v.delete(hashed);
+      views = v;
+    }
+    expand([...ancestors(m.tree, level), level]);
   }
-  if (m?.tree) expand([...ancestors(m.tree, level), level]);
   // Under the help page the hash stays `#help`; the entry below it is read when the page closes.
   if (!help) replaceHash();
 }
@@ -197,7 +208,7 @@ export function load(m: Model | undefined) {
 function expand(paths: string[]) {
   const added = paths.filter((p) => !expanded.has(p));
   if (!added.length) return;
-  const tree = model?.tree;
+  const tree = placed?.tree;
   expanded = new Set([...expanded, ...added, ...(tree ? added.flatMap((p) => foldersOf(tree, p)) : [])]);
 }
 
@@ -214,7 +225,7 @@ function childOnPath(tree: Tree, ancestor: string, left: string): Selection | un
  * cleared, or, on a move to an ancestor of the level left, its child on the path selected.
  */
 function show(path: string): boolean {
-  const tree = model?.tree;
+  const tree = placed?.tree;
   if (!tree || !isLevel(tree, path)) return false;
   const left = level;
   level = path;
@@ -249,7 +260,7 @@ export function climb() {
 /**
  * Back, forward or a hash link: `#help` shows the help page; any other hash hides it and shows the level it names,
  * the root when it names none, nothing pushed. `state` is the entry's; a hash link's new entry carries none and is
- * stamped one deeper, as `open` would push it.
+ * stamped one deeper, as `open` would push it. Under a failure without a structure it moves the hidden level.
  */
 export function openFromHistory(hash: string, state?: unknown) {
   const s = state as { load?: string; depth?: number } | null | undefined;
@@ -259,7 +270,7 @@ export function openFromHistory(hash: string, state?: unknown) {
     history.replaceState({ load: LOAD, depth }, "");
   } else depth = s?.load === LOAD && typeof s.depth === "number" ? s.depth : 0;
   help = isHelpHash(hash);
-  const tree = model?.tree;
+  const tree = placed?.tree;
   if (help || !tree) return;
   const path = levelOfHash(hash);
   const to = path !== undefined && isLevel(tree, path) ? path : "";
@@ -294,7 +305,7 @@ export function toggleHelp() {
 /** Selects an element on its level, showing that level; a node's or folder's row is revealed. */
 export function select(s: Selection | undefined) {
   const tree = model?.tree;
-  selection = s;
+  if (tree) selection = s;
   notice = undefined;
   if (!tree || !s) return;
   const { kind, id } = s.target;
@@ -381,9 +392,9 @@ export function say(text: string) {
 /** Escape's chain: the help page, then the route, then the focused diagnostic, then the legend's focus, then a standing query, then the selection. */
 export function escape() {
   if (help) closeHelp();
-  else if (route !== undefined) route = undefined;
+  else if (session.route !== undefined) route = undefined;
   else if (diagnosticFocus !== undefined) diagnosticFocus = undefined;
-  else if (legendFocus !== undefined) legendFocus = undefined;
+  else if (session.legendFocus !== undefined) legendFocus = undefined;
   else if (query !== "") query = "";
   else select(undefined);
 }

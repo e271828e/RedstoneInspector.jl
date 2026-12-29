@@ -104,6 +104,7 @@ spec, from the design records that the spec replaced.
 | [I-091](#i-091--serve-one-build-at-both-addresses) | Serve one build at both addresses | ratified |
 | [I-092](#i-092--deploy-the-examples-and-the-images-with-the-page) | Deploy the examples and the images with the page | ratified |
 | [I-093](#i-093--draw-the-canvas-as-svg-of-the-pages-own) | Draw the canvas as SVG of the page's own | ratified |
+| [I-094](#i-094--keep-the-readers-place-through-a-failure-without-a-structure) | Keep the reader's place through a failure without a structure | ratified |
 
 ### I-001 — Never write model structure from the page
 
@@ -2118,3 +2119,24 @@ as zoom, pan and selection, is small to write.
   the wires itself, so its drawing and ELK's have to be reconciled. On a level
   of 150 blocks its first render took 50 ms, against 18 ms. It weighs 157 kB,
   against 3.2 kB, and its next major version was in prerelease.
+
+### I-094 — Keep the reader's place through a failure without a structure
+
+**Status.** ratified
+
+**Position.** A push of a failure without a structure hides the open level, the
+views, the expansion, the selection, the route and the legend's focus, and drops
+none of them. The next model with a structure is compared with the last one that
+had one. The address stands meanwhile.
+
+**Spec.** §5.14, §2.7, §5.3
+
+**Rationale.** The push that corrects a mistake in the wiring brings back nearly
+the same model. The failure has no levels, so it cannot say that the open one is
+gone.
+
+**Rejected.**
+- *Superseded position — the next model opens at the root:* each mistake in the
+  wiring threw the reader back to the root, which §5.14 exists to prevent.
+- *The last diagram left on the screen, grayed:* it shows a model that is no
+  longer the reader's code.

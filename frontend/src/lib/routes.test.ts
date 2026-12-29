@@ -144,6 +144,5 @@ describe("rekeyRoute", () => {
     expect(rekeyRoute(face("plant", "out", "V"), next)).toEqual(face("plant", "out", "V"));
     expect(rekeyRoute(face("plant", "in", "V"), next)).toBeUndefined();
     expect(rekeyRoute(face("", "in", "h_ref"), fixtureModel("rates"))).toBeUndefined();
-    expect(rekeyRoute(face("", "in", "h_ref"), fixtureModel("failure_structure"))).toBeUndefined();
   });
 });

@@ -4,7 +4,7 @@ import { parseDescriptor } from "../lib/loader";
 import { loadModel } from "../lib/model";
 import {
   clearDiagnosticFocus, clearRoute, climb, closeHelp, diagnosticCount, escape, hashOf, isHelpHash, levelOfHash, load, open, openFromHistory, openHelp,
-  select, session, setQuery, setSection, toggleDiagnosticFocus, toggleExpanded, toggleHelp, toggleLegendFocus, trace,
+  select, session, setQuery, setSection, setView, toggleDiagnosticFocus, toggleExpanded, toggleHelp, toggleLegendFocus, trace,
 } from "./session.svelte";
 
 describe("the drawer's open rule on load", () => {
@@ -126,6 +126,83 @@ describe("load: a replacement rekeys, a refusal unloads", () => {
     load(undefined);
     load(fixtureModel("rates"));
     expect(session.legendFocus).toBeUndefined();
+  });
+});
+
+describe("a push of a failure without a structure", () => {
+  const failure = fixtureModel("failure_structure");
+  const hRef = { path: "", side: "in" as const, port: "h_ref" };
+  const imu = { level: "sensing", target: { kind: "block" as const, id: "sensing/imu" } };
+  const view = { x: 10, y: 20, scale: 1.5 };
+  /** flight_modes at `sensing`, `imu` selected, `actuators` expanded, a view, a route and a legend line standing. */
+  const place = () => {
+    load(undefined);
+    load(fixtureModel("flight_modes"));
+    open("sensing");
+    select(imu);
+    toggleExpanded("actuators");
+    setView("sensing", view);
+    trace(hRef);
+    toggleLegendFocus("0,4,0");
+  };
+
+  it("shows no level, selection, route or legend line, and the next model gets them all back, two failures between", () => {
+    place();
+    load(failure);
+    expect([session.level, session.selection, session.route, session.legendFocus, session.note, session.notice]).toEqual(["", undefined, undefined, undefined, undefined, undefined]);
+    expect(session.drawer).toEqual({ open: true, tab: "diagnostics" });
+    load(failure);
+    load(fixtureModel("flight_modes_deployment"));
+    expect([session.level, session.selection, session.route, session.legendFocus]).toEqual(["sensing", imu, hRef, "0,4,0"]);
+    expect(session.expanded.has("actuators")).toBe(true);
+    expect(session.views.get("sensing")).toEqual(view);
+    expect([session.note, session.notice]).toEqual([undefined, undefined]);
+  });
+
+  it("compares the next model with the last one that had a structure, saying what it lacks", () => {
+    place();
+    load(failure);
+    load(fixtureModel("rates"));
+    expect([session.level, session.selection, session.route, session.legendFocus]).toEqual(["", undefined, undefined, undefined]);
+    expect(session.views.size).toBe(0);
+    expect(session.note).toBe("`sensing` is not in this model; showing the root");
+    expect(session.notice).toBe("the route from `h_ref` no longer resolves in this model; cleared");
+  });
+
+  it("Escape clears what shows and leaves the hidden place", () => {
+    place();
+    load(failure);
+    toggleDiagnosticFocus(0);
+    setQuery("h");
+    escape();
+    expect([session.diagnosticFocus, session.query]).toEqual([undefined, "h"]);
+    escape();
+    expect(session.query).toBe("");
+    escape();
+    load(fixtureModel("flight_modes"));
+    expect([session.level, session.selection, session.route, session.legendFocus]).toEqual(["sensing", imu, hRef, "0,4,0"]);
+  });
+
+  it("back moves the hidden place, so the next model opens at the level of the address", () => {
+    place();
+    load(failure);
+    openFromHistory("");
+    expect([session.level, session.selection]).toEqual(["", undefined]);
+    load(fixtureModel("flight_modes"));
+    expect([session.level, session.selection?.target.id]).toEqual(["", "sensing"]);
+  });
+
+  it("as a first model keeps the text searched meanwhile, and a refusal after it drops the place", () => {
+    load(undefined);
+    load(failure);
+    setQuery("h");
+    load(fixtureModel("flight_modes"));
+    expect([session.level, session.query, [...session.expanded]]).toEqual(["", "h", [""]]);
+    place();
+    load(failure);
+    load(undefined);
+    load(fixtureModel("flight_modes"));
+    expect([session.level, session.selection, session.route, session.legendFocus]).toEqual(["", undefined, undefined, undefined]);
   });
 });
 

@@ -68,21 +68,15 @@ export function sameBlocks(a: Model, b: Model, path: string): boolean {
 }
 
 /**
- * What survives a new model: the level by path or its longest prefix still a level, noted when it falls; the
- * expansion's existing paths; the selection by its key; the views of surviving levels, a fallen
- * level's and the fallback's views dropped so the canvas fits, and, given the previous model, a view whose level's
- * blocks changed (§5.14); the query whole.
+ * What survives a new model with a structure: the level by path or its longest prefix still a level, noted when it
+ * falls; the expansion's existing paths; the selection by its key; the views of surviving levels, a fallen level's and
+ * the fallback's views dropped so the canvas fits, and, given the previous model, a view whose level's blocks changed
+ * (§5.14); the query whole.
  */
 export function rekey(previous: PerTab, model: Model, from?: Model): Rekeyed {
-  const tree = model.tree;
+  const tree = model.tree!;
   const fell = (to: string) =>
-    `\`${previous.level}\` is ${tree?.byPath.has(previous.level) ? "a primitive" : "not"} in this model; showing ${to === "" ? "the root" : `\`${to}\``}`;
-  if (!tree) {
-    return {
-      level: "", selection: undefined, expanded: new Set(), views: new Map(), query: previous.query,
-      note: previous.level === "" ? undefined : fell(""),
-    };
-  }
+    `\`${previous.level}\` is ${tree.byPath.has(previous.level) ? "a primitive" : "not"} in this model; showing ${to === "" ? "the root" : `\`${to}\``}`;
   const level = fallback(tree, previous.level);
   const views = new Map([...previous.views].filter(([p]) => isLevel(tree, p) && (!from || sameBlocks(from, model, p))));
   if (level !== previous.level) views.delete(level);
