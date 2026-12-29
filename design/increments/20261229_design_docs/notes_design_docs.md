@@ -23,9 +23,11 @@ Master is four commits ahead of `origin/master`, also not pushed. Two of them,
 `c33ac75` and `d2b401f`, are this work's bullet in `pending.md`, and the other
 two were there before. No agent runs, and no source or test has changed.
 
-**Next step.** Stage 6, the cold review. Its findings go to
-`review_findings.md` in this folder. The coordinator then rules on each, and
-stage 7 follows. `drafts/numbers.md` leads from a draft entry's name, which the
+**Next step.** The second part of stage 6. The first reviewer stopped at its
+context limit, and the "Coverage" of `review_findings.md` lists what it left.
+Its eleven findings were all accepted and applied, F7 as a fault of the page in
+`pending.md` and F11 as I-093. The second reviewer writes
+`review_findings_2.md`. The coordinator then rules on each, and stage 7 follows. `drafts/numbers.md` leads from a draft entry's name, which the
 claims use, to its number.
 
 **The user's approvals, 2026-12-29.** The outline, the six proposals, the
@@ -105,7 +107,7 @@ The gate of stage 7 does, so look at the lock first. Every worktree under
 | 3. The other chapters | seven high-tier agents, A to G in the brief, three or four at a time | done |
 | 4. Assembly and rulings | coordinator, user | done; the user ruled on the list |
 | 5. The rules files and the facts that go to the source | one high-tier agent | done |
-| 6. The cold review, for rules lost or changed | one fresh high-tier agent | **running** |
+| 6. The cold review, for rules lost or changed | one fresh high-tier agent | first part done, 11 findings, all settled; the second part is running |
 | 7. The citations, the check tool, then the gate | one mid-tier agent; the page's wording of C5 lands here | |
 | 8. The closing | coordinator, user | |
 

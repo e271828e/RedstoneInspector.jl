@@ -700,8 +700,9 @@ the other a single element.
 **Status.** ratified
 
 **Position.** A route, a focused diagnostic, a legend line and a search dim the
-canvas one at a time, in that order of precedence. A focus that finds nothing on
-the open level dims nothing, and the status bar says so.
+canvas one at a time, in that order of precedence. A route, a diagnostic or a
+legend line that finds nothing on the open level dims nothing, and the status
+bar says so.
 
 **Spec.** §3.14
 
@@ -1998,3 +1999,23 @@ and an image always shows the page that the link opens. No image is committed.
   and a step to remember.
 - *An automatic commit of the images on each push:* the same binaries, without
   the step.
+
+### I-093 — Draw the canvas as SVG of the page's own
+
+**Status.** ratified
+
+**Position.** The page draws the canvas as SVG with code of its own. No diagram
+library stands between ELK's layout and the drawing.
+
+**Spec.** §3.1
+
+**Rationale.** ELK places the ports and routes the wires, and the page draws its
+output as it is. A prototype compared the two ways over the same layouts,
+`design/prototypes/render_spike/report.md`. What a library gives for free, such
+as zoom, pan and selection, is small to write.
+
+**Rejected.**
+- *Svelte Flow:* it measures its handles from the page and computes the ends of
+  the wires itself, so its drawing and ELK's have to be reconciled. On a level
+  of 150 blocks its first render took 50 ms, against 18 ms. It weighs 157 kB,
+  against 3.2 kB, and its next major version was in prerelease.

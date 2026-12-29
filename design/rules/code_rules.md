@@ -1,9 +1,9 @@
 # Code rules
 
-The rules for the page under `frontend/`, the package under `src/`, the
-scripts and the tests. The core's `Redstone.jl/design/rules/code_rules.md`
-applies here first, its rules on comments and names above all, and this file
-adds what it lacks. What the page and the package do is `design/spec.md`.
+The rules for the page under `frontend/`, the package under `src/`, the scripts
+and the tests. The core's `Redstone.jl/design/rules/code_rules.md` applies here
+first, its rules on comments and names above all, and this file adds what it
+lacks. What the page and the package do is `design/spec.md`.
 
 ## The page's modules
 
@@ -14,9 +14,9 @@ Paths are under `frontend/src/`.
   files. In `loader.ts` two functions, `fromFile` and `fromExample`, touch the
   browser, and the second makes the page's one `fetch`.
 - **Code that touches the DOM lives in `canvas/`, `frame/` and `App.svelte`.**
-  `canvas/size.ts` measures text, and `lib/` takes the sizes from its caller.
-  In `canvas/`, `layout.ts` is free of the DOM but asynchronous and bound to
-  ELK.
+  `canvas/size.ts` measures text, and `lib/` takes the sizes from its caller. In
+  `canvas/`, `layout.ts` is free of the DOM but asynchronous and bound to ELK.
+  The canvas is SVG of the page's own, with no diagram library (I-093).
 - **`lib/` never imports from `canvas/`.** `rekey.ts` is generic over the
   layout's type for that reason.
 - **One module owns each outside thing.** `live/socket.ts` alone touches
@@ -33,9 +33,9 @@ Paths are under `frontend/src/`.
 - **Every element is keyed by path and face, never by its index** (I-008).
 - **A control that acts is a real button or link**, so the keyboard reaches it
   and the browser presses it. A row of a table that takes a click holds a
-  `button.row` for the keyboard. The cursor of the detail pane and of the
-  drawer walks these controls (§6.1). The canvas, the tree's rows and the
-  search's results are the exceptions, with keys of their own.
+  `button.row` for the keyboard. The cursor of the detail pane and of the drawer
+  walks these controls (§6.1). The canvas, the tree's rows and the search's
+  results are the exceptions, with keys of their own.
 - **The types of the format come from `lib/descriptor`**, which is generated.
   Never write one by hand.
 
@@ -43,9 +43,9 @@ Paths are under `frontend/src/`.
 
 `npm run types` turns `frontend/schema/descriptor.json` into
 `src/lib/descriptor.d.ts`. The hooks before `dev`, `build`, `check` and `test`
-run it, so the types never lag behind the schema copy, and Git ignores the
-file. A pin bump that renames a field turns each use of the old name red in
-`npm run check`.
+run it, so the types never lag behind the schema copy, and Git ignores the file.
+A pin bump that renames a field turns each use of the old name red in `npm run
+check`.
 
 `--additionalProperties false` is on the command line because one object of the
 schema, `NodeIdentity`, is open, and without the flag it would get an index
@@ -74,8 +74,8 @@ There are three ways to see an edit of the page.
   though it does on a built page (§2.2).
 - **`npm run dev` on the live session.** Set the preference `extra_origins` to
   `["http://localhost:5173"]`, open `http://localhost:5173/` and push with
-  `inspect`. Vite forwards the socket to port 8601 alone, so the server must
-  run on that port.
+  `inspect`. Vite forwards the socket to port 8601 alone, so the server must run
+  on that port.
 - **`npx vite build --watch` with `bundle_dir`.** The package's server reads
   each file from the disk on every request, so a reload shows the edit.
 
@@ -150,9 +150,8 @@ Julia, and so that a pin bump shows the format's changes as a diff.
 - **A file that the core cannot write is tested in the loader's tests alone.**
 - **Two legal files that the core writes for no model today are such copies,**
   and their tests say so. One has a diagnostic that marks a port or a wire. The
-  core raises these before it has a structure, so the copy gives
-  `failure_cycle` a `WireTypeMismatch` row. The other has a warning of the
-  deployment's own.
+  core raises these before it has a structure, so the copy gives `failure_cycle`
+  a `WireTypeMismatch` row. The other has a warning of the deployment's own.
 - **A unit test may build a small model inline.** Give it a whole descriptor, or
   at least `descriptor: {kind: "build"}`, which `timing.ts` reads.
 - **The script writes the types of its models qualified.** A type name that it
@@ -169,9 +168,9 @@ Julia, and so that a pin bump shows the format's changes as a diff.
 - **A geometric check recomputes its rule from the DOM.** It never pins a
   number, or an outcome that the width of a font decides. CI's fonts are wider
   than a Mac's.
-- **A check on dimming reads the effective opacity**, the product up to the
-  svg, through `effectiveOpacity`. An element's own value misses a dim on a
-  group above it.
+- **A check on dimming reads the effective opacity**, the product up to the svg,
+  through `effectiveOpacity`. An element's own value misses a dim on a group
+  above it.
 - **No check pins a color's value or compares screenshots pixel by pixel.** The
   first is for the eye to tune. The second goes red at every change of a font
   and is then ignored.
@@ -206,8 +205,8 @@ spring is a comment in that file, unless it can return elsewhere.
 - The generator turns a branch of the schema spelled `true` into `unknown`, so
   the core's schema spells them out. The three bodies of the envelope still get
   an optional `kind?:`. Narrowing works through the `kind` at the top.
-- `tsconfig.json` limits `types` to Vite's. A module that reads files needs
-  `/// <reference types="node" />`.
+- `tsconfig.json` limits `types` to Vite's. A module that reads files needs `///
+  <reference types="node" />`.
 - Vitest hides what a passing test prints, so a probe writes to a file.
 - Node warns when code touches its experimental `localStorage`, and it has no
   `history`. The stores check that `window` exists first.
@@ -293,9 +292,9 @@ spring is a comment in that file, unless it can return elsewhere.
   first load shows the stacked rows.
 - `text-transform: uppercase` draws `Δt` as `ΔT` and `τ` as `Τ`. A symbol beside
   a heading stands outside the `h3`.
-- The labels of the chart are one sticky element in a row of
-  `width: max-content`, so they stay while the tab scrolls sideways. Their gap
-  is their own padding, so that their background covers it.
+- The labels of the chart are one sticky element in a row of `width:
+  max-content`, so they stay while the tab scrolls sideways. Their gap is their
+  own padding, so that their background covers it.
 - The root element of a side pane fills the pane's body. In one that is shorter,
   a click below it focuses the document and the pane loses the keyboard.
 
@@ -323,7 +322,9 @@ spring is a comment in that file, unless it can return elsewhere.
   entries.
 - Firefox delays a socket to a host that has just refused one, and doubles the
   delay up to a minute. On the hosted copy every load is such a refusal, so
-  nothing may wait for it (I-006).
+  nothing may wait for it (I-006). Playwright's Firefox shows no delay unless
+  `firefoxUserPrefs` sets `network.websocket.delay-failed-reconnects` to true,
+  so a check holds the socket undecided with a stub in an init script.
 
 ### Playwright
 
@@ -355,8 +356,8 @@ spring is a comment in that file, unless it can return elsewhere.
   the tree, where `h j k l` are the tree's. A check that wants the canvas's keys
   presses `w` first.
 - **`openPath` passes over a keyed container's field**, which has no block.
-- **Text.** The `textContent` of a type label or an icon includes its `<title>`,
-  so read the text nodes alone.
+- **Text.** The `textContent` of an icon includes its `<title>`, so read the
+  text nodes alone.
 - **A closed section keeps its content in the DOM.** `toHaveText` and
   `toHaveCount` pass on it, so assert that it is visible. `openSection` returns
   before the `toggle` event reaches the session.

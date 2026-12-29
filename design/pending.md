@@ -122,7 +122,7 @@ the inspector without the core's frame have landed (`roadmap.md`).
   Sharing works in two steps today, `write_descriptor` and a drop on the
   hosted copy (§8.2), so this waits for a user who asks for a file to mail.
 - **Faults found while the spec was written**, on 2026-12-29. The user ruled
-  that they are a task of their own. The first three are stated in the spec as
+  that they are a task of their own. The first four are stated in the spec as
   the page behaves, so a fix changes the spec too.
   - A port's hover title gives `u` and not its path, and a wire's writes
     `motor speed` for `motor/speed` (§3.9).
@@ -130,6 +130,9 @@ the inspector without the core's frame have landed (`roadmap.md`).
     the root alone (§5.3).
   - An output of a closed assembly has a filled square even where a stage 1
     output feeds it (§3.3), and a filled square elsewhere means stage 2.
+  - A search dims a level that has no hit, and the status bar gives no reason
+    (§3.14). The rule was that a level on which nothing lights does not dim, as
+    the three focuses follow.
   - `write_descriptor(path, root)` opens the file before it builds, so an
     interrupted build leaves the old file empty
     (`src/RedstoneInspector.jl`).

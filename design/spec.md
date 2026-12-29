@@ -753,8 +753,9 @@ The rate pill tells a colored assembly from a primitive (§3.12).
 
 A wire names the block that its value comes from, so a change of rate shows
 where a block and a wire into it differ in color. The dotted wire of §3.5 is a
-lighter gray in tier mode alone. The tree's dots follow the mode too (§5.2),
-while the swatches of the timing tab always show a clock's color (§4.3).
+lighter gray in tier mode alone. The tree's dots follow the mode too, but for
+one case (§5.2), while the swatches of the timing tab always show a clock's
+color (§4.3).
 
 ### The palette
 
@@ -823,9 +824,9 @@ clock and dims the rest (§3.14):
   color;
 - the wires of that color.
 
-The tree marks the same clock's rows (§5.2). The line stays pressed, and a press
-of the chart's swatch does the same (§4.4), scrolling the line into view. A
-second click, Escape or a change to tier mode clears the focus. It holds from
+The tree marks the rows of that color (§5.2). The line stays pressed, and a
+press of the chart's swatch does the same (§4.4), scrolling the line into view.
+A second click, Escape or a change to tier mode clears the focus. It holds from
 level to level, and §5.14 says when a push keeps it.
 
 ## 3.12 Marks on an edge
@@ -1010,7 +1011,7 @@ cleared. The tree meanwhile keeps the marks of a search (§5.2).
 
 A focus that finds nothing on the open level dims nothing there. The status bar
 then gives the reason, as "the focused rate has nothing on this level, so
-nothing dims".
+nothing dims". A search is no focus in this, and dims a level that has no hit.
 
 ### What draws over what
 
@@ -1158,8 +1159,8 @@ so `hold` at `(6, 3)` gives `(3, 1)`, as declared.
 
 The hyperperiod is the span after which the pattern of ticks repeats. It is the
 least common multiple of the `D₀` of the discrete primitives, exact at any size.
-The page shows it in base ticks with the seconds in parentheses, `hyperperiod:
-360 base ticks (6/5 s)`. A build has none.
+The page shows it in base ticks with the seconds in parentheses. In the example
+of §4.1 it reads `hyperperiod: 180 base ticks (3/5 s)`. A build has none.
 
 ## 4.3 The timing tab
 
@@ -1495,7 +1496,9 @@ the root inputs (§5.10).
 
 A node's row shows a dot, the node's segment and, in lighter text, its display
 name (§3.2). The root's row shows the model's label alone. The dot has the
-block's color in the canvas's color mode (§3.10).
+block's color in the canvas's color mode (§3.10), with one exception. In rate
+mode the dot of an assembly with no discrete primitive is gray, where its block
+is blue.
 
 ### Selecting and opening
 
@@ -1532,11 +1535,13 @@ subtree hides nothing:
 |---|---|---|
 | red or amber dot | a node with a diagnostic, or with one beneath it, red when any is an error | `1 error, 2 warnings`, with `, beneath` when none is the node's own |
 | blue dot | a level that the standing route crosses, and every node above one | `on the route`, or `on the route, beneath` |
-| dashed ring on the row's dot | a node that the search finds, or else one that the legend's focus lights | |
+| dashed ring on the row's dot | a node that the search finds, or else one whose dot has the color of the legend's focus | |
 | number in a dashed pill | a collapsed row, for the nodes so marked beneath it | `3 marked beneath` |
 
 The nodes that a diagnostic names are those of §3.13, a loop's members and the
-levels its chain crosses among them. A folder's row carries the number alone.
+levels its chain crosses among them. The legend's focus also lights some
+assemblies on the canvas that have no ring here, the gray ones and those with
+nothing discrete (§3.11). A folder's row carries the number alone.
 
 The tree never hides a row that a search does not match, since the outline says
 where a hit sits. While the search field lists its results, they stand in the
@@ -1860,7 +1865,7 @@ FACES 2
 The arrows move along the list. Enter or a click picks a row, which selects the
 component as a click on its tree row does (§5.2), or the face on the level that
 draws it. The focus then goes to the canvas. Escape in the field, or its clear
-button, removes the query.
+button, removes the query, and the focus goes to the canvas too.
 
 ### The marks
 
@@ -1940,7 +1945,8 @@ that acts like those of the detail pane (§5.5). A click on it does not focus th
 row.
 
 A filter above the rows keeps those whose kind, path or message holds its text,
-whatever the case. The text survives a switch of tab and a push. With no row to
+whatever the case. The text survives a switch of tab and a push. Escape in the
+field gives the focus back to the drawer and keeps the text. With no row to
 filter the field is absent, and the tab reads "No diagnostics or warnings." When
 nothing matches it reads "No row matches the filter."
 
@@ -2350,7 +2356,7 @@ rows (§5.15).
 | `gg`, `G` | the first, the last visible row of the tree, or stop of the detail pane or the drawer; nothing on the canvas |
 | `gt`, `gT` | the drawer's next, previous tab, and around, the focus staying; a closed drawer opens on its current tab |
 | `j` `k` `d` `u` `gg` `G`, on the help page | scroll it |
-| `/`, Cmd-K, Ctrl-K | focus the search, its text selected; `/` in the drawer goes to the filter where the tab shows one (§5.9) |
+| `/`, Cmd-K, Ctrl-K | focus the search, its text selected, a collapsed tree expanding first; `/` in the drawer goes to the filter where the tab shows one (§5.9) |
 | `n`, `N` | the next, the previous result of the search (§5.7) |
 | `t` | trace the selected wire, pin or port, or clear its route (§5.13) |
 | `c` | switch between tier and rate colors (§3.10) |
