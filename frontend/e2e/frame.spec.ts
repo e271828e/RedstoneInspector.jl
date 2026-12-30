@@ -18,7 +18,7 @@ test("flight_modes: the status bar reads the kind and the model's totals, the he
   await expect(status(page)).toHaveAttribute("data-kind", "build");
   await expect(status(page)).toContainText("build");
   const counts = status(page).locator(".counts");
-  for (const t of ["31 primitives", "9 assemblies", "121 wires"]) await expect(counts).toContainText(t);
+  for (const t of ["33 primitives", "9 assemblies", "123 wires"]) await expect(counts).toContainText(t);
   await expect(status(page).locator(".note")).toHaveCount(0);
   const link = status(page).locator('a.help[href="#help"]');
   await expect(link).toHaveText("?");
@@ -31,7 +31,7 @@ test("flight_modes: the drawer stays closed with its counts readable, and a tab 
   await drop(page, "flight_modes");
   await expect(drawer(page)).toHaveAttribute("data-open", "false");
   await expect(tab(page, "root-inputs").locator(".count")).toHaveText("5");
-  await expect(tab(page, "order").locator(".count")).toHaveText("31");
+  await expect(tab(page, "order").locator(".count")).toHaveText("33");
   await expect(tab(page, "diagnostics").locator(".count")).toHaveText("0");
   await expect(tab(page, "timing").locator(".count")).toHaveCount(0);
   await expect(drawer(page).locator(".tab-body")).toHaveCount(0);

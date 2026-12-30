@@ -19,8 +19,8 @@ const sizes = (m: Model) => {
 };
 
 describe("orderGroups", () => {
-  it("splits flight_modes's 31 into 9 with a stage 1 port and 22 with a stage 2 port, none in both, in outputs.order's order", () => {
-    expect(sizes(cl)).toEqual([31, 9, 22, 0]);
+  it("splits flight_modes's 33 into 9 with a stage 1 port and 24 with a stage 2 port, none in both, in outputs.order's order", () => {
+    expect(sizes(cl)).toEqual([33, 9, 24, 0]);
     const g = groups(cl);
     const order = cl.outputs!.order;
     for (const rows of [g.stage1, g.stage2]) {
@@ -36,9 +36,10 @@ describe("orderGroups", () => {
       "sensing/imu/q_meas", "sensing/ins/θ_meas", "sensing/ins/γ_meas", "sensing/air_data/h_meas", "sensing/air_data/V_meas",
       "tracker/z_ref_pack", "selection/cascade_engaged", "selection/tracker_engaged", "cascade/h_ctl", "cascade/V_ctl",
       "tracker/x_pack", "tracker/z_pack", "tracker/engaged_pair", "cascade/θ_ctl", "tracker/lqr", "cascade/q_ctl",
-      "tracker/u_unpack", "selection/select_δe", "selection/select_δt", "actuators/δe_limiter", "tracker/track_pack", "actuators/δt_limiter",
+      "tracker/u_unpack", "cascade/to_elevator", "selection/select_δt", "selection/select_δe", "actuators/δt_limiter", "cascade/from_elevator",
+      "tracker/track_pack", "actuators/δe_limiter",
     ]);
-    expect(g.stage2.map((r) => r.position)).toEqual(Array.from({ length: 22 }, (_, i) => i + 1));
+    expect(g.stage2.map((r) => r.position)).toEqual(Array.from({ length: 24 }, (_, i) => i + 1));
   });
 
   it("puts h_ctl's saturated in the second group with its u and u_raw, at 9, and h_ctl in no first-group row", () => {
@@ -47,9 +48,9 @@ describe("orderGroups", () => {
     expect(g.stage2.find((r) => r.path === "cascade/h_ctl")).toMatchObject({ position: 9, ports: ["u", "u_raw", "saturated"] });
   });
 
-  it("puts flight_modes's 25 feedthrough edges under their consumers' stage 2 rows, two under the tracker's at 15, θ_ctl's marked faces adding none", () => {
+  it("puts flight_modes's 27 feedthrough edges under their consumers' stage 2 rows, two under the tracker's at 15, θ_ctl's marked faces adding none", () => {
     const rows = groups(cl).stage2;
-    expect(rows.flatMap((r) => r.edges)).toHaveLength(25);
+    expect(rows.flatMap((r) => r.edges)).toHaveLength(27);
     const tracker = rows.find((r) => r.path === "tracker/lqr")!;
     expect([tracker.position, tracker.edges.length]).toEqual([15, 2]);
     expect(rows[13].edges.map((e) => [text(e.from), text(e.to)])).toEqual([
@@ -105,7 +106,7 @@ describe("orderBadge", () => {
 
   it("badges flight_modes's root assemblies by their stage 2 primitives' positions, and plant, with stage 1 alone, not at all", () => {
     expect(Object.fromEntries(["sensing", "cascade", "tracker", "selection", "actuators", "plant"].map((p) => [p, orderBadge(cl, p)]))).toEqual({
-      sensing: "1–5", cascade: "9–10, 14, 16", tracker: "6, 11–13, 15, 17, 21", selection: "7–8, 18–19", actuators: "20, 22", plant: undefined,
+      sensing: "1–5", cascade: "9–10, 14, 16, 18, 22", tracker: "6, 11–13, 15, 17, 23", selection: "7–8, 19–20", actuators: "21, 24", plant: undefined,
     });
   });
 
@@ -168,7 +169,7 @@ describe("rootInputRows", () => {
 describe("rowTarget", () => {
   it("selects each row kind's element on its level, as a tree click does", () => {
     const g = groups(cl);
-    expect(rowTarget(cl, g.stage2[21])).toEqual({ level: "actuators", target: { kind: "block", id: "actuators/δt_limiter" } });
+    expect(rowTarget(cl, g.stage2[23])).toEqual({ level: "actuators", target: { kind: "block", id: "actuators/δe_limiter" } });
     expect(rowTarget(cl, g.stage1[0])).toEqual({ level: "", target: { kind: "block", id: "plant" } });
     expect(rowTarget(cl, g.stage2[13].edges[0])).toEqual({ level: "cascade", target: { kind: "port", id: "cascade/θ_ctl|in|r" } });
     expect(rowTarget(cl, rootInputRows(cl)[0])).toEqual({ level: "", target: { kind: "block", id: "⟨in⟩h_ref" } });

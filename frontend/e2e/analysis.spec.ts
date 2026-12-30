@@ -33,7 +33,7 @@ async function openTab(page: Page, tab: string): Promise<void> {
   await expect(d).toHaveAttribute("data-tab", tab);
 }
 
-test("flight_modes: the order's two groups, 9 and 22, and 25 presumed edges, the root inputs, the timing tables, every kind of row selecting", async ({ page }) => {
+test("flight_modes: the order's two groups, 9 and 24, and 27 presumed edges, the root inputs, the timing tables, every kind of row selecting", async ({ page }) => {
   // a taller drawer for the screenshots
   await page.addInitScript(() => localStorage.setItem("redstone-inspector/prefs", JSON.stringify({ version: 1, sizes: { drawer: 420 } })));
   await drop(page, "flight_modes");
@@ -44,28 +44,28 @@ test("flight_modes: the order's two groups, 9 and 22, and 25 presumed edges, the
   await expect(group(page, 1).locator("h3")).toHaveText("Stage 1, any order");
   await expect(group(page, 2).locator("h3")).toHaveText("Stage 2, in order");
   await expect(group(page, 1).locator("li.step")).toHaveCount(9);
-  await expect(group(page, 2).locator("li.step")).toHaveCount(22);
+  await expect(group(page, 2).locator("li.step")).toHaveCount(24);
   await expect(group(page, 1).locator('li.step[data-stage="1"]')).toHaveCount(9);
-  await expect(group(page, 2).locator('li.step[data-stage="2"]')).toHaveCount(22);
+  await expect(group(page, 2).locator('li.step[data-stage="2"]')).toHaveCount(24);
   await expect(group(page, 1).locator("li.step[data-position], .position")).toHaveCount(0);
   expect(await group(page, 2).locator("li.step").evaluateAll((rs) => rs.map((r) => r.getAttribute("data-position")))).toEqual(
-    Array.from({ length: 22 }, (_, i) => `${i + 1}`),
+    Array.from({ length: 24 }, (_, i) => `${i + 1}`),
   );
-  await expect(group(page, 2).locator("li.step .position")).toHaveText(Array.from({ length: 22 }, (_, i) => `${i + 1}`));
+  await expect(group(page, 2).locator("li.step .position")).toHaveText(Array.from({ length: 24 }, (_, i) => `${i + 1}`));
   const first = group(page, 1).locator("li.step").first();
   await expect(first).toHaveAttribute("data-path", "plant");
   await expect(first.locator('li.port[data-stage="1"]')).toHaveCount(6);
   await expect(first.locator('li.port[data-stage="1"]').first()).toHaveAttribute("title", "published from stage 1");
   await expect(first.locator("button.row code.path")).toHaveText("plant");
   await expect(step(page, 1)).toHaveAttribute("data-path", "sensing/imu/q_meas");
-  await expect(step(page, 22)).toHaveAttribute("data-path", "actuators/δt_limiter");
+  await expect(step(page, 24)).toHaveAttribute("data-path", "actuators/δe_limiter");
   // a controller publishes saturated from stage 2 since the core's 5acb3040, so h_ctl is in the second group alone
   await expect(step1(page, "cascade/h_ctl")).toHaveCount(0);
   await expect(step(page, 9)).toHaveAttribute("data-path", "cascade/h_ctl");
   await expect(step(page, 9).locator("li.port")).toHaveText(["u", "u_raw", "saturated"]);
   await expect(step(page, 9).locator('li.port[data-stage="2"]')).toHaveCount(3);
   // the edges under their consumers' stage 2 rows, none in the first group
-  await expect(body(page).locator("li.edge")).toHaveCount(25);
+  await expect(body(page).locator("li.edge")).toHaveCount(27);
   await expect(group(page, 1).locator("li.edge")).toHaveCount(0);
   await expect(step(page, 15)).toHaveAttribute("data-path", "tracker/lqr");
   await expect(step(page, 15).locator("ul.edges li.edge")).toHaveCount(2);
@@ -78,10 +78,10 @@ test("flight_modes: the order's two groups, 9 and 22, and 25 presumed edges, the
   await shot(page, "flight_modes", "", "analysis-order");
 
   // the whole line takes the click: a stage 2 row's port selects its primitive on its level, a stage 1 row's port too
-  expect(await cursor(step(page, 22).locator(".line"))).toBe("pointer");
-  await step(page, 22).locator("li.port").first().click();
+  expect(await cursor(step(page, 24).locator(".line"))).toBe("pointer");
+  await step(page, 24).locator("li.port").first().click();
   await page.locator(readyLevel("actuators")).waitFor();
-  await expect(page.locator('g.block.selected[data-id="actuators/δt_limiter"]')).toHaveCount(1);
+  await expect(page.locator('g.block.selected[data-id="actuators/δe_limiter"]')).toHaveCount(1);
   await step1(page, "plant").locator("li.port").last().click();
   await page.locator(readyLevel("")).waitFor();
   await expect(page.locator('g.block.selected[data-id="plant"]')).toHaveCount(1);

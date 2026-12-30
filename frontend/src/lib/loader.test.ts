@@ -56,7 +56,7 @@ describe("the fixtures", () => {
   it("reads the sections of a build, a deployment and a failure", () => {
     for (const name of ["flight_modes", "flight_modes_deployment"]) {
       const d = loaded(fixtureText(name)).descriptor;
-      expect(structureOf(d)?.nodes).toHaveLength(40);
+      expect(structureOf(d)?.nodes).toHaveLength(42);
       expect(outputsOf(d)?.order.length).toBeGreaterThan(0);
     }
     for (const [name, n] of [["failure_cycle", 3], ["failure_nested", 4], ["failure_probe", 5]] as const) {

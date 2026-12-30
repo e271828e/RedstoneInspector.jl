@@ -66,13 +66,13 @@ test("flight_modes: o shows the badges at the root and inside cascade, on the bo
   await expect(toggle(page)).toHaveAttribute("aria-pressed", "true");
   // the positions among the stage 2 rows; plant, with stage 1 outputs alone, carries none
   const texts = {
-    sensing: "1–5", cascade: "9–10, 14, 16", tracker: "6, 11–13, 15, 17, 21", selection: "7–8, 18–19", actuators: "20, 22",
+    sensing: "1–5", cascade: "9–10, 14, 16, 18, 22", tracker: "6, 11–13, 15, 17, 23", selection: "7–8, 19–20", actuators: "21, 24",
   };
   for (const [id, text] of Object.entries(texts)) await expect(badge(page, id), id).toHaveText(text);
   await expect(badges(page)).toHaveCount(5);
   await expect(page.locator('g.order-badge[data-id="plant"]')).toHaveCount(0);
   await expect(page.locator('svg.canvas g.order-badge[data-id^="⟨"]')).toHaveCount(0);
-  await expect(page.locator('g.order-badge[data-id="cascade"] > title')).toHaveText("Stage 2 positions 9–10, 14, 16 in the execution order: the primitives inside");
+  await expect(page.locator('g.order-badge[data-id="cascade"] > title')).toHaveText("Stage 2 positions 9–10, 14, 16, 18, 22 in the execution order: the primitives inside");
   // the badge straddles the block's bottom edge, its left edge by the block's
   for (const b of await boxes(page)) {
     expect(b.order.top, b.id).toBeLessThan(b.block.bottom);

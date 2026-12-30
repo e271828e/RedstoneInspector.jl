@@ -23,12 +23,15 @@ describe("legendLit", () => {
     expect(lit(cl, "tracker", "0,4,0")).toEqual({ blocks: [], wires: ["tracker/x_pack|in|γ", "tracker/x_pack|in|θ"] });
   });
 
-  it("lights an assembly's primitive of D 1 and the wires its tint draws, and on selection, with none, q_ctl's wire alone", () => {
+  it("lights an assembly's primitive of D 1 and the wires its tint draws, nothing on selection, and the continuous color on sensing, which holds no block of it, its five wires alone", () => {
     expect(lit(cl, "cascade", "0,1,0")).toEqual({
       blocks: ["cascade/q_ctl"],
-      wires: ["cascade/q_ctl|in|y", "cascade/θ_ctl|in|saturation", "cascade/θ_ctl|in|v", "⟨out⟩δe|in|δe"],
+      wires: ["cascade/q_ctl|in|y", "cascade/to_elevator|in|u", "cascade/θ_ctl|in|saturation", "cascade/θ_ctl|in|v"],
     });
-    expect(lit(cl, "selection", "0,1,0")).toEqual({ blocks: [], wires: ["selection/select_δe|in|CASCADE"] });
+    expect(lit(cl, "selection", "0,1,0")).toEqual({ blocks: [], wires: [] });
+    expect(lit(cl, "sensing", CONTINUOUS)).toEqual({
+      blocks: [], wires: ["sensing/air_data|in|V", "sensing/air_data|in|h", "sensing/imu|in|q", "sensing/ins|in|γ", "sensing/ins|in|θ"],
+    });
   });
 
   it("lights timing's fast by the triple of hold beneath, which has a phase, and by none without it", () => {
@@ -44,10 +47,10 @@ describe("legendLit", () => {
     });
   });
 
-  it("lights the continuous color: plant, every assembly with a continuous primitive beneath, the 17 wires continuous producers tint", () => {
+  it("lights the continuous color: plant, every assembly with a continuous primitive beneath, the 18 wires continuous producers tint", () => {
     const l = lit(cl, "", CONTINUOUS);
-    expect(l.blocks).toEqual(["actuators", "plant", "selection", "tracker"]);
-    expect(l.wires).toHaveLength(17);
+    expect(l.blocks).toEqual(["actuators", "cascade", "plant", "selection", "tracker"]);
+    expect(l.wires).toHaveLength(18);
     expect(l.wires).toContain("sensing|in|h");
     expect(l.wires).not.toContain("cascade|in|V_ref");
     expect(lit(cl, "actuators", CONTINUOUS)).toEqual({
@@ -74,7 +77,7 @@ describe("legendMarks", () => {
     expect(legendMarks(cl, "0,1,0").has("tracker")).toBe(true);
     expect(legendMarks(cl, "0,1,0").has("cascade")).toBe(false);
     expect([...legendMarks(rates, "1,1,0")]).toEqual(["fast/inner"]);
-    expect(legendMarks(cl, CONTINUOUS).size).toBe(13);
+    expect(legendMarks(cl, CONTINUOUS).size).toBe(15);
     expect(legendMarks(cl, CONTINUOUS).has("plant")).toBe(true);
     expect(legendMarks(cl, CONTINUOUS).has("sensing")).toBe(false);
     expect([...legendMarks(rates, "1,2,0")].sort()).toEqual(["fast/outer", "fast/outer/hold"]);

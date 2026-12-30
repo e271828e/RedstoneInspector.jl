@@ -8,7 +8,7 @@ const named = (name: string) =>
 
 describe("feedthrough edges", () => {
   it.each([
-    ["aircraft", 0], ["descent", 0], ["flight_modes", 25], ["flight_modes_deployment", 25], ["containers", 5],
+    ["aircraft", 0], ["descent", 0], ["flight_modes", 27], ["flight_modes_deployment", 27], ["containers", 5],
     ["primitive", 0], ["kinds", 0], ["rates", 0], ["large", 0], ["failure_cycle", 0], ["library", 14],
     ["failure_nested", 0], ["failure_probe", 0], ["warning", 1],
   ] as const)("%s: %i edges", (name, n) => {
@@ -44,10 +44,10 @@ describe("feedthrough edges", () => {
     for (const to of faces) expect(m.feedthrough!.some((e) => e.to.path === to.path && e.to.port === to.port), `${to.path}/${to.port}`).toBe(false);
   });
 
-  it("flight_modes: the marked v of q_ctl and V_ctl, fed by the selectors their output drives, closes no loop", () => {
+  it("flight_modes: the marked v of q_ctl and V_ctl, fed back from the selectors their output drives, q_ctl's through from_elevator, closes no loop", () => {
     const edges = named("flight_modes");
-    expect(edges).toContain("cascade/q_ctl/u → selection/select_δe/CASCADE");
-    expect(edges).not.toContain("selection/select_δe/y → cascade/q_ctl/v");
+    for (const e of ["cascade/q_ctl/u → cascade/to_elevator/u", "cascade/to_elevator/y → selection/select_δe/CASCADE", "selection/select_δe/y → cascade/from_elevator/u"]) expect(edges).toContain(e);
+    expect(edges).not.toContain("cascade/from_elevator/y → cascade/q_ctl/v");
     expect(edges).toContain("cascade/V_ctl/u → selection/select_δt/CASCADE");
     expect(edges).not.toContain("selection/select_δt/y → cascade/V_ctl/v");
   });

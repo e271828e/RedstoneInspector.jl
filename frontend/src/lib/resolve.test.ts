@@ -35,7 +35,7 @@ describe("the resolution", () => {
       "asm-out->primitive-output": 20,
       "asm-in->primitive-output": 31,
       "asm-in->root-input": 7,
-      "primitive-in->primitive-output": 56,
+      "primitive-in->primitive-output": 58,
       "primitive-in->root-input": 7,
       deepest: 4,
     });
@@ -120,7 +120,7 @@ const rootInputConsumers = (r: Resolution) =>
 describe("routes", () => {
   // Every terminal consumer is reached once, from its one terminal producer.
   it.each([
-    ["aircraft", 2], ["descent", 4], ["flight_modes", 63], ["flight_modes_deployment", 63], ["containers", 7],
+    ["aircraft", 2], ["descent", 4], ["flight_modes", 65], ["flight_modes_deployment", 65], ["containers", 7],
     ["primitive", 0], ["kinds", 10], ["rates", 6], ["large", 333], ["failure_cycle", 5], ["library", 48],
     ["failure_nested", 5], ["failure_probe", 2], ["warning", 3],
   ] as const)("%s: the producers' routes reach %i consumers", (name, n) => {

@@ -94,10 +94,11 @@ describe("blockTriple and the badge", () => {
     expect(texts(cl, "cascade")).toEqual([[undefined, "continuous"], ...BASE.map((l, i) => [i, l])]);
   });
 
-  it("colors selection's latch at step 2 and q_ctl's wire into select_δe at step 0, no line for the INS rate; actuators' limiters both step 0", () => {
-    expect(texts(cl, "selection")).toEqual([[undefined, "continuous"], [0, BASE[0]], [2, BASE[2]]]);
+  it("colors selection's latch and V_ctl's wire into select_δt at step 2 and to_elevator's into select_δe continuous, no line for another rate; actuators' limiters both step 0", () => {
+    expect(texts(cl, "selection")).toEqual([[undefined, "continuous"], [2, BASE[2]]]);
     expect(step(cl, "selection/latch")).toBe(2);
-    expect(wireTriple(cl, "selection", wire(cl, "selection", "selection/select_δe|in|CASCADE"))).toEqual([0, 1, 0]);
+    expect(wireTriple(cl, "selection", wire(cl, "selection", "selection/select_δt|in|CASCADE"))).toEqual([0, 20, 0]);
+    expect(wireTriple(cl, "selection", wire(cl, "selection", "selection/select_δe|in|CASCADE"))).toBeUndefined();
     expect([step(cl, "actuators/δe_limiter"), step(cl, "actuators/δt_limiter")]).toEqual([0, 0]);
     expect(blockTriple(cl, "actuators/δe_lag")).toBeUndefined();
   });

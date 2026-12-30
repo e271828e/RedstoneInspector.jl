@@ -1362,6 +1362,16 @@
               },
               {
                 "from": {
+                  "path": "cascade/q_ctl",
+                  "port": "u"
+                },
+                "to": {
+                  "path": "cascade/to_elevator",
+                  "port": "u"
+                }
+              },
+              {
+                "from": {
                   "path": "cascade/θ_ctl",
                   "port": "saturated"
                 },
@@ -1442,8 +1452,8 @@
               },
               {
                 "from": {
-                  "path": "cascade/q_ctl",
-                  "port": "u"
+                  "path": "cascade/to_elevator",
+                  "port": "y"
                 },
                 "to": {
                   "path": "cascade",
@@ -1464,7 +1474,7 @@
             "parameters": [
               {
                 "name": "local_wires",
-                "value": "(\"h_ctl/u\"=>\"θ_ctl/r\", \"θ_ctl/u\"=>\"q_ctl/r\", \"θ_ctl/saturated\"=>\"h_ctl/saturatio…"
+                "value": "(\"h_ctl/u\"=>\"θ_ctl/r\", \"θ_ctl/u\"=>\"q_ctl/r\", \"q_ctl/u\"=>\"to_elevator/u\", \"θ_ctl/…"
               },
               {
                 "name": "input_wires",
@@ -1472,7 +1482,7 @@
               },
               {
                 "name": "output_wires",
-                "value": "(\"q_ctl/u\"=>\"δe\", \"V_ctl/u\"=>\"δt\")"
+                "value": "(\"to_elevator/y\"=>\"δe\", \"V_ctl/u\"=>\"δt\")"
               },
               {
                 "name": "sample_times.h_ctl",
@@ -1820,11 +1830,11 @@
               },
               {
                 "name": "fixed.Kp",
-                "value": "-0.2"
+                "value": "0.2"
               },
               {
                 "name": "fixed.Ki",
-                "value": "-0.4"
+                "value": "0.4"
               },
               {
                 "name": "fixed.Kd",
@@ -1971,6 +1981,48 @@
               {
                 "name": "fixed.c",
                 "value": "0.0"
+              }
+            ]
+          },
+          {
+            "path": "cascade/to_elevator",
+            "field": "children",
+            "key": "to_elevator",
+            "class": "primitive",
+            "tier": "continuous",
+            "timing": {
+              "anchor": 0,
+              "D": 1,
+              "phi": 0
+            },
+            "rates": [],
+            "type": "Redstone.Library.Fn",
+            "signature": "Redstone.Library.Fn{Float64, Float64, typeof(-)}",
+            "inputs": [
+              {
+                "name": "u",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false,
+                "no_feedthrough": false
+              }
+            ],
+            "outputs": [
+              {
+                "name": "y",
+                "type": "Float64",
+                "kind": {
+                  "kind": "float"
+                },
+                "pinned": false
+              }
+            ],
+            "parameters": [
+              {
+                "name": "f",
+                "value": "-"
               }
             ]
           },
@@ -2342,27 +2394,27 @@
             "locations": [
               {
                 "function": "sample_times",
-                "file": "<depot>/packages/Redstone/8cZx0/src/assembly.jl",
+                "file": "<depot>/packages/Redstone/QNF7P/src/assembly.jl",
                 "line": 840
               },
               {
                 "function": "local_wires",
-                "file": "<depot>/packages/Redstone/8cZx0/src/assembly.jl",
+                "file": "<depot>/packages/Redstone/QNF7P/src/assembly.jl",
                 "line": 837
               },
               {
                 "function": "input_wires",
-                "file": "<depot>/packages/Redstone/8cZx0/src/assembly.jl",
+                "file": "<depot>/packages/Redstone/QNF7P/src/assembly.jl",
                 "line": 838
               },
               {
                 "function": "output_wires",
-                "file": "<depot>/packages/Redstone/8cZx0/src/assembly.jl",
+                "file": "<depot>/packages/Redstone/QNF7P/src/assembly.jl",
                 "line": 839
               },
               {
                 "function": "transparent_container",
-                "file": "<depot>/packages/Redstone/8cZx0/src/assembly.jl",
+                "file": "<depot>/packages/Redstone/QNF7P/src/assembly.jl",
                 "line": 841
               }
             ]
@@ -2373,17 +2425,17 @@
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/RedstoneExamples/Iif38/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/kpdKf/src/longitudinal.jl",
                 "line": 52
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/RedstoneExamples/Iif38/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/kpdKf/src/longitudinal.jl",
                 "line": 53
               },
               {
                 "function": "x_init",
-                "file": "<depot>/packages/RedstoneExamples/Iif38/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/kpdKf/src/longitudinal.jl",
                 "line": 51
               }
             ]
@@ -2394,12 +2446,12 @@
             "locations": [
               {
                 "function": "y_types",
-                "file": "<depot>/packages/Redstone/8cZx0/src/library/sources.jl",
+                "file": "<depot>/packages/Redstone/QNF7P/src/library/sources.jl",
                 "line": 255
               },
               {
                 "function": "s_init",
-                "file": "<depot>/packages/Redstone/8cZx0/src/library/sources.jl",
+                "file": "<depot>/packages/Redstone/QNF7P/src/library/sources.jl",
                 "line": 254
               }
             ]
@@ -2410,17 +2462,17 @@
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/RedstoneExamples/Iif38/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/kpdKf/src/longitudinal.jl",
                 "line": 189
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/RedstoneExamples/Iif38/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/kpdKf/src/longitudinal.jl",
                 "line": 190
               },
               {
                 "function": "s_init",
-                "file": "<depot>/packages/RedstoneExamples/Iif38/src/longitudinal.jl",
+                "file": "<depot>/packages/RedstoneExamples/kpdKf/src/longitudinal.jl",
                 "line": 188
               }
             ]
@@ -2431,18 +2483,39 @@
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/Redstone/8cZx0/src/library/controllers.jl",
+                "file": "<depot>/packages/Redstone/QNF7P/src/library/controllers.jl",
                 "line": 65
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/Redstone/8cZx0/src/library/controllers.jl",
+                "file": "<depot>/packages/Redstone/QNF7P/src/library/controllers.jl",
                 "line": 339
               },
               {
                 "function": "s_init",
-                "file": "<depot>/packages/Redstone/8cZx0/src/library/controllers.jl",
+                "file": "<depot>/packages/Redstone/QNF7P/src/library/controllers.jl",
                 "line": 338
+              }
+            ]
+          },
+          {
+            "name": "Redstone.Library.Fn",
+            "docstring": "    Fn{U, Y}(f) -> Fn{U, Y}\n    Fn{U}(f) -> Fn{U, U}\n\nA continuous [primitive](@ref g-primitive) that publishes a function of its one\ninput as its one output.\n\nThe one input, `u`, is typed `U`, and the one output, `y`, is typed `Y`. Use it to\nconvert a value between two children, as `Fn{Float64}(deg2rad)` does for a unit or\n`Fn{Float64}(-)` for a sign. Where you write the consumer, put the expression in its\nown [stage](@ref g-stage-function) instead, which costs less than a separate\n[component](@ref g-component).\n\n`f` returns a `Y`. Nothing converts, so a value of another type is refused as\n`ConformanceFailure`, at build for the value the build reads and as a `StepError`\ncarrying it for a later one.\n\n[`linearize`](@ref Redstone.linearize), [`trim!`](@ref Redstone.trim!) and the method\n[`Rodas5P`](@ref Redstone.Rodas5P) call `f` with a `Dual`. An `f` that accepts a\n`Float64` alone, such as a table of another package, drops the partials and pins the\noutput, as in `Fn{Float64, Pinned{Float64}}(u -> table(drop_partials(u)))` with\n[`Pinned`](@ref) and [`drop_partials`](@ref). No derivative then passes through it. An\n`f` that keeps its partials under a `Pinned` output is refused as\n`ConformanceFailure` once the model runs at a `Dual`.\n\nAn `f` that jumps where a continuous input passes a value does so inside a\n[step](@ref g-step), which can cost accuracy with no warning, as\n[`Junction`](@ref) explains.\n\n# Examples\n\n```jldoctest\njulia> import Redstone: Simulation, init!, set, signal\n\njulia> import Redstone.Library: Fn\n\njulia> sim = Simulation(Fn{Float64, Bool}(>(0.0)); h_max = 1//10);\n\njulia> init!(sim, set(u = 1.5));\n\njulia> signal(sim, \"\")\ntrue\n```\n",
+            "locations": [
+              {
+                "function": "u_types",
+                "file": "<depot>/packages/Redstone/QNF7P/src/library/junctions.jl",
+                "line": 209
+              },
+              {
+                "function": "y_types",
+                "file": "<depot>/packages/Redstone/QNF7P/src/library/junctions.jl",
+                "line": 210
+              },
+              {
+                "function": "x_init",
+                "file": "<depot>/packages/Redstone/QNF7P/src/library/junctions.jl",
+                "line": 208
               }
             ]
           },
@@ -2452,17 +2525,17 @@
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/Redstone/8cZx0/src/library/discrete.jl",
+                "file": "<depot>/packages/Redstone/QNF7P/src/library/discrete.jl",
                 "line": 238
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/Redstone/8cZx0/src/library/discrete.jl",
+                "file": "<depot>/packages/Redstone/QNF7P/src/library/discrete.jl",
                 "line": 239
               },
               {
                 "function": "s_init",
-                "file": "<depot>/packages/Redstone/8cZx0/src/library/discrete.jl",
+                "file": "<depot>/packages/Redstone/QNF7P/src/library/discrete.jl",
                 "line": 237
               }
             ]
@@ -2473,17 +2546,17 @@
             "locations": [
               {
                 "function": "u_types",
-                "file": "<depot>/packages/Redstone/8cZx0/src/library/continuous.jl",
+                "file": "<depot>/packages/Redstone/QNF7P/src/library/continuous.jl",
                 "line": 92
               },
               {
                 "function": "y_types",
-                "file": "<depot>/packages/Redstone/8cZx0/src/library/continuous.jl",
+                "file": "<depot>/packages/Redstone/QNF7P/src/library/continuous.jl",
                 "line": 93
               },
               {
                 "function": "x_init",
-                "file": "<depot>/packages/Redstone/8cZx0/src/library/continuous.jl",
+                "file": "<depot>/packages/Redstone/QNF7P/src/library/continuous.jl",
                 "line": 91
               }
             ]
@@ -2510,6 +2583,7 @@
           "cascade/θ_ctl",
           "actuators/δt_limiter",
           "cascade/q_ctl",
+          "cascade/to_elevator",
           "actuators/δe_limiter"
         ],
         "components": [
@@ -2632,6 +2706,13 @@
             ]
           },
           {
+            "path": "cascade/to_elevator",
+            "stage1": [],
+            "stage2": [
+              "y"
+            ]
+          },
+          {
             "path": "actuators/δe_limiter",
             "stage1": [],
             "stage2": [
@@ -2735,6 +2816,11 @@
           },
           {
             "path": "cascade/V_ctl",
+            "events": [],
+            "bundle": []
+          },
+          {
+            "path": "cascade/to_elevator",
             "events": [],
             "bundle": []
           },

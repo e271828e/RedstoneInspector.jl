@@ -78,8 +78,8 @@ describe("every level", () => {
     }
   });
 
-  it("flight_modes: cascade 15 blocks and 20 wires, tracker 19 and 20", () => {
-    expect([level("flight_modes", "cascade").blocks.length, level("flight_modes", "cascade").wires.length]).toEqual([15, 20]);
+  it("flight_modes: cascade 17 blocks and 22 wires, tracker 19 and 20", () => {
+    expect([level("flight_modes", "cascade").blocks.length, level("flight_modes", "cascade").wires.length]).toEqual([17, 22]);
     expect([level("flight_modes", "tracker").blocks.length, level("flight_modes", "tracker").wires.length]).toEqual([19, 20]);
   });
 
@@ -132,8 +132,14 @@ describe("forwardRanks", () => {
     expect(order(level("flight_modes"))).toEqual(["plant", "sensing", "cascade", "tracker", "selection", "actuators"]);
   });
 
-  it("flight_modes' cascade: declaration order, though q_ctl feeds θ_ctl back and θ_ctl h_ctl", () => {
-    expect(order(level("flight_modes", "cascade"))).toEqual(["cascade/h_ctl", "cascade/θ_ctl", "cascade/q_ctl", "cascade/V_ctl"]);
+  it("autopilot_deployment's cascade: declaration order, though q_ctl feeds θ_ctl back and θ_ctl h_ctl", () => {
+    expect(order(level("autopilot_deployment", "cascade"))).toEqual(["cascade/h_ctl", "cascade/θ_ctl", "cascade/q_ctl", "cascade/V_ctl", "cascade/to_elevator"]);
+  });
+
+  it("flight_modes' cascade: from_elevator, declared last, ahead of q_ctl, which it feeds from outside the loop", () => {
+    expect(order(level("flight_modes", "cascade"))).toEqual([
+      "cascade/h_ctl", "cascade/θ_ctl", "cascade/V_ctl", "cascade/from_elevator", "cascade/q_ctl", "cascade/to_elevator",
+    ]);
   });
 
   // no fixture holds the case since the pin to c200f37, which took the tutorial's `engaged` constants

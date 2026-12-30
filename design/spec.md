@@ -1508,7 +1508,7 @@ The status bar is one line. It says what is loaded and what stands. From the
 left it holds:
 
 - the kind of descriptor, `build`, `deployment` or `failure`;
-- the size of the whole model, as `31 primitives, 9 assemblies, 121 wires`;
+- the size of the whole model, as `33 primitives, 9 assemblies, 123 wires`;
 - the color mode, `tier colors` or `rate colors`;
 - the loader's note on the file (§2.2), and the note of a push that lost the
   open level (§5.14);

@@ -221,7 +221,7 @@ test("nothing yields: failure_nested's ctl shows its clock pill with its loop pi
 
 // The core's show(::Deployment) at the pin: q_ctl at D₀ 1, θ_ctl at 4, h_ctl and V_ctl at 20, all on A₀ at a base tick of
 // 1/200 s. The README's second picture (increment 11's ruling 4).
-test("autopilot_deployment at cascade: rate mode draws three rates, q_ctl at the base tick, θ_ctl at four ticks, h_ctl and V_ctl at twenty, with no continuous line", async ({ page }) => {
+test("autopilot_deployment at cascade: rate mode draws three rates, q_ctl at the base tick, θ_ctl at four ticks, h_ctl and V_ctl at twenty, after the continuous line of to_elevator", async ({ page }) => {
   await drop(page, "autopilot_deployment");
   await openPath(page, "cascade");
   await press(page, "c");
@@ -233,12 +233,20 @@ test("autopilot_deployment at cascade: rate mode draws three rates, q_ctl at the
     fills.add(await shape(page, id).getAttribute("fill"));
   }
   expect(fills.size).toBe(3);
-  await expect(legendLines(page)).toHaveCount(3);
-  await expect(legendLines(page).locator(".word")).toHaveCount(0);
+  await expect(legendLines(page)).toHaveCount(4);
+  await expect(legendLines(page).first().locator(".word")).toHaveText("continuous");
   for (const [i, [period, dt]] of [["D₀ 1", "1/200 s"], ["D₀ 4", "1/50 s"], ["D₀ 20", "1/10 s"]].entries()) {
-    const line = legendLines(page).nth(i);
+    const line = legendLines(page).nth(i + 1);
     await expect(line).toHaveAttribute("data-step", String(i));
     await expect(line.locator(".period, .dt, .anchor")).toHaveText([period, dt, "A₀"]);
   }
   await shot(page, "autopilot_deployment", "cascade", "colors");
+});
+
+test("timing_deployment at fast: a level with nothing continuous has no continuous line", async ({ page }) => {
+  await drop(page, "timing_deployment");
+  await openPath(page, "fast");
+  await press(page, "c");
+  await expect(legendLines(page)).not.toHaveCount(0);
+  await expect(legendLines(page).locator(".word")).toHaveCount(0);
 });
