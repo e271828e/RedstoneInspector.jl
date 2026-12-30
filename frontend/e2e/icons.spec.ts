@@ -3,7 +3,7 @@
 // fixed width in the sizing rule. Ids from the oracle (`grammar.py`).
 import { test, type Page } from "@playwright/test";
 import { drop, expect, fixtureText, openPath, press, shot } from "./fixtures";
-import { CONSTANT_WIDTH, FACE_FONT, GUTTER, ICON_WIDTH, MARK, MIN_WIDTH, NAME_FONT, PAD, SEGMENT_FONT, DISPLAY_NAME_WIDTH } from "../src/canvas/size";
+import { FACE_FONT, GUTTER, ICON_TEXT_WIDTH, ICON_WIDTH, MARK, MIN_WIDTH, NAME_FONT, PAD, SEGMENT_FONT, DISPLAY_NAME_WIDTH } from "../src/canvas/size";
 
 type Face = { name: string; pinned: boolean };
 type Node = { path: string; inputs: Face[]; outputs: Face[] };
@@ -48,6 +48,8 @@ test("flight_modes: the icons of tracker and sensing/imu, by alias before type, 
   await expect(page.locator('g.block[data-id="tracker/x_pack"] text.display')).toHaveCount(0);
   // the icon's fixed width stands in for the display name's in the head term
   expect(await shapeWidth(page, "tracker/x_pack")).toBe(await ruleWidth(page, "flight_modes", "tracker/x_pack", "x_pack", ICON_WIDTH));
+  // an anonymous function has no name to show
+  expect(await iconText(page, "tracker/engaged_pair")).toBe("f(u)");
   await shot(page, "flight_modes", "tracker", "icons");
 
   await page.locator("nav.breadcrumb").getByText("flight_modes").click();
@@ -55,18 +57,23 @@ test("flight_modes: the icons of tracker and sensing/imu, by alias before type, 
   await expect(icon(page, "sensing/imu/q_noise")).toHaveAttribute("data-icon", "noise");
   // a user type draws its display name
   await expect(icon(page, "sensing/imu/q_meas")).toHaveCount(0);
+
+  await page.locator("nav.breadcrumb").getByText("flight_modes").click();
+  await openPath(page, "cascade");
+  expect(await iconText(page, "cascade/to_elevator")).toBe("-u");
+  await expect(icon(page, "cascade/to_elevator").locator("title")).toHaveText("Fn -u");
 });
 
 test("kinds and descent: the Constant's value, the stop request", async ({ page }) => {
   await drop(page, "kinds");
   await expect(page.locator('g.icon[data-icon="constant"]')).toHaveCount(6);
-  // the opened entries joined, whole or cut at CONSTANT_WIDTH (60 px cuts it on a Mac), the whole in the title
+  // the opened entries joined, whole or cut at ICON_TEXT_WIDTH (60 px cuts it on a Mac), the whole in the title
   expect(wholeOrCut(await iconText(page, "nt"), "a=1.0, b=2.0")).toBe(true);
   await expect(icon(page, "nt").locator("title")).toContainText("a=1.0, b=2.0");
   for (const p of ["nt", "mat", "v", "r", "i"]) {
     const t = (await iconText(page, p))!;
     const [w, whole] = await widths(page, [[t, NAME_FONT], [t.replace(/…$/, ""), NAME_FONT]]);
-    expect(t.endsWith("…") ? w : whole, p).toBeLessThanOrEqual(CONSTANT_WIDTH);
+    expect(t.endsWith("…") ? w : whole, p).toBeLessThanOrEqual(ICON_TEXT_WIDTH);
   }
   expect(await iconText(page, "mat")).toMatch(/…$/);
   await expect(icon(page, "mat").locator("title")).toContainText("[1.0 3.0; 2.0 4.0]");
@@ -98,6 +105,7 @@ test("library: every roster id drawn, Delay's K from its signature, a long displ
   await expect(icon(page, "fn")).toHaveCount(0);
   await expect(page.locator('g.block[data-id="fn"] text.display')).toHaveText("Junction");
   expect(await iconText(page, "delay")).toBe("z⁻³");
+  expect(wholeOrCut(await iconText(page, "apply"), "half(u)")).toBe(true);
   // every glyph id the page draws has its symbol
   for (const id of await page.locator("g.icon use").evaluateAll((us) => us.map((u) => u.getAttribute("href")!)))
     await expect(page.locator(`symbol${id}`), id).toHaveCount(1);

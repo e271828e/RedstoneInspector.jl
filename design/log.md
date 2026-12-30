@@ -461,14 +461,18 @@ the tree (§5.2).
 
 **Position.** The page holds the icons of the core's library and picks one by a
 component's alias, or by its type. The icon replaces the display name and
-nothing else of the block. A component of the user has none.
+nothing else of the block. An `Fn` over a prefix operator or a function with a
+name shows its call, as `-u` or `half(u)`, and any other shows `f(u)`. A
+component of the user has none.
 
 **Spec.** §3.8
 
 **Rationale.** Six blocks of one example read "Junction" with only the
 signature's `typeof(+)` to tell them apart. The alias tells them apart from a
 field of the file, with no parsing of a printed type. The fixed box keeps a
-library block and a user's block aligned on the same ports.
+library block and a user's block aligned on the same ports. A block that flips a
+sign changes how a reader follows a loop, so it must not look like any other
+function.
 
 **Rejected.**
 - *Icons supplied by the authors of components:* an icon would be data that the
@@ -476,6 +480,11 @@ library block and a user's block aligned on the same ports.
 - *A trait on the library's types that returns the name to display:* it makes a
   concern of the drawing part of the core's API. The alias gives the same result
   from facts that the core has.
+- *Superseded position — `f(u)` for every `Fn`:* only the detail pane told a
+  change of sign from any other function.
+- *The function of an `Fn` as printed, whatever it is:* Julia makes up the name
+  of an anonymous function, and `Fix2{typeof(==), FlightMode}(==, CASCADE)` is
+  too long to read on a block.
 
 ### I-018 — Use the system's sans-serif for all canvas text
 
@@ -499,8 +508,8 @@ a shared font would buy no sameness.
 **Status.** ratified
 
 **Position.** A segment, a key, a face's name, a region's caption and a pin's
-name are drawn whole, and the block grows to hold them. A display name and a
-`Constant`'s value can be cut.
+name are drawn whole, and the block grows to hold them. A display name, a
+`Constant`'s value and an `Fn`'s call can be cut.
 
 **Spec.** §3.9
 

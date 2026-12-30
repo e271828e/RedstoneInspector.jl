@@ -8,7 +8,9 @@ export interface Icon {
   /** A text icon is drawn as its `text` in the display name's font, a glyph as the canvas's symbol of its id. */
   kind: "text" | "glyph";
   text?: string;
-  /** The display name the icon stands in for, or the `Constant`'s whole value. */
+  /** Whether the text comes from the model, so that it has its own width and the canvas cuts a long one (§3.9). */
+  cut?: true;
+  /** The display name the icon stands in for, with the whole of a text that can be cut. */
   title: string;
 }
 
@@ -67,6 +69,13 @@ function constantText(n: Node): string {
   return n.parameters.filter((p) => p.name.startsWith("value.")).map((p) => `${p.name.slice(6)}=${p.value}`).join(", ");
 }
 
+/** An `Fn`'s call as text, its `f` a prefix operator or a function's name; `undefined` for any other `f`. */
+function callText(n: Node): string | undefined {
+  const f = n.parameters.find((p) => p.name === "f")?.value ?? "";
+  if (/^[-+!~]$/.test(f)) return `${f}u`;
+  return /^[\p{L}_∂∇][\p{L}\p{M}\p{N}_!∂∇′″]*$/u.test(f) ? `${f}(u)` : undefined;
+}
+
 /** The node's icon, or `undefined` for a user type, a `Junction` with no alias and every key off the roster. */
 export function iconOf(n: Node): Icon | undefined {
   const name = n.alias ?? n.type;
@@ -77,7 +86,11 @@ export function iconOf(n: Node): Icon | undefined {
   const [id, text] = entry;
   if (key === "Constant") {
     const value = constantText(n);
-    return { id, kind: "text", text: value, title: `${key} ${value}` };
+    return { id, kind: "text", text: value, cut: true, title: `${key} ${value}` };
+  }
+  if (key === "Fn") {
+    const call = callText(n);
+    if (call) return { id, kind: "text", text: call, cut: true, title: `${key} ${call}` };
   }
   if (key === "Delay") {
     // K is the one integer among the signature's type parameters; the literal superscript when none is.

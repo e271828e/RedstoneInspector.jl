@@ -40,7 +40,7 @@
   import { layoutLevel, pathD, type Geometry } from "./layout";
   import { palette, stepPair, type Pair } from "./palette";
   import {
-    BADGE_FONT, BADGE_GAP, BADGE_HEIGHT, BADGE_INSET, BADGE_PAD, BADGE_TOP, cutConstant, cutPill, detailAt, FONT_STACK, cutName, FACE_FONT, ICON_HEIGHT, ICON_WIDTH, LABEL_FONT, isPinned, MARK, NAME_FONT, PAD, PIN_FONT, PIN_HEIGHT, POINT, PORT, SEGMENT_FONT, SLOT,
+    BADGE_FONT, BADGE_GAP, BADGE_HEIGHT, BADGE_INSET, BADGE_PAD, BADGE_TOP, cutPill, detailAt, FONT_STACK, cutName, FACE_FONT, ICON_HEIGHT, ICON_WIDTH, iconText, LABEL_FONT, isPinned, MARK, NAME_FONT, PAD, PIN_FONT, PIN_HEIGHT, POINT, PORT, SEGMENT_FONT, SLOT,
     pillWidth, sizeLabels, sizeLevel, textWidth,
   } from "./size";
 
@@ -718,8 +718,8 @@
                   <use href="#icon-{icon.id}" x={PAD} y={29 - 10} width={GLYPHS[icon.id].width} height={ICON_HEIGHT} />
                 </g>
               {:else}
-                {@const text = icon.id === "constant" ? cutConstant(icon.text!) : icon.text!}
-                {@const squeeze = icon.id !== "constant" && textWidth(text, NAME_FONT) > ICON_WIDTH}
+                {@const text = iconText(icon)}
+                {@const squeeze = !icon.cut && textWidth(text, NAME_FONT) > ICON_WIDTH}
                 <g class="icon" data-icon={icon.id}>
                   <title>{icon.title}</title>
                   <text x={PAD} y={29} style="font:{NAME_FONT}" textLength={squeeze ? ICON_WIDTH : undefined}

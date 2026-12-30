@@ -53,8 +53,8 @@ export const DISPLAY_NAME_WIDTH = 120;
 export const ICON_WIDTH = 44;
 /** An icon's height, the second line's. */
 export const ICON_HEIGHT = 12;
-/** A `Constant`'s value text's width, past which it is cut, shorter than a display name (§3.9). */
-export const CONSTANT_WIDTH = 60;
+/** The width past which an icon's text from the model is cut, shorter than a display name's (§3.9). */
+export const ICON_TEXT_WIDTH = 60;
 /**
  * The legibility floor (§3.9): the scales, screen pixels per world unit, below which a
  * text level drops, face names first, then the display name with its icon, the segment last; the look pass's values
@@ -106,14 +106,14 @@ function cutText(cuts: Map<string, string>, s: string, font: string, width: numb
   if (cut === undefined) cuts.set(s, (cut = cutTo(s, font, width)));
   return cut;
 }
-const names = new Map<string, string>(), constants = new Map<string, string>();
+const names = new Map<string, string>(), iconTexts = new Map<string, string>();
 /** The display name as drawn: whole when it fits the fixed width, else cut with an ellipsis. */
 export const cutName = (name: string): string => cutText(names, name, NAME_FONT, DISPLAY_NAME_WIDTH);
-/** A `Constant`'s value as drawn, cut at `CONSTANT_WIDTH`. */
-export const cutConstant = (value: string): string => cutText(constants, value, NAME_FONT, CONSTANT_WIDTH);
-/** An icon's width in the head term: `ICON_WIDTH`, or a wider `Constant`'s cut text's. */
+/** An icon's text as drawn, one from the model cut at `ICON_TEXT_WIDTH`. */
+export const iconText = (icon: Icon): string => (icon.cut ? cutText(iconTexts, icon.text!, NAME_FONT, ICON_TEXT_WIDTH) : icon.text!);
+/** An icon's width in the head term: `ICON_WIDTH`, or that of a wider text from the model as drawn. */
 export const iconWidth = (icon: Icon): number =>
-  icon.id === "constant" ? Math.max(ICON_WIDTH, textWidth(cutConstant(icon.text!), NAME_FONT)) : ICON_WIDTH;
+  icon.cut ? Math.max(ICON_WIDTH, textWidth(iconText(icon), NAME_FONT)) : ICON_WIDTH;
 
 /** Whether a face of a primitive child is pinned. */
 export function isPinned(tree: Tree, b: ChildBlock, side: "in" | "out", name: string): boolean {

@@ -59,6 +59,20 @@ describe("iconOf", () => {
     expect(iconOf(node("kinds", "nt"))?.text).toBe("a=1.0, b=2.0");
   });
 
+  it("writes an Fn's call where f is a prefix operator or a name, the whole in the title", () => {
+    expect(iconOf(node("flight_modes", "cascade/to_elevator"))).toEqual({ id: "fn", kind: "text", text: "-u", cut: true, title: "Fn -u" });
+    expect(iconOf(node("library", "apply"))).toEqual({ id: "fn", kind: "text", text: "half(u)", cut: true, title: "Fn half(u)" });
+    const text = (f: string) => iconOf(primitive(`${B}Fn`, { parameters: [{ name: "f", value: f }] }))?.text;
+    expect(["+", "!", "~", "sin", "Float64", "_g2", "Δ!", "f′", "∂f₁"].map(text)).toEqual(["+u", "!u", "~u", "sin(u)", "Float64(u)", "_g2(u)", "Δ!(u)", "f′(u)", "∂f₁(u)"]);
+  });
+
+  it("keeps f(u) for an Fn over an anonymous function, another expression, an infix operator or a cut summary", () => {
+    for (const path of ["tracker/engaged_pair", "selection/cascade_engaged", "selection/tracker_engaged"])
+      expect(iconOf(node("flight_modes", path)), path).toEqual({ id: "fn", kind: "text", text: "f(u)", title: "Fn" });
+    for (const f of ["#2", "sin ∘ half", "Gain(2.0)", "*", "!=", "Vector{Float64}", `${"a".repeat(80)}…`])
+      expect(iconOf(primitive(`${B}Fn`, { parameters: [{ name: "f", value: f }] }))?.text, f).toBe("f(u)");
+  });
+
   it("reads Delay's K from the signature's integer type parameter", () => {
     expect(iconOf(primitive(`${B}Delay`, { signature: `${B}Delay{3, Float64}` }))?.text).toBe("z⁻³");
     expect(iconOf(primitive(`${B}Delay`, { signature: `${B}Delay{Float64, 12}` }))?.text).toBe("z⁻¹²");

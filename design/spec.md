@@ -721,7 +721,7 @@ aliases of `Junction` therefore draw apart, though they are one type.
 | component | icon |
 |---|---|
 | `SumJunction`, `Or`, `And` | Σ, ∨ or ∧ in a circle |
-| `Fn` | f(u) |
+| `Fn` | its call, as -u or half(u), or f(u) |
 | `Pack`, `Unpack` | lines merging into one, and the mirror image |
 | `Fields` | the fan of `Unpack` with a double line in, as a struct's wire |
 | `Integrator`, `LimitedIntegrator` | 1/s, and 1/s between two bars |
@@ -744,6 +744,10 @@ aliases of `Junction` therefore draw apart, though they are one type.
 
 - A `Constant` whose value is a `NamedTuple` shows its entries, as
   `a=1.0, b=2.0`. A value wider than 60 px is cut (§3.9).
+- An `Fn` over a sign or another prefix operator shows it before the input, as
+  `-u` or `!u`. Over a function with a name it shows the call, as `half(u)`,
+  cut as a `Constant`'s value is. Over anything else, such as an anonymous
+  function, it shows `f(u)`.
 - `Discretized` over a system that is not the library's `StateSpace` or
   `TransferFunction` has no icon.
 - A `Junction` over a function of the user has no alias and no icon.
@@ -762,9 +766,9 @@ use it too, and the page loads none.
 
 **A name that the author chose is never cut** (I-019). A component's first line,
 a face's name, a region's caption and a pin's name show as written, in their own
-case and script, and the block grows to hold them. Two texts that the author did
-not choose can end in an ellipsis. They are a display name past a fixed width,
-and a `Constant`'s value past 60 px.
+case and script, and the block grows to hold them. Three texts can end in an
+ellipsis. They are a display name past a fixed width, and a `Constant`'s value
+and an `Fn`'s call past 60 px.
 
 **Text drops in a fixed order as the view zooms out** (I-020). The scale counts
 screen pixels for each unit of the drawing.
@@ -789,7 +793,7 @@ A hover title gives the whole text of what lies under the pointer.
 | a pin | its name |
 | a pinned mark | the title of its port or pin, and "pinned" |
 | a wire | its two ends, as `motor/speed → filter/u` or `load (level input) → motor/load` |
-| an icon | the display name that it replaces, and a `Constant`'s whole value |
+| an icon | the display name that it replaces, and the whole of a `Constant`'s value or an `Fn`'s call |
 | a region | the container's path and "(folder)" |
 
 A type label has no title, since it ignores the pointer. The titles of the
